@@ -1,0 +1,11 @@
+id: "sat_boundary_relay"
+
+modeling:
+  asset_scope: "boundary_only"
+  role: "external_orbital_relay"
+
+orbit:
+  tle:
+    name: "STARLINK-3570"
+    line1: "1 51882U 22022AG  26134.09827711 -.00000330  00000-0 -26156-5 0  9996"
+    line2: "2 51882  53.2183  65.4989 0001504  87.7889 272.3276 15.08836300233175"

@@ -1,0 +1,3982 @@
+﻿{
+  "metadata": {
+    "purpose": "Complete rule dependency index for SatVAL_rules.P",
+    "scope": "All interaction_rule/2 rules parsed from SatVAL_rules.P, including the orbital-contact-exposure rules used for the scalability evaluation.",
+    "format_reference": "Follows rule_index_minimal_phase3.json style: id, head, body, and optional link_demands.",
+    "source_file": "SatVAL_rules.P",
+    "source_sha256": "aaf10c1bc389880b25fad93734a6be724d50939448cf4430e6ffbb48671c86c7",
+    "rule_count": 457,
+    "primitive_declaration_count": 91,
+    "derived_declaration_count": 158,
+    "link_demand_predicates": [
+      "gsUplinkOverlapOpportunity",
+      "linkCapable",
+      "linkPrecedes",
+      "temporalCrosslinkStep",
+      "orbitalContact"
+    ],
+    "notes": [
+      "Body predicates are direct dependencies only; transitive dependencies can be obtained by following matching head predicates recursively.",
+      "Duplicate body predicates inside the same rule are removed while preserving source order.",
+      "link_demands lists direct primitive link/timing predicates present in the rule body.",
+      "Adds neutral TLE-derived orbitalContact/2 and bounded orbitalContactReachable/2 rules for public orbital-contact chain evaluation.",
+      "Models replay acceptance through replayAcceptanceContext/2 so explicit linkPrecedes timing is one accepted evidence path rather than the only replay gate."
+    ]
+  },
+  "rules": [
+    {
+      "id": "helper_stub_for_injecterroneoustraffic_2_when_no_erroneous_traffic_source_is_modeled",
+      "head": "injectErroneousTraffic/2",
+      "body": [
+        "fail/0"
+      ]
+    },
+    {
+      "id": "helper_protocol_exposure_authentication_service_disabled_permits_origin_forgery",
+      "head": "protocolOriginWeak/3",
+      "body": [
+        "spaceProtocolInfo/5",
+        "protocolAuthService/4"
+      ]
+    },
+    {
+      "id": "helper_protocol_exposure_anti_replay_protection_disabled_permits_frame_replay",
+      "head": "protocolReplayWeak/3",
+      "body": [
+        "spaceProtocolInfo/5",
+        "protocolAntiReplay/4"
+      ]
+    },
+    {
+      "id": "helper_protocol_exposure_weak_anti_replay_window_permits_frame_replay_under_timing_constraints",
+      "head": "protocolReplayWeak/3",
+      "body": [
+        "spaceProtocolInfo/5",
+        "protocolAntiReplay/4"
+      ]
+    },
+    {
+      "id": "helper_protocol_exposure_confidentiality_service_disabled_permits_payload_inspection",
+      "head": "protocolPayloadLeak/3",
+      "body": [
+        "spaceProtocolInfo/5",
+        "protocolConfService/4"
+      ]
+    },
+    {
+      "id": "helper_protocol_exposure_frame_headers_and_protocol_metadata_always_transmitted_in_clear",
+      "head": "protocolMetadataLeak/3",
+      "body": [
+        "spaceProtocolInfo/5",
+        "rfLinkProto/1"
+      ]
+    },
+    {
+      "id": "helper_protocol_exposure_unauthenticated_control_plane_permits_cop_management_abuse",
+      "head": "protocolControlPlaneExposed/3",
+      "body": [
+        "spaceProtocolInfo/5",
+        "protocolAuthService/4"
+      ]
+    },
+    {
+      "id": "helper_protocol_exposure_authenticated_but_unencrypted_cop_management_path_leaks_control_plane_s",
+      "head": "protocolControlPlaneExposed/3",
+      "body": [
+        "spaceProtocolInfo/5",
+        "protocolAuthService/4",
+        "protocolConfService/4"
+      ]
+    },
+    {
+      "id": "helper_protocol_exposure_contingency_operational_mode_reverts_to_reduced_or_clear_security",
+      "head": "protocolDowngradeRisk/3",
+      "body": [
+        "spaceProtocolInfo/5",
+        "protocolOpMode/4"
+      ]
+    },
+    {
+      "id": "helper_protocol_exposure_reduced_secure_mode_omits_selected_security_services",
+      "head": "protocolDowngradeRisk/3",
+      "body": [
+        "spaceProtocolInfo/5",
+        "protocolOpMode/4"
+      ]
+    },
+    {
+      "id": "helper_protocol_exposure_from_catalog_origin_spoofable_weakness",
+      "head": "protocolOriginWeak/3",
+      "body": [
+        "spaceProtocolInfo/5",
+        "protocolWeakness/6"
+      ]
+    },
+    {
+      "id": "helper_protocol_exposure_from_catalog_replay_weakness",
+      "head": "protocolReplayWeak/3",
+      "body": [
+        "spaceProtocolInfo/5",
+        "protocolWeakness/6"
+      ]
+    },
+    {
+      "id": "helper_protocol_exposure_from_catalog_payload_disclosure_weakness",
+      "head": "protocolPayloadLeak/3",
+      "body": [
+        "spaceProtocolInfo/5",
+        "protocolWeakness/6"
+      ]
+    },
+    {
+      "id": "helper_protocol_exposure_from_catalog_metadata_disclosure_weakness",
+      "head": "protocolMetadataLeak/3",
+      "body": [
+        "spaceProtocolInfo/5",
+        "protocolWeakness/6"
+      ]
+    },
+    {
+      "id": "helper_protocol_exposure_from_catalog_cop_management_unprotected",
+      "head": "protocolControlPlaneExposed/3",
+      "body": [
+        "spaceProtocolInfo/5",
+        "protocolWeakness/6"
+      ]
+    },
+    {
+      "id": "helper_protocol_exposure_from_catalog_protocol_control_unprotected",
+      "head": "protocolControlPlaneExposed/3",
+      "body": [
+        "spaceProtocolInfo/5",
+        "protocolWeakness/6"
+      ]
+    },
+    {
+      "id": "helper_aggregate_spacecraft_design_facet_reconnaissance_from_disclosed_sources",
+      "head": "reconDesignFacet/3",
+      "body": [
+        "attacker/1",
+        "reconSourceAvailable/3"
+      ]
+    },
+    {
+      "id": "rec_0001_01_available_sources_reveal_spacecraft_software_design_details",
+      "head": "reconDesignFacet/3",
+      "body": [
+        "attacker/1",
+        "reconSourceAvailable/3"
+      ]
+    },
+    {
+      "id": "rec_0001_02_available_sources_reveal_spacecraft_firmware_details",
+      "head": "reconDesignFacet/3",
+      "body": [
+        "attacker/1",
+        "reconSourceAvailable/3"
+      ]
+    },
+    {
+      "id": "rec_0001_03_available_sources_reveal_spacecraft_cryptographic_design_details",
+      "head": "reconDesignFacet/3",
+      "body": [
+        "attacker/1",
+        "reconSourceAvailable/3"
+      ]
+    },
+    {
+      "id": "rec_0001_04_available_sources_reveal_spacecraft_data_bus_details",
+      "head": "reconDesignFacet/3",
+      "body": [
+        "attacker/1",
+        "reconSourceAvailable/3"
+      ]
+    },
+    {
+      "id": "rec_0001_05_available_sources_reveal_spacecraft_thermal_subsystem_details",
+      "head": "reconDesignFacet/3",
+      "body": [
+        "attacker/1",
+        "reconSourceAvailable/3"
+      ]
+    },
+    {
+      "id": "rec_0001_06_available_sources_reveal_spacecraft_maneuver_control_details",
+      "head": "reconDesignFacet/3",
+      "body": [
+        "attacker/1",
+        "reconSourceAvailable/3"
+      ]
+    },
+    {
+      "id": "rec_0001_07_available_sources_reveal_spacecraft_payload_details",
+      "head": "reconDesignFacet/3",
+      "body": [
+        "attacker/1",
+        "reconSourceAvailable/3"
+      ]
+    },
+    {
+      "id": "rec_0001_08_available_sources_reveal_spacecraft_power_subsystem_details",
+      "head": "reconDesignFacet/3",
+      "body": [
+        "attacker/1",
+        "reconSourceAvailable/3"
+      ]
+    },
+    {
+      "id": "rec_0001_09_available_sources_reveal_spacecraft_fault_management_details",
+      "head": "reconDesignFacet/3",
+      "body": [
+        "attacker/1",
+        "reconSourceAvailable/3"
+      ]
+    },
+    {
+      "id": "rec_0002_gather_spacecraft_descriptors",
+      "head": "reconDescriptorInfo/2",
+      "body": [
+        "attacker/1",
+        "osintAvailable/1"
+      ]
+    },
+    {
+      "id": "helper_available_sources_reveal_a_spacecraft_communications_facet",
+      "head": "reconCommsFacet/3",
+      "body": [
+        "attacker/1",
+        "reconSourceAvailable/3"
+      ]
+    },
+    {
+      "id": "helper_aggregate_communications_reconnaissance_from_exposed_facets",
+      "head": "reconCommsInfo/2",
+      "body": [
+        "reconCommsFacet/3"
+      ]
+    },
+    {
+      "id": "helper_aggregate_communications_reconnaissance_from_an_observed_uplink_command_session",
+      "head": "reconCommsInfo/2",
+      "body": [
+        "reconUplinkSession/3"
+      ]
+    },
+    {
+      "id": "rec_0003_communications_equipment_details_reveal_rf_capability_and_attack_surface",
+      "head": "reconRFLinkInfo/2",
+      "body": [
+        "reconCommsFacet/3"
+      ]
+    },
+    {
+      "id": "rec_0003_rf_link_characteristics_reveal_demodulation_and_decoding_parameters",
+      "head": "reconRFLinkInfo/2",
+      "body": [
+        "reconCommsFacet/3"
+      ]
+    },
+    {
+      "id": "rec_0003_command_information_reveals_telecommand_formation_timing_and_authorization_behavior",
+      "head": "reconCommandingInfo/2",
+      "body": [
+        "reconCommsFacet/3"
+      ]
+    },
+    {
+      "id": "rec_0003_compromised_ground_systems_reveal_commanding_procedures_and_operational_constraints",
+      "head": "reconCommandingInfo/2",
+      "body": [
+        "compromisedGSExfil/2"
+      ]
+    },
+    {
+      "id": "rec_0003_uplink_interception_reveals_telecommand_framing_timing_and_anti_replay_behavior",
+      "head": "reconCommandingInfo/2",
+      "body": [
+        "uplinkExfil/2",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "rec_0003_03_mission_information_reveals_payload_user_terminal_crosslink_or_gateway_surfaces",
+      "head": "reconMissionChannelInfo/2",
+      "body": [
+        "reconCommsFacet/3"
+      ]
+    },
+    {
+      "id": "rec_0003_03_downlink_interception_reveals_telemetry_payload_and_operational_channel_behavior",
+      "head": "reconMissionChannelInfo/2",
+      "body": [
+        "eavesdropDownlink/2",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "rec_0003_03_compromised_ground_systems_reveal_mission_specific_channels_gateways_and_supporting",
+      "head": "reconMissionChannelInfo/2",
+      "body": [
+        "compromiseGS/2",
+        "compLink/2"
+      ]
+    },
+    {
+      "id": "rec_0003_04_credential_information_identifies_authentication_material_or_accepted_access_paths",
+      "head": "credentialExposure/2",
+      "body": [
+        "reconCommsFacet/3",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "rec_0003_04_potential_credential_exposure_via_readable_files_on_compromised_ground_systems",
+      "head": "credentialExposure/2",
+      "body": [
+        "compromiseGS/2",
+        "accessFile/3"
+      ]
+    },
+    {
+      "id": "rec_0003_04_potential_credential_exposure_via_readable_files_on_compromised_partner_or_contracto",
+      "head": "credentialExposure/2",
+      "body": [
+        "partnerSiteFoothold/3",
+        "accessFile/3"
+      ]
+    },
+    {
+      "id": "rec_0003_04_valid_credentials_obtained_from_exposed_files_or_stored_data",
+      "head": "hasValidCredential/2",
+      "body": [
+        "credentialExposure/2"
+      ]
+    },
+    {
+      "id": "rec_0004_gather_launch_information",
+      "head": "reconLaunchInfo/2",
+      "body": [
+        "attacker/1",
+        "osintAvailable/1"
+      ]
+    },
+    {
+      "id": "rec_0005_01_intercepted_uplink_command_session_reveals_accepted_command_timing_framing_and_respo",
+      "head": "reconUplinkSession/3",
+      "body": [
+        "eavesdropUplink/2",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "helper_aggregate_reconnaissance_from_observed_uplink_command_sessions",
+      "head": "reconInfo/2",
+      "body": [
+        "reconUplinkSession/3"
+      ]
+    },
+    {
+      "id": "rec_0005_04_active_rf_scanning_elicits_identifiable_responses_from_a_reachable_component",
+      "head": "activeScanRF/2",
+      "body": [
+        "canUseRFTransmitter/2",
+        "canUseRFReceiver/2",
+        "componentOf/2",
+        "compLinkCapable/6"
+      ]
+    },
+    {
+      "id": "rec_0005_04_active_rf_scanning_reveals_frequencies_protocols_and_device_behavior",
+      "head": "reconRFLinkInfo/2",
+      "body": [
+        "activeScanRF/2",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "rec_0005_04_active_rf_scanning_produces_reconnaissance_about_a_reachable_component_service",
+      "head": "reconInfo/2",
+      "body": [
+        "activeScanRF/2",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "rec_0005_02_downlink_intercept_for_reconnaissance_against_component_service",
+      "head": "reconInfo/2",
+      "body": [
+        "eavesdropDownlink/2",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "rec_0006_available_sources_reveal_fsw_development_facet",
+      "head": "reconFSWDevFacet/3",
+      "body": [
+        "attacker/1",
+        "reconSourceAvailable/3"
+      ]
+    },
+    {
+      "id": "aggregate_rec_0006_from_fsw_development_reconnaissance_facet",
+      "head": "reconFSWDevInfo/2",
+      "body": [
+        "reconFSWDevFacet/3"
+      ]
+    },
+    {
+      "id": "rec_0007_downlink_monitoring_reveals_safe_mode_indicators_and_altered_spacecraft_behavior",
+      "head": "reconSafeModeInfo/2",
+      "body": [
+        "eavesdropDownlink/2",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "rec_0008_public_procurement_supplier_contract_and_logistics_information_reveals_supply_chain_str",
+      "head": "reconSupplyChainInfo/2",
+      "body": [
+        "attacker/1",
+        "osintAvailable/1"
+      ]
+    },
+    {
+      "id": "rec_0008_supply_chain_access_reveals_internal_handoff_processes_tooling_update_paths_and_high_im",
+      "head": "reconSupplyChainInfo/2",
+      "body": [
+        "supplyChainAccess/2"
+      ]
+    },
+    {
+      "id": "rec_0009_available_sources_reveal_mission_conops_information",
+      "head": "reconMissionInfo/2",
+      "body": [
+        "attacker/1",
+        "reconSourceAvailable/3"
+      ]
+    },
+    {
+      "id": "rec_0009_mission_information_reveals_operational_constraints_and_mode_behavior",
+      "head": "reconOperationalConstraints/2",
+      "body": [
+        "reconMissionInfo/2"
+      ]
+    },
+    {
+      "id": "rec_0009_combined_operational_constraints_and_commanding_knowledge_reveal_periods_of_reduced_mon",
+      "head": "reconTimingWindow/2",
+      "body": [
+        "reconOperationalConstraints/2",
+        "reconCommandingInfo/2"
+      ]
+    },
+    {
+      "id": "rd_0001_01_acquire_or_control_personally_held_ground_rf_transmission_equipment",
+      "head": "canUseRFTransmitter/2",
+      "body": [
+        "attacker/1",
+        "componentOf/2",
+        "hasRFTransmitter/1"
+      ]
+    },
+    {
+      "id": "rd_0001_01_acquire_or_control_personally_held_ground_rf_reception_equipment",
+      "head": "canUseRFReceiver/2",
+      "body": [
+        "attacker/1",
+        "componentOf/2",
+        "hasRFReceiver/1"
+      ]
+    },
+    {
+      "id": "rd_0001_02_acquire_or_lease_network_infrastructure_that_provides_direct_reachability_to_mission",
+      "head": "resourceReady/1",
+      "body": [
+        "attacker/1",
+        "attackerLocated/1",
+        "hacl/4",
+        "networkServiceInfo/5"
+      ]
+    },
+    {
+      "id": "rd_0002_01_compromise_ground_system_via_exploitation_of_vulnerable_services",
+      "head": "compromiseGS/2",
+      "body": [
+        "attacker/1",
+        "groundStation/1",
+        "execCode/2"
+      ]
+    },
+    {
+      "id": "rd_0002_01_execution_on_a_ground_system_component_implies_compromise_of_the_hosting_ground_syste",
+      "head": "compromiseGS/2",
+      "body": [
+        "attacker/1",
+        "groundStation/1",
+        "componentOf/2",
+        "execCode/2"
+      ]
+    },
+    {
+      "id": "rd_0002_01_authenticated_access_to_a_ground_system_component_implies_compromise_of_the_ground_sy",
+      "head": "compromiseGS/2",
+      "body": [
+        "attacker/1",
+        "groundStation/1",
+        "componentOf/2",
+        "authenticatedAccess/2"
+      ]
+    },
+    {
+      "id": "rd_0002_01_compromised_ground_system_enables_rf_transmission_capability",
+      "head": "canUseRFTransmitter/2",
+      "body": [
+        "compromiseGS/2",
+        "componentOf/2",
+        "hasRFTransmitter/1"
+      ]
+    },
+    {
+      "id": "rd_0002_01_compromised_ground_system_enables_rf_reception_capability",
+      "head": "canUseRFReceiver/2",
+      "body": [
+        "compromiseGS/2",
+        "componentOf/2",
+        "hasRFReceiver/1"
+      ]
+    },
+    {
+      "id": "rd_0002_01_compromised_ground_rf_component_provides_access_to_control_facing_spacecraft_services",
+      "head": "netAccess/3",
+      "body": [
+        "compromiseGS/2",
+        "canUseRFTransmitter/2",
+        "componentOf/2",
+        "compLink/2",
+        "compLinkCapable/6",
+        "networkServiceInfo/5",
+        "controlPlaneService/2"
+      ]
+    },
+    {
+      "id": "rd_0002_01_compromised_ground_system_provides_access_to_uplink_command_artifacts",
+      "head": "canCaptureUplinkFrames/2",
+      "body": [
+        "compromiseGS/2",
+        "accessFile/3",
+        "uplinkFrameArtifact/5",
+        "rfUplinkCmdProto/1"
+      ]
+    },
+    {
+      "id": "rd_0002_02_compromise_third_party_provider_via_valid_customer_credentials_or_account_abuse",
+      "head": "partnerSiteFoothold/3",
+      "body": [
+        "attacker/1",
+        "trustedRelationship/2",
+        "authenticatedAccess/2"
+      ]
+    },
+    {
+      "id": "rd_0002_02_compromise_third_party_provider_via_portal_or_api_exploitation",
+      "head": "partnerSiteFoothold/3",
+      "body": [
+        "attacker/1",
+        "trustedRelationship/2",
+        "execCode/2"
+      ]
+    },
+    {
+      "id": "rd_0002_02_third_party_provider_foothold_enables_rf_transmission_capability",
+      "head": "canUseRFTransmitter/2",
+      "body": [
+        "partnerSiteFoothold/3",
+        "componentOf/2",
+        "hasRFTransmitter/1"
+      ]
+    },
+    {
+      "id": "rd_0002_02_third_party_provider_foothold_enables_rf_reception_capability",
+      "head": "canUseRFReceiver/2",
+      "body": [
+        "partnerSiteFoothold/3",
+        "componentOf/2",
+        "hasRFReceiver/1"
+      ]
+    },
+    {
+      "id": "rd_0002_02_third_party_provider_foothold_allows_manipulation_of_schedules_and_front_end_configur",
+      "head": "modifyCommsConfig/2",
+      "body": [
+        "partnerSiteFoothold/3",
+        "modifiableCommsConfig/1"
+      ]
+    },
+    {
+      "id": "rd_0002_02_third_party_provider_foothold_enables_pivot_into_connected_mission_ground_systems",
+      "head": "netAccess/3",
+      "body": [
+        "partnerSiteFoothold/3",
+        "groundStation/1",
+        "compLink/2",
+        "hacl/4"
+      ]
+    },
+    {
+      "id": "rd_0003_design_knowledge_supports_identification_of_usable_cyber_capabilities",
+      "head": "capabilityOpportunity/2",
+      "body": [
+        "reconDesignFacet/3"
+      ]
+    },
+    {
+      "id": "rd_0003_communications_knowledge_supports_exploit_selection_and_delivery_feasibility",
+      "head": "capabilityOpportunity/2",
+      "body": [
+        "reconCommsInfo/2"
+      ]
+    },
+    {
+      "id": "rd_0003_flight_software_knowledge_supports_exploit_development_and_adaptation",
+      "head": "capabilityOpportunity/2",
+      "body": [
+        "reconFSWDevInfo/2"
+      ]
+    },
+    {
+      "id": "rd_0003_compromised_ground_systems_provide_access_to_cyber_capability_material",
+      "head": "capabilityOpportunity/2",
+      "body": [
+        "compromiseGS/2",
+        "compLink/2"
+      ]
+    },
+    {
+      "id": "rd_0003_compromised_trusted_ground_distribution_components_expose_payloads_procedures_and_operat",
+      "head": "capabilityOpportunity/2",
+      "body": [
+        "compromiseGS/2",
+        "componentOf/2",
+        "serviceFileAccess/4",
+        "trustedRelationship/2"
+      ]
+    },
+    {
+      "id": "rd_0003_partner_foothold_provides_access_to_cyber_capability_sources",
+      "head": "capabilityOpportunity/2",
+      "body": [
+        "partnerSiteFoothold/3"
+      ]
+    },
+    {
+      "id": "rd_0003_01_exploit_acquired_from_available_capability_sources_and_applicable_to_target_component",
+      "head": "obtainedExploit/2",
+      "body": [
+        "capabilityOpportunity/2",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "rd_0003_01_exploit_obtained_from_compromised_ground_systems",
+      "head": "obtainedExploit/2",
+      "body": [
+        "componentOf/2",
+        "compromiseGS/2",
+        "accessFile/3",
+        "compLink/2"
+      ]
+    },
+    {
+      "id": "rd_0003_01_exploit_obtained_from_compromised_ground_components_with_authenticated_operational_fi",
+      "head": "obtainedExploit/2",
+      "body": [
+        "componentOf/2",
+        "compromiseGS/2",
+        "serviceFileAccess/4",
+        "compLink/2"
+      ]
+    },
+    {
+      "id": "rd_0003_01_exploit_obtained_from_compromised_partner_infrastructure",
+      "head": "obtainedExploit/2",
+      "body": [
+        "componentOf/2",
+        "partnerSiteFoothold/3",
+        "accessFile/3"
+      ]
+    },
+    {
+      "id": "rd_0003_01_payload_acquired_from_available_capability_sources_and_applicable_to_target_component",
+      "head": "obtainedPayload/2",
+      "body": [
+        "capabilityOpportunity/2",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "rd_0003_01_payload_acquired_from_available_capability_sources_and_applicable_to_writable_target",
+      "head": "obtainedPayload/2",
+      "body": [
+        "capabilityOpportunity/2",
+        "componentOf/2",
+        "writableCodeStore/1"
+      ]
+    },
+    {
+      "id": "rd_0003_01_payload_obtained_from_compromised_ground_systems",
+      "head": "obtainedPayload/2",
+      "body": [
+        "componentOf/2",
+        "compromiseGS/2",
+        "accessFile/3",
+        "compLink/2"
+      ]
+    },
+    {
+      "id": "rd_0003_01_payload_obtained_from_compromised_ground_components_with_authenticated_operational_fi",
+      "head": "obtainedPayload/2",
+      "body": [
+        "componentOf/2",
+        "compromiseGS/2",
+        "serviceFileAccess/4",
+        "compLink/2"
+      ]
+    },
+    {
+      "id": "rd_0003_01_payload_obtained_from_compromised_partner_infrastructure",
+      "head": "obtainedPayload/2",
+      "body": [
+        "componentOf/2",
+        "partnerSiteFoothold/3",
+        "accessFile/3"
+      ]
+    },
+    {
+      "id": "rd_0003_02_obtain_credentials_or_cryptographic_material_from_compromised_ground_systems",
+      "head": "obtainedCryptoMaterial/2",
+      "body": [
+        "compromiseGS/2",
+        "accessFile/3"
+      ]
+    },
+    {
+      "id": "rd_0003_02_obtain_credentials_or_cryptographic_material_from_compromised_partner_or_contractor_s",
+      "head": "obtainedCryptoMaterial/2",
+      "body": [
+        "partnerSiteFoothold/3",
+        "accessFile/3"
+      ]
+    },
+    {
+      "id": "rd_0003_02_acquired_cryptographic_material_yields_usable_credentials_or_command_authority",
+      "head": "hasValidCredential/2",
+      "body": [
+        "obtainedCryptoMaterial/2"
+      ]
+    },
+    {
+      "id": "rd_0004_01_stage_rf_delivery_path_using_mission_specific_communications_and_commanding_knowledge",
+      "head": "stagedDelivery/2",
+      "body": [
+        "attacker/1",
+        "canUseRFTransmitter/2",
+        "reconCommsInfo/2",
+        "reconCommandingInfo/2",
+        "reconMissionInfo/2",
+        "componentOf/2",
+        "compLinkCapable/6"
+      ]
+    },
+    {
+      "id": "rd_0004_01_stage_ground_system_delivery_path_using_compromised_mission_infrastructure",
+      "head": "stagedDelivery/2",
+      "body": [
+        "attacker/1",
+        "compromiseGS/2",
+        "reconMissionInfo/2",
+        "compLink/2"
+      ]
+    },
+    {
+      "id": "rd_0004_02_stage_exploit_or_payload_through_compromised_ground_infrastructure",
+      "head": "stagedPayload/2",
+      "body": [
+        "obtainedPayload/2",
+        "componentOf/2",
+        "compromiseGS/2",
+        "accessFile/3",
+        "stagedDelivery/2",
+        "compLink/2"
+      ]
+    },
+    {
+      "id": "rd_0004_02_stage_exploit_or_payload_through_compromised_ground_staging_or_distribution_component",
+      "head": "stagedPayload/2",
+      "body": [
+        "obtainedPayload/2",
+        "componentOf/2",
+        "compromiseGS/2",
+        "serviceFileAccess/4",
+        "stagedDelivery/2",
+        "compLink/2"
+      ]
+    },
+    {
+      "id": "rd_0004_02_stage_exploit_or_payload_through_compromised_trusted_ground_distribution_components",
+      "head": "stagedPayload/2",
+      "body": [
+        "obtainedPayload/2",
+        "componentOf/2",
+        "writableCodeStore/1",
+        "compromiseGS/2",
+        "serviceFileAccess/4",
+        "trustedRelationship/2",
+        "hacl/4",
+        "networkServiceInfo/5"
+      ]
+    },
+    {
+      "id": "rd_0004_02_stage_exploit_or_payload_through_compromised_trusted_ground_distribution_components_a",
+      "head": "stagedPayload/2",
+      "body": [
+        "capabilityOpportunity/2",
+        "componentOf/2",
+        "writableCodeStore/1",
+        "compromiseGS/2",
+        "serviceFileAccess/4",
+        "trustedRelationship/2",
+        "hacl/4",
+        "networkServiceInfo/5"
+      ]
+    },
+    {
+      "id": "helper_fsw_development_and_supply_chain_knowledge_identify_software_delivery_insertion_points",
+      "head": "supplyChainOpportunity/3",
+      "body": [
+        "reconFSWDevInfo/2",
+        "reconSupplyChainInfo/2",
+        "supplyChainAccess/2"
+      ]
+    },
+    {
+      "id": "helper_fsw_development_data_bus_knowledge_and_trusted_vendor_pathway_identify_software_delivery",
+      "head": "supplyChainOpportunity/3",
+      "body": [
+        "reconDesignFacet/3",
+        "reconFSWDevInfo/2",
+        "reconSupplyChainInfo/2",
+        "trustedPathOpportunity/3"
+      ]
+    },
+    {
+      "id": "helper_fsw_development_and_collaborator_managed_workflow_access_identify_software_delivery_inser",
+      "head": "supplyChainOpportunity/3",
+      "body": [
+        "reconFSWDevInfo/2",
+        "reconSupplyChainInfo/2",
+        "trustedPathOpportunity/3"
+      ]
+    },
+    {
+      "id": "helper_non_software_design_facet_and_supply_chain_knowledge_identify_pre_flight_insertion_points",
+      "head": "supplyChainOpportunity/3",
+      "body": [
+        "nonSoftwareSupplyChainFacet/1",
+        "reconDesignFacet/3",
+        "reconSupplyChainInfo/2",
+        "supplyChainAccess/2"
+      ]
+    },
+    {
+      "id": "helper_non_software_design_facet_and_trusted_vendor_pathway_identify_pre_flight_insertion_points",
+      "head": "supplyChainOpportunity/3",
+      "body": [
+        "nonSoftwareSupplyChainFacet/1",
+        "reconDesignFacet/3",
+        "reconSupplyChainInfo/2",
+        "trustedPathOpportunity/3"
+      ]
+    },
+    {
+      "id": "helper_non_software_design_facet_and_collaborator_managed_workflow_access_identify_pre_flight_in",
+      "head": "supplyChainOpportunity/3",
+      "body": [
+        "nonSoftwareSupplyChainFacet/1",
+        "reconDesignFacet/3",
+        "reconSupplyChainInfo/2",
+        "trustedPathOpportunity/3"
+      ]
+    },
+    {
+      "id": "ia_0001_02_software_supply_chain_compromise_inserts_malicious_software_artifact_into_trusted_sof",
+      "head": "injectMaliciousCode/2",
+      "body": [
+        "supplyChainOpportunity/3",
+        "componentOf/2",
+        "writableCodeStore/1"
+      ]
+    },
+    {
+      "id": "ia_0001_compromise_supply_chain_implants_latent_firmware_weakness",
+      "head": "exploitHWFW/2",
+      "body": [
+        "supplyChainOpportunity/3",
+        "componentOf/2",
+        "hasHWFWAttackSurface/1"
+      ]
+    },
+    {
+      "id": "ia_0001_compromise_supply_chain_targets_bus_facing_programmable_or_supervisory_component",
+      "head": "exploitHWFW/2",
+      "body": [
+        "supplyChainOpportunity/3",
+        "componentOf/2",
+        "hasHWFWAttackSurface/1"
+      ]
+    },
+    {
+      "id": "ia_0001_compromise_supply_chain_alters_boot_memory_through_pre_delivery_firmware_manipulation",
+      "head": "compromiseBootMem/2",
+      "body": [
+        "supplyChainOpportunity/3",
+        "componentOf/2",
+        "hasBootMemory/1"
+      ]
+    },
+    {
+      "id": "ia_0001_compromise_supply_chain_yields_privileged_execution_or_equivalent_control",
+      "head": "execCode/2",
+      "body": [
+        "exploitHWFW/2"
+      ]
+    },
+    {
+      "id": "ia_0001_compromise_supply_chain_yields_initial_access_when_inserted_software_executes_in_routine",
+      "head": "initialAccess/2",
+      "body": [
+        "supplyChainOpportunity/3",
+        "injectMaliciousCode/2",
+        "componentOf/2",
+        "execCode/2"
+      ]
+    },
+    {
+      "id": "ia_0001_compromise_supply_chain_yields_initial_access_when_malicious_pre_positioned_logic_become",
+      "head": "initialAccess/2",
+      "body": [
+        "supplyChainOpportunity/3",
+        "compromiseBootMem/2",
+        "componentOf/2",
+        "execCode/2"
+      ]
+    },
+    {
+      "id": "ia_0001_compromise_supply_chain_yields_initial_access_when_malicious_behavior_becomes_active",
+      "head": "initialAccess/2",
+      "body": [
+        "exploitHWFW/2",
+        "componentOf/2",
+        "execCode/2"
+      ]
+    },
+    {
+      "id": "ia_0002_attacker_uses_sdr_specific_communications_and_commanding_knowledge_to_manipulate_the_sdr",
+      "head": "compromiseSDR/2",
+      "body": [
+        "attacker/1",
+        "componentOf/2",
+        "componentRole/2",
+        "sdrUpdatePath/1",
+        "reconCommsInfo/2",
+        "reconCommandingInfo/2",
+        "canUseRFTransmitter/2",
+        "compLinkCapable/6"
+      ]
+    },
+    {
+      "id": "ia_0002_malicious_waveform_bitstream_configuration_or_radio_control_logic_is_implanted_in_the_ta",
+      "head": "injectMaliciousCode/2",
+      "body": [
+        "compromiseSDR/2"
+      ]
+    },
+    {
+      "id": "ia_0002_compromised_sdr_executes_attacker_controlled_logic_during_normal_radio_operation",
+      "head": "execCode/2",
+      "body": [
+        "injectMaliciousCode/2",
+        "componentRole/2"
+      ]
+    },
+    {
+      "id": "ia_0002_compromised_sdr_yields_initial_access_when_the_implanted_radio_logic_becomes_operational",
+      "head": "initialAccess/2",
+      "body": [
+        "injectMaliciousCode/2",
+        "componentOf/2",
+        "componentRole/2",
+        "execCode/2"
+      ]
+    },
+    {
+      "id": "ia_0003_frame_compatible_crosslink_hop_from_attacker_reachable_relay_spacecraft_to_target_spacec",
+      "head": "crosslinkHopComp/5",
+      "body": [
+        "attacker/1",
+        "temporalCrosslinkStep/3",
+        "componentOf/2",
+        "execCode/2",
+        "compLinkCapable/6",
+        "networkServiceInfo/5"
+      ],
+      "link_demands": [
+        "temporalCrosslinkStep"
+      ]
+    },
+    {
+      "id": "ia_0003_frame_compatible_crosslink_hop_through_compromised_ground_station_uplink_to_target_space",
+      "head": "crosslinkHopComp/5",
+      "body": [
+        "compromiseGS/2",
+        "temporalCrosslinkStep/3",
+        "componentOf/2",
+        "execCode/2",
+        "compLinkCapable/6",
+        "networkServiceInfo/5"
+      ],
+      "link_demands": [
+        "temporalCrosslinkStep"
+      ]
+    },
+    {
+      "id": "ia_0003_summary_crosslink_hop_exists_when_a_component_level_isl_pivot_exists_between_spacecraft",
+      "head": "crosslinkHop/2",
+      "body": [
+        "crosslinkHopComp/5"
+      ]
+    },
+    {
+      "id": "ia_0003_crosslink_component_reachability_provides_access_to_an_isl_facing_service_on_the_target",
+      "head": "netAccess/3",
+      "body": [
+        "crosslinkHopComp/5",
+        "networkServiceInfo/5"
+      ]
+    },
+    {
+      "id": "ia_0003_initial_access_is_established_when_a_crosslink_reachable_isl_facing_component_on_the_tar",
+      "head": "initialAccess/2",
+      "body": [
+        "crosslinkHopComp/5",
+        "netAccess/3",
+        "execCode/2"
+      ]
+    },
+    {
+      "id": "ia_0004_01_a_foothold_on_a_backup_mission_ground_system_reveals_a_usable_backup_ground_path",
+      "head": "backupChannelOpportunity/3",
+      "body": [
+        "backupChannel/3",
+        "backupGroundPath/1",
+        "attacker/1",
+        "groundStation/1",
+        "execCode/2",
+        "compLink/2"
+      ]
+    },
+    {
+      "id": "ia_0004_01_a_compromised_trusted_provider_reveals_a_usable_backup_ground_path",
+      "head": "backupChannelOpportunity/3",
+      "body": [
+        "backupChannel/3",
+        "backupGroundPath/1",
+        "partnerSiteFoothold/3"
+      ]
+    },
+    {
+      "id": "ia_0004_01_presence_on_the_backup_ground_path_enables_accepted_command_delivery_to_a_backup_reac",
+      "head": "hijackUplink/2",
+      "body": [
+        "backupChannelOpportunity/3",
+        "backupGroundPath/1",
+        "componentOf/2",
+        "spaceProtocolInfo/5",
+        "rfUplinkCmdProto/1"
+      ]
+    },
+    {
+      "id": "ia_0004_01_an_active_backup_ground_path_enables_manipulation_of_pass_timelines_or_contingency_co",
+      "head": "modifyCommsConfig/2",
+      "body": [
+        "backupChannelOpportunity/3",
+        "backupGroundPath/1",
+        "componentOf/2",
+        "modifiableCommsConfig/1"
+      ]
+    },
+    {
+      "id": "ia_0004_01_an_active_backup_ground_path_enables_quiet_collection_of_downlink_telemetry",
+      "head": "eavesdropDownlink/2",
+      "body": [
+        "backupChannelOpportunity/3",
+        "backupGroundPath/1",
+        "componentOf/2",
+        "canUseRFReceiver/2",
+        "compLinkCapable/6",
+        "spaceProtocolInfo/5",
+        "rfLinkProto/1",
+        "protocolPayloadLeak/3"
+      ]
+    },
+    {
+      "id": "ia_0004_02_communications_and_commanding_knowledge_reveal_a_viable_opportunity_to_abuse_an_activ",
+      "head": "backupChannelOpportunity/3",
+      "body": [
+        "backupChannel/3",
+        "backupReceiverPath/1",
+        "reconCommsInfo/2",
+        "reconCommandingInfo/2",
+        "canUseRFTransmitter/2",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "ia_0004_02_accepted_traffic_can_be_injected_toward_the_standby_receive_chain_when_the_backup_pat",
+      "head": "hijackUplink/2",
+      "body": [
+        "backupChannelOpportunity/3",
+        "backupReceiverPath/1",
+        "componentOf/2",
+        "canUseRFTransmitter/2",
+        "compLinkCapable/6",
+        "rfEndpoint/2",
+        "spaceProtocolInfo/5",
+        "rfUplinkCmdProto/1"
+      ]
+    },
+    {
+      "id": "ia_0006_valid_access_to_a_hosted_payload_interface_yields_hosted_payload_command_access",
+      "head": "payloadAccessOpportunity/2",
+      "body": [
+        "attacker/1",
+        "hasValidCredential/2",
+        "payloadAccessFromInterface/2",
+        "componentOf/2",
+        "isPayload/2",
+        "payloadCommandPath/1"
+      ]
+    },
+    {
+      "id": "ia_0006_the_attacker_can_upload_files_to_a_writable_software_store_associated_with_the_hosted_pa",
+      "head": "injectMaliciousCode/2",
+      "body": [
+        "payloadAccessOpportunity/2",
+        "componentOf/2",
+        "isPayload/2",
+        "writableCodeStore/1"
+      ]
+    },
+    {
+      "id": "ia_0006_the_attacker_can_alter_memory_or_register_state_on_the_hosted_payload",
+      "head": "modifyOnBoardValues/2",
+      "body": [
+        "payloadAccessOpportunity/2",
+        "modifiableOnBoardValues/1"
+      ]
+    },
+    {
+      "id": "ia_0006_initial_access_arises_when_the_attacker_can_issue_payload_commands_on_the_hosted_unit",
+      "head": "initialAccess/2",
+      "body": [
+        "payloadAccessOpportunity/2",
+        "componentOf/2",
+        "isPayload/2"
+      ]
+    },
+    {
+      "id": "ia_0006_initial_access_arises_when_the_attacker_can_upload_files_through_the_hosted_payload_path",
+      "head": "initialAccess/2",
+      "body": [
+        "injectMaliciousCode/2",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "ia_0006_initial_access_arises_when_the_attacker_can_alter_memory_or_register_state_on_the_hosted",
+      "head": "initialAccess/2",
+      "body": [
+        "modifyOnBoardValues/2",
+        "componentOf/2",
+        "isPayload/2"
+      ]
+    },
+    {
+      "id": "ia_0007_01_compromised_ground_system_allows_insertion_of_malicious_update_artifacts_into_spacecr",
+      "head": "injectMaliciousCode/2",
+      "body": [
+        "compromiseGS/2",
+        "compLink/2",
+        "componentOf/2",
+        "writableCodeStore/1"
+      ]
+    },
+    {
+      "id": "ia_0007_02_a_compromised_ground_rf_component_provides_a_valid_command_path_to_a_specific_spacecr",
+      "head": "validGSCommandPath/4",
+      "body": [
+        "compromiseGS/2",
+        "canUseRFTransmitter/2",
+        "componentOf/2",
+        "compLink/2",
+        "compLinkCapable/6",
+        "networkServiceInfo/5",
+        "reconMissionInfo/2",
+        "reconCommandingInfo/2"
+      ]
+    },
+    {
+      "id": "ia_0007_02_a_compromised_ground_system_provides_a_viable_path_for_legitimate_looking_command_del",
+      "head": "validGSCommandOpportunity/2",
+      "body": [
+        "validGSCommandPath/4"
+      ]
+    },
+    {
+      "id": "ia_0007_02_a_compromised_ground_system_yields_control_facing_access_to_spacecraft_commanding_pat",
+      "head": "netAccess/3",
+      "body": [
+        "validGSCommandPath/4"
+      ]
+    },
+    {
+      "id": "ia_0007_02_control_channel_access_enables_execution_of_spacecraft_commands",
+      "head": "executeCommand/2",
+      "body": [
+        "netAccess/3",
+        "attacker/1"
+      ]
+    },
+    {
+      "id": "ia_0008_rogue_external_entity_gains_rf_access_to_component_via_uplink_hijack",
+      "head": "netAccess/3",
+      "body": [
+        "hijackUplink/2",
+        "networkServiceInfo/5"
+      ]
+    },
+    {
+      "id": "ia_0008_rogue_external_entity_gains_rf_access_to_component_via_rf_spoofing",
+      "head": "netAccess/3",
+      "body": [
+        "spoofRF/2",
+        "networkServiceInfo/5"
+      ]
+    },
+    {
+      "id": "ia_0008_01_rogue_ground_station_fields_a_mission_compatible_uplink_session_and_receives_correlat",
+      "head": "rogueGroundAccess/2",
+      "body": [
+        "componentOf/2",
+        "canUseRFTransmitter/2",
+        "canUseRFReceiver/2",
+        "reconCommsInfo/2",
+        "reconCommandingInfo/2",
+        "compLinkCapable/6",
+        "spaceProtocolInfo/5",
+        "rfUplinkCmdProto/1",
+        "protocolOriginWeak/3",
+        "providesTelemetry/1"
+      ]
+    },
+    {
+      "id": "ia_0008_01_rogue_ground_station_gains_rf_access_to_the_command_facing_component_through_a_missio",
+      "head": "netAccess/3",
+      "body": [
+        "rogueGroundAccess/2",
+        "networkServiceInfo/5"
+      ]
+    },
+    {
+      "id": "ia_0009_01_compromised_collaborator_provides_trusted_access_into_mission_workflows",
+      "head": "trustedPathOpportunity/3",
+      "body": [
+        "partnerSiteFoothold/3",
+        "partnerRole/2",
+        "trustedRelationship/2"
+      ]
+    },
+    {
+      "id": "ia_0009_02_vendor_compromise_provides_privileged_trusted_access_to_mission_operations",
+      "head": "trustedPathOpportunity/3",
+      "body": [
+        "partnerSiteFoothold/3",
+        "partnerRole/2",
+        "trustedRelationship/2"
+      ]
+    },
+    {
+      "id": "helper_trusted_vendor_pathway_reaches_an_approved_control_interface_capable_of_issuing_mission_c",
+      "head": "issueCommand/2",
+      "body": [
+        "trustedPathOpportunity/3",
+        "componentOf/2",
+        "spaceProtocolInfo/5",
+        "protocolControlPlaneExposed/3"
+      ]
+    },
+    {
+      "id": "helper_trusted_user_node_with_valid_credentials_can_reach_a_mission_facing_control_or_management",
+      "head": "trustedUserControlPath/6",
+      "body": [
+        "hasValidCredential/2",
+        "componentOf/2",
+        "hacl/4",
+        "networkServiceInfo/5",
+        "controlPlaneService/2"
+      ]
+    },
+    {
+      "id": "ia_0009_03_trusted_user_segment_can_reach_a_mission_facing_control_or_management_path",
+      "head": "trustedPathOpportunity/3",
+      "body": [
+        "trustedUserControlPath/6"
+      ]
+    },
+    {
+      "id": "ia_0009_03_user_tasking_input_propagates_into_mission_control_workflows",
+      "head": "injectTaskingRequest/2",
+      "body": [
+        "trustedPathOpportunity/3",
+        "componentOf/2",
+        "spaceProtocolInfo/5"
+      ]
+    },
+    {
+      "id": "ia_0010_safe_mode_conditions_allow_an_attacker_to_present_syntactically_valid_traffic_that_appea",
+      "head": "safeModeOpportunity/2",
+      "body": [
+        "componentOf/2",
+        "safeMode/1",
+        "safeModeCommandPath/1",
+        "reconSafeModeInfo/2",
+        "reconCommandingInfo/2",
+        "canUseRFTransmitter/2",
+        "compLinkCapable/6"
+      ]
+    },
+    {
+      "id": "ia_0011_a_tainted_auxiliary_device_or_removable_media_delivers_malicious_code_through_an_accepte",
+      "head": "injectMaliciousCode/2",
+      "body": [
+        "attacker/1",
+        "auxiliaryDevice/2",
+        "componentOf/2",
+        "writableCodeStore/1"
+      ]
+    },
+    {
+      "id": "ia_0011_a_tainted_auxiliary_device_or_removable_media_delivers_malformed_or_attacker_controlled",
+      "head": "modifyOnBoardValues/2",
+      "body": [
+        "attacker/1",
+        "auxiliaryDevice/2",
+        "componentOf/2",
+        "modifiableOnBoardValues/1"
+      ]
+    },
+    {
+      "id": "ia_0011_initial_access_is_established_when_peripheral_delivered_malicious_content_becomes_active",
+      "head": "initialAccess/2",
+      "body": [
+        "attacker/1",
+        "auxiliaryDevice/2",
+        "injectMaliciousCode/2",
+        "componentOf/2",
+        "execCode/2"
+      ]
+    },
+    {
+      "id": "ia_0011_initial_access_is_established_when_peripheral_delivered_data_is_accepted_by_a_spacecraft",
+      "head": "initialAccess/2",
+      "body": [
+        "attacker/1",
+        "auxiliaryDevice/2",
+        "modifyOnBoardValues/2",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "ia_0012_a_compromised_atlo_environment_delivers_malicious_software_artifacts_to_a_spacecraft_com",
+      "head": "injectMaliciousCode/2",
+      "body": [
+        "atloAccess/2",
+        "componentOf/2",
+        "writableCodeStore/1"
+      ]
+    },
+    {
+      "id": "ia_0012_a_compromised_atlo_environment_modifies_bootloader_or_firmware_loads_before_flight",
+      "head": "compromiseBootMem/2",
+      "body": [
+        "atloAccess/2",
+        "componentOf/2",
+        "hasBootMemory/1"
+      ]
+    },
+    {
+      "id": "ia_0012_a_compromised_atlo_environment_delivers_malicious_tables_configuration_or_other_operatio",
+      "head": "modifyOnBoardValues/2",
+      "body": [
+        "atloAccess/2",
+        "componentOf/2",
+        "modifiableOnBoardValues/1"
+      ]
+    },
+    {
+      "id": "ia_0012_initial_access_is_established_when_an_atlo_originated_malicious_artifact_becomes_active",
+      "head": "initialAccess/2",
+      "body": [
+        "atloAccess/2",
+        "injectMaliciousCode/2",
+        "componentOf/2",
+        "execCode/2"
+      ]
+    },
+    {
+      "id": "ia_0012_initial_access_is_established_when_an_atlo_originated_boot_or_firmware_modification_beco",
+      "head": "initialAccess/2",
+      "body": [
+        "atloAccess/2",
+        "compromiseBootMem/2",
+        "componentOf/2",
+        "execCode/2"
+      ]
+    },
+    {
+      "id": "ia_0012_initial_access_is_established_when_an_atlo_originated_operational_artifact_is_accepted_b",
+      "head": "initialAccess/2",
+      "body": [
+        "atloAccess/2",
+        "modifyOnBoardValues/2",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "ia_0013_an_acquired_exploit_is_used_against_the_host_spacecraft_command_path_to_gain_access_towa",
+      "head": "hostSpacecraftOpportunity/2",
+      "body": [
+        "obtainedExploit/2",
+        "componentOf/2",
+        "networkServiceInfo/5",
+        "vulExists/5",
+        "canUseRFTransmitter/2",
+        "compLinkCapable/6"
+      ]
+    },
+    {
+      "id": "ia_0013_a_compromised_host_spacecraft_provides_an_access_path_into_the_hosted_payload_through_a",
+      "head": "payloadAccessOpportunity/2",
+      "body": [
+        "hostSpacecraftOpportunity/2",
+        "componentOf/2",
+        "isPayload/2",
+        "payloadCommandPath/1"
+      ]
+    },
+    {
+      "id": "ex_0001_01_replayed_accepted_command_can_reapply_prior_onboard_value_changes",
+      "head": "modifyOnBoardValues/2",
+      "body": [
+        "replayCmd/2",
+        "modifiableOnBoardValues/1"
+      ]
+    },
+    {
+      "id": "ex_0001_01_replayed_accepted_command_can_retrigger_safe_or_recovery_command_paths",
+      "head": "safeModeAbuse/2",
+      "body": [
+        "safeModeOpportunity/2",
+        "replayCmd/2"
+      ]
+    },
+    {
+      "id": "helper_replay_timing_feasible_when_prior_downlink_observation_precedes_later_uplink_opportunity",
+      "head": "replayTimingFeasible/2",
+      "body": [
+        "canUseRFTransmitter/2",
+        "canUseRFReceiver/2",
+        "componentOf/2",
+        "linkPrecedes/8"
+      ],
+      "link_demands": [
+        "linkPrecedes"
+      ]
+    },
+    {
+      "id": "helper_replay_material_obtained_from_captured_uplink_command_traffic",
+      "head": "capturedReplayMaterial/2",
+      "body": [
+        "uplinkExfil/2",
+        "componentOf/2",
+        "reconCommandingInfo/2"
+      ]
+    },
+    {
+      "id": "helper_replay_material_reconstructed_from_compromised_ground_system_command_logs",
+      "head": "reconstructedReplayMaterial/2",
+      "body": [
+        "componentOf/2",
+        "compromisedGSExfil/2"
+      ]
+    },
+    {
+      "id": "helper_replay_injection_path_reaches_an_accepted_replay_weak_uplink_command_protocol",
+      "head": "replayInjectionPath/2",
+      "body": [
+        "componentOf/2",
+        "rogueGroundAccess/2",
+        "reconCommsInfo/2",
+        "spaceProtocolInfo/5",
+        "rfUplinkCmdProto/1",
+        "protocolReplayWeak/3"
+      ]
+    },
+    {
+      "id": "helper_replay_acceptance_context_established_by_explicit_observed_downlink_to_later_uplink_ordering",
+      "head": "replayAcceptanceContext/2",
+      "body": [
+        "replayTimingFeasible/2"
+      ]
+    },
+    {
+      "id": "helper_replay_acceptance_context_established_from_known_operational_windows_and_commanding_behavior",
+      "head": "replayAcceptanceContext/2",
+      "body": [
+        "reconTimingWindow/2"
+      ]
+    },
+    {
+      "id": "helper_replay_acceptance_context_established_from_an_observed_accepted_uplink_session_and_recovered_commanding_details",
+      "head": "replayAcceptanceContext/2",
+      "body": [
+        "reconUplinkSession/3",
+        "reconCommandingInfo/2"
+      ]
+    },
+    {
+      "id": "ex_0001_01_command_replay_using_captured_uplink_command_traffic",
+      "head": "replayCmd/2",
+      "body": [
+        "replayInjectionPath/2",
+        "capturedReplayMaterial/2",
+        "componentOf/2",
+        "replayAcceptanceContext/2"
+      ]
+    },
+    {
+      "id": "ex_0001_01_command_replay_reconstructed_from_compromised_ground_system_command_histories",
+      "head": "replayCmd/2",
+      "body": [
+        "replayInjectionPath/2",
+        "reconstructedReplayMaterial/2",
+        "componentOf/2",
+        "replayAcceptanceContext/2"
+      ]
+    },
+    {
+      "id": "ex_0001_replayed_command_exchanges_can_retrigger_prior_effects_or_crowd_out_legitimate_operation",
+      "head": "disruption/1",
+      "body": [
+        "replayCmd/2"
+      ]
+    },
+    {
+      "id": "ex_0001_02_replay_previously_observed_internal_bus_traffic_from_a_compromised_component_to_a_pee",
+      "head": "replayBus/3",
+      "body": [
+        "attacker/1",
+        "execCode/2",
+        "internalBusConnection/3",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "ex_0001_02_bus_traffic_replay_causes_component_disruption",
+      "head": "disruption/1",
+      "body": [
+        "replayBus/3"
+      ]
+    },
+    {
+      "id": "ex_0002_injected_malicious_logic_executes_only_when_spacecraft_state_meets_pnt_derived_geometric",
+      "head": "pntGeofence/2",
+      "body": [
+        "injectMaliciousCode/2",
+        "usesPNTExecutionTrigger/1"
+      ]
+    },
+    {
+      "id": "ex_0002_backdoored_malicious_logic_executes_only_when_spacecraft_state_meets_pnt_derived_geometr",
+      "head": "pntGeofence/2",
+      "body": [
+        "backdoor/2",
+        "usesPNTExecutionTrigger/1"
+      ]
+    },
+    {
+      "id": "ex_0002_pnt_conditioned_execution_reduces_exposure_by_remaining_dormant_until_mission_relevant_o",
+      "head": "defenseEvasion/2",
+      "body": [
+        "pntGeofence/2",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "ex_0003_modify_authentication_process_on_component_with_authentication_function",
+      "head": "modifyAuth/2",
+      "body": [
+        "attacker/1",
+        "execCode/2",
+        "hasAuthFunction/1"
+      ]
+    },
+    {
+      "id": "ex_0003_modified_authentication_allows_attacker_to_appear_as_legitimate_source",
+      "head": "masquerade/2",
+      "body": [
+        "modifyAuth/2"
+      ]
+    },
+    {
+      "id": "ex_0004_compromise_boot_memory_on_component_with_boot_stage_memory_or_configuration",
+      "head": "compromiseBootMem/2",
+      "body": [
+        "attacker/1",
+        "execCode/2",
+        "hasBootMemory/1"
+      ]
+    },
+    {
+      "id": "ex_0004_compromised_boot_memory_can_interrupt_startup_and_service_continuity",
+      "head": "disruption/1",
+      "body": [
+        "compromiseBootMem/2"
+      ]
+    },
+    {
+      "id": "ex_0005_hardware_firmware_corruption_through_design_flaw_exploitation",
+      "head": "exploitHWFW/2",
+      "body": [
+        "exploitHWFWDesign/2"
+      ]
+    },
+    {
+      "id": "ex_0005_hardware_firmware_corruption_through_malicious_hardware_command_use",
+      "head": "exploitHWFW/2",
+      "body": [
+        "abuseHWCommand/2"
+      ]
+    },
+    {
+      "id": "ex_0005_01_firmware_design_knowledge_helps_exploit_an_inherent_hardware_or_logic_flaw",
+      "head": "exploitHWFWDesign/2",
+      "body": [
+        "attacker/1",
+        "componentOf/2",
+        "execCode/2",
+        "hwLogicFlaw/1",
+        "reconDesignFacet/3"
+      ]
+    },
+    {
+      "id": "ex_0005_01_data_bus_design_knowledge_helps_exploit_an_inherent_hardware_or_logic_flaw",
+      "head": "exploitHWFWDesign/2",
+      "body": [
+        "attacker/1",
+        "componentOf/2",
+        "execCode/2",
+        "hwLogicFlaw/1",
+        "reconDesignFacet/3"
+      ]
+    },
+    {
+      "id": "ex_0005_01_exploited_design_flaw_results_in_hardware_or_firmware_compromise",
+      "head": "exploitHWFW/2",
+      "body": [
+        "exploitHWFWDesign/2"
+      ]
+    },
+    {
+      "id": "ex_0005_02_abuse_low_level_hardware_command_path_through_replay_with_command_knowledge",
+      "head": "abuseHWCommand/2",
+      "body": [
+        "replayCmd/2",
+        "componentOf/2",
+        "reconCommandingInfo/2",
+        "hwCommandPath/1"
+      ]
+    },
+    {
+      "id": "ex_0005_02_abuse_low_level_hardware_command_path_through_hijacked_uplink_with_command_knowledge",
+      "head": "abuseHWCommand/2",
+      "body": [
+        "hijackUplink/2",
+        "componentOf/2",
+        "reconCommandingInfo/2",
+        "hwCommandPath/1"
+      ]
+    },
+    {
+      "id": "ex_0006_communications_or_mode_reconfiguration_can_disable_weaken_or_bypass_cryptographic_protec",
+      "head": "disableEncryption/2",
+      "body": [
+        "modifyCommsConfig/2",
+        "hasCryptoFunction/1"
+      ]
+    },
+    {
+      "id": "ex_0006_manipulating_internal_state_on_a_cryptographic_component_can_weaken_or_bypass_cryptograp",
+      "head": "disableEncryption/2",
+      "body": [
+        "modifyOnBoardValues/2",
+        "hasCryptoFunction/1"
+      ]
+    },
+    {
+      "id": "ex_0006_boot_or_firmware_compromise_can_weaken_or_bypass_cryptographic_protection",
+      "head": "disableEncryption/2",
+      "body": [
+        "compromiseBootMem/2",
+        "hasCryptoFunction/1"
+      ]
+    },
+    {
+      "id": "ex_0006_valid_credentials_can_be_used_to_request_weaker_or_unencrypted_cryptographic_operation_o",
+      "head": "disableEncryption/2",
+      "body": [
+        "hasValidCredential/2",
+        "hasCryptoFunction/1"
+      ]
+    },
+    {
+      "id": "ex_0006_weakened_or_bypassed_cryptographic_protection_can_expose_otherwise_protected_uplink_traf",
+      "head": "eavesdropUplink/2",
+      "body": [
+        "disableEncryption/2",
+        "canUseRFReceiver/2",
+        "compLinkCapable/6",
+        "spaceProtocolInfo/5",
+        "rfLinkProto/1"
+      ]
+    },
+    {
+      "id": "ex_0006_weakened_or_bypassed_cryptographic_protection_can_expose_otherwise_protected_downlink_tr",
+      "head": "eavesdropDownlink/2",
+      "body": [
+        "disableEncryption/2",
+        "canUseRFReceiver/2",
+        "compLinkCapable/6",
+        "spaceProtocolInfo/5",
+        "rfLinkProto/1"
+      ]
+    },
+    {
+      "id": "ex_0008_malicious_logic_executes_at_a_precise_time_based_on_onboard_clocks_counters_or_distribut",
+      "head": "timeSyncExec/2",
+      "body": [
+        "backdoor/2",
+        "usesTimeTrigger/1"
+      ]
+    },
+    {
+      "id": "ex_0008_time_triggered_malicious_logic_performs_state_or_parameter_changes_at_a_selected_operati",
+      "head": "modifyOnBoardValues/2",
+      "body": [
+        "timeSyncExec/2",
+        "modifiableOnBoardValues/1"
+      ]
+    },
+    {
+      "id": "ex_0008_time_triggered_malicious_logic_fires_during_a_recovery_or_safe_mode_interaction_window",
+      "head": "safeModeAbuse/2",
+      "body": [
+        "timeSyncExec/2",
+        "safeModeCommandPath/1"
+      ]
+    },
+    {
+      "id": "ex_0008_time_triggered_malicious_logic_weakens_cryptographic_protection_during_a_selected_operat",
+      "head": "disableEncryption/2",
+      "body": [
+        "timeSyncExec/2",
+        "hasCryptoFunction/1"
+      ]
+    },
+    {
+      "id": "ex_0008_01_malicious_logic_executes_at_a_fixed_wall_clock_timestamp_epoch_or_programmed_mission",
+      "head": "absoluteTimeSequenceExec/2",
+      "body": [
+        "backdoor/2",
+        "usesTimeTrigger/1",
+        "absoluteTimeTrigger/2"
+      ]
+    },
+    {
+      "id": "ex_0008_02_injected_malicious_logic_executes_after_elapsed_time_from_a_reference_event",
+      "head": "relativeTimeSequenceExec/2",
+      "body": [
+        "injectMaliciousCode/2",
+        "usesTimeTrigger/1",
+        "relativeTimeReferenceEvent/2"
+      ]
+    },
+    {
+      "id": "ex_0008_02_backdoored_malicious_logic_executes_after_elapsed_time_from_a_reference_event",
+      "head": "relativeTimeSequenceExec/2",
+      "body": [
+        "backdoor/2",
+        "usesTimeTrigger/1",
+        "relativeTimeReferenceEvent/2"
+      ]
+    },
+    {
+      "id": "ex_0009_the_attacker_abuses_defects_in_onboard_software_components_to_induce_unintended_behavior",
+      "head": "exploitCodeFlaws/2",
+      "body": [
+        "attacker/1",
+        "vulExists/5"
+      ]
+    },
+    {
+      "id": "ex_0009_01_payload_software_flaws_can_yield_code_execution_through_nominal_mission_interfaces",
+      "head": "execCode/2",
+      "body": [
+        "attacker/1",
+        "vulExists/5",
+        "componentRole/2"
+      ]
+    },
+    {
+      "id": "helper_user_level_execution_in_a_vulnerable_software_component_yields_a_user_level_foothold_on_i",
+      "head": "execCode/2",
+      "body": [
+        "execCode/2",
+        "vulExists/5",
+        "runsOn/2"
+      ]
+    },
+    {
+      "id": "ex_0009_02_operating_system_flaws_exposed_through_maintenance_or_management_interfaces_can_yield",
+      "head": "execCode/2",
+      "body": [
+        "attacker/1",
+        "vulExists/5",
+        "runsOn/2",
+        "networkServiceInfo/5",
+        "netAccess/3"
+      ]
+    },
+    {
+      "id": "ex_0009_02_operating_system_flaws_or_misconfigurations_can_yield_privileged_execution_on_the_hos",
+      "head": "execCode/2",
+      "body": [
+        "execCode/2",
+        "vulExists/5",
+        "runsOn/2"
+      ]
+    },
+    {
+      "id": "control_of_the_payload_operating_system_yields_control_of_the_hosted_payload_execution_platform",
+      "head": "execCode/2",
+      "body": [
+        "execCode/2",
+        "runsOn/2",
+        "isPayload/2"
+      ]
+    },
+    {
+      "id": "ex_0009_03_a_known_vulnerability_in_a_cots_or_foss_software_component_can_yield_code_execution",
+      "head": "execCode/2",
+      "body": [
+        "attacker/1",
+        "vulExists/5",
+        "componentRole/2"
+      ]
+    },
+    {
+      "id": "helper_staged_payload_delivery_places_executable_logic_into_a_writable_software_store_on_the_tar",
+      "head": "injectMaliciousCode/2",
+      "body": [
+        "stagedPayload/2",
+        "writableCodeStore/1"
+      ]
+    },
+    {
+      "id": "ex_0010_injected_software_becomes_active_when_the_target_component_executes_within_its_normal_ho",
+      "head": "execCode/2",
+      "body": [
+        "injectMaliciousCode/2",
+        "runsOn/2"
+      ]
+    },
+    {
+      "id": "ex_0011_safe_mode_knowledge_and_commanding_awareness_reveal_an_opportunity_to_act_while_protecti",
+      "head": "safeModeOpportunity/2",
+      "body": [
+        "reconSafeModeInfo/2",
+        "reconCommandingInfo/2",
+        "componentOf/2",
+        "safeModeCommandPath/1",
+        "canUseRFTransmitter/2",
+        "compLinkCapable/6"
+      ]
+    },
+    {
+      "id": "ex_0011_the_attacker_exploits_reduced_protections_during_safe_mode_on_a_reachable_command_path",
+      "head": "safeModeAbuse/2",
+      "body": [
+        "safeModeOpportunity/2"
+      ]
+    },
+    {
+      "id": "ex_0011_reduced_protections_during_safe_mode_can_permit_maintenance_looking_software_or_table_lo",
+      "head": "injectMaliciousCode/2",
+      "body": [
+        "safeModeAbuse/2",
+        "writableCodeStore/1"
+      ]
+    },
+    {
+      "id": "ex_0011_reduced_protections_during_safe_mode_can_permit_boot_or_patch_sequence_abuse_while_the_s",
+      "head": "compromiseBootMem/2",
+      "body": [
+        "safeModeAbuse/2",
+        "hasBootMemory/1"
+      ]
+    },
+    {
+      "id": "ex_0012_the_attacker_alters_trusted_onboard_values_used_by_the_component_to_make_decisions_or_ro",
+      "head": "modifyOnBoardValues/2",
+      "body": [
+        "attacker/1",
+        "execCode/2",
+        "modifiableOnBoardValues/1"
+      ]
+    },
+    {
+      "id": "ex_0012_reduced_protections_during_safe_mode_allow_modification_of_trusted_onboard_values",
+      "head": "modifyOnBoardValues/2",
+      "body": [
+        "safeModeAbuse/2",
+        "modifiableOnBoardValues/1"
+      ]
+    },
+    {
+      "id": "ex_0012_06_science_payload_data_manipulation_can_mislead_users_or_corrupt_mission_outputs",
+      "head": "deception/2",
+      "body": [
+        "modifyOnBoardValues/2",
+        "componentRole/2"
+      ]
+    },
+    {
+      "id": "ex_0012_06_science_payload_data_manipulation_can_mislead_users_or_corrupt_mission_outputs_2",
+      "head": "deception/2",
+      "body": [
+        "modifyOnBoardValues/2",
+        "componentRole/2"
+      ]
+    },
+    {
+      "id": "ex_0012_07_propulsion_value_manipulation_can_waste_propellant_and_shorten_mission_life",
+      "head": "degradation/1",
+      "body": [
+        "modifyOnBoardValues/2",
+        "componentRole/2"
+      ]
+    },
+    {
+      "id": "ex_0012_08_adcs_value_manipulation_can_degrade_attitude_determination_or_control_performance",
+      "head": "degradation/1",
+      "body": [
+        "modifyOnBoardValues/2",
+        "componentRole/2"
+      ]
+    },
+    {
+      "id": "ex_0012_09_power_value_manipulation_can_accelerate_depletion_and_cause_premature_capacity_loss",
+      "head": "degradation/1",
+      "body": [
+        "modifyOnBoardValues/2",
+        "componentRole/2"
+      ]
+    },
+    {
+      "id": "helper_flooding_disrupts_command_telemetry_or_internal_processing_continuity",
+      "head": "disruption/1",
+      "body": [
+        "floodCommands/2"
+      ]
+    },
+    {
+      "id": "helper_flooding_can_exhaust_resources_to_the_point_of_denial_of_service",
+      "head": "denial/1",
+      "body": [
+        "floodCommands/2"
+      ]
+    },
+    {
+      "id": "helper_sustained_flooding_can_impose_power_thermal_or_storage_strain",
+      "head": "degradation/1",
+      "body": [
+        "floodCommands/2"
+      ]
+    },
+    {
+      "id": "ex_0013_01_replayed_valid_commands_can_be_issued_at_disruptive_cadence_to_congest_queues_and_cro",
+      "head": "floodCommands/2",
+      "body": [
+        "replayCmd/2",
+        "componentOf/2",
+        "reconTimingWindow/2"
+      ]
+    },
+    {
+      "id": "ex_0013_01_valid_looking_rf_command_control_traffic_can_be_injected_at_disruptive_cadence_to_ove",
+      "head": "floodCommands/2",
+      "body": [
+        "spoofRF/2"
+      ]
+    },
+    {
+      "id": "ex_0013_01_replayed_valid_bus_messages_at_high_rate_can_starve_legitimate_publishers_and_consume",
+      "head": "floodCommands/2",
+      "body": [
+        "replayBus/3"
+      ]
+    },
+    {
+      "id": "ex_0013_01_trusted_user_segment_traffic_can_flood_a_reachable_mission_facing_control_plane_that",
+      "head": "floodCommands/2",
+      "body": [
+        "trustedPathOpportunity/3",
+        "trustedUserControlPath/6",
+        "componentOf/2",
+        "networkServiceInfo/5",
+        "protocolControlPlaneExposed/3"
+      ]
+    },
+    {
+      "id": "ex_0013_02_malformed_noisy_or_near_valid_traffic_engages_front_ends_and_parsers_without_semantic",
+      "head": "floodErroneousInput/2",
+      "body": [
+        "injectErroneousTraffic/2"
+      ]
+    },
+    {
+      "id": "ex_0013_02_a_compromised_trusted_user_segment_can_deliver_malformed_or_near_valid_traffic_to_a_r",
+      "head": "injectErroneousTraffic/2",
+      "body": [
+        "trustedPathOpportunity/3",
+        "authenticatedAccess/2",
+        "componentOf/2",
+        "hacl/4",
+        "networkServiceInfo/5",
+        "controlPlaneService/2",
+        "spaceProtocolInfo/5",
+        "protocolControlPlaneExposed/3"
+      ]
+    },
+    {
+      "id": "ex_0013_02_erroneous_input_flooding_disrupts_receive_and_parse_pipelines_even_when_data_is_rejec",
+      "head": "disruption/1",
+      "body": [
+        "floodErroneousInput/2"
+      ]
+    },
+    {
+      "id": "ex_0013_02_erroneous_input_flooding_can_deny_service_when_decode_retry_or_fallback_paths_are_sat",
+      "head": "denial/1",
+      "body": [
+        "floodErroneousInput/2"
+      ]
+    },
+    {
+      "id": "ex_0013_02_erroneous_input_flooding_can_degrade_availability_and_integrity_by_consuming_processi",
+      "head": "degradation/1",
+      "body": [
+        "floodErroneousInput/2"
+      ]
+    },
+    {
+      "id": "ex_0014_rf_command_control_trusted_input_spoofing_via_spoofable_uplink_protocol",
+      "head": "spoofRF/2",
+      "body": [
+        "canUseRFTransmitter/2",
+        "componentOf/2",
+        "reconRFLinkInfo/2",
+        "reconCommandingInfo/2",
+        "compLinkCapable/6",
+        "spaceProtocolInfo/5",
+        "rfUplinkCmdProto/1",
+        "protocolOriginWeak/3"
+      ]
+    },
+    {
+      "id": "ex_0014_rf_command_control_trusted_input_spoofing_via_exposed_protocol_control_plane",
+      "head": "spoofRF/2",
+      "body": [
+        "canUseRFTransmitter/2",
+        "componentOf/2",
+        "reconRFLinkInfo/2",
+        "reconCommandingInfo/2",
+        "compLinkCapable/6",
+        "spaceProtocolInfo/5",
+        "rfUplinkCmdProto/1",
+        "protocolControlPlaneExposed/3"
+      ]
+    },
+    {
+      "id": "ex_0014_forged_trusted_rf_inputs_alter_onboard_values_consumed_by_normal_processing_chains",
+      "head": "modifyOnBoardValues/2",
+      "body": [
+        "spoofRF/2",
+        "modifiableOnBoardValues/1"
+      ]
+    },
+    {
+      "id": "ex_0014_spoofed_trusted_inputs_can_pollute_downlinked_telemetry_and_create_a_false_operational_n",
+      "head": "deception/2",
+      "body": [
+        "spoofRF/2",
+        "providesTelemetry/1"
+      ]
+    },
+    {
+      "id": "ex_0014_02_bus_traffic_spoofing_from_a_compromised_bus_participant_to_a_peer_subsystem",
+      "head": "spoofInternal/3",
+      "body": [
+        "attacker/1",
+        "execCode/2",
+        "componentOf/2",
+        "internalBusConnection/3"
+      ]
+    },
+    {
+      "id": "ex_0014_02_forged_internal_bus_traffic_can_drive_off_path_setpoints_mode_changes_or_configuratio",
+      "head": "modifyOnBoardValues/2",
+      "body": [
+        "spoofInternal/3",
+        "modifiableOnBoardValues/1"
+      ]
+    },
+    {
+      "id": "ex_0014_02_protocol_conformant_forged_bus_traffic_can_mislead_operators_while_appearing_legitima",
+      "head": "deception/2",
+      "body": [
+        "spoofInternal/3",
+        "providesTelemetry/1"
+      ]
+    },
+    {
+      "id": "ex_0014_02_forged_internal_bus_traffic_can_starve_critical_topics_or_force_unintended_handler_br",
+      "head": "disruption/1",
+      "body": [
+        "spoofInternal/3"
+      ]
+    },
+    {
+      "id": "ex_0014_pnt_spoofing_using_a_prepared_rf_path_plus_rf_reconnaissance_and_cyber_capability_prepar",
+      "head": "spoofPNT/2",
+      "body": [
+        "canUseRFTransmitter/2",
+        "componentOf/2",
+        "compLinkCapable/6",
+        "hasPNTReceiver/1",
+        "reconRFLinkInfo/2",
+        "capabilityOpportunity/2"
+      ]
+    },
+    {
+      "id": "ex_0014_pnt_spoofing_operationalized_through_a_compromised_backup_ground_path_plus_rf_reconnaiss",
+      "head": "spoofPNT/2",
+      "body": [
+        "canUseRFTransmitter/2",
+        "componentOf/2",
+        "compLink/2",
+        "backupChannelOpportunity/3",
+        "compLinkCapable/6",
+        "hasPNTReceiver/1",
+        "reconRFLinkInfo/2",
+        "capabilityOpportunity/2"
+      ]
+    },
+    {
+      "id": "ex_0014_spoofed_navigation_and_time_inputs_alter_onboard_values_used_by_control_logic",
+      "head": "modifyOnBoardValues/2",
+      "body": [
+        "spoofPNT/2",
+        "modifiableOnBoardValues/1"
+      ]
+    },
+    {
+      "id": "ex_0014_pnt_spoofing_causes_the_navigation_solution_to_encode_attacker_chosen_position_velocity",
+      "head": "deception/2",
+      "body": [
+        "spoofPNT/2"
+      ]
+    },
+    {
+      "id": "ex_0014_pnt_spoofing_can_disrupt_the_directly_spoofed_pnt_receiver",
+      "head": "disruption/1",
+      "body": [
+        "spoofPNT/2"
+      ]
+    },
+    {
+      "id": "ex_0014_spoofed_pnt_propagates_to_downstream_consumers_of_navigation_state",
+      "head": "deception/2",
+      "body": [
+        "deception/2",
+        "internalBusConnection/3",
+        "usesPNTState/1"
+      ]
+    },
+    {
+      "id": "ex_0014_spoofed_pnt_can_disrupt_downstream_consumers_of_navigation_state",
+      "head": "disruption/1",
+      "body": [
+        "deception/2",
+        "internalBusConnection/3",
+        "usesPNTState/1"
+      ]
+    },
+    {
+      "id": "ex_0015_passive_observation_of_timing_power_electromagnetic_or_thermal_byproducts_reveals_execut",
+      "head": "sideChannelObservation/3",
+      "body": [
+        "attacker/1",
+        "observesSideChannel/2",
+        "sideChannelByproduct/2"
+      ]
+    },
+    {
+      "id": "ex_0015_repeated_passive_side_channel_observation_can_reveal_protected_state_or_reduce_the_entro",
+      "head": "sideChannelAttack/2",
+      "body": [
+        "sideChannelObservation/3"
+      ]
+    },
+    {
+      "id": "ex_0015_active_fault_induction_uses_glitches_or_directed_energy_to_steer_execution_through_a_sid",
+      "head": "sideChannelAttack/2",
+      "body": [
+        "attacker/1",
+        "inducesSideChannelFault/2"
+      ]
+    },
+    {
+      "id": "ex_0015_induced_side_channel_faults_can_transiently_disrupt_normal_execution_or_push_the_compone",
+      "head": "disruption/1",
+      "body": [
+        "inducesSideChannelFault/2"
+      ]
+    },
+    {
+      "id": "ex_0016_01_uplink_jamming_using_attacker_owned_or_compromised_rf_transmitter",
+      "head": "jamUplink/2",
+      "body": [
+        "hasJammer/1",
+        "canUseRFTransmitter/2",
+        "compLinkCapable/6"
+      ]
+    },
+    {
+      "id": "ex_0016_01_uplink_jamming_can_deny_telecommand_acceptance_and_block_scheduled_operations",
+      "head": "denial/1",
+      "body": [
+        "jamUplink/2"
+      ]
+    },
+    {
+      "id": "ex_0016_01_uplink_jamming_temporarily_disrupts_command_delivery_at_the_component",
+      "head": "disruption/1",
+      "body": [
+        "jamUplink/2"
+      ]
+    },
+    {
+      "id": "ex_0016_02_downlink_jamming_using_attacker_owned_or_compromised_rf_transmitter",
+      "head": "jamDownlink/2",
+      "body": [
+        "hasJammer/1",
+        "canUseRFTransmitter/2",
+        "compLinkCapable/6"
+      ]
+    },
+    {
+      "id": "ex_0016_02_de_0002_02_downlink_jamming_can_deny_operator_access_to_telemetry_by_blocking_deliver",
+      "head": "denial/1",
+      "body": [
+        "jamDownlink/2"
+      ]
+    },
+    {
+      "id": "ex_0016_02_downlink_jamming_temporarily_disrupts_telemetry_delivery_at_the_component",
+      "head": "disruption/1",
+      "body": [
+        "jamDownlink/2"
+      ]
+    },
+    {
+      "id": "ex_0016_03_pnt_jamming_using_attacker_owned_or_compromised_rf_transmitter",
+      "head": "jamPNT/2",
+      "body": [
+        "hasJammer/1",
+        "canUseRFTransmitter/2",
+        "compLinkCapable/6",
+        "hasPNTReceiver/1"
+      ]
+    },
+    {
+      "id": "ex_0016_03_pnt_jamming_causes_component_degradation",
+      "head": "degradation/1",
+      "body": [
+        "jamPNT/2"
+      ]
+    },
+    {
+      "id": "per_0001_memory_compromise_is_established_by_tampering_with_boot_or_initialization_memory_paths",
+      "head": "memoryCrpt/2",
+      "body": [
+        "compromiseBootMem/2"
+      ]
+    },
+    {
+      "id": "per_0001_injected_logic_in_startup_managed_images_or_loaders_can_survive_resets_and_mode_changes",
+      "head": "memoryCrpt/2",
+      "body": [
+        "injectMaliciousCode/2",
+        "hasBootChain/1"
+      ]
+    },
+    {
+      "id": "per_0001_compromised_initialization_paths_reinstate_attacker_logic_after_reset_or_mode_transitio",
+      "head": "execCode/2",
+      "body": [
+        "memoryCrpt/2"
+      ]
+    },
+    {
+      "id": "per_0001_memory_compromise_yields_spacecraft_persistence",
+      "head": "persistence/2",
+      "body": [
+        "memoryCrpt/2",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "per_0002_a_covert_reentry_path_is_created_by_altering_authentication_authorization_or_operationa",
+      "head": "backdoor/2",
+      "body": [
+        "modifyAuth/2"
+      ]
+    },
+    {
+      "id": "per_0002_01_hardware_or_firmware_compromise_can_establish_a_durable_covert_reentry_path_below_no",
+      "head": "backdoor/2",
+      "body": [
+        "exploitHWFW/2"
+      ]
+    },
+    {
+      "id": "per_0002_01_boot_memory_compromise_can_create_a_persistent_low_visibility_reentry_path",
+      "head": "backdoor/2",
+      "body": [
+        "compromiseBootMem/2"
+      ]
+    },
+    {
+      "id": "per_0002_02_injected_software_can_create_a_covert_reentry_path_when_it_becomes_part_of_an_onboar",
+      "head": "backdoor/2",
+      "body": [
+        "injectMaliciousCode/2",
+        "runsOn/2"
+      ]
+    },
+    {
+      "id": "per_0002_02_altered_authentication_authorization_or_command_acceptance_logic_can_provide_a_cover",
+      "head": "backdoor/2",
+      "body": [
+        "modifyAuth/2"
+      ]
+    },
+    {
+      "id": "per_0002_a_backdoor_provides_repeatable_state_or_parameter_modification",
+      "head": "modifyOnBoardValues/2",
+      "body": [
+        "backdoor/2",
+        "modifiableOnBoardValues/1"
+      ]
+    },
+    {
+      "id": "per_0002_a_backdoor_provides_repeatable_access_to_alternate_communications_profiles_or_hidden_in",
+      "head": "modifyCommsConfig/2",
+      "body": [
+        "backdoor/2",
+        "modifiableCommsConfig/1"
+      ]
+    },
+    {
+      "id": "per_0002_backdoor_yields_spacecraft_persistence",
+      "head": "persistence/2",
+      "body": [
+        "backdoor/2",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "per_0003_adversary_maintains_long_lived_presence_in_mission_ground_infrastructure_that_has_end_t",
+      "head": "groundPresence/2",
+      "body": [
+        "compromiseGS/2",
+        "compLink/2"
+      ]
+    },
+    {
+      "id": "per_0003_persistent_ground_presence_supports_durable_mission_reconnaissance_for_the_linked_space",
+      "head": "reconMissionInfo/2",
+      "body": [
+        "groundPresence/2",
+        "compLink/2"
+      ]
+    },
+    {
+      "id": "per_0003_persistent_ground_presence_supports_durable_commanding_reconnaissance_for_the_linked_sp",
+      "head": "reconCommandingInfo/2",
+      "body": [
+        "groundPresence/2",
+        "compLink/2"
+      ]
+    },
+    {
+      "id": "per_0003_persistent_ground_presence_preserves_access_to_uplink_command_artifacts_across_routine",
+      "head": "canCaptureUplinkFrames/2",
+      "body": [
+        "groundPresence/2",
+        "accessFile/3",
+        "uplinkFrameArtifact/5",
+        "rfUplinkCmdProto/1"
+      ]
+    },
+    {
+      "id": "per_0003_ground_system_presence_yields_spacecraft_persistence",
+      "head": "persistence/2",
+      "body": [
+        "groundPresence/2",
+        "compLink/2"
+      ]
+    },
+    {
+      "id": "per_0004_adversary_replaces_cryptographic_material_on_a_component_that_manages_link_or_update_pr",
+      "head": "replaceCryptoKeys/2",
+      "body": [
+        "attacker/1",
+        "execCode/2",
+        "hasCryptoFunction/1"
+      ]
+    },
+    {
+      "id": "per_0004_authorized_rekey_or_key_loading_procedures_are_abused_to_install_attacker_controlled_cr",
+      "head": "replaceCryptoKeys/2",
+      "body": [
+        "authenticatedAccess/2",
+        "hasCryptoFunction/1"
+      ]
+    },
+    {
+      "id": "per_0004_replaced_cryptographic_material_yields_persistent_credential_like_control",
+      "head": "credentialPersist/2",
+      "body": [
+        "replaceCryptoKeys/2"
+      ]
+    },
+    {
+      "id": "per_0004_replaced_cryptographic_material_yields_spacecraft_persistence",
+      "head": "persistence/2",
+      "body": [
+        "replaceCryptoKeys/2",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "per_0005_credentialed_persistence_on_spacecraft_component_via_valid_credentials",
+      "head": "credentialPersist/2",
+      "body": [
+        "authenticatedAccess/2",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "per_0005_credentialed_persistence_via_valid_ground_credentials",
+      "head": "credentialPersist/2",
+      "body": [
+        "authenticatedAccess/2",
+        "groundStation/1"
+      ]
+    },
+    {
+      "id": "per_0005_credentialed_persistence_directly_supports_credentialed_evasion",
+      "head": "credentialEvasion/2",
+      "body": [
+        "credentialPersist/2"
+      ]
+    },
+    {
+      "id": "per_0005_credentialed_persistence_on_spacecraft_component_yields_spacecraft_persistence",
+      "head": "persistence/2",
+      "body": [
+        "credentialPersist/2",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "per_0005_credentialed_persistence_on_linked_ground_system_yields_spacecraft_persistence",
+      "head": "persistence/2",
+      "body": [
+        "credentialPersist/2",
+        "groundStation/1",
+        "compLink/2"
+      ]
+    },
+    {
+      "id": "de_0001_disable_fault_management_on_fault_management_component",
+      "head": "disableFaultMgmt/2",
+      "body": [
+        "attacker/1",
+        "execCode/2",
+        "componentOf/2",
+        "providesFaultManagement/1"
+      ]
+    },
+    {
+      "id": "de_0001_disable_fault_management_on_fault_management_component_2",
+      "head": "disableFaultMgmt/2",
+      "body": [
+        "modifyOnBoardValues/2",
+        "providesFaultManagement/1"
+      ]
+    },
+    {
+      "id": "de_0001_disabled_fault_management_yields_defense_evasion_on_the_spacecraft",
+      "head": "defenseEvasion/2",
+      "body": [
+        "disableFaultMgmt/2",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "de_0002_01_compromised_ground_telemetry_functionality_can_inhibit_processing_rendering_or_interp",
+      "head": "inhibitGS/2",
+      "body": [
+        "compromiseGS/2",
+        "providesTelemetry/1"
+      ]
+    },
+    {
+      "id": "de_0002_01_inhibited_ground_telemetry_processing_delays_or_prevents_detection_on_the_linked_spac",
+      "head": "defenseEvasion/2",
+      "body": [
+        "inhibitGS/2",
+        "compLink/2"
+      ]
+    },
+    {
+      "id": "de_0002_02_downlink_jamming_reduces_operator_visibility_into_spacecraft_activity",
+      "head": "defenseEvasion/2",
+      "body": [
+        "jamDownlink/2",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "de_0002_03_inhibit_spacecraft_telemetry_generation_at_source_component",
+      "head": "inhibitSC/2",
+      "body": [
+        "attacker/1",
+        "execCode/2",
+        "providesTelemetry/1"
+      ]
+    },
+    {
+      "id": "de_0002_03_manipulated_spacecraft_state_suppresses_or_distorts_telemetry_at_the_source_component",
+      "head": "inhibitSC/2",
+      "body": [
+        "modifyOnBoardValues/2",
+        "providesTelemetry/1"
+      ]
+    },
+    {
+      "id": "de_0002_03_communications_configuration_changes_suppress_or_reroute_telemetry_at_the_source_comp",
+      "head": "inhibitSC/2",
+      "body": [
+        "modifyCommsConfig/2",
+        "providesTelemetry/1"
+      ]
+    },
+    {
+      "id": "de_0002_03_inhibited_spacecraft_telemetry_generation_yields_defense_evasion",
+      "head": "defenseEvasion/2",
+      "body": [
+        "inhibitSC/2",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "de_0002_03_source_side_telemetry_suppression_can_make_telemetry_too_sparse_to_support_monitoring",
+      "head": "disruption/1",
+      "body": [
+        "inhibitSC/2"
+      ]
+    },
+    {
+      "id": "de_0003_obfuscate_on_board_values_for_evasion_on_component",
+      "head": "obfuscateValues/2",
+      "body": [
+        "modifyOnBoardValues/2",
+        "providesTelemetry/1"
+      ]
+    },
+    {
+      "id": "de_0003_obfuscated_housekeeping_and_command_hygiene_values_mislead_operators_and_autonomy",
+      "head": "deception/2",
+      "body": [
+        "obfuscateValues/2"
+      ]
+    },
+    {
+      "id": "de_0003_obfuscated_on_board_values_delay_or_distort_detection_on_the_spacecraft",
+      "head": "defenseEvasion/2",
+      "body": [
+        "obfuscateValues/2",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "de_0003_board_values_obfuscation_causes_component_deception",
+      "head": "deception/2",
+      "body": [
+        "obfuscateValues/2"
+      ]
+    },
+    {
+      "id": "de_0004_masquerading_as_legitimate_origin_over_rf_against_component",
+      "head": "masquerade/2",
+      "body": [
+        "spoofRF/2"
+      ]
+    },
+    {
+      "id": "de_0004_masquerading_using_exposed_insider_derived_credentials_or_roles_on_component",
+      "head": "masquerade/2",
+      "body": [
+        "credentialExposure/2",
+        "authenticatedAccess/2"
+      ]
+    },
+    {
+      "id": "de_0004_masquerading_using_exposed_insider_derived_credentials_or_roles_on_component_2",
+      "head": "modifyOnBoardValues/2",
+      "body": [
+        "masquerade/2",
+        "modifiableOnBoardValues/1"
+      ]
+    },
+    {
+      "id": "de_0004_masquerading_using_exposed_insider_derived_credentials_or_roles_on_component_3",
+      "head": "injectMaliciousCode/2",
+      "body": [
+        "masquerade/2",
+        "writableCodeStore/1"
+      ]
+    },
+    {
+      "id": "de_0004_masquerading_using_exposed_insider_derived_credentials_or_roles_on_component_4",
+      "head": "modifyCommsConfig/2",
+      "body": [
+        "masquerade/2",
+        "modifiableCommsConfig/1"
+      ]
+    },
+    {
+      "id": "de_0004_masquerading_yields_defense_evasion_on_the_spacecraft",
+      "head": "defenseEvasion/2",
+      "body": [
+        "masquerade/2",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "de_0005_subvert_protections_via_safe_mode",
+      "head": "subvertSafeMode/2",
+      "body": [
+        "safeModeAbuse/2"
+      ]
+    },
+    {
+      "id": "de_0005_safe_mode_posture_permits_maintenance_looking_edits_to_trusted_spacecraft_state",
+      "head": "modifyOnBoardValues/2",
+      "body": [
+        "subvertSafeMode/2",
+        "modifiableOnBoardValues/1"
+      ]
+    },
+    {
+      "id": "de_0005_safe_mode_posture_permits_maintenance_looking_software_or_table_loads",
+      "head": "injectMaliciousCode/2",
+      "body": [
+        "subvertSafeMode/2",
+        "writableCodeStore/1"
+      ]
+    },
+    {
+      "id": "de_0005_safe_mode_posture_permits_maintenance_looking_communications_changes",
+      "head": "modifyCommsConfig/2",
+      "body": [
+        "subvertSafeMode/2",
+        "modifiableCommsConfig/1"
+      ]
+    },
+    {
+      "id": "de_0005_safe_mode_abuse_yields_defense_evasion_on_the_spacecraft",
+      "head": "defenseEvasion/2",
+      "body": [
+        "subvertSafeMode/2",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "de_0006_modify_process_whitelist_on_component_with_whitelist_policy",
+      "head": "modifyWhitelist/2",
+      "body": [
+        "attacker/1",
+        "execCode/2",
+        "hasProcessWhitelist/1"
+      ]
+    },
+    {
+      "id": "de_0006_modified_whitelist_allows_malicious_software_to_execute_or_remain_hidden",
+      "head": "defenseEvasion/2",
+      "body": [
+        "modifyWhitelist/2",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "de_0007_rootkit_installation_on_component_with_operating_system",
+      "head": "rootkitEvasion/2",
+      "body": [
+        "attacker/1",
+        "execCode/2",
+        "hasOperatingSystem/1"
+      ]
+    },
+    {
+      "id": "de_0007_rootkit_activity_falsifies_reporting_paths_before_downlink",
+      "head": "obfuscateValues/2",
+      "body": [
+        "rootkitEvasion/2",
+        "providesTelemetry/1"
+      ]
+    },
+    {
+      "id": "de_0007_rootkit_presence_yields_defense_evasion_on_the_spacecraft",
+      "head": "defenseEvasion/2",
+      "body": [
+        "rootkitEvasion/2",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "de_0007_modified_whitelist_helps_conceal_existing_malicious_software_on_an_operating_system_comp",
+      "head": "rootkitEvasion/2",
+      "body": [
+        "modifyWhitelist/2",
+        "hasOperatingSystem/1",
+        "backdoor/2"
+      ]
+    },
+    {
+      "id": "de_0008_bootkit_seeds_falsified_counters_timestamps_or_modes_before_normal_monitoring_begins",
+      "head": "obfuscateValues/2",
+      "body": [
+        "bootkitEvasion/2",
+        "providesTelemetry/1"
+      ]
+    },
+    {
+      "id": "de_0008_boot_level_modification_of_firmware_or_boot_memory_shapes_system_initialization",
+      "head": "bootkitEvasion/2",
+      "body": [
+        "compromiseBootMem/2",
+        "hasBootMemory/1"
+      ]
+    },
+    {
+      "id": "de_0009_compromised_ground_monitoring_paths_allow_manipulation_of_observational_data_and_trackin",
+      "head": "manipulateSDAData/2",
+      "body": [
+        "compromiseGS/2",
+        "compLink/2",
+        "reconMissionInfo/2"
+      ]
+    },
+    {
+      "id": "de_0009_manipulated_sda_data_distorts_situational_awareness_and_delays_detection",
+      "head": "defenseEvasion/2",
+      "body": [
+        "manipulateSDAData/2"
+      ]
+    },
+    {
+      "id": "de_0010_overflow_audit_log_on_component_with_audit_logging",
+      "head": "overflowAuditLog/2",
+      "body": [
+        "attacker/1",
+        "execCode/2",
+        "hasAuditLog/1"
+      ]
+    },
+    {
+      "id": "de_0010_exhausted_logging_or_telemetry_buffers_help_hide_malicious_activity_on_the_spacecraft",
+      "head": "defenseEvasion/2",
+      "body": [
+        "overflowAuditLog/2",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "de_0011_credentialed_evasion_on_ground_system",
+      "head": "credentialEvasion/2",
+      "body": [
+        "authenticatedAccess/2"
+      ]
+    },
+    {
+      "id": "de_0011_credentialed_evasion_on_spacecraft_component_yields_defense_evasion",
+      "head": "defenseEvasion/2",
+      "body": [
+        "credentialEvasion/2",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "de_0011_credentialed_evasion_on_linked_ground_system_yields_defense_evasion_for_the_spacecraft_m",
+      "head": "defenseEvasion/2",
+      "body": [
+        "credentialEvasion/2",
+        "groundStation/1",
+        "compLink/2"
+      ]
+    },
+    {
+      "id": "de_0012_component_collusion_between_compromised_peer_components",
+      "head": "componentCollusion/3",
+      "body": [
+        "attacker/1",
+        "execCode/2",
+        "internalBusConnection/3"
+      ]
+    },
+    {
+      "id": "aggregate_de_0012_component_collusion_within_satellite",
+      "head": "componentCollusion/2",
+      "body": [
+        "componentCollusion/3",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "de_0012_mission_state_triggered_collusion_coordinates_compromised_components_only_after_orbital",
+      "head": "componentCollusion/2",
+      "body": [
+        "pntGeofence/2",
+        "componentCollusion/3",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "de_0012_colluding_components_yield_defense_evasion_on_the_spacecraft",
+      "head": "defenseEvasion/2",
+      "body": [
+        "componentCollusion/2"
+      ]
+    },
+    {
+      "id": "lm_0001_a_foothold_on_the_payload_traverses_the_trusted_payload_host_interface_to_reach_an_addit",
+      "head": "hostedPayloadLM/3",
+      "body": [
+        "attacker/1",
+        "execCode/2",
+        "payloadHostInterface/2"
+      ]
+    },
+    {
+      "id": "lm_0001_hosted_payload_lm_grants_bus_access_to_target_component",
+      "head": "netAccess/3",
+      "body": [
+        "hostedPayloadLM/3"
+      ]
+    },
+    {
+      "id": "lm_0001_hosted_payload_pivot_reaches_host_side_state_or_configuration_paths",
+      "head": "modifyOnBoardValues/2",
+      "body": [
+        "hostedPayloadLM/3",
+        "modifiableOnBoardValues/1"
+      ]
+    },
+    {
+      "id": "lm_0001_hosted_payload_pivot_reaches_host_side_firmware_or_file_loading_paths",
+      "head": "injectMaliciousCode/2",
+      "body": [
+        "hostedPayloadLM/3",
+        "writableCodeStore/1"
+      ]
+    },
+    {
+      "id": "lm_0001_hosted_payload_movement_within_the_spacecraft",
+      "head": "lateralMovement/3",
+      "body": [
+        "hostedPayloadLM/3",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "lm_0002_a_compromised_bus_connected_component_can_influence_a_peer_on_a_flat_shared_bus_architec",
+      "head": "busSegregationExploit/3",
+      "body": [
+        "attacker/1",
+        "execCode/2",
+        "componentOf/2",
+        "internalBusConnection/3",
+        "flatBusArchitecture/1"
+      ]
+    },
+    {
+      "id": "lm_0002_control_can_extend_from_a_compromised_bus_node_to_a_directly_influenced_peer_on_a_flat_s",
+      "head": "execCode/2",
+      "body": [
+        "busSegregationExploit/3",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "lm_0002_flat_bus_traversal_reaches_peer_state_or_configuration_paths",
+      "head": "modifyOnBoardValues/2",
+      "body": [
+        "busSegregationExploit/3",
+        "modifiableOnBoardValues/1"
+      ]
+    },
+    {
+      "id": "lm_0002_flat_bus_traversal_enables_forged_or_otherwise_crafted_internal_bus_traffic",
+      "head": "spoofInternal/3",
+      "body": [
+        "busSegregationExploit/3"
+      ]
+    },
+    {
+      "id": "lm_0002_movement_across_a_flat_spacecraft_bus",
+      "head": "lateralMovement/3",
+      "body": [
+        "busSegregationExploit/3",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "lm_0002_bus_segregation_exploit_grants_access_to_connected_target_component",
+      "head": "netAccess/3",
+      "body": [
+        "busSegregationExploit/3",
+        "execCode/2"
+      ]
+    },
+    {
+      "id": "lm_0001_component_level_hosted_payload_movement_within_spacecraft",
+      "head": "lateralMovementComp/5",
+      "body": [
+        "hostedPayloadLM/3",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "lm_0002_component_level_movement_across_flat_spacecraft_bus",
+      "head": "lateralMovementComp/5",
+      "body": [
+        "busSegregationExploit/3",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "lm_0003_component_level_crosslink_hopping_yields_lateral_movement_between_spacecraft",
+      "head": "lateralMovementComp/5",
+      "body": [
+        "componentFoothold/3",
+        "crosslinkHopComp/5",
+        "netAccess/3"
+      ]
+    },
+    {
+      "id": "lm_0003_crosslink_hopping_yields_lateral_movement_between_spacecraft",
+      "head": "lateralMovement/3",
+      "body": [
+        "lateralMovementComp/5"
+      ]
+    },
+    {
+      "id": "lm_0005_virtualization_escape_reaches_adjacent_partition_state_or_configuration_paths",
+      "head": "modifyOnBoardValues/2",
+      "body": [
+        "virtEscape/3",
+        "modifiableOnBoardValues/1"
+      ]
+    },
+    {
+      "id": "lm_0005_virtualization_escape_reaches_adjacent_partition_file_or_software_loading_paths",
+      "head": "injectMaliciousCode/2",
+      "body": [
+        "virtEscape/3",
+        "writableCodeStore/1"
+      ]
+    },
+    {
+      "id": "lm_0005_the_attacker_pivots_across_a_virtualization_boundary_into_an_adjacent_partition_or_share",
+      "head": "virtEscape/3",
+      "body": [
+        "attacker/1",
+        "execCode/2",
+        "componentOf/2",
+        "hasVirtualizationBoundary/1",
+        "internalBusConnection/3"
+      ]
+    },
+    {
+      "id": "lm_0005_movement_across_a_virtualization_boundary_within_the_spacecraft",
+      "head": "lateralMovement/3",
+      "body": [
+        "virtEscape/3",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "lm_0005_component_level_movement_across_virtualization_boundary_within_spacecraft",
+      "head": "lateralMovementComp/5",
+      "body": [
+        "virtEscape/3",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "lm_0006_launch_intelligence_and_a_foothold_on_the_launch_vehicle_side_expose_a_usable_launch_int",
+      "head": "launchVehicleOpportunity/2",
+      "body": [
+        "reconLaunchInfo/2",
+        "launchVehicleInterface/2",
+        "execCode/2"
+      ]
+    },
+    {
+      "id": "lm_0006_launch_intelligence_and_a_foothold_on_the_payload_side_expose_a_usable_launch_interface",
+      "head": "launchVehicleOpportunity/2",
+      "body": [
+        "reconLaunchInfo/2",
+        "launchVehicleInterface/2",
+        "componentOf/2",
+        "execCode/2"
+      ]
+    },
+    {
+      "id": "lm_0006_launch_interface_access_can_transfer_files_or_stage_software_artifacts_on_the_spacecraft",
+      "head": "injectMaliciousCode/2",
+      "body": [
+        "launchVehicleOpportunity/2",
+        "componentOf/2",
+        "writableCodeStore/1"
+      ]
+    },
+    {
+      "id": "lm_0006_launch_interface_access_can_alter_configuration_or_operational_values_that_propagate_acr",
+      "head": "modifyOnBoardValues/2",
+      "body": [
+        "launchVehicleOpportunity/2",
+        "componentOf/2",
+        "modifiableOnBoardValues/1"
+      ]
+    },
+    {
+      "id": "helper_valid_credential_enables_authenticated_access_through_approved_interface",
+      "head": "authenticatedAccess/2",
+      "body": [
+        "hasValidCredential/2",
+        "networkServiceInfo/5",
+        "netAccess/3"
+      ]
+    },
+    {
+      "id": "lm_0007_credential_reuse_traverses_trusted_interface_to_reach_new_system_boundary",
+      "head": "lateralMovement/3",
+      "body": [
+        "authenticatedAccess/2",
+        "networkServiceInfo/5",
+        "hacl/4"
+      ]
+    },
+    {
+      "id": "lm_0007_lateral_movement_results_in_authenticated_access_at_destination",
+      "head": "authenticatedAccess/2",
+      "body": [
+        "lateralMovement/3"
+      ]
+    },
+    {
+      "id": "lm_0007_internal_subsystem_traversal_within_a_platform",
+      "head": "lateralMovement/3",
+      "body": [
+        "authenticatedAccess/2",
+        "internalBusConnection/3"
+      ]
+    },
+    {
+      "id": "helper_replay_induced_downlink_return_follows_an_uplink_command_opportunity",
+      "head": "replayReturnTimingFeasible/2",
+      "body": [
+        "canUseRFTransmitter/2",
+        "canUseRFReceiver/2",
+        "componentOf/2",
+        "linkPrecedes/8"
+      ],
+      "link_demands": [
+        "linkPrecedes"
+      ]
+    },
+    {
+      "id": "exf_0001_previously_valid_command_replay_causes_a_data_return_path_that_is_captured_on_downlink",
+      "head": "replayExfilPath/3",
+      "body": [
+        "replayCmd/2",
+        "eavesdropDownlink/2",
+        "componentOf/2",
+        "replayReturnTimingFeasible/2"
+      ]
+    },
+    {
+      "id": "exf_0001_replay_induced_return_path_enables_downlink_exfiltration",
+      "head": "replayExfil/2",
+      "body": [
+        "replayExfilPath/3",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "exf_0001_replay_exfil_leads_to_theft_of_spacecraft_data",
+      "head": "theft/3",
+      "body": [
+        "replayExfil/2",
+        "missionData/2"
+      ]
+    },
+    {
+      "id": "exf_0002_downlink_timing_behavior_provides_observable_side_channel_evidence",
+      "head": "sideChannelObservation/3",
+      "body": [
+        "eavesdropDownlink/2",
+        "sideChannelByproduct/2"
+      ]
+    },
+    {
+      "id": "exf_0002_downlink_traffic_pattern_provides_observable_side_channel_evidence",
+      "head": "sideChannelObservation/3",
+      "body": [
+        "eavesdropDownlink/2",
+        "sideChannelByproduct/2"
+      ]
+    },
+    {
+      "id": "exf_0002_uplink_timing_behavior_provides_observable_side_channel_evidence",
+      "head": "sideChannelObservation/3",
+      "body": [
+        "eavesdropUplink/2",
+        "sideChannelByproduct/2"
+      ]
+    },
+    {
+      "id": "exf_0002_uplink_traffic_pattern_provides_observable_side_channel_evidence",
+      "head": "sideChannelObservation/3",
+      "body": [
+        "eavesdropUplink/2",
+        "sideChannelByproduct/2"
+      ]
+    },
+    {
+      "id": "exf_0002_sensitive_information_is_inferred_from_repeated_side_channel_observation",
+      "head": "sideChannelExfil/2",
+      "body": [
+        "sideChannelObservation/3"
+      ]
+    },
+    {
+      "id": "exf_0003_01_uplink_command_traffic_extracted_from_an_intercepted_command_session",
+      "head": "uplinkExfil/2",
+      "body": [
+        "reconUplinkSession/3"
+      ]
+    },
+    {
+      "id": "exf_0003_01_rogue_ground_station_receives_and_extracts_command_link_traffic_from_the_intercepted",
+      "head": "uplinkExfil/2",
+      "body": [
+        "rogueGroundAccess/2",
+        "eavesdropUplink/2"
+      ]
+    },
+    {
+      "id": "exf_0003_01_uplink_command_traffic_captured_from_the_command_link",
+      "head": "uplinkExfil/2",
+      "body": [
+        "canCaptureUplinkFrames/2",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "exf_0003_01_uplink_intercept_leads_to_theft",
+      "head": "theft/3",
+      "body": [
+        "uplinkExfil/2",
+        "componentOf/2",
+        "missionData/2"
+      ]
+    },
+    {
+      "id": "exf_0003_02_downlink_interception_from_component_service",
+      "head": "downlinkExfil/2",
+      "body": [
+        "eavesdropDownlink/2"
+      ]
+    },
+    {
+      "id": "exf_0003_02_colluding_onboard_components_route_mission_data_through_a_legitimate_downlink_servic",
+      "head": "eavesdropDownlink/2",
+      "body": [
+        "componentCollusion/2",
+        "canUseRFReceiver/2",
+        "componentOf/2",
+        "componentRole/2",
+        "compLinkCapable/6",
+        "spaceProtocolInfo/5",
+        "rfLinkProto/1"
+      ]
+    },
+    {
+      "id": "exf_0003_02_downlink_intercept_leads_to_theft",
+      "head": "theft/3",
+      "body": [
+        "downlinkExfil/2",
+        "componentOf/2",
+        "missionData/2"
+      ]
+    },
+    {
+      "id": "exf_0004_contingency_or_service_communication_settings_enable_covert_exfiltration_over_a_seconda",
+      "head": "oobCommsExfil/2",
+      "body": [
+        "backupChannelOpportunity/3",
+        "backupGroundPath/1",
+        "componentOf/2",
+        "modifyCommsConfig/2"
+      ]
+    },
+    {
+      "id": "exf_0004_oob_comms_exfil_leads_to_theft",
+      "head": "theft/3",
+      "body": [
+        "oobCommsExfil/2",
+        "missionData/2"
+      ]
+    },
+    {
+      "id": "exf_0006_01_sdr_based_communications_exfiltration_over_compromised_programmable_radio_path",
+      "head": "sdrCommsExfil/2",
+      "body": [
+        "compromiseSDR/2",
+        "componentRole/2",
+        "canUseRFReceiver/2",
+        "componentOf/2",
+        "compLinkCapable/6"
+      ]
+    },
+    {
+      "id": "exf_0006_communications_path_exfiltration_through_sdr_manipulation",
+      "head": "commsExfil/2",
+      "body": [
+        "sdrCommsExfil/2"
+      ]
+    },
+    {
+      "id": "exf_0006_02_transponder_forwarding_or_routing_abuse_enables_covert_communications_exfiltration",
+      "head": "transponderCommsExfil/2",
+      "body": [
+        "modifyCommsConfig/2",
+        "componentRole/2",
+        "transponderForwardPath/1",
+        "canUseRFReceiver/2",
+        "componentOf/2",
+        "compLinkCapable/6"
+      ]
+    },
+    {
+      "id": "exf_0006_communications_path_exfiltration_through_modified_transponder_behavior",
+      "head": "commsExfil/2",
+      "body": [
+        "transponderCommsExfil/2"
+      ]
+    },
+    {
+      "id": "exf_0006_communications_path_exfiltration_leads_to_theft",
+      "head": "theft/3",
+      "body": [
+        "commsExfil/2",
+        "componentOf/2",
+        "missionData/2"
+      ]
+    },
+    {
+      "id": "exf_0007_a_compromised_ground_system_provides_direct_access_to_mission_data_stores_and_distribut",
+      "head": "compromisedGSExfil/2",
+      "body": [
+        "compromiseGS/2",
+        "compLink/2",
+        "accessFile/3"
+      ]
+    },
+    {
+      "id": "exf_0007_a_compromised_ground_system_component_provides_access_to_mission_data_stores_and_distri",
+      "head": "compromisedGSExfil/2",
+      "body": [
+        "compromiseGS/2",
+        "compLink/2",
+        "componentOf/2",
+        "serviceFileAccess/4"
+      ]
+    },
+    {
+      "id": "exf_0007_compromised_gs_exfil_leads_to_theft",
+      "head": "theft/3",
+      "body": [
+        "compromisedGSExfil/2",
+        "missionData/2"
+      ]
+    },
+    {
+      "id": "exf_0008_supply_chain_or_developer_site_compromise_implants_a_future_exfiltration_mechanism_into",
+      "head": "devSiteExfil/2",
+      "body": [
+        "reconFSWDevInfo/2",
+        "injectMaliciousCode/2",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "exf_0008_developer_site_compromise_leads_to_later_exfiltration_of_spacecraft_data",
+      "head": "theft/3",
+      "body": [
+        "devSiteExfil/2",
+        "componentOf/2",
+        "missionData/2"
+      ]
+    },
+    {
+      "id": "exf_0009_a_compromised_partner_site_with_connected_mission_paths_enables_collection_or_relay_of",
+      "head": "partnerSiteExfil/2",
+      "body": [
+        "partnerSiteFoothold/3",
+        "groundStation/1",
+        "compLink/2",
+        "hacl/4",
+        "accessFile/3"
+      ]
+    },
+    {
+      "id": "exf_0009_partner_site_exfil_leads_to_theft",
+      "head": "theft/3",
+      "body": [
+        "partnerSiteExfil/2",
+        "missionData/2"
+      ]
+    },
+    {
+      "id": "exf_0009_exfiltration_via_compromised_partner_site_foothold_and_connected_mission_path",
+      "head": "partnerSiteExfil/2",
+      "body": [
+        "partnerSiteFoothold/3",
+        "groundStation/1",
+        "compLink/2",
+        "hacl/4"
+      ]
+    },
+    {
+      "id": "exf_0010_controlled_payload_communications_enable_covert_exfiltration_over_payload_channels",
+      "head": "payloadCommsExfil/2",
+      "body": [
+        "payloadAccessOpportunity/2",
+        "execCode/2",
+        "payloadCommChannel/1"
+      ]
+    },
+    {
+      "id": "exf_0010_payload_communication_channel_leads_to_exfiltration_of_payload_or_spacecraft_data",
+      "head": "theft/3",
+      "body": [
+        "payloadCommsExfil/2",
+        "componentOf/2",
+        "missionData/2"
+      ]
+    },
+    {
+      "id": "imp_0001_deception_integrity_compromise_on_target",
+      "head": "impact/2",
+      "body": [
+        "deception/2"
+      ]
+    },
+    {
+      "id": "imp_0002_disruption_temporary_service_interruption_on_target",
+      "head": "impact/2",
+      "body": [
+        "disruption/1"
+      ]
+    },
+    {
+      "id": "imp_0003_denial_complete_service_denial_on_target",
+      "head": "impact/2",
+      "body": [
+        "denial/1"
+      ]
+    },
+    {
+      "id": "imp_0004_degradation_performance_degradation_on_target",
+      "head": "impact/2",
+      "body": [
+        "degradation/1"
+      ]
+    },
+    {
+      "id": "imp_0005_destruction_permanent_damage_to_target",
+      "head": "impact/2",
+      "body": [
+        "destruction/1"
+      ]
+    },
+    {
+      "id": "imp_0006_theft_data_exfiltration_from_satellite",
+      "head": "impact/2",
+      "body": [
+        "theft/3"
+      ]
+    },
+    {
+      "id": "helper_derive_rf_uplink_endpoint_from_declared_space_protocol_usage",
+      "head": "rfEndpoint/2",
+      "body": [
+        "spaceProtocolInfo/5"
+      ]
+    },
+    {
+      "id": "helper_derive_rf_downlink_endpoint_from_declared_space_protocol_usage",
+      "head": "rfEndpoint/2",
+      "body": [
+        "spaceProtocolInfo/5"
+      ]
+    },
+    {
+      "id": "helper_legacy_rf_service_declaration_implies_uplink_capable_rf_endpoint",
+      "head": "rfEndpoint/2",
+      "body": [
+        "networkServiceInfo/5"
+      ]
+    },
+    {
+      "id": "helper_legacy_rf_service_declaration_implies_downlink_capable_rf_endpoint",
+      "head": "rfEndpoint/2",
+      "body": [
+        "networkServiceInfo/5"
+      ]
+    },
+    {
+      "id": "helper_rf_transmitter_capability_can_participate_on_uplink_oriented_rf_paths",
+      "head": "rfEndpoint/2",
+      "body": [
+        "hasRFTransmitter/1"
+      ]
+    },
+    {
+      "id": "helper_rf_receiver_capability_can_observe_uplink_oriented_rf_paths",
+      "head": "rfEndpoint/2",
+      "body": [
+        "hasRFReceiver/1"
+      ]
+    },
+    {
+      "id": "helper_rf_transmitter_capability_can_participate_on_downlink_oriented_rf_paths",
+      "head": "rfEndpoint/2",
+      "body": [
+        "hasRFTransmitter/1"
+      ]
+    },
+    {
+      "id": "helper_rf_receiver_capability_can_observe_downlink_oriented_rf_paths",
+      "head": "rfEndpoint/2",
+      "body": [
+        "hasRFReceiver/1"
+      ]
+    },
+    {
+      "id": "helper_derive_isl_endpoint_from_declared_isl_protocol_usage",
+      "head": "islEndpoint/1",
+      "body": [
+        "spaceProtocolInfo/5"
+      ]
+    },
+    {
+      "id": "helper_derive_isl_endpoint_from_declared_isl_service_exposure",
+      "head": "islEndpoint/1",
+      "body": [
+        "networkServiceInfo/5"
+      ]
+    },
+    {
+      "id": "helper_component_level_rf_link_feasibility_derived_from_host_level_feasible_link_and_rf_endpoint",
+      "head": "compLinkCapable/6",
+      "body": [
+        "componentOf/2",
+        "rfEndpoint/2",
+        "linkCapable/4"
+      ],
+      "link_demands": [
+        "linkCapable"
+      ]
+    },
+    {
+      "id": "helper_component_level_isl_feasibility_derived_from_host_level_feasible_isl_and_endpoint_mapping",
+      "head": "compLinkCapable/6",
+      "body": [
+        "componentOf/2",
+        "islEndpoint/1",
+        "linkCapable/4"
+      ],
+      "link_demands": [
+        "linkCapable"
+      ]
+    },
+    {
+      "id": "helper_exfiltration_aggregate_tracks_all_theft_outcomes",
+      "head": "exfiltrated/3",
+      "body": [
+        "theft/3"
+      ]
+    },
+    {
+      "id": "helper_compromised_boot_memory_executes_attacker_controlled_logic_before_normal_protections",
+      "head": "execCode/2",
+      "body": [
+        "compromiseBootMem/2"
+      ]
+    },
+    {
+      "id": "helper_delivered_malicious_code_executes_during_component_activation_or_normal_operation",
+      "head": "execCode/2",
+      "body": [
+        "injectMaliciousCode/2"
+      ]
+    },
+    {
+      "id": "helper_per_aggregate_replaced_crypto_keys_yield_component_persistence",
+      "head": "persistence/2",
+      "body": [
+        "replaceCryptoKeys/2"
+      ]
+    },
+    {
+      "id": "helper_de_aggregate_bootkit_present_on_component",
+      "head": "defenseEvasion/2",
+      "body": [
+        "bootkitEvasion/2",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "helper_lm_aggregate_virtualization_escape_within_satellite",
+      "head": "netAccess/3",
+      "body": [
+        "virtEscape/3"
+      ]
+    },
+    {
+      "id": "helper_lm_aggregate_bus_segregation_exploit_within_satellite",
+      "head": "lateralMovement/3",
+      "body": [
+        "busSegregationExploit/3",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "helper_lm_aggregate_crosslink_hopping_between_satellites",
+      "head": "lateralMovement/3",
+      "body": [
+        "lateralMovementComp/5"
+      ]
+    },
+    {
+      "id": "helper_ia_component_foothold_established_through_accepted_hijacked_uplink",
+      "head": "componentFoothold/3",
+      "body": [
+        "hijackUplink/2",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "helper_ia_component_foothold_established_through_authenticated_access_to_spacecraft_component",
+      "head": "componentFoothold/3",
+      "body": [
+        "authenticatedAccess/2",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "helper_ia_component_foothold_established_through_valid_ground_command_path_to_spacecraft_compone",
+      "head": "componentFoothold/3",
+      "body": [
+        "validGSCommandPath/4"
+      ]
+    },
+    {
+      "id": "helper_ia_component_foothold_established_through_hosted_payload_command_or_upload_path",
+      "head": "componentFoothold/3",
+      "body": [
+        "payloadAccessOpportunity/2",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "helper_ia_component_foothold_established_when_injected_code_becomes_active_on_spacecraft_compone",
+      "head": "componentFoothold/3",
+      "body": [
+        "injectMaliciousCode/2",
+        "componentOf/2",
+        "execCode/2"
+      ]
+    },
+    {
+      "id": "helper_ia_component_foothold_established_when_compromised_boot_path_becomes_active_on_spacecraft",
+      "head": "componentFoothold/3",
+      "body": [
+        "compromiseBootMem/2",
+        "componentOf/2",
+        "execCode/2"
+      ]
+    },
+    {
+      "id": "helper_ia_component_foothold_established_when_compromised_hardware_or_firmware_behavior_becomes",
+      "head": "componentFoothold/3",
+      "body": [
+        "exploitHWFW/2",
+        "componentOf/2",
+        "execCode/2"
+      ]
+    },
+    {
+      "id": "helper_ia_component_foothold_established_through_successful_code_flaw_exploitation_on_spacecraft",
+      "head": "componentFoothold/3",
+      "body": [
+        "exploitCodeFlaws/2",
+        "componentOf/2",
+        "execCode/2"
+      ]
+    },
+    {
+      "id": "helper_ia_component_foothold_established_after_component_level_isl_pivot_reaches_executable_targ",
+      "head": "componentFoothold/3",
+      "body": [
+        "crosslinkHopComp/5",
+        "execCode/2"
+      ]
+    },
+    {
+      "id": "helper_ia_aggregate_attacker_obtained_foothold_on_satellite",
+      "head": "satFoothold/2",
+      "body": [
+        "initialAccess/2"
+      ]
+    },
+    {
+      "id": "helper_ia_aggregate_attacker_obtained_foothold_on_satellite_via_specific_compromised_component",
+      "head": "satFoothold/2",
+      "body": [
+        "componentFoothold/3"
+      ]
+    },
+    {
+      "id": "helper_ia_component_foothold_reaches_control_plane_services_exposed_on_the_same_compromised_comp",
+      "head": "netAccess/3",
+      "body": [
+        "componentFoothold/3",
+        "networkServiceInfo/5"
+      ]
+    },
+    {
+      "id": "helper_ia_component_foothold_reaches_rf_services_exposed_on_the_same_compromised_component",
+      "head": "netAccess/3",
+      "body": [
+        "componentFoothold/3",
+        "networkServiceInfo/5"
+      ]
+    },
+    {
+      "id": "helper_ia_component_foothold_reaches_backup_services_exposed_on_the_same_compromised_component",
+      "head": "netAccess/3",
+      "body": [
+        "componentFoothold/3",
+        "networkServiceInfo/5"
+      ]
+    },
+    {
+      "id": "helper_protocol_weakness_materialized_from_protocol_catalog_facts",
+      "head": "vulExists/5",
+      "body": [
+        "spaceProtocolInfo/5",
+        "protocolWeakness/6"
+      ]
+    },
+    {
+      "id": "helper_multihop_access_over_hacl_between_compromised_component_and_reachable_component",
+      "head": "netAccess/3",
+      "body": [
+        "execCode/2",
+        "hacl/4"
+      ]
+    },
+    {
+      "id": "helper_direct_access_from_attacker_location_over_hacl",
+      "head": "netAccess/3",
+      "body": [
+        "attackerLocated/1",
+        "hacl/4"
+      ]
+    },
+    {
+      "id": "helper_direct_on_component_access_from_attacker_location",
+      "head": "netAccess/3",
+      "body": [
+        "attackerLocated/1",
+        "networkServiceInfo/5"
+      ]
+    },
+    {
+      "id": "helper_remote_exploit_of_reachable_component_service",
+      "head": "execCode/2",
+      "body": [
+        "vulExists/5",
+        "networkServiceInfo/5",
+        "netAccess/3"
+      ]
+    },
+    {
+      "id": "helper_local_exploit_escalates_privilege_on_compromised_component",
+      "head": "execCode/2",
+      "body": [
+        "execCode/2",
+        "vulExists/5"
+      ]
+    },
+    {
+      "id": "helper_code_execution_implies_file_access_allowed_to_that_user",
+      "head": "accessFile/3",
+      "body": [
+        "execCode/2",
+        "localFileProtection/4"
+      ]
+    },
+    {
+      "id": "helper_compromised_ground_system_can_use_declared_local_file_paths_for_read_or_write_operations",
+      "head": "accessFile/3",
+      "body": [
+        "compromiseGS/2",
+        "localFileProtection/4"
+      ]
+    },
+    {
+      "id": "helper_authenticated_service_access_implies_file_access_consistent_with_the_service_role",
+      "head": "serviceFileAccess/4",
+      "body": [
+        "authenticatedAccess/2",
+        "networkServiceInfo/5",
+        "localFileProtection/4"
+      ]
+    },
+    {
+      "id": "helper_component_denial_tagged_with_containing_host",
+      "head": "denial/2",
+      "body": [
+        "denial/1",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "helper_capture_uplink_frames_using_attacker_owned_or_compromised_rf_receiver",
+      "head": "canCaptureUplinkFrames/2",
+      "body": [
+        "canUseRFReceiver/2",
+        "compLinkCapable/6",
+        "spaceProtocolInfo/5",
+        "rfLinkProto/1"
+      ]
+    },
+    {
+      "id": "helper_uplink_command_injection_during_overlapping_legitimate_ground_station_uplink_opportunity",
+      "head": "hijackUplink/2",
+      "body": [
+        "canUseRFTransmitter/2",
+        "componentOf/2",
+        "reconCommandingInfo/2",
+        "compLinkCapable/6",
+        "gsUplinkOverlapOpportunity/3",
+        "spaceProtocolInfo/5",
+        "rfUplinkCmdProto/1",
+        "protocolOriginWeak/3"
+      ],
+      "link_demands": [
+        "gsUplinkOverlapOpportunity"
+      ]
+    },
+    {
+      "id": "helper_uplink_eavesdrop_using_attacker_owned_or_compromised_rf_receiver",
+      "head": "eavesdropUplink/2",
+      "body": [
+        "canUseRFReceiver/2",
+        "compLinkCapable/6",
+        "spaceProtocolInfo/5",
+        "rfLinkProto/1",
+        "protocolPayloadLeak/3"
+      ]
+    },
+    {
+      "id": "helper_obtain_uplink_frames_from_compromised_ground_station_archive_queue_or_log",
+      "head": "eavesdropUplink/2",
+      "body": [
+        "compromiseGS/2",
+        "accessFile/3",
+        "uplinkFrameArtifact/5",
+        "rfLinkProto/1"
+      ]
+    },
+    {
+      "id": "rec_0005_02_downlink_intercept_using_attacker_owned_or_compromised_rf_receiver",
+      "head": "eavesdropDownlink/2",
+      "body": [
+        "canUseRFReceiver/2",
+        "compLinkCapable/6",
+        "spaceProtocolInfo/5",
+        "rfLinkProto/1",
+        "protocolPayloadLeak/3"
+      ]
+    },
+    {
+      "id": "helper_obtain_downlink_frames_from_compromised_ground_station_archive_queue_or_log",
+      "head": "eavesdropDownlink/2",
+      "body": [
+        "compromiseGS/2",
+        "accessFile/3",
+        "downlinkFrameArtifact/5",
+        "rfLinkProto/1"
+      ]
+    },
+    {
+      "id": "helper_hijacked_uplink_replaces_legitimate_content_at_component",
+      "head": "deception/2",
+      "body": [
+        "hijackUplink/2"
+      ]
+    },
+    {
+      "id": "helper_rec_metadata_reconnaissance_from_uplink_link_metadata_using_attacker_owned_or_compromised",
+      "head": "reconInfo/2",
+      "body": [
+        "componentOf/2",
+        "canUseRFReceiver/2",
+        "compLinkCapable/6",
+        "spaceProtocolInfo/5",
+        "rfLinkProto/1",
+        "protocolMetadataLeak/3"
+      ]
+    },
+    {
+      "id": "helper_rec_metadata_reconnaissance_from_downlink_link_metadata_using_attacker_owned_or_compromis",
+      "head": "reconInfo/2",
+      "body": [
+        "componentOf/2",
+        "canUseRFReceiver/2",
+        "compLinkCapable/6",
+        "spaceProtocolInfo/5",
+        "rfLinkProto/1",
+        "protocolMetadataLeak/3"
+      ]
+    },
+    {
+      "id": "helper_accepted_hijacked_uplink_to_a_spacecraft_component_yields_initial_access",
+      "head": "initialAccess/2",
+      "body": [
+        "hijackUplink/2",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "satval_orbital_contact_reachable_direct",
+      "head": "orbitalContactReachable/2",
+      "body": [
+        "orbitalContact/2"
+      ],
+      "link_demands": [
+        "orbitalContact"
+      ]
+    },
+    {
+      "id": "satval_orbital_contact_reachable_two_hop",
+      "head": "orbitalContactReachable/2",
+      "body": [
+        "orbitalContact/2"
+      ],
+      "link_demands": [
+        "orbitalContact"
+      ]
+    },
+    {
+      "id": "satval_orbital_contact_reachable_three_hop",
+      "head": "orbitalContactReachable/2",
+      "body": [
+        "orbitalContact/2"
+      ],
+      "link_demands": [
+        "orbitalContact"
+      ]
+    },
+    {
+      "id": "satval_target_contact_exposure_bounded_reachable",
+      "head": "targetContactExposure/2",
+      "body": [
+        "attacker/1",
+        "orbitalContactReachable/2"
+      ]
+    }
+  ]
+}
+

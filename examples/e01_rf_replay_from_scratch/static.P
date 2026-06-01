@@ -1,0 +1,37 @@
+% c10: replay attack from RF observation and injection, without pre-assumed authentication.
+
+attackGoal(modifyOnBoardValues(red_team, ttc_rf_frontend_module)).
+
+attacker(red_team).
+attackerLocated(red_team).
+satellite(sat_main).
+groundStation(mission_gs).
+osintAvailable(sat_main).
+
+reconSourceAvailable(sat_main, open_source, rf_link).
+reconSourceAvailable(sat_main, open_source, command).
+
+componentOf(red_team_sdr_tx, red_team).
+componentOf(red_team_sdr_rx, red_team).
+hasRFTransmitter(red_team_sdr_tx).
+hasRFReceiver(red_team_sdr_rx).
+rfEndpoint(red_team_sdr_tx, uplink).
+rfEndpoint(red_team_sdr_rx, downlink).
+
+componentOf(ttc_rf_frontend_module, sat_main).
+hasRFReceiver(ttc_rf_frontend_module).
+hasRFTransmitter(ttc_rf_frontend_module).
+rfEndpoint(ttc_rf_frontend_module, uplink).
+rfEndpoint(ttc_rf_frontend_module, downlink).
+providesTelemetry(ttc_rf_frontend_module).
+
+spaceProtocolInfo(ttc_rf_frontend_module, uplink, ttc_tc_main, ccsds_tc, plain).
+spaceProtocolInfo(ttc_rf_frontend_module, downlink, ttc_tm_main, ccsds_tm, plain).
+networkServiceInfo(ttc_rf_frontend_module, ttc_tc_main, rf, 0, radio_fw).
+
+protocolAuthService(ttc_rf_frontend_module, uplink, ccsds_tc, disabled).
+protocolAntiReplay(ttc_rf_frontend_module, uplink, ccsds_tc, weak).
+protocolConfService(ttc_rf_frontend_module, uplink, ccsds_tc, disabled).
+protocolConfService(ttc_rf_frontend_module, downlink, ccsds_tm, disabled).
+
+modifiableOnBoardValues(ttc_rf_frontend_module).

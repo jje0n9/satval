@@ -1,0 +1,189 @@
+sparta_id,name,high_score,high_I,high_L,med_score,med_I,med_L,low_score,low_I,low_L
+REC-0001,Gather Spacecraft Design Information,18,3,4,15,3,3,11,3,2
+REC-0001.01,Software,18,3,4,15,3,3,11,3,2
+REC-0001.02,Firmware,18,3,4,15,3,3,11,3,2
+REC-0001.03,Cryptographic Algorithms,24,5,4,21,5,3,17,5,2
+REC-0001.04,Data Bus,18,3,4,15,3,3,11,3,2
+REC-0001.05,Thermal Control System,18,3,4,15,3,3,11,3,2
+REC-0001.06,Maneuver & Control,22,4,4,19,4,3,14,4,2
+REC-0001.07,Payload,13,2,4,10,2,3,8,2,2
+REC-0001.08,Power,13,2,4,10,2,3,8,2,2
+REC-0001.09,Fault Management,22,4,4,19,4,3,14,4,2
+REC-0002,Gather Spacecraft Descriptors,6,1,4,4,1,3,2,1,2
+REC-0002.01,Identifiers,6,1,4,4,1,3,2,1,2
+REC-0002.02,Organization,6,1,4,4,1,3,2,1,2
+REC-0002.03,Operations,6,1,4,4,1,3,2,1,2
+REC-0003,Gather Spacecraft Communications Information,18,3,4,15,3,3,11,3,2
+REC-0003.01,Communications Equipment,13,2,4,10,2,3,8,2,2
+REC-0003.02,Commanding Details,22,4,4,19,4,3,14,4,2
+REC-0003.03,Mission-Specific Channel Scanning,13,2,4,10,2,3,8,2,2
+REC-0003.04,Valid Credentials,24,5,4,21,5,3,17,5,2
+REC-0004,Gather Launch Information,18,3,4,15,3,3,11,3,2
+REC-0004.01,Flight Termination,18,3,4,15,3,3,11,3,2
+REC-0005,Eavesdropping,19,4,3,14,4,2,9,4,1
+REC-0005.01,Uplink Intercept,23,4,5,22,4,4,19,4,3
+REC-0005.02,Downlink Intercept,23,4,5,22,4,4,19,4,3
+REC-0005.03,Proximity Operations,19,4,3,14,4,2,9,4,1
+REC-0005.04,Active Scanning (RF/Optical),9,4,1,9,4,1,9,4,1
+REC-0006,Gather FSW Development Information,18,3,4,15,3,3,11,3,2
+REC-0006.01,Development Environment,18,3,4,15,3,3,11,3,2
+REC-0006.02,Security Testing Tools,18,3,4,15,3,3,11,3,2
+REC-0007,Monitor for Safe-Mode Indicators,15,3,3,11,3,2,5,3,1
+REC-0008,Gather Supply Chain Information,18,3,4,15,3,3,11,3,2
+REC-0008.01,Hardware,18,3,4,15,3,3,11,3,2
+REC-0008.02,Software,18,3,4,15,3,3,11,3,2
+REC-0008.03,Known Vulnerabilities,22,4,4,19,4,3,14,4,2
+REC-0008.04,Business Relationships,6,1,4,4,1,3,2,1,2
+REC-0009,Gather Mission Information,18,3,4,15,3,3,11,3,2
+IA-0001,Compromise Supply Chain,22,4,4,19,4,3,14,4,2
+IA-0001.01,Software Dependencies & Development Tools,22,4,4,19,4,3,14,4,2
+IA-0001.02,Software Supply Chain,22,4,4,19,4,3,14,4,2
+IA-0001.03,Hardware Supply Chain,24,5,4,21,5,3,17,5,2
+IA-0002,Compromise Software Defined Radio,21,5,3,17,5,2,12,5,1
+IA-0003,Crosslink via Compromised Neighbor,17,5,2,12,5,1,12,5,1
+IA-0004,Secondary/Backup Communication Channel,25,5,5,24,5,4,21,5,3
+IA-0004.01,Ground Station,25,5,5,24,5,4,21,5,3
+IA-0004.02,Receiver,24,5,4,21,5,3,17,5,2
+IA-0005,Rendezvous & Proximity Operations,12,5,1,12,5,1,12,5,1
+IA-0005.01,Compromise Emanations ,12,5,1,12,5,1,12,5,1
+IA-0005.02,Docked Vehicle / OSAM,17,5,2,12,5,1,12,5,1
+IA-0005.03,Proximity Grappling,12,5,1,12,5,1,12,5,1
+IA-0006,Compromise Hosted Payload,21,5,3,17,5,2,12,5,1
+IA-0007,Compromise Ground System,24,5,4,21,5,3,17,5,2
+IA-0007.01,Compromise On-Orbit Update,24,5,4,21,5,3,17,5,2
+IA-0007.02,Malicious Commanding via Valid GS,25,5,5,24,5,4,21,5,3
+IA-0008,Rogue External Entity,25,5,5,24,5,4,21,5,3
+IA-0008.01,Rogue Ground Station,25,5,5,24,5,4,21,5,3
+IA-0008.02,Rogue Spacecraft,12,5,1,12,5,1,12,5,1
+IA-0008.03,ASAT/Counterspace Weapon,12,5,1,12,5,1,12,5,1
+IA-0009,Trusted Relationship,22,4,4,19,4,3,14,4,2
+IA-0009.01,"Mission Collaborator (academia, international, etc.)",22,4,4,19,4,3,14,4,2
+IA-0009.02,Vendor,22,4,4,19,4,3,14,4,2
+IA-0009.03,User Segment,22,4,4,19,4,3,14,4,2
+IA-0010,Exploit Reduced Protections During Safe-Mode,24,5,4,21,5,3,17,5,2
+IA-0011,Auxiliary Device Compromise,12,5,1,12,5,1,12,5,1
+IA-0012,"Assembly, Test, and Launch Operation Compromise",19,4,3,14,4,2,9,4,1
+EX-0001,Replay,25,5,5,24,5,4,21,5,3
+EX-0001.01,Command Packets,25,5,5,24,5,4,21,5,3
+EX-0001.02,Bus Traffic,24,5,4,21,5,3,17,5,2
+EX-0002,"Position, Navigation, and Timing (PNT) Geofencing",12,5,1,12,5,1,12,5,1
+EX-0003,Modify Authentication Process,22,4,4,19,4,3,14,4,2
+EX-0004,Compromise Boot Memory,21,5,3,17,5,2,12,5,1
+EX-0005,Exploit Hardware/Firmware Corruption,25,5,5,24,5,4,21,5,3
+EX-0005.01,Design Flaws,24,5,4,21,5,3,17,5,2
+EX-0005.02,Malicious Use of Hardware Commands,25,5,5,24,5,4,21,5,3
+EX-0006,Disable/Bypass Encryption,24,5,4,21,5,3,17,5,2
+EX-0007,Trigger Single Event Upset,19,4,3,14,4,2,9,4,1
+EX-0008,Time Synchronized Execution,21,5,3,17,5,2,12,5,1
+EX-0008.01,Absolute Time Sequences,21,5,3,17,5,2,12,5,1
+EX-0008.02,Relative Time Sequences,21,5,3,17,5,2,12,5,1
+EX-0009,Exploit Code Flaws,24,5,4,21,5,3,17,5,2
+EX-0009.01,Flight Software,25,5,5,24,5,4,21,5,3
+EX-0009.02,Operating System,21,5,3,17,5,2,12,5,1
+EX-0009.03,Known Vulnerability (COTS/FOSS),25,5,5,24,5,4,21,5,3
+EX-0010,Malicious Code,24,5,4,21,5,3,17,5,2
+EX-0010.01,Ransomware,17,5,2,12,5,1,12,5,1
+EX-0010.02,Wiper Malware,21,5,3,17,5,2,12,5,1
+EX-0010.03,Rootkit,24,5,4,21,5,3,17,5,2
+EX-0010.04,Bootkit,24,5,4,21,5,3,17,5,2
+EX-0011,Exploit Reduced Protections During Safe-Mode,24,5,4,21,5,3,17,5,2
+EX-0012,Modify On-Board Values,19,4,3,14,4,2,9,4,1
+EX-0012.01,Registers,19,4,3,14,4,2,9,4,1
+EX-0012.02,Internal Routing Tables,19,4,3,14,4,2,9,4,1
+EX-0012.03,Memory Write/Loads,24,5,4,21,5,3,17,5,2
+EX-0012.04,App/Subscriber Tables,19,4,3,14,4,2,9,4,1
+EX-0012.05,Scheduling Algorithm,19,4,3,14,4,2,9,4,1
+EX-0012.06,Science/Payload Data,24,5,4,21,5,3,17,5,2
+EX-0012.07,Propulsion Subsystem,21,5,3,17,5,2,12,5,1
+EX-0012.08,Attitude Determination & Control Subsystem,24,5,4,21,5,3,17,5,2
+EX-0012.09,Electrical Power Subsystem,21,5,3,17,5,2,12,5,1
+EX-0012.10,Command & Data Handling Subsystem,24,5,4,21,5,3,17,5,2
+EX-0012.11,Watchdog Timer (WDT),24,5,4,21,5,3,17,5,2
+EX-0012.12,System Clock,19,4,3,14,4,2,9,4,1
+EX-0012.13,Poison AI/ML Training Data,14,4,2,9,4,1,9,4,1
+EX-0013,Flooding,25,5,5,24,5,4,21,5,3
+EX-0013.01,Valid Commands,25,5,5,24,5,4,21,5,3
+EX-0013.02,Erroneous Input,25,5,5,24,5,4,21,5,3
+EX-0014,Spoofing,25,5,5,24,5,4,21,5,3
+EX-0014.01,Time Spoof,25,5,5,24,5,4,21,5,3
+EX-0014.02,Bus Traffic,25,5,5,24,5,4,21,5,3
+EX-0014.03,Sensor Data,21,5,3,17,5,2,12,5,1
+EX-0014.04,"Position, Navigation, and Timing (PNT)",25,5,5,24,5,4,21,5,3
+EX-0014.05,Ballistic Missile Spoof,12,5,1,12,5,1,12,5,1
+EX-0015,Side-Channel Attack,14,4,2,9,4,1,9,4,1
+EX-0016,Jamming,24,5,4,21,5,3,17,5,2
+EX-0016.01,Uplink Jamming,24,5,4,21,5,3,17,5,2
+EX-0016.02,Downlink Jamming,19,4,3,14,4,2,9,4,1
+EX-0016.03,"Position, Navigation, and Timing (PNT)",25,5,5,24,5,4,21,5,3
+EX-0017,Kinetic Physical Attack,17,5,2,12,5,1,12,5,1
+EX-0017.01,Direct Ascent ASAT,17,5,2,12,5,1,12,5,1
+EX-0017.02,Co-Orbital ASAT,17,5,2,12,5,1,12,5,1
+EX-0018,Non-Kinetic Physical Attack,17,5,2,12,5,1,12,5,1
+EX-0018.01,Electromagnetic Pulse (EMP),12,5,1,12,5,1,12,5,1
+EX-0018.02,High-Powered Laser,21,5,3,17,5,2,12,5,1
+EX-0018.03,High-Powered Microwave,17,5,2,12,5,1,12,5,1
+PER-0001,Memory Compromise,21,5,3,17,5,2,12,5,1
+PER-0002,Backdoor,24,5,4,21,5,3,17,5,2
+PER-0002.01,Hardware,24,5,4,21,5,3,17,5,2
+PER-0002.02,Software,24,5,4,21,5,3,17,5,2
+PER-0003,Ground System Presence,25,5,5,24,5,4,21,5,3
+PER-0004,Replace Cryptographic Keys,21,5,3,17,5,2,12,5,1
+PER-0005,Valid Credentials,24,5,4,21,5,3,17,5,2
+DE-0001,Disable Fault Management,24,5,4,21,5,3,17,5,2
+DE-0002,Prevent Downlink,21,5,3,17,5,2,12,5,1
+DE-0002.01,Inhibit Ground System Functionality,21,5,3,17,5,2,12,5,1
+DE-0002.02,Jam Link Signal,25,5,5,24,5,4,21,5,3
+DE-0002.03,Inhibit Spacecraft Functionality,17,5,2,12,5,1,12,5,1
+DE-0003,Modify On-Board Values,18,3,4,15,3,3,11,3,2
+DE-0003.01,Vehicle Command Counter (VCC),18,3,4,15,3,3,11,3,2
+DE-0003.02,Rejected Command Counter,18,3,4,15,3,3,11,3,2
+DE-0003.03,Command Receiver On/Off Mode,18,3,4,15,3,3,11,3,2
+DE-0003.04,Command Receivers Received Signal Strength,18,3,4,15,3,3,11,3,2
+DE-0003.05,Command Receiver Lock Modes,18,3,4,15,3,3,11,3,2
+DE-0003.06,Telemetry Downlink Modes,18,3,4,15,3,3,11,3,2
+DE-0003.07,Cryptographic Modes,18,3,4,15,3,3,11,3,2
+DE-0003.08,Received Commands,18,3,4,15,3,3,11,3,2
+DE-0003.09,System Clock,19,4,3,14,4,2,9,4,1
+DE-0003.10,GPS Ephemeris,18,3,4,15,3,3,11,3,2
+DE-0003.11,Watchdog Timer (WDT),19,4,3,14,4,2,9,4,1
+DE-0003.12,Poison AI/ML Training Data,18,3,4,15,3,3,11,3,2
+DE-0004,Masquerading,15,3,3,11,3,2,5,3,1
+DE-0005,Exploit Reduced Protections During Safe-Mode,22,4,4,19,4,3,14,4,2
+DE-0006,Modify Whitelist,19,4,3,14,4,2,9,4,1
+DE-0007,Rootkit,24,5,4,21,5,3,17,5,2
+DE-0008,Bootkit,24,5,4,21,5,3,17,5,2
+DE-0009,"Camouflage, Concealment, and Decoys (CCD)",11,3,2,5,3,1,5,3,1
+DE-0009.01,Debris Field,11,3,2,5,3,1,5,3,1
+DE-0009.02,Space Weather,11,3,2,5,3,1,5,3,1
+DE-0009.03,Trigger Premature Intercept,12,5,1,12,5,1,12,5,1
+DE-0009.04,Targeted Deception of Onboard SSA/SDA Sensors,14,4,2,9,4,1,9,4,1
+DE-0009.05,Corruption or Overload of Ground-Based SDA Systems,11,3,2,5,3,1,5,3,1
+DE-0010,Overflow Audit Log,16,2,5,21,5,3,17,5,2
+DE-0011,Valid Credentials,24,5,4,21,5,3,17,5,2
+LM-0001,Hosted Payload,24,5,4,17,5,2,12,5,1
+LM-0002,Exploit Lack of Bus Segregation,24,5,4,17,5,2,12,5,1
+LM-0003,Constellation Hopping via Crosslink,21,5,3,9,4,1,9,4,1
+LM-0004,Visiting Vehicle Interface(s),21,5,3,12,5,1,12,5,1
+LM-0005,Virtualization Escape,14,4,2,12,5,1,12,5,1
+LM-0006,Launch Vehicle Interface,17,5,2,21,5,3,17,5,2
+LM-0006.01,Rideshare Payload,17,5,2,19,4,3,14,4,2
+LM-0007,Valid Credentials,24,5,4,9,4,1,9,4,1
+EXF-0001,Replay,22,4,4,9,4,1,9,4,1
+EXF-0002,Side-Channel Attack,14,4,2,9,4,1,9,4,1
+EXF-0002.01,Power Analysis Attacks,14,4,2,9,4,1,9,4,1
+EXF-0002.02,Electromagnetic Leakage Attacks,14,4,2,9,4,1,9,4,1
+EXF-0002.03,Traffic Analysis Attacks,14,4,2,9,4,1,9,4,1
+EXF-0002.04,Timing Attacks,14,4,2,22,4,4,19,4,3
+EXF-0002.05,Thermal Imaging attacks,14,4,2,22,4,4,19,4,3
+EXF-0003,Eavesdropping,23,4,5,22,4,4,19,4,3
+EXF-0003.01,Uplink Intercept,23,4,5,22,4,4,19,4,3
+EXF-0003.02,Downlink Intercept,23,4,5,14,4,2,9,4,1
+EXF-0004,Out-of-Band Communications Link,23,4,5,17,5,2,12,5,1
+EXF-0005,Proximity Operations,19,4,3,17,5,2,12,5,1
+EXF-0006,Modify Communications Configuration,21,5,3,17,5,2,12,5,1
+EXF-0006.01,Software Defined Radio,21,5,3,24,5,4,21,5,3
+EXF-0006.02,Transponder,21,5,3,21,5,3,17,5,2
+EXF-0007,Compromised Ground System,25,5,5,21,5,3,17,5,2
+EXF-0008,Compromised Developer Site,24,5,4,17,5,2,12,5,1
+EXF-0009,Compromised Partner Site,24,5,4,21,5,3,17,5,2
+EXF-0010,Payload Communication Channel,21,5,3,17,5,2,12,5,1

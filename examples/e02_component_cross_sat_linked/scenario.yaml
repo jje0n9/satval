@@ -1,0 +1,18 @@
+time:
+  start_utc: "2026-05-14T00:00:00Z"
+  end_utc: "2026-05-14T12:00:00Z"
+  step_seconds: 300
+
+frequency_map:
+  KU_up: 14.25e9
+  KU_dn: 11.70e9
+
+isl_constraints:
+  max_isl_range_km: 2500.0
+  check_earth_los: true
+
+include:
+  attacker: "../common/attacker_red_team.yaml"
+  satellites:
+    - "../common/sat_relay.yaml"
+    - "../common/sat_target.yaml"

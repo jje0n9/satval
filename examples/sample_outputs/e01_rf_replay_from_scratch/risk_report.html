@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attack Scenario Risk Report</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --surface2: #242837;
+    --border: #2d3148;
+    --text: #e4e6f0;
+    --text-dim: #8b8fa8;
+    --accent: #6c8aff;
+    --critical: #ff4d6a;
+    --high: #ff8c42;
+    --medium: #ffc857;
+    --low: #4ecdc4;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Pretendard', -apple-system, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 2rem;
+  }
+  .container { max-width: 1200px; margin: 0 auto; }
+  header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .meta {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    color: var(--text-dim);
+    font-size: 0.85rem;
+  }
+  .meta span { display: inline-flex; align-items: center; gap: 0.3rem; }
+  .badge {
+    display: inline-block;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.1rem 0.5rem;
+    font-family: monospace;
+    font-size: 0.8rem;
+    color: var(--accent);
+  }
+
+  /* Summary cards */
+  .summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+  }
+  .card .label { font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; }
+  .card .value { font-size: 1.5rem; font-weight: 700; margin-top: 0.2rem; font-family: monospace; }
+
+  /* Table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  thead th {
+    background: var(--surface2);
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-dim);
+    border-bottom: 1px solid var(--border);
+  }
+  tbody td {
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.85rem;
+    vertical-align: top;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: var(--surface2); }
+
+  .rank { text-align: center; font-weight: 700; width: 3rem; }
+  .num { text-align: right; font-family: monospace; white-space: nowrap; width: 7rem; }
+  .risk-val { width: 9rem; }
+
+  /* Scenario styling */
+  .scenario { line-height: 1.8; }
+  .step {
+    display: inline-block;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.1rem 0.45rem;
+    font-family: monospace;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+  .sparta-tag {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--bg);
+    border-radius: 3px;
+    padding: 0 0.35rem;
+    margin-left: 0.3rem;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    vertical-align: middle;
+  }
+  .arrow {
+    color: var(--text-dim);
+    margin: 0 0.15rem;
+    font-size: 0.8rem;
+  }
+
+  /* Risk bar */
+  .risk-bar {
+    height: 3px;
+    background: var(--surface2);
+    border-radius: 2px;
+    margin-top: 0.3rem;
+  }
+  .risk-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.3s;
+  }
+  .risk-fill-critical { background: var(--critical); }
+  .risk-fill-high { background: var(--high); }
+  .risk-fill-medium { background: var(--medium); }
+  .risk-fill-low { background: var(--low); }
+
+  /* Row level indicator */
+  .risk-critical .rank { color: var(--critical); }
+  .risk-high .rank { color: var(--high); }
+  .risk-medium .rank { color: var(--medium); }
+  .risk-low .rank { color: var(--low); }
+
+  footer {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-dim);
+    font-size: 0.75rem;
+    text-align: center;
+  }
+
+  @media (max-width: 768px) {
+    body { padding: 1rem; }
+    .scenario .step { font-size: 0.7rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Attack Scenario Risk Report</h1>
+    <div class="meta">
+      <span>Environment: <span class="badge">med</span></span>
+      <span>Horizon: <span class="badge">43200s (12.0h)</span></span>
+      <span>Generated: 2026-06-02 00:47:39</span>
+    </div>
+  </header>
+
+  <div class="summary">
+    <div class="card">
+      <div class="label">Total Scenarios</div>
+      <div class="value">15</div>
+    </div>
+    <div class="card">
+      <div class="label">Showing Top</div>
+      <div class="value">15</div>
+    </div>
+    <div class="card">
+      <div class="label">Max Risk</div>
+      <div class="value" style="color:var(--critical)">0.024306</div>
+    </div>
+    <div class="card">
+      <div class="label">Mean Risk (top 15)</div>
+      <div class="value">0.004383</div>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Rank</th>
+        <th>Scenario (Attack Chain)</th>
+        <th>P(proof)</th>
+        <th>C</th>
+        <th>Risk</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+        <tr class="risk-critical">
+          <td class="rank">1</td>
+          <td class="scenario">[Prerequisites] reconCommsFacet(red_team,sat_main,command); reconCommsFacet(red_team,sat_main,rf_link); reconRFLinkInfo(red_team,sat_main) [REC-0003]; reconCommandingInfo(red_team,sat_main) [REC-0003]; protocolOriginWeak(ttc_rf_frontend_module,uplink,ccsds_tc) [EX-0014] | [Action] spoofRF(red_team,ttc_rf_frontend_module) [EX-0014] | [Other] modifyOnBoardValues(red_team,ttc_rf_frontend_module) [EX-0014]</td>
+          <td class="num">0.004861</td>
+          <td class="num">5.0</td>
+          <td class="num risk-val">0.024306
+            <div class="risk-bar"><div class="risk-fill risk-fill-critical" style="width:100.0%"></div></div>
+          </td>
+        </tr>
+        <tr class="risk-high">
+          <td class="rank">2</td>
+          <td class="scenario">[Prerequisites] reconCommsFacet(red_team,sat_main,rf_link); reconRFLinkInfo(red_team,sat_main) [REC-0003]; canCaptureUplinkFrames(red_team,ttc_rf_frontend_module); uplinkExfil(red_team,ttc_rf_frontend_module) [EXF-0003.01]; reconCommandingInfo(red_team,sat_main) [REC-0003]; protocolOriginWeak(ttc_rf_frontend_module,uplink,ccsds_tc) [EX-0014] | [Action] spoofRF(red_team,ttc_rf_frontend_module) [EX-0014] | [Other] modifyOnBoardValues(red_team,ttc_rf_frontend_module) [EX-0014]</td>
+          <td class="num">0.003403</td>
+          <td class="num">5.0</td>
+          <td class="num risk-val">0.017014
+            <div class="risk-bar"><div class="risk-fill risk-fill-high" style="width:70.0%"></div></div>
+          </td>
+        </tr>
+        <tr class="risk-medium">
+          <td class="rank">3</td>
+          <td class="scenario">[Prerequisites] reconCommsFacet(red_team,sat_main,command); reconCommsInfo(red_team,sat_main); canCaptureUplinkFrames(red_team,ttc_rf_frontend_module); uplinkExfil(red_team,ttc_rf_frontend_module) [EXF-0003.01]; reconCommandingInfo(red_team,sat_main) [REC-0003]; protocolOriginWeak(ttc_rf_frontend_module,uplink,ccsds_tc) [EX-0014]; rogueGroundAccess(red_team,ttc_rf_frontend_module) [IA-0008.01] | [Other] capturedReplayMaterial(red_team,ttc_rf_frontend_module); modifyOnBoardValues(red_team,ttc_rf_frontend_module) [EX-0001.01]; protocolReplayWeak(ttc_rf_frontend_module,uplink,ccsds_tc) [EX-0001]; replayAcceptanceContext(red_team,sat_main); replayCmd(red_team,ttc_rf_frontend_module) [EX-0001.01]; replayInjectionPath(red_team,ttc_rf_frontend_module); replayTimingFeasible(red_team,sat_main)</td>
+          <td class="num">0.001167</td>
+          <td class="num">5.0</td>
+          <td class="num risk-val">0.005836
+            <div class="risk-bar"><div class="risk-fill risk-fill-medium" style="width:24.0%"></div></div>
+          </td>
+        </tr>
+        <tr class="risk-medium">
+          <td class="rank">4</td>
+          <td class="scenario">[Prerequisites] reconCommsFacet(red_team,sat_main,rf_link); reconRFLinkInfo(red_team,sat_main) [REC-0003]; uplinkExfil(red_team,ttc_rf_frontend_module) [EXF-0003.01]; reconCommandingInfo(red_team,sat_main) [REC-0003]; protocolOriginWeak(ttc_rf_frontend_module,uplink,ccsds_tc) [EX-0014] | [Action] spoofRF(red_team,ttc_rf_frontend_module) [EX-0014] | [Other] eavesdropUplink(red_team,ttc_rf_frontend_module) [EX-0006]; modifyOnBoardValues(red_team,ttc_rf_frontend_module) [EX-0014]; protocolPayloadLeak(ttc_rf_frontend_module,uplink,ccsds_tc) [EX-0020]; reconUplinkSession(red_team,sat_main,ttc_rf_frontend_module) [REC-0005.01]</td>
+          <td class="num">0.001191</td>
+          <td class="num">4.0</td>
+          <td class="num risk-val">0.004764
+            <div class="risk-bar"><div class="risk-fill risk-fill-medium" style="width:19.6%"></div></div>
+          </td>
+        </tr>
+        <tr class="risk-medium">
+          <td class="rank">5</td>
+          <td class="scenario">[Prerequisites] reconCommsFacet(red_team,sat_main,command); reconCommsFacet(red_team,sat_main,rf_link); reconRFLinkInfo(red_team,sat_main) [REC-0003]; reconCommandingInfo(red_team,sat_main) [REC-0003]; protocolOriginWeak(ttc_rf_frontend_module,uplink,ccsds_tc) [EX-0014] | [Action] spoofRF(red_team,ttc_rf_frontend_module) [EX-0014] | [Other] masquerade(red_team,ttc_rf_frontend_module) [DE-0004]; modifyOnBoardValues(red_team,ttc_rf_frontend_module) [DE-0004]</td>
+          <td class="num">0.001458</td>
+          <td class="num">3.0</td>
+          <td class="num risk-val">0.004375
+            <div class="risk-bar"><div class="risk-fill risk-fill-medium" style="width:18.0%"></div></div>
+          </td>
+        </tr>
+        <tr class="risk-low">
+          <td class="rank">6</td>
+          <td class="scenario">[Prerequisites] reconCommsFacet(red_team,sat_main,rf_link); reconRFLinkInfo(red_team,sat_main) [REC-0003]; canCaptureUplinkFrames(red_team,ttc_rf_frontend_module); uplinkExfil(red_team,ttc_rf_frontend_module) [EXF-0003.01]; reconCommandingInfo(red_team,sat_main) [REC-0003]; protocolOriginWeak(ttc_rf_frontend_module,uplink,ccsds_tc) [EX-0014] | [Action] spoofRF(red_team,ttc_rf_frontend_module) [EX-0014] | [Other] masquerade(red_team,ttc_rf_frontend_module) [DE-0004]; modifyOnBoardValues(red_team,ttc_rf_frontend_module) [DE-0004]</td>
+          <td class="num">0.001021</td>
+          <td class="num">3.0</td>
+          <td class="num risk-val">0.003062
+            <div class="risk-bar"><div class="risk-fill risk-fill-low" style="width:12.6%"></div></div>
+          </td>
+        </tr>
+        <tr class="risk-low">
+          <td class="rank">7</td>
+          <td class="scenario">[Prerequisites] reconCommsFacet(red_team,sat_main,command); reconCommsInfo(red_team,sat_main); uplinkExfil(red_team,ttc_rf_frontend_module) [EXF-0003.01]; reconCommandingInfo(red_team,sat_main) [REC-0003]; protocolOriginWeak(ttc_rf_frontend_module,uplink,ccsds_tc) [EX-0014]; rogueGroundAccess(red_team,ttc_rf_frontend_module) [IA-0008.01] | [Other] capturedReplayMaterial(red_team,ttc_rf_frontend_module); eavesdropUplink(red_team,ttc_rf_frontend_module) [EX-0006]; modifyOnBoardValues(red_team,ttc_rf_frontend_module) [EX-0001.01]; protocolPayloadLeak(ttc_rf_frontend_module,uplink,ccsds_tc) [EX-0020]; protocolReplayWeak(ttc_rf_frontend_module,uplink,ccsds_tc) [EX-0001]; replayAcceptanceContext(red_team,sat_main); replayCmd(red_team,ttc_rf_frontend_module) [EX-0001.01]; replayInjectionPath(red_team,ttc_rf_frontend_module); replayTimingFeasible(red_team,sat_main)</td>
+          <td class="num">0.000584</td>
+          <td class="num">5.0</td>
+          <td class="num risk-val">0.002918
+            <div class="risk-bar"><div class="risk-fill risk-fill-low" style="width:12.0%"></div></div>
+          </td>
+        </tr>
+        <tr class="risk-low">
+          <td class="rank">8</td>
+          <td class="scenario">[Prerequisites] reconCommsInfo(red_team,sat_main); uplinkExfil(red_team,ttc_rf_frontend_module) [EXF-0003.01]; reconCommandingInfo(red_team,sat_main) [REC-0003]; protocolOriginWeak(ttc_rf_frontend_module,uplink,ccsds_tc) [EX-0014]; rogueGroundAccess(red_team,ttc_rf_frontend_module) [IA-0008.01] | [Other] capturedReplayMaterial(red_team,ttc_rf_frontend_module); eavesdropUplink(red_team,ttc_rf_frontend_module) [EX-0006]; modifyOnBoardValues(red_team,ttc_rf_frontend_module) [EX-0001.01]; protocolPayloadLeak(ttc_rf_frontend_module,uplink,ccsds_tc) [EX-0020]; protocolReplayWeak(ttc_rf_frontend_module,uplink,ccsds_tc) [EX-0001]; reconUplinkSession(red_team,sat_main,ttc_rf_frontend_module) [REC-0005.01]; replayAcceptanceContext(red_team,sat_main); replayCmd(red_team,ttc_rf_frontend_module) [EX-0001.01]; replayInjectionPath(red_team,ttc_rf_frontend_module); replayTimingFeasible(red_team,sat_main)</td>
+          <td class="num">0.000409</td>
+          <td class="num">5.0</td>
+          <td class="num risk-val">0.002043
+            <div class="risk-bar"><div class="risk-fill risk-fill-low" style="width:8.4%"></div></div>
+          </td>
+        </tr>
+        <tr class="risk-low">
+          <td class="rank">9</td>
+          <td class="scenario">[Prerequisites] reconCommsFacet(red_team,sat_main,rf_link); reconRFLinkInfo(red_team,sat_main) [REC-0003]; uplinkExfil(red_team,ttc_rf_frontend_module) [EXF-0003.01]; reconCommandingInfo(red_team,sat_main) [REC-0003]; protocolOriginWeak(ttc_rf_frontend_module,uplink,ccsds_tc) [EX-0014] | [Action] spoofRF(red_team,ttc_rf_frontend_module) [EX-0014] | [Other] eavesdropUplink(red_team,ttc_rf_frontend_module) [EX-0006]; masquerade(red_team,ttc_rf_frontend_module) [DE-0004]; modifyOnBoardValues(red_team,ttc_rf_frontend_module) [DE-0004]; protocolPayloadLeak(ttc_rf_frontend_module,uplink,ccsds_tc) [EX-0020]; reconUplinkSession(red_team,sat_main,ttc_rf_frontend_module) [REC-0005.01]</td>
+          <td class="num">0.000357</td>
+          <td class="num">4.0</td>
+          <td class="num risk-val">0.001429
+            <div class="risk-bar"><div class="risk-fill risk-fill-low" style="width:5.9%"></div></div>
+          </td>
+        </tr>
+        <tr class="risk-low">
+          <td class="rank">10</td>
+          <td class="scenario">[Prerequisites] activeScanRF(red_team,ttc_rf_frontend_module) [REC-0005.04]; reconCommsFacet(red_team,sat_main,command); reconRFLinkInfo(red_team,sat_main) [REC-0005.04]; reconCommandingInfo(red_team,sat_main) [REC-0003]; protocolOriginWeak(ttc_rf_frontend_module,uplink,ccsds_tc) [EX-0014] | [Action] spoofRF(red_team,ttc_rf_frontend_module) [EX-0014] | [Other] modifyOnBoardValues(red_team,ttc_rf_frontend_module) [EX-0014]</td>
+          <td class="num">2.344e-08</td>
+          <td class="num">5.0</td>
+          <td class="num risk-val">1.172e-07
+            <div class="risk-bar"><div class="risk-fill risk-fill-low" style="width:0.0%"></div></div>
+          </td>
+        </tr>
+        <tr class="risk-low">
+          <td class="rank">11</td>
+          <td class="scenario">[Prerequisites] activeScanRF(red_team,ttc_rf_frontend_module) [REC-0005.04]; reconRFLinkInfo(red_team,sat_main) [REC-0005.04]; canCaptureUplinkFrames(red_team,ttc_rf_frontend_module); uplinkExfil(red_team,ttc_rf_frontend_module) [EXF-0003.01]; reconCommandingInfo(red_team,sat_main) [REC-0003]; protocolOriginWeak(ttc_rf_frontend_module,uplink,ccsds_tc) [EX-0014] | [Action] spoofRF(red_team,ttc_rf_frontend_module) [EX-0014] | [Other] modifyOnBoardValues(red_team,ttc_rf_frontend_module) [EX-0014]</td>
+          <td class="num">1.641e-08</td>
+          <td class="num">5.0</td>
+          <td class="num risk-val">8.205e-08
+            <div class="risk-bar"><div class="risk-fill risk-fill-low" style="width:0.0%"></div></div>
+          </td>
+        </tr>
+        <tr class="risk-low">
+          <td class="rank">12</td>
+          <td class="scenario">[Prerequisites] activeScanRF(red_team,ttc_rf_frontend_module) [REC-0005.04]; reconRFLinkInfo(red_team,sat_main) [REC-0005.04]; uplinkExfil(red_team,ttc_rf_frontend_module) [EXF-0003.01]; reconCommandingInfo(red_team,sat_main) [REC-0003]; protocolOriginWeak(ttc_rf_frontend_module,uplink,ccsds_tc) [EX-0014] | [Action] spoofRF(red_team,ttc_rf_frontend_module) [EX-0014] | [Other] eavesdropUplink(red_team,ttc_rf_frontend_module) [EX-0006]; modifyOnBoardValues(red_team,ttc_rf_frontend_module) [EX-0014]; protocolPayloadLeak(ttc_rf_frontend_module,uplink,ccsds_tc) [EX-0020]; reconUplinkSession(red_team,sat_main,ttc_rf_frontend_module) [REC-0005.01]</td>
+          <td class="num">5.744e-09</td>
+          <td class="num">4.0</td>
+          <td class="num risk-val">2.297e-08
+            <div class="risk-bar"><div class="risk-fill risk-fill-low" style="width:0.0%"></div></div>
+          </td>
+        </tr>
+        <tr class="risk-low">
+          <td class="rank">13</td>
+          <td class="scenario">[Prerequisites] activeScanRF(red_team,ttc_rf_frontend_module) [REC-0005.04]; reconCommsFacet(red_team,sat_main,command); reconRFLinkInfo(red_team,sat_main) [REC-0005.04]; reconCommandingInfo(red_team,sat_main) [REC-0003]; protocolOriginWeak(ttc_rf_frontend_module,uplink,ccsds_tc) [EX-0014] | [Action] spoofRF(red_team,ttc_rf_frontend_module) [EX-0014] | [Other] masquerade(red_team,ttc_rf_frontend_module) [DE-0004]; modifyOnBoardValues(red_team,ttc_rf_frontend_module) [DE-0004]</td>
+          <td class="num">7.033e-09</td>
+          <td class="num">3.0</td>
+          <td class="num risk-val">2.110e-08
+            <div class="risk-bar"><div class="risk-fill risk-fill-low" style="width:0.0%"></div></div>
+          </td>
+        </tr>
+        <tr class="risk-low">
+          <td class="rank">14</td>
+          <td class="scenario">[Prerequisites] activeScanRF(red_team,ttc_rf_frontend_module) [REC-0005.04]; reconRFLinkInfo(red_team,sat_main) [REC-0005.04]; canCaptureUplinkFrames(red_team,ttc_rf_frontend_module); uplinkExfil(red_team,ttc_rf_frontend_module) [EXF-0003.01]; reconCommandingInfo(red_team,sat_main) [REC-0003]; protocolOriginWeak(ttc_rf_frontend_module,uplink,ccsds_tc) [EX-0014] | [Action] spoofRF(red_team,ttc_rf_frontend_module) [EX-0014] | [Other] masquerade(red_team,ttc_rf_frontend_module) [DE-0004]; modifyOnBoardValues(red_team,ttc_rf_frontend_module) [DE-0004]</td>
+          <td class="num">4.923e-09</td>
+          <td class="num">3.0</td>
+          <td class="num risk-val">1.477e-08
+            <div class="risk-bar"><div class="risk-fill risk-fill-low" style="width:0.0%"></div></div>
+          </td>
+        </tr>
+        <tr class="risk-low">
+          <td class="rank">15</td>
+          <td class="scenario">[Prerequisites] activeScanRF(red_team,ttc_rf_frontend_module) [REC-0005.04]; reconRFLinkInfo(red_team,sat_main) [REC-0005.04]; uplinkExfil(red_team,ttc_rf_frontend_module) [EXF-0003.01]; reconCommandingInfo(red_team,sat_main) [REC-0003]; protocolOriginWeak(ttc_rf_frontend_module,uplink,ccsds_tc) [EX-0014] | [Action] spoofRF(red_team,ttc_rf_frontend_module) [EX-0014] | [Other] eavesdropUplink(red_team,ttc_rf_frontend_module) [EX-0006]; masquerade(red_team,ttc_rf_frontend_module) [DE-0004]; modifyOnBoardValues(red_team,ttc_rf_frontend_module) [DE-0004]; protocolPayloadLeak(ttc_rf_frontend_module,uplink,ccsds_tc) [EX-0020]; reconUplinkSession(red_team,sat_main,ttc_rf_frontend_module) [REC-0005.01]</td>
+          <td class="num">1.723e-09</td>
+          <td class="num">4.0</td>
+          <td class="num risk-val">6.892e-09
+            <div class="risk-bar"><div class="risk-fill risk-fill-low" style="width:0.0%"></div></div>
+          </td>
+        </tr>
+    </tbody>
+  </table>
+
+  <footer>
+    Satellite Attack Graph Risk Assessment &mdash; NRS &times; Visibility Model
+  </footer>
+</div>
+</body>
+</html>

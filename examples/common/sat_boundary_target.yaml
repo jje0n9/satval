@@ -1,0 +1,11 @@
+id: "sat_boundary_target"
+
+modeling:
+  asset_scope: "boundary_only"
+  role: "external_orbital_target"
+
+orbit:
+  tle:
+    name: "STARLINK-5154"
+    line1: "1 54176U 22141V   26134.09499874 -.00000077  00000-0  13242-4 0  9990"
+    line2: "2 54176  53.2183  70.3577 0001342  65.6522 294.4610 15.08840405195738"

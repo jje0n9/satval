@@ -1,0 +1,47 @@
+id: "red_team"
+
+location:
+  lat_deg: 37.5665
+  lon_deg: 126.9780
+  alt_m: 50.0
+
+constraints:
+  min_elev_att_to_sat_deg: 10.0
+  min_elev_gs_to_sat_deg: 10.0
+
+rf:
+  uplink_tx:
+    freq: "KU_up"
+    power_w: 100.0
+    antenna_gain_dbi: 35.0
+    bandwidth_hz: 1.0e6
+    modulation: "BPSK"
+    waveform: "satval_cmd_uplink"
+
+  downlink_rx:
+    freq: "KU_dn"
+    antenna_gain_dbi: 35.0
+    bandwidth_hz: 1.0e6
+    noise_figure_db: 4.0
+    required_snr_db: 3.0
+    required_cn0_dbhz: null
+    modulation: "BPSK"
+    waveform: "satval_downlink"
+
+  uplink_rx:
+    freq: "KU_up"
+    antenna_gain_dbi: 35.0
+    bandwidth_hz: 1.0e6
+    noise_figure_db: 4.0
+    required_snr_db: 3.0
+    required_cn0_dbhz: null
+    modulation: "BPSK"
+    waveform: "satval_cmd_uplink"
+
+  downlink_tx:
+    freq: "KU_dn"
+    power_w: 100.0
+    antenna_gain_dbi: 35.0
+    bandwidth_hz: 1.0e6
+    modulation: "BPSK"
+    waveform: "satval_downlink"

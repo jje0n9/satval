@@ -1,0 +1,25 @@
+id: "mission_gs"
+
+location:
+  lat_deg: 47.6740
+  lon_deg: -122.1215
+  alt_m: 50.0
+
+rf:
+  uplink_tx:
+    freq: "KU_up"
+    power_w: 200.0
+    antenna_gain_dbi: 45.0
+    bandwidth_hz: 1.0e6
+    modulations: ["BPSK"]
+    waveforms: ["satval_cmd_uplink"]
+
+  downlink_rx:
+    freq: "KU_dn"
+    antenna_gain_dbi: 45.0
+    bandwidth_hz: 1.0e6
+    noise_figure_db: 3.0
+    required_snr_db: 3.0
+    required_cn0_dbhz: null
+    modulations: ["BPSK"]
+    waveforms: ["satval_downlink"]

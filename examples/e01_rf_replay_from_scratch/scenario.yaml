@@ -1,0 +1,22 @@
+time:
+  start_utc: "2026-05-14T00:00:00Z"
+  end_utc: "2026-05-14T12:00:00Z"
+  step_seconds: 300
+
+frequency_map:
+  KU_up: 14.25e9
+  KU_dn: 11.70e9
+
+rf_constraints:
+  gs_sidelobe_loss_db: 25.0
+  require_both_los_for_gs_att_links: false
+
+isl_constraints:
+  max_isl_range_km: 2500.0
+  check_earth_los: true
+
+include:
+  attacker: "../common/attacker_red_team.yaml"
+  ground_station: "../common/ground_station_mission_gs.yaml"
+  satellites:
+    - "../common/sat_main.yaml"

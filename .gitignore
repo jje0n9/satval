@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+
+.venv/
+.wsl-venv/
+.pytest_cache/
+
+sparta_updater/cache/*.json
+examples/output/
+
+*.backup
+*_backup_*.P
+*_backup_*.xlsx

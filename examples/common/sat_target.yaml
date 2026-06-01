@@ -1,0 +1,33 @@
+id: "sat_target"
+trust_domain: "smoke_ops"
+rf_component: "ttc_rf_frontend_module_target"
+
+isl:
+  frame_class: "smoke_laser_isl_v1"
+  protocol: "smoke_mesh_isl_v1"
+  auth_domain: "smoke_crosslink_keys"
+  role: "endpoint"
+
+rf:
+  uplink_freq: "KU_up"
+  downlink_freq: "KU_dn"
+  uplink_rx:
+    antenna_gain_dbi: 25.0
+    bandwidth_hz: 1.0e6
+    noise_figure_db: 5.0
+    required_snr_db: 3.0
+    required_cn0_dbhz: null
+    modulations: ["BPSK"]
+    waveforms: ["satval_cmd_uplink"]
+  downlink_tx:
+    power_w: 10.0
+    antenna_gain_dbi: 25.0
+    bandwidth_hz: 1.0e6
+    modulations: ["BPSK"]
+    waveforms: ["satval_downlink"]
+
+orbit:
+  tle:
+    name: "STARLINK-5154"
+    line1: "1 54176U 22141V   26134.09499874 -.00000077  00000-0  13242-4 0  9990"
+    line2: "2 54176  53.2183  70.3577 0001342  65.6522 294.4610 15.08840405195738"

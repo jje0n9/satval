@@ -1,0 +1,33 @@
+id: "sat_relay"
+trust_domain: "smoke_ops"
+rf_component: "ttc_rf_frontend_module_relay"
+
+isl:
+  frame_class: "smoke_laser_isl_v1"
+  protocol: "smoke_mesh_isl_v1"
+  auth_domain: "smoke_crosslink_keys"
+  role: "relay"
+
+rf:
+  uplink_freq: "KU_up"
+  downlink_freq: "KU_dn"
+  uplink_rx:
+    antenna_gain_dbi: 25.0
+    bandwidth_hz: 1.0e6
+    noise_figure_db: 5.0
+    required_snr_db: 3.0
+    required_cn0_dbhz: null
+    modulations: ["BPSK"]
+    waveforms: ["satval_cmd_uplink"]
+  downlink_tx:
+    power_w: 10.0
+    antenna_gain_dbi: 25.0
+    bandwidth_hz: 1.0e6
+    modulations: ["BPSK"]
+    waveforms: ["satval_downlink"]
+
+orbit:
+  tle:
+    name: "STARLINK-3570"
+    line1: "1 51882U 22022AG  26134.09827711 -.00000330  00000-0 -26156-5 0  9996"
+    line2: "2 51882  53.2183  65.4989 0001504  87.7889 272.3276 15.08836300233175"

@@ -1,0 +1,4194 @@
+% ============================================================
+% SatVAL interaction rules (cleaned and reordered)
+% ============================================================
+% - tactic order follows the requested sequence:
+%   Reconnaissance -> Resource Development -> Initial Access ->
+%   Execution -> Persistence -> Defense Evasion ->
+%   Lateral Movement -> Exfiltration -> Impact
+% - helper rules (rule_desc without a technique id) are grouped at the end
+% - declaration, arity, typo, and duplicate-rule issues were cleaned
+% - component-pure variant: host-level RF/ISL bridge shortcuts were removed where they obscured
+%   component-to-component attack chains; compatibility now assumes explicit RF endpoint components
+
+% ============================================================
+% Primitive predicates
+% ============================================================
+primitive(linkCapable(_from, _to, _dir, _quality)).
+primitive(linkPrecedes(_f1, _t1, _d1, _q1, _f2, _t2, _d2, _q2)).
+primitive(temporalCrosslinkStep(_src, _relaySat, _targetSat)).
+primitive(gsUplinkOverlapOpportunity(_srcHost, _gs, _sat)).
+primitive(attacker(_att)).
+primitive(satellite(_sat)).
+primitive(groundStation(_gs)).
+primitive(componentOf(_comp, _host)).
+primitive(internalBusConnection(_comp1, _comp2, _protocol)).
+primitive(osintAvailable(_sat)).
+primitive(reconSourceAvailable(_sat, _source_class, _facet)).
+primitive(hasJammer(_att)).
+primitive(hasRFTransmitter(_node)).
+primitive(hasRFReceiver(_node)).
+primitive(compLink(_gs, _sat)).
+primitive(vulExists(_host, _vulID, _prog, _range, _consequence)).
+primitive(networkServiceInfo(_host, _prog, _proto, _port, _perm)).
+primitive(localFileProtection(_host, _user, _perm, _path)).
+primitive(hacl(_src, _dst, _proto, _port)).
+primitive(attackerLocated(_loc)).
+primitive(isPayload(_comp, _sat)).
+primitive(hasPhysicalAccess(_att, _target)).
+primitive(supplyChainAccess(_att, _sat)).
+primitive(trustedRelationship(_ent, _sat)).
+primitive(providesUpdateMechanism(_updater, _target)).
+primitive(remoteUpdateCapable(_target)).
+primitive(auxiliaryDevice(_dev, _sat)).
+primitive(atloAccess(_att, _sat)).
+primitive(hostSpacecraft(_hostSat, _payloadSat)).
+primitive(launchVehicleInterface(_lv, _sat)).
+primitive(safeMode(_sat)).
+primitive(missionData(_sat, _dataType)).
+primitive(hasOOBLink(_sat)).
+primitive(hasPNTReceiver(_comp)).
+primitive(hasBootMemory(_comp)).
+primitive(writableCodeStore(_comp)).
+primitive(providesFaultManagement(_comp)).
+primitive(hasAuthFunction(_comp)).
+primitive(hasCryptoFunction(_comp)).
+primitive(hasProcessWhitelist(_comp)).
+primitive(hasOperatingSystem(_comp)).
+primitive(runsOn(_comp, _os)).
+primitive(hasBootChain(_comp)).
+primitive(hasAuditLog(_comp)).
+primitive(inducesSideChannelFault(_att, _target)).
+primitive(usesPNTState(_comp)).
+primitive(usesPNTExecutionTrigger(_comp)).
+primitive(usesTimeTrigger(_comp)).
+primitive(absoluteTimeTrigger(_comp, _timeRef)).
+primitive(relativeTimeReferenceEvent(_comp, _event)).
+primitive(observesSideChannel(_att, _target)).
+primitive(controlsOOBLink(_att, _sat)).
+primitive(modifiableCommsConfig(_comp)).
+primitive(payloadCommChannel(_payload)).
+primitive(hasValidCredential(_att, _target)).
+primitive(sdrUpdatePath(_comp)).
+primitive(payloadCommandPath(_payload)).
+primitive(hasVirtualizationBoundary(_comp)).
+primitive(safeModeCommandPath(_comp)).
+primitive(providesTelemetry(_comp)).
+primitive(modifiableOnBoardValues(_comp)).
+primitive(hasHWFWAttackSurface(_comp)).
+primitive(spaceProtocolInfo(_comp, _dir, _prog, _proto, _mode)).
+primitive(rfLinkProto(_proto)).
+primitive(rfUplinkCmdProto(_proto)).
+primitive(protocolWeakness(_proto, _mode, _dir, _vulID, _range, _consequence)).
+primitive(uplinkFrameArtifact(_node, _path, _sat, _comp, _proto)).
+primitive(downlinkFrameArtifact(_node, _path, _sat, _comp, _proto)).
+primitive(rfEndpoint(_comp, _dir)).
+primitive(islEndpoint(_comp)).
+primitive(backupChannel(_sat, _chan, _state)).
+primitive(backupGroundPath(_chan)).
+primitive(backupReceiverPath(_chan)).
+primitive(hwLogicFlaw(_comp)).
+primitive(hwCommandPath(_comp)).
+primitive(sideChannelByproduct(_comp, _kind)).
+primitive(propulsionSubsystem(_comp)).
+primitive(electricalPowerSubsystem(_comp)).
+primitive(payloadHostInterface(_payload, _target)).
+primitive(flatBusArchitecture(_sat)).
+primitive(controlPlaneService(_proto, _port)).
+primitive(componentRole(_comp, _role)).
+primitive(partnerRole(_partner, _role)).
+primitive(transponderForwardPath(_comp)).
+primitive(payloadAccessFromInterface(_iface, _payload)).
+
+primitive(protocolAuthService(_comp, _dir, _proto, _state)).
+  % _state: enabled | disabled
+
+primitive(protocolConfService(_comp, _dir, _proto, _state)).
+  % _state: enabled | disabled
+
+primitive(protocolAntiReplay(_comp, _dir, _proto, _state)).
+  % _state: enabled | disabled | weak
+
+primitive(protocolOpMode(_comp, _dir, _proto, _mode)).
+  % _mode: secure | clear | reduced_secure | contingency
+
+primitive(nonSoftwareSupplyChainFacet(_facet)).
+nonSoftwareSupplyChainFacet(firmware).
+nonSoftwareSupplyChainFacet(crypto).
+nonSoftwareSupplyChainFacet(data_bus).
+nonSoftwareSupplyChainFacet(thermal).
+nonSoftwareSupplyChainFacet(maneuver_control).
+nonSoftwareSupplyChainFacet(payload).
+nonSoftwareSupplyChainFacet(power).
+nonSoftwareSupplyChainFacet(fault_management).
+
+% ============================================================
+% Derived predicates
+% ============================================================
+derived(impact(_target, _type)).
+derived(exfiltrated(_att, _sat, _dataType)).
+derived(execCode(_host, _user)).
+derived(netAccess(_host, _proto, _port)).
+derived(accessFile(_host, _perm, _path)).
+derived(serviceFileAccess(_att, _host, _perm, _path)).
+derived(canUseRFTransmitter(_att, _rfNode)).
+derived(canUseRFReceiver(_att, _rfNode)).
+derived(jamUplink(_att, _comp)).
+derived(jamDownlink(_att, _comp)).
+derived(jamPNT(_att, _comp)).
+derived(spoofRF(_att, _comp)).
+derived(spoofInternal(_att, _srcComp, _dstComp)).
+derived(spoofPNT(_att, _comp)).
+derived(eavesdropUplink(_att, _comp)).
+derived(eavesdropDownlink(_att, _comp)).
+derived(replayCmd(_att, _comp)).
+derived(replayAcceptanceContext(_att, _sat)).
+derived(replayTimingFeasible(_att, _sat)).
+derived(replayReturnTimingFeasible(_att, _sat)).
+derived(capturedReplayMaterial(_att, _comp)).
+derived(reconstructedReplayMaterial(_att, _comp)).
+derived(replayInjectionPath(_att, _comp)).
+derived(hijackUplink(_att, _comp)).
+derived(replayBus(_att, _srcComp, _dstComp)).
+derived(rfExploitPath(_att, _comp)).
+derived(reconCommsInfo(_att, _sat)).
+derived(compromiseGS(_att, _gs)).
+derived(rogueGroundAccess(_att, _comp)).
+derived(reconUplinkSession(_att, _sat, _comp)).
+derived(crosslinkHop(_relaySat, _targetSat)).
+derived(crosslinkHopComp(_att, _relayComp, _relaySat, _targetComp, _targetSat)).
+derived(componentFoothold(_att, _comp, _sat)).
+derived(satFoothold(_att, _sat)).
+derived(denial(_target)).
+derived(denial(_target, _host)).
+derived(disruption(_target)).
+derived(degradation(_target)).
+derived(deception(_target, _dataType)).
+derived(destruction(_target)).
+derived(theft(_att, _sat, _dataType)).
+derived(trustedUserControlPath(_att, _userNode, _target, _sat, _proto, _port)).
+derived(persistence(_att, _sat)).
+derived(defenseEvasion(_att, _sat)).
+derived(lateralMovement(_att, _fromSat, _toSat)).
+derived(lateralMovementComp(_att, _fromComp, _fromSat, _toComp, _toSat)).
+derived(initialAccess(_att, _sat)).
+derived(reconInfo(_att, _sat)).
+derived(resourceReady(_att)).
+derived(reconDesignInfo(_att, _sat)).
+derived(reconDesignFacet(_att, _sat, _facet)).
+derived(reconDescriptorInfo(_att, _sat)).
+derived(reconCommsFacet(_att, _sat, _facet)).
+derived(reconLaunchInfo(_att, _sat)).
+derived(reconFSWDevFacet(_att, _sat, _facet)).
+derived(reconFSWDevInfo(_att, _sat)).
+derived(reconSupplyChainInfo(_att, _sat)).
+derived(reconMissionInfo(_att, _sat)).
+derived(reconOperationalConstraints(_att, _sat)).
+derived(reconTimingWindow(_att, _sat)).
+derived(reconSafeModeInfo(_att, _sat)).
+derived(capabilityOpportunity(_att, _sat)).
+derived(safeModeOpportunity(_att, _comp)).
+derived(safeModeAbuse(_att, _comp)).
+derived(authenticatedAccess(_att, _node)).
+derived(partnerSiteFoothold(_att, _partner, _sat)).
+derived(canCaptureUplinkFrames(_att, _comp)).
+derived(modifyOnBoardValues(_att, _comp)).
+derived(exploitCodeFlaws(_att, _comp)).
+derived(injectMaliciousCode(_att, _target)).
+derived(disableEncryption(_att, _comp)).
+derived(modifyAuth(_att, _comp)).
+derived(compromiseBootMem(_att, _target)).
+derived(exploitHWFW(_att, _comp)).
+derived(exploitHWFWDesign(_att, _comp)).
+derived(abuseHWCommand(_att, _comp)).
+derived(timeSyncExec(_att, _comp)).
+derived(absoluteTimeSequenceExec(_att, _comp)).
+derived(relativeTimeSequenceExec(_att, _comp)).
+derived(exploitSafeMode(_att, _comp)).
+derived(pntGeofence(_att, _comp)).
+derived(sideChannelAttack(_att, _comp)).
+derived(sideChannelObservation(_att, _comp, _kind)).
+derived(sideChannelExfil(_att, _comp)).
+derived(floodCommands(_att, _comp)).
+derived(floodErroneousInput(_att, _comp)).
+derived(injectErroneousTraffic(_att, _comp)).
+derived(backdoor(_att, _comp)).
+derived(memoryCrpt(_att, _target)).
+derived(groundPresence(_att, _gs)).
+derived(issueCommand(_att, _comp)).
+derived(injectTaskingRequest(_att, _comp)).
+derived(replaceCryptoKeys(_att, _comp)).
+derived(credentialPersist(_att, _node)).
+derived(disableFaultMgmt(_att, _target)).
+derived(inhibitGS(_att, _gs)).
+derived(jamLinkSignal(_att, _comp)).
+derived(inhibitSC(_att, _comp)).
+derived(obfuscateValues(_att, _comp)).
+
+derived(protocolOriginWeak(_comp, _dir, _proto)).
+
+derived(protocolReplayWeak(_comp, _dir, _proto)).
+
+derived(protocolPayloadLeak(_comp, _dir, _proto)).
+
+derived(protocolMetadataLeak(_comp, _dir, _proto)).
+
+derived(protocolControlPlaneExposed(_comp, _dir, _proto)).
+
+derived(protocolDowngradeRisk(_comp, _dir, _proto)).
+
+derived(masquerade(_att, _comp)).
+derived(subvertSafeMode(_att, _comp)).
+derived(modifyWhitelist(_att, _comp)).
+derived(rootkitEvasion(_att, _comp)).
+derived(bootkitEvasion(_att, _comp)).
+derived(overflowAuditLog(_att, _comp)).
+derived(credentialEvasion(_att, _node)).
+derived(componentCollusion(_att, _sat)).
+derived(componentCollusion(_att, _comp1, _comp2)).
+derived(hostedPayloadLM(_att, _payload, _target)).
+derived(busSegregationExploit(_att, _srcComp, _dstComp)).
+derived(virtEscape(_att, _srcComp, _dstComp)).
+derived(credentialTraversal(_att, _srcNode, _dstNode)).
+derived(launchVehicleLM(_att, _sat)).
+derived(launchVehicleOpportunity(_att, _sat)).
+derived(replayExfil(_att, _sat)).
+derived(replayExfilPath(_att, _uComp, _dComp)).
+derived(uplinkExfil(_att, _comp)).
+derived(downlinkExfil(_att, _comp)).
+derived(oobCommsExfil(_att, _sat)).
+derived(modifyCommsConfig(_att, _comp)).
+derived(compromisedGSExfil(_att, _sat)).
+derived(devSiteExfil(_att, _comp)).
+derived(partnerSiteExfil(_att, _sat)).
+derived(payloadCommsExfil(_att, _payload)).
+derived(commsExfil(_att, _comp)).
+derived(sdrCommsExfil(_att, _comp)).
+derived(transponderCommsExfil(_att, _comp)).
+derived(activeScanRF(_att, _comp)).
+derived(reconRFLinkInfo(_att, _sat)).
+derived(reconCommandingInfo(_att, _sat)).
+derived(reconMissionChannelInfo(_att, _sat)).
+derived(credentialExposure(_att, _node)).
+derived(stagedDelivery(_att, _target)).
+derived(stagedPayload(_att, _target)).
+derived(obtainedExploit(_att, _comp)).
+derived(obtainedPayload(_att, _comp)).
+derived(obtainedCryptoMaterial(_att, _node)).
+derived(compromiseSDR(_att, _comp)).
+derived(compLinkCapable(_srcComp, _srcHost, _dstComp, _dstHost, _dir, _quality)).
+derived(backupChannelOpportunity(_att, _sat, _kind)).
+derived(gsUpdateOpportunity(_att, _sat)).
+derived(validGSCommandPath(_att, _gs, _comp, _sat)).
+derived(validGSCommandOpportunity(_att, _sat)).
+derived(executeCommand(_att, _comp)).
+derived(rogueRFOpportunity(_att, _sat)).
+derived(supplyChainOpportunity(_att, _sat, _facet)).
+derived(payloadAccessOpportunity(_att, _payload)).
+derived(trustedPathOpportunity(_att, _sat, _facet)).
+derived(hostSpacecraftOpportunity(_att, _sat)).
+derived(manipulateSDAData(_att, _sat)).
+
+% ============================================================
+% Tabling
+% ============================================================
+:- table impact/2.
+:- table exfiltrated/3.
+:- table execCode/2.
+:- table netAccess/3.
+:- table accessFile/3.
+:- table canUseRFTransmitter/2.
+:- table canUseRFReceiver/2.
+:- table jamUplink/2.
+:- table jamDownlink/2.
+:- table jamPNT/2.
+:- table spoofRF/2.
+:- table spoofInternal/3.
+:- table spoofPNT/2.
+:- table eavesdropUplink/2.
+:- table eavesdropDownlink/2.
+:- table replayCmd/2.
+:- table replayAcceptanceContext/2.
+:- table replayTimingFeasible/2.
+:- table replayReturnTimingFeasible/2.
+:- table capturedReplayMaterial/2.
+:- table reconstructedReplayMaterial/2.
+:- table replayInjectionPath/2.
+:- table hijackUplink/2.
+:- table replayBus/3.
+:- table rfExploitPath/2.
+:- table reconCommsInfo/2.
+:- table compromiseGS/2.
+:- table rogueGroundAccess/2.
+:- table crosslinkHop/2.
+:- table crosslinkHopComp/5.
+:- table componentFoothold/3.
+:- table satFoothold/2.
+:- table denial/1.
+:- table denial/2.
+:- table disruption/1.
+:- table degradation/1.
+:- table deception/2.
+:- table destruction/1.
+:- table theft/3.
+:- table persistence/2.
+:- table defenseEvasion/2.
+:- table lateralMovement/3.
+:- table lateralMovementComp/5.
+:- table initialAccess/2.
+:- table reconInfo/2.
+:- table reconUplinkSession/3.
+:- table resourceReady/1.
+:- table reconDesignInfo/2.
+:- table reconDesignFacet/3.
+:- table reconDescriptorInfo/2.
+:- table reconLaunchInfo/2.
+:- table reconFSWDevInfo/2.
+:- table reconSupplyChainInfo/2.
+:- table reconMissionInfo/2.
+:- table reconSafeModeInfo/2.
+:- table safeModeOpportunity/2.
+:- table safeModeAbuse/2.
+:- table authenticatedAccess/2.
+:- table partnerSiteFoothold/3.
+:- table canCaptureUplinkFrames/2.
+:- table modifyOnBoardValues/2.
+:- table exploitCodeFlaws/2.
+:- table injectMaliciousCode/2.
+:- table disableEncryption/2.
+:- table modifyAuth/2.
+:- table compromiseBootMem/2.
+:- table exploitHWFW/2.
+:- table exploitHWFWDesign/2.
+:- table abuseHWCommand/2.
+:- table timeSyncExec/2.
+:- table absoluteTimeSequenceExec/2.
+:- table relativeTimeSequenceExec/2.
+:- table exploitSafeMode/2.
+:- table pntGeofence/2.
+:- table sideChannelAttack/2.
+:- table sideChannelObservation/3.
+:- table sideChannelExfil/2.
+:- table floodCommands/2.
+:- table floodErroneousInput/2.
+:- table injectErroneousTraffic/2.
+:- table serviceFileAccess/4.
+:- table backdoor/2.
+:- table memoryCrpt/2.
+
+% Placeholder to keep XSB from failing when EX 0013 02 is declared
+% but no concrete erroneous-traffic source is modeled in the current rule set.
+interaction_rule(
+  (injectErroneousTraffic(_Att, _Comp) :-
+      fail),
+  rule_desc('Helper Stub for injectErroneousTraffic 2 when no erroneous traffic source is modeled', 0)
+).
+:- table groundPresence/2.
+:- table replaceCryptoKeys/2.
+:- table credentialPersist/2.
+:- table disableFaultMgmt/2.
+:- table inhibitGS/2.
+:- table jamLinkSignal/2.
+:- table inhibitSC/2.
+:- table obfuscateValues/2.
+:- table masquerade/2.
+:- table subvertSafeMode/2.
+:- table modifyWhitelist/2.
+:- table rootkitEvasion/2.
+:- table bootkitEvasion/2.
+:- table overflowAuditLog/2.
+:- table credentialEvasion/2.
+:- table componentCollusion/2.
+:- table componentCollusion/3.
+:- table hostedPayloadLM/3.
+:- table busSegregationExploit/3.
+:- table virtEscape/3.
+:- table credentialTraversal/3.
+:- table launchVehicleLM/2.
+:- table launchVehicleOpportunity/2.
+:- table replayExfil/2.
+:- table replayExfilPath/3.
+:- table uplinkExfil/2.
+:- table downlinkExfil/2.
+:- table oobCommsExfil/2.
+:- table modifyCommsConfig/2.
+:- table compromisedGSExfil/2.
+:- table devSiteExfil/2.
+:- table partnerSiteExfil/2.
+:- table payloadCommsExfil/2.
+:- table commsExfil/2.
+:- table sdrCommsExfil/2.
+:- table transponderCommsExfil/2.
+:- table activeScanRF/2.
+:- table reconRFLinkInfo/2.
+:- table reconCommandingInfo/2.
+:- table reconMissionChannelInfo/2.
+:- table credentialExposure/2.
+:- table stagedDelivery/2.
+:- table stagedPayload/2.
+:- table obtainedExploit/2.
+:- table obtainedPayload/2.
+:- table obtainedCryptoMaterial/2.
+:- table compromiseSDR/2.
+:- table compLinkCapable/6.
+:- table backupChannelOpportunity/3.
+:- table gsUpdateOpportunity/2.
+:- table validGSCommandPath/4.
+:- table validGSCommandOpportunity/2.
+:- table executeCommand/2.
+
+:- table rogueRFOpportunity/2.
+:- table supplyChainOpportunity/3.
+:- table payloadAccessOpportunity/2.
+:- table trustedPathOpportunity/3.
+:- table trustedUserControlPath/6.
+:- table hostSpacecraftOpportunity/2.
+:- table manipulateSDAData/2.
+:- table vulExists/5.
+:- table protocolOriginWeak/3.
+:- table protocolReplayWeak/3.
+:- table protocolPayloadLeak/3.
+:- table protocolMetadataLeak/3.
+:- table protocolControlPlaneExposed/3.
+:- table protocolDowngradeRisk/3.
+:- table orbitalContactReachable/2.
+:- table targetContactExposure/2.
+
+% ============================================================
+% Protocol profile facts
+% ============================================================
+rfLinkProto(ccsds_tm).
+rfLinkProto(ccsds_tc).
+rfLinkProto(ccsds_aos).
+rfLinkProto(ccsds_uslp).
+rfLinkProto(proximity1).
+
+rfUplinkCmdProto(ccsds_tc).
+rfUplinkCmdProto(ccsds_uslp).
+rfUplinkCmdProto(proximity1).
+
+% ============================================================
+% Protocol Exposure Layer
+% ============================================================
+
+interaction_rule(
+  (protocolOriginWeak(Comp, Dir, Proto) :-
+      spaceProtocolInfo(Comp, Dir, _Prog, Proto, _Mode),
+      protocolAuthService(Comp, Dir, Proto, disabled)),
+  rule_desc('Helper Protocol exposure authentication service disabled permits origin forgery', 1)
+).
+
+interaction_rule(
+  (protocolReplayWeak(Comp, Dir, Proto) :-
+      spaceProtocolInfo(Comp, Dir, _Prog, Proto, _Mode),
+      protocolAntiReplay(Comp, Dir, Proto, disabled)),
+  rule_desc('Helper Protocol exposure anti replay protection disabled permits frame replay', 1)
+).
+
+interaction_rule(
+  (protocolReplayWeak(Comp, Dir, Proto) :-
+      spaceProtocolInfo(Comp, Dir, _Prog, Proto, _Mode),
+      protocolAntiReplay(Comp, Dir, Proto, weak)),
+  rule_desc('Helper Protocol exposure weak anti replay window permits frame replay under timing constraints', 0.5)
+).
+
+interaction_rule(
+  (protocolPayloadLeak(Comp, Dir, Proto) :-
+      spaceProtocolInfo(Comp, Dir, _Prog, Proto, _Mode),
+      protocolConfService(Comp, Dir, Proto, disabled)),
+  rule_desc('Helper Protocol exposure confidentiality service disabled permits payload inspection', 1)
+).
+
+interaction_rule(
+  (protocolMetadataLeak(Comp, Dir, Proto) :-
+      spaceProtocolInfo(Comp, Dir, _Prog, Proto, _Mode),
+      rfLinkProto(Proto)),
+  rule_desc('Helper Protocol exposure frame headers and protocol metadata always transmitted in clear', 1)
+).
+
+interaction_rule(
+  (protocolControlPlaneExposed(Comp, Dir, Proto) :-
+      spaceProtocolInfo(Comp, Dir, _Prog, Proto, _Mode),
+      protocolAuthService(Comp, Dir, Proto, disabled)),
+  rule_desc('Helper Protocol exposure unauthenticated control plane permits COP management abuse', 1)
+).
+
+interaction_rule(
+  (protocolControlPlaneExposed(Comp, Dir, Proto) :-
+      spaceProtocolInfo(Comp, Dir, _Prog, Proto, _Mode),
+      protocolAuthService(Comp, Dir, Proto, enabled),
+      protocolConfService(Comp, Dir, Proto, disabled)),
+  rule_desc('Helper Protocol exposure authenticated but unencrypted COP management path leaks control plane state', 0.7)
+).
+
+interaction_rule(
+  (protocolDowngradeRisk(Comp, Dir, Proto) :-
+      spaceProtocolInfo(Comp, Dir, _Prog, Proto, _Mode),
+      protocolOpMode(Comp, Dir, Proto, contingency)),
+  rule_desc('Helper Protocol exposure contingency operational mode reverts to reduced or clear security', 1)
+).
+
+interaction_rule(
+  (protocolDowngradeRisk(Comp, Dir, Proto) :-
+      spaceProtocolInfo(Comp, Dir, _Prog, Proto, _Mode),
+      protocolOpMode(Comp, Dir, Proto, reduced_secure)),
+  rule_desc('Helper Protocol exposure reduced secure mode omits selected security services', 0.8)
+).
+
+interaction_rule(
+  (protocolOriginWeak(Comp, Dir, Proto) :-
+      spaceProtocolInfo(Comp, Dir, _Prog, Proto, Mode),
+      protocolWeakness(Proto, Mode, Dir, _VulID, remoteExploit, originSpoofable)),
+  rule_desc('Helper Protocol exposure from catalog origin spoofable weakness', 1)
+).
+
+interaction_rule(
+  (protocolReplayWeak(Comp, Dir, Proto) :-
+      spaceProtocolInfo(Comp, Dir, _Prog, Proto, Mode),
+      protocolWeakness(Proto, Mode, Dir, _VulID, remoteExploit, replayable)),
+  rule_desc('Helper Protocol exposure from catalog replay weakness', 1)
+).
+
+interaction_rule(
+  (protocolPayloadLeak(Comp, Dir, Proto) :-
+      spaceProtocolInfo(Comp, Dir, _Prog, Proto, Mode),
+      protocolWeakness(Proto, Mode, Dir, _VulID, passiveExploit, payloadDisclosure)),
+  rule_desc('Helper Protocol exposure from catalog payload disclosure weakness', 1)
+).
+
+interaction_rule(
+  (protocolMetadataLeak(Comp, Dir, Proto) :-
+      spaceProtocolInfo(Comp, Dir, _Prog, Proto, Mode),
+      protocolWeakness(Proto, Mode, Dir, _VulID, passiveExploit, metadataDisclosure)),
+  rule_desc('Helper Protocol exposure from catalog metadata disclosure weakness', 1)
+).
+
+interaction_rule(
+  (protocolControlPlaneExposed(Comp, Dir, Proto) :-
+      spaceProtocolInfo(Comp, Dir, _Prog, Proto, Mode),
+      protocolWeakness(Proto, Mode, Dir, _VulID, remoteExploit, copMgmtUnprotected)),
+  rule_desc('Helper Protocol exposure from catalog COP management unprotected', 1)
+).
+
+interaction_rule(
+  (protocolControlPlaneExposed(Comp, Dir, Proto) :-
+      spaceProtocolInfo(Comp, Dir, _Prog, Proto, Mode),
+      protocolWeakness(Proto, Mode, Dir, _VulID, remoteExploit, protocolControlUnprotected)),
+  rule_desc('Helper Protocol exposure from catalog protocol control unprotected', 1)
+).
+
+% ============================================================
+% Tactic: Reconnaissance (REC)
+% ============================================================
+% REC 0001
+interaction_rule(
+  (reconDesignFacet(Att, Sat, Facet) :-
+      attacker(Att),
+      reconSourceAvailable(Sat, _SourceClass, Facet)),
+  rule_desc('Helper Aggregate spacecraft design facet reconnaissance from disclosed sources', 1)
+).
+
+interaction_rule(
+  (reconDesignFacet(Att, Sat, software_design) :-
+      attacker(Att),
+      reconSourceAvailable(Sat, _SourceClass, software_design)),
+  rule_desc('REC 0001 01 Available sources reveal spacecraft software design details', 1)
+).
+
+interaction_rule(
+  (reconDesignFacet(Att, Sat, firmware) :-
+      attacker(Att),
+      reconSourceAvailable(Sat, _SourceClass, firmware)),
+  rule_desc('REC 0001 02 Available sources reveal spacecraft firmware details', 1)
+).
+
+interaction_rule(
+  (reconDesignFacet(Att, Sat, crypto) :-
+      attacker(Att),
+      reconSourceAvailable(Sat, _SourceClass, crypto)),
+  rule_desc('REC 0001 03 Available sources reveal spacecraft cryptographic design details', 1)
+).
+
+interaction_rule(
+  (reconDesignFacet(Att, Sat, data_bus) :-
+      attacker(Att),
+      reconSourceAvailable(Sat, _SourceClass, data_bus)),
+  rule_desc('REC 0001 04 Available sources reveal spacecraft data bus details', 1)
+).
+
+interaction_rule(
+  (reconDesignFacet(Att, Sat, thermal) :-
+      attacker(Att),
+      reconSourceAvailable(Sat, _SourceClass, thermal)),
+  rule_desc('REC 0001 05 Available sources reveal spacecraft thermal subsystem details', 1)
+).
+
+interaction_rule(
+  (reconDesignFacet(Att, Sat, maneuver_control) :-
+      attacker(Att),
+      reconSourceAvailable(Sat, _SourceClass, maneuver_control)),
+  rule_desc('REC 0001 06 Available sources reveal spacecraft maneuver control details', 1)
+).
+
+interaction_rule(
+  (reconDesignFacet(Att, Sat, payload) :-
+      attacker(Att),
+      reconSourceAvailable(Sat, _SourceClass, payload)),
+  rule_desc('REC 0001 07 Available sources reveal spacecraft payload details', 1)
+).
+
+interaction_rule(
+  (reconDesignFacet(Att, Sat, power) :-
+      attacker(Att),
+      reconSourceAvailable(Sat, _SourceClass, power)),
+  rule_desc('REC 0001 08 Available sources reveal spacecraft power subsystem details', 1)
+).
+
+interaction_rule(
+  (reconDesignFacet(Att, Sat, fault_management) :-
+      attacker(Att),
+      reconSourceAvailable(Sat, _SourceClass, fault_management)),
+  rule_desc('REC 0001 09 Available sources reveal spacecraft fault management details', 1)
+).
+
+% _SourceClass: open_source / informal_source
+% Facet: software_design / firmware / crypto / data_bus / thermal / maneuver_control / payload / power / fault_management
+
+
+% REC 0002
+interaction_rule(
+  (reconDescriptorInfo(Att, Sat) :-
+      attacker(Att),
+      osintAvailable(Sat)),
+  rule_desc('REC 0002 Gather spacecraft descriptors', 1)
+).
+
+% REC 0003
+interaction_rule(
+  (reconCommsFacet(Att, Sat, Facet) :-
+      attacker(Att),
+      reconSourceAvailable(Sat, _SourceClass, Facet)),
+  rule_desc('Helper Available sources reveal a spacecraft communications facet', 1)
+).
+
+% Facet:
+% comms_equipment / rf_link / command / mission / credentials
+
+interaction_rule(
+  (reconCommsInfo(Att, Sat) :-
+      reconCommsFacet(Att, Sat, _Facet)),
+  rule_desc('Helper Aggregate communications reconnaissance from exposed facets', 1)
+).
+
+interaction_rule(
+  (reconCommsInfo(Att, Sat) :-
+      reconUplinkSession(Att, Sat, _Comp)),
+  rule_desc('Helper Aggregate communications reconnaissance from an observed uplink command session', 1)
+).
+
+% REC 0003 01 Communications Equipment
+interaction_rule(
+  (reconRFLinkInfo(Att, Sat) :-
+      reconCommsFacet(Att, Sat, rf_equipment)),
+  rule_desc('REC 0003 Communications equipment details reveal RF capability and attack surface', 1)
+).
+
+interaction_rule(
+  (reconRFLinkInfo(Att, Sat) :-
+      reconCommsFacet(Att, Sat, rf_link)),
+  rule_desc('REC 0003 RF link characteristics reveal demodulation and decoding parameters', 1)
+).
+
+% REC 0003 02 Commanding Details
+interaction_rule(
+  (reconCommandingInfo(Att, Sat) :-
+      reconCommsFacet(Att, Sat, command)),
+  rule_desc('REC 0003 Command information reveals telecommand formation timing and authorization behavior', 1)
+).
+
+interaction_rule(
+  (reconCommandingInfo(Att, Sat) :-
+      compromisedGSExfil(Att, Sat)),
+  rule_desc('REC 0003 Compromised ground systems reveal commanding procedures and operational constraints', 1)
+).
+
+interaction_rule(
+  (reconCommandingInfo(Att, Sat) :-
+      uplinkExfil(Att, Comp),
+      componentOf(Comp, Sat)),
+  rule_desc('REC 0003 Uplink interception reveals telecommand framing timing and anti replay behavior', 1)
+).
+
+% REC 0003 03 Mission Specific Channel Scanning
+interaction_rule(
+  (reconMissionChannelInfo(Att, Sat) :-
+      reconCommsFacet(Att, Sat, mission)),
+  rule_desc('REC 0003 03 Mission information reveals payload user terminal crosslink or gateway surfaces', 1)
+).
+
+interaction_rule(
+  (reconMissionChannelInfo(Att, Sat) :-
+      eavesdropDownlink(Att, Comp),
+      componentOf(Comp, Sat)),
+  rule_desc('REC 0003 03 Downlink interception reveals telemetry payload and operational channel behavior', 1)
+).
+
+interaction_rule(
+  (reconMissionChannelInfo(Att, Sat) :-
+      compromiseGS(Att, GS),
+      compLink(GS, Sat)),
+  rule_desc('REC 0003 03 Compromised ground systems reveal mission specific channels gateways and supporting paths', 1)
+).
+
+% REC 0003 04 Valid Credentials
+interaction_rule(
+  (credentialExposure(Att, Node) :-
+      reconCommsFacet(Att, Sat, credentials),
+      componentOf(Node, Sat)),
+  rule_desc('REC 0003 04 Credential information identifies authentication material or accepted access paths', 1)
+).
+
+interaction_rule(
+  (credentialExposure(Att, GS) :-
+      compromiseGS(Att, GS),
+      accessFile(GS, read, _Path)),
+  rule_desc('REC 0003 04 Potential credential exposure via readable files on compromised ground systems', 1)
+).
+
+interaction_rule(
+  (credentialExposure(Att, Partner) :-
+      partnerSiteFoothold(Att, Partner, _Sat),
+      accessFile(Partner, read, _Path)),
+  rule_desc('REC 0003 04 Potential credential exposure via readable files on compromised partner or contractor systems', 1)
+).
+
+interaction_rule(
+  (hasValidCredential(Att, Node) :-
+      credentialExposure(Att, Node)),
+  rule_desc('REC 0003 04 Valid credentials obtained from exposed files or stored data', 1)
+).
+
+% REC 0004
+interaction_rule(
+  (reconLaunchInfo(Att, Sat) :-
+      attacker(Att),
+      osintAvailable(Sat)),
+  rule_desc('REC 0004 Gather launch information', 1)
+).
+
+% REC 0005 01
+interaction_rule(
+  (reconUplinkSession(Att, Sat, Comp) :-
+      eavesdropUplink(Att, Comp),
+      componentOf(Comp, Sat)),
+  rule_desc('REC 0005 01 Intercepted uplink command session reveals accepted command timing framing and response expectations', 1)
+).
+
+interaction_rule(
+  (reconInfo(Att, Sat) :-
+      reconUplinkSession(Att, Sat, _Comp)),
+  rule_desc('Helper Aggregate reconnaissance from observed uplink command sessions', 1)
+).
+
+% REC 0005 04
+interaction_rule(
+  (activeScanRF(Att, Comp) :-
+      canUseRFTransmitter(Att, RFNodeTx),
+      canUseRFReceiver(Att, RFNodeRx),
+      componentOf(Comp, Sat),
+      compLinkCapable(RFNodeTx, _RFHostTx, Comp, Sat, uplink, phys),
+      compLinkCapable(Comp, Sat, RFNodeRx, _RFHostRx, downlink, phys)),
+  rule_desc('REC 0005 04 Active RF scanning elicits identifiable responses from a reachable component', 0.8)
+).
+
+interaction_rule(
+  (reconRFLinkInfo(Att, Sat) :-
+      activeScanRF(Att, Comp),
+      componentOf(Comp, Sat)),
+  rule_desc('REC 0005 04 Active RF scanning reveals frequencies protocols and device behavior', 1)
+).
+
+interaction_rule(
+  (reconInfo(Att, Sat) :-
+      activeScanRF(Att, Comp),
+      componentOf(Comp, Sat)),
+  rule_desc('REC 0005 04 Active RF scanning produces reconnaissance about a reachable component service', 1)
+).
+
+% REC 0005 02
+interaction_rule(
+  (reconInfo(Att, Sat) :-
+      eavesdropDownlink(Att, Comp),
+      componentOf(Comp, Sat)),
+  rule_desc('REC 0005 02 Downlink intercept for reconnaissance against component service', 1)
+).
+
+% REC 0006
+interaction_rule(
+  (reconFSWDevFacet(Att, Sat, software_design) :-
+      attacker(Att),
+      reconSourceAvailable(Sat, _SourceClass, software_design)),
+  rule_desc('REC 0006 Available sources reveal FSW development facet', 1)
+).
+
+interaction_rule(
+  (reconFSWDevInfo(Att, Sat) :-
+      reconFSWDevFacet(Att, Sat, _Facet)),
+  rule_desc('Aggregate REC 0006 from FSW development reconnaissance facet', 1)
+).
+
+% REC 0007
+interaction_rule(
+  (reconSafeModeInfo(Att, Sat) :-
+      eavesdropDownlink(Att, Comp),
+      componentOf(Comp, Sat)),
+  rule_desc('REC 0007 Downlink monitoring reveals safe mode indicators and altered spacecraft behavior', 1)
+).
+
+% REC 0008
+interaction_rule(
+  (reconSupplyChainInfo(Att, Sat) :-
+      attacker(Att),
+      osintAvailable(Sat)),
+  rule_desc('REC 0008 Public procurement supplier contract and logistics information reveals supply chain structure and choke points', 1)
+).
+
+interaction_rule(
+  (reconSupplyChainInfo(Att, Sat) :-
+      supplyChainAccess(Att, Sat)),
+  rule_desc('REC 0008 Supply chain access reveals internal handoff processes tooling update paths and high impact choke points', 1)
+).
+
+% REC 0009
+interaction_rule(
+  (reconMissionInfo(Att, Sat) :-
+      attacker(Att),
+      reconSourceAvailable(Sat, _SourceClass, mission_conops)),
+  rule_desc('REC 0009 Available sources reveal mission CONOPS information', 1)
+).
+
+interaction_rule(
+  (reconOperationalConstraints(Att, Sat) :-
+      reconMissionInfo(Att, Sat)),
+  rule_desc('REC 0009 Mission information reveals operational constraints and mode behavior', 1)
+).
+
+interaction_rule(
+  (reconTimingWindow(Att, Sat) :-
+      reconOperationalConstraints(Att, Sat),
+      reconCommandingInfo(Att, Sat)),
+  rule_desc('REC 0009 Combined operational constraints and commanding knowledge reveal periods of reduced monitoring or relaxed control', 1)
+).
+
+% ============================================================
+% Tactic: Resource Development (RD)
+% ============================================================
+% RD 0001 01
+interaction_rule(
+  (canUseRFTransmitter(Att, RFComp) :-
+      attacker(Att),
+      componentOf(RFComp, Att),
+      hasRFTransmitter(RFComp)),
+  rule_desc('RD 0001 01 Acquire or control personally held ground RF transmission equipment', 1)
+).
+
+interaction_rule(
+  (canUseRFReceiver(Att, RFComp) :-
+      attacker(Att),
+      componentOf(RFComp, Att),
+      hasRFReceiver(RFComp)),
+  rule_desc('RD 0001 01 Acquire or control personally held ground RF reception equipment', 1)
+).
+
+% RD 0001 02
+interaction_rule(
+  (resourceReady(Att) :-
+      attacker(Att),
+      attackerLocated(Zone),
+      hacl(Zone, Dst, Proto, Port),
+      networkServiceInfo(Dst, _Prog, Proto, Port, _Perm)),
+  rule_desc('RD 0001 02 Acquire or lease network infrastructure that provides direct reachability to mission connected services', 0.8)
+).
+
+% RD 0002 01
+interaction_rule(
+  (compromiseGS(Att, GS) :-
+      attacker(Att),
+      groundStation(GS),
+      execCode(GS, _)),
+  rule_desc('RD 0002 01 Compromise ground system via exploitation of vulnerable services', 1)
+).
+
+interaction_rule(
+  (compromiseGS(Att, GS) :-
+      attacker(Att),
+      groundStation(GS),
+      componentOf(Comp, GS),
+      execCode(Comp, _)),
+  rule_desc('RD 0002 01 Execution on a ground system component implies compromise of the hosting ground system', 1)
+).
+
+interaction_rule(
+  (compromiseGS(Att, GS) :-
+      attacker(Att),
+      groundStation(GS),
+      componentOf(Comp, GS),
+      authenticatedAccess(Att, Comp)),
+  rule_desc('RD 0002 01 Authenticated access to a ground system component implies compromise of the ground system', 1)
+).
+
+interaction_rule(
+  (canUseRFTransmitter(Att, RFComp) :-
+      compromiseGS(Att, GS),
+      componentOf(RFComp, GS),
+      hasRFTransmitter(RFComp)),
+  rule_desc('RD 0002 01 Compromised ground system enables RF transmission capability', 1)
+).
+
+interaction_rule(
+  (canUseRFReceiver(Att, RFComp) :-
+      compromiseGS(Att, GS),
+      componentOf(RFComp, GS),
+      hasRFReceiver(RFComp)),
+  rule_desc('RD 0002 01 Compromised ground system enables RF reception capability', 1)
+).
+
+interaction_rule(
+  (netAccess(Comp, Protocol, Port) :-
+      compromiseGS(Att, GS),
+      canUseRFTransmitter(Att, GSRFComp),
+      componentOf(GSRFComp, GS),
+      compLink(GS, Sat),
+      componentOf(Comp, Sat),
+      compLinkCapable(GSRFComp, GS, Comp, Sat, uplink, frame),
+      networkServiceInfo(Comp, _, Protocol, Port, _),
+      controlPlaneService(Protocol, Port)),
+  rule_desc('RD 0002 01 Compromised ground RF component provides access to control facing spacecraft services', 1)
+).
+
+interaction_rule(
+  (canCaptureUplinkFrames(Att, Comp) :-
+      compromiseGS(Att, GS),
+      accessFile(GS, read, Path),
+      uplinkFrameArtifact(GS, Path, _Sat, Comp, Proto),
+      rfUplinkCmdProto(Proto)),
+  rule_desc('RD 0002 01 Compromised ground system provides access to uplink command artifacts', 1)
+).
+
+% RD 0002 02
+interaction_rule(
+  (partnerSiteFoothold(Att, Provider, Sat) :-
+      attacker(Att),
+      trustedRelationship(Provider, Sat),
+      authenticatedAccess(Att, Provider)),
+  rule_desc('RD 0002 02 Compromise third party provider via valid customer credentials or account abuse', 1)
+).
+
+interaction_rule(
+  (partnerSiteFoothold(Att, Provider, Sat) :-
+      attacker(Att),
+      trustedRelationship(Provider, Sat),
+      execCode(Provider, _)),
+  rule_desc('RD 0002 02 Compromise third party provider via portal or API exploitation', 1)
+).
+
+interaction_rule(
+  (canUseRFTransmitter(Att, RFComp) :-
+      partnerSiteFoothold(Att, Provider, _Sat),
+      componentOf(RFComp, Provider),
+      hasRFTransmitter(RFComp)),
+  rule_desc('RD 0002 02 Third party provider foothold enables RF transmission capability', 1)
+).
+
+interaction_rule(
+  (canUseRFReceiver(Att, RFComp) :-
+      partnerSiteFoothold(Att, Provider, _Sat),
+      componentOf(RFComp, Provider),
+      hasRFReceiver(RFComp)),
+  rule_desc('RD 0002 02 Third party provider foothold enables RF reception capability', 1)
+).
+
+interaction_rule(
+  (modifyCommsConfig(Att, Provider) :-
+      partnerSiteFoothold(Att, Provider, Sat),
+      modifiableCommsConfig(Provider)),
+  rule_desc('RD 0002 02 Third party provider foothold allows manipulation of schedules and front end configurations', 1)
+).
+
+interaction_rule(
+  (netAccess(GS, Protocol, Port) :-
+      partnerSiteFoothold(Att, Provider, Sat),
+      groundStation(GS),
+      compLink(GS, Sat),
+      hacl(Provider, GS, Protocol, Port)),
+  rule_desc('RD 0002 02 Third party provider foothold enables pivot into connected mission ground systems', 1)
+).
+
+% RD 0003 Capability Opportunity from reconnaissance
+interaction_rule(
+  (capabilityOpportunity(Att, Sat) :-
+      reconDesignFacet(Att, Sat, software_design)),
+  rule_desc('RD 0003 Design knowledge supports identification of usable cyber capabilities', 0.6)
+).
+
+interaction_rule(
+  (capabilityOpportunity(Att, Sat) :-
+      reconCommsInfo(Att, Sat)),
+  rule_desc('RD 0003 Communications knowledge supports exploit selection and delivery feasibility', 0.7)
+).
+
+interaction_rule(
+  (capabilityOpportunity(Att, Sat) :-
+      reconFSWDevInfo(Att, Sat)),
+  rule_desc('RD 0003 Flight software knowledge supports exploit development and adaptation', 0.9)
+).
+
+interaction_rule(
+  (capabilityOpportunity(Att, Sat) :-
+      compromiseGS(Att, GS),
+      compLink(GS, Sat)),
+  rule_desc('RD 0003 Compromised ground systems provide access to cyber capability material', 1)
+).
+
+interaction_rule(
+  (capabilityOpportunity(Att, TargetEnv) :-
+      compromiseGS(Att, GS),
+      componentOf(DataComp, GS),
+      serviceFileAccess(Att, DataComp, read, _Path),
+      trustedRelationship(DataComp, TargetEnv)),
+  rule_desc('RD 0003 Compromised trusted ground distribution components expose payloads procedures and operator artifacts for connected managed environments', 0.9)
+).
+
+interaction_rule(
+  (capabilityOpportunity(Att, Sat) :-
+      partnerSiteFoothold(Att, Partner, Sat)),
+  rule_desc('RD 0003 Partner foothold provides access to cyber capability sources', 0.9)
+).
+
+% RD 0003 01
+interaction_rule(
+  (obtainedExploit(Att, Comp) :-
+      capabilityOpportunity(Att, Sat),
+      componentOf(Comp, Sat)),
+  rule_desc('RD 0003 01 Exploit acquired from available capability sources and applicable to target component', 1)
+).
+
+interaction_rule(
+  (obtainedExploit(Att, Comp) :-
+      componentOf(Comp, Sat),
+      compromiseGS(Att, GS),
+      accessFile(GS, read, _Path),
+      compLink(GS, Sat)),
+  rule_desc('RD 0003 01 Exploit obtained from compromised ground systems', 1)
+).
+
+interaction_rule(
+  (obtainedExploit(Att, Comp) :-
+      componentOf(Comp, Sat),
+      compromiseGS(Att, GS),
+      componentOf(DataComp, GS),
+      serviceFileAccess(Att, DataComp, read, _Path),
+      compLink(GS, Sat)),
+  rule_desc('RD 0003 01 Exploit obtained from compromised ground components with authenticated operational file access', 1)
+).
+
+interaction_rule(
+  (obtainedExploit(Att, Comp) :-
+      componentOf(Comp, Sat),
+      partnerSiteFoothold(Att, Partner, Sat),
+      accessFile(Partner, read, _Path)),
+  rule_desc('RD 0003 01 Exploit obtained from compromised partner infrastructure', 1)
+).
+
+interaction_rule(
+  (obtainedPayload(Att, Comp) :-
+      capabilityOpportunity(Att, Sat),
+      componentOf(Comp, Sat)),
+  rule_desc('RD 0003 01 Payload acquired from available capability sources and applicable to target component', 1)
+).
+
+interaction_rule(
+  (obtainedPayload(Att, Comp) :-
+      capabilityOpportunity(Att, TargetEnv),
+      componentOf(Comp, TargetEnv),
+      writableCodeStore(Comp)),
+  rule_desc('RD 0003 01 Payload acquired from available capability sources and applicable to writable target software stores', 0.9)
+).
+
+interaction_rule(
+  (obtainedPayload(Att, Comp) :-
+      componentOf(Comp, Sat),
+      compromiseGS(Att, GS),
+      accessFile(GS, read, _Path),
+      compLink(GS, Sat)),
+  rule_desc('RD 0003 01 Payload obtained from compromised ground systems', 1)
+).
+
+interaction_rule(
+  (obtainedPayload(Att, Comp) :-
+      componentOf(Comp, Sat),
+      compromiseGS(Att, GS),
+      componentOf(DataComp, GS),
+      serviceFileAccess(Att, DataComp, read, _Path),
+      compLink(GS, Sat)),
+  rule_desc('RD 0003 01 Payload obtained from compromised ground components with authenticated operational file access', 1)
+).
+
+interaction_rule(
+  (obtainedPayload(Att, Comp) :-
+      componentOf(Comp, Sat),
+      partnerSiteFoothold(Att, Partner, Sat),
+      accessFile(Partner, read, _Path)),
+  rule_desc('RD 0003 01 Payload obtained from compromised partner infrastructure', 1)
+).
+
+
+% RD 0003 02
+interaction_rule(
+  (obtainedCryptoMaterial(Att, GS) :-
+      compromiseGS(Att, GS),
+      accessFile(GS, read, _Path)),
+  rule_desc('RD 0003 02 Obtain credentials or cryptographic material from compromised ground systems', 1)
+).
+
+interaction_rule(
+  (obtainedCryptoMaterial(Att, Provider) :-
+      partnerSiteFoothold(Att, Provider, _Sat),
+      accessFile(Provider, read, _Path)),
+  rule_desc('RD 0003 02 Obtain credentials or cryptographic material from compromised partner or contractor systems', 1)
+).
+
+interaction_rule(
+  (hasValidCredential(Att, Node) :-
+      obtainedCryptoMaterial(Att, Node)),
+  rule_desc('RD 0003 02 Acquired cryptographic material yields usable credentials or command authority', 1)
+).
+
+% RD 0004 01
+interaction_rule(
+  (stagedDelivery(Att, Comp) :-
+      attacker(Att),
+      canUseRFTransmitter(Att, RFNode),
+      reconCommsInfo(Att, Sat),
+      reconCommandingInfo(Att, Sat),
+      reconMissionInfo(Att, Sat),
+      componentOf(Comp, Sat),
+      compLinkCapable(RFNode, _RFHost, Comp, Sat, uplink, frame)),
+  rule_desc('RD 0004 01 Stage RF delivery path using mission specific communications and commanding knowledge', 1)
+).
+
+interaction_rule(
+  (stagedDelivery(Att, GS) :-
+      attacker(Att),
+      compromiseGS(Att, GS),
+      reconMissionInfo(Att, Sat),
+      compLink(GS, Sat)),
+  rule_desc('RD 0004 01 Stage ground system delivery path using compromised mission infrastructure', 1)
+).
+
+% RD 0004 02
+interaction_rule(
+  (stagedPayload(Att, Comp) :-
+      obtainedPayload(Att, Comp),
+      componentOf(Comp, Sat),
+      compromiseGS(Att, GS),
+      accessFile(GS, write, _Path),
+      stagedDelivery(Att, GS),
+      compLink(GS, Sat)),
+  rule_desc('RD 0004 02 Stage exploit or payload through compromised ground infrastructure', 1)
+).
+
+interaction_rule(
+  (stagedPayload(Att, Comp) :-
+      obtainedPayload(Att, Comp),
+      componentOf(Comp, Sat),
+      compromiseGS(Att, GS),
+      componentOf(StageComp, GS),
+      serviceFileAccess(Att, StageComp, write, _Path),
+      stagedDelivery(Att, GS),
+      compLink(GS, Sat)),
+  rule_desc('RD 0004 02 Stage exploit or payload through compromised ground staging or distribution components', 1)
+).
+
+interaction_rule(
+  (stagedPayload(Att, Comp) :-
+      obtainedPayload(Att, Comp),
+      componentOf(Comp, TargetEnv),
+      writableCodeStore(Comp),
+      compromiseGS(Att, GS),
+      componentOf(StageComp, GS),
+      serviceFileAccess(Att, StageComp, write, _Path),
+      trustedRelationship(StageComp, TargetEnv),
+      hacl(StageComp, Comp, Proto, Port),
+      networkServiceInfo(Comp, _Service, Proto, Port, _Perm)),
+  rule_desc('RD 0004 02 Stage exploit or payload through compromised trusted ground distribution components', 1)
+).
+
+interaction_rule(
+  (stagedPayload(Att, Comp) :-
+      capabilityOpportunity(Att, TargetEnv),
+      componentOf(Comp, TargetEnv),
+      writableCodeStore(Comp),
+      compromiseGS(Att, GS),
+      componentOf(StageComp, GS),
+      serviceFileAccess(Att, StageComp, write, _Path),
+      trustedRelationship(StageComp, TargetEnv),
+      hacl(StageComp, Comp, Proto, Port),
+      networkServiceInfo(Comp, _Service, Proto, Port, _Perm)),
+  rule_desc('RD 0004 02 Stage exploit or payload through compromised trusted ground distribution components after capability acquisition', 0.9)
+).
+
+% Note: RD 0005 is intentionally omitted from the current cyber/RF-focused model.
+
+% ============================================================
+% Tactic: Initial Access (IA)
+% ============================================================
+% IA 0001
+interaction_rule(
+  (supplyChainOpportunity(Att, Sat, software_design) :-
+      reconFSWDevInfo(Att, Sat),
+      reconSupplyChainInfo(Att, Sat),
+      supplyChainAccess(Att, Sat)),
+  rule_desc('Helper FSW development and supply chain knowledge identify software delivery insertion points', 0.8)
+).
+
+interaction_rule(
+  (supplyChainOpportunity(Att, Sat, software_design) :-
+      reconDesignFacet(Att, Sat, software_design),
+      reconFSWDevInfo(Att, Sat),
+      reconDesignFacet(Att, Sat, data_bus),
+      reconSupplyChainInfo(Att, Sat),
+      trustedPathOpportunity(Att, Sat, vendor)),
+  rule_desc('Helper FSW development data bus knowledge and trusted vendor pathway identify software delivery insertion points', 0.8)
+).
+
+interaction_rule(
+  (supplyChainOpportunity(Att, Sat, software_design) :-
+      reconFSWDevInfo(Att, Sat),
+      reconSupplyChainInfo(Att, Sat),
+      trustedPathOpportunity(Att, Sat, mission_collaborator)),
+  rule_desc('Helper FSW development and collaborator managed workflow access identify software delivery insertion points', 0.8)
+).
+
+interaction_rule(
+  (supplyChainOpportunity(Att, Sat, Facet) :-
+      nonSoftwareSupplyChainFacet(Facet),
+      reconDesignFacet(Att, Sat, Facet),
+      reconSupplyChainInfo(Att, Sat),
+      supplyChainAccess(Att, Sat)),
+  rule_desc('Helper Non software design facet and supply chain knowledge identify pre flight insertion points', 0.8)
+).
+
+interaction_rule(
+  (supplyChainOpportunity(Att, Sat, Facet) :-
+      nonSoftwareSupplyChainFacet(Facet),
+      reconDesignFacet(Att, Sat, Facet),
+      reconSupplyChainInfo(Att, Sat),
+      trustedPathOpportunity(Att, Sat, vendor)),
+  rule_desc('Helper Non software design facet and trusted vendor pathway identify pre flight insertion points', 0.8)
+).
+
+interaction_rule(
+  (supplyChainOpportunity(Att, Sat, Facet) :-
+      nonSoftwareSupplyChainFacet(Facet),
+      reconDesignFacet(Att, Sat, Facet),
+      reconSupplyChainInfo(Att, Sat),
+      trustedPathOpportunity(Att, Sat, mission_collaborator)),
+  rule_desc('Helper Non software design facet and collaborator managed workflow access identify pre flight insertion points', 0.8)
+).
+
+interaction_rule(
+  (injectMaliciousCode(Att, Comp) :-
+      supplyChainOpportunity(Att, Sat, software_design),
+      componentOf(Comp, Sat),
+      writableCodeStore(Comp)),
+  rule_desc('IA 0001 02 Software supply chain compromise inserts malicious software artifact into trusted software target', 1)
+).
+
+interaction_rule(
+  (exploitHWFW(Att, Comp) :-
+      supplyChainOpportunity(Att, Sat, firmware),
+      componentOf(Comp, Sat),
+      hasHWFWAttackSurface(Comp)),
+  rule_desc('IA 0001 Compromise supply chain implants latent firmware weakness', 1)
+).
+
+interaction_rule(
+  (exploitHWFW(Att, Comp) :-
+      supplyChainOpportunity(Att, Sat, data_bus),
+      componentOf(Comp, Sat),
+      hasHWFWAttackSurface(Comp)),
+  rule_desc('IA 0001 Compromise supply chain targets bus facing programmable or supervisory component', 1)
+).
+
+interaction_rule(
+  (compromiseBootMem(Att, Comp) :-
+      supplyChainOpportunity(Att, Sat, firmware),
+      componentOf(Comp, Sat),
+      hasBootMemory(Comp)),
+  rule_desc('IA 0001 Compromise supply chain alters boot memory through pre delivery firmware manipulation', 1)
+).
+
+interaction_rule(
+  (execCode(Comp, root) :-
+      exploitHWFW(_Att, Comp)),
+  rule_desc('IA 0001 Compromise supply chain yields privileged execution or equivalent control', 1)
+).
+
+interaction_rule(
+  (initialAccess(Att, Sat) :-
+      supplyChainOpportunity(Att, Sat, software_design),
+      injectMaliciousCode(Att, Comp),
+      componentOf(Comp, Sat),
+      execCode(Comp, _)),
+  rule_desc('IA 0001 Compromise supply chain yields initial access when inserted software executes in routine operations', 1)
+).
+
+interaction_rule(
+  (initialAccess(Att, Sat) :-
+      supplyChainOpportunity(Att, Sat, firmware),
+      compromiseBootMem(Att, Comp),
+      componentOf(Comp, Sat),
+      execCode(Comp, _)),
+  rule_desc('IA 0001 Compromise supply chain yields initial access when malicious pre positioned logic becomes active', 1)
+).
+
+interaction_rule(
+  (initialAccess(Att, Sat) :-
+      exploitHWFW(Att, Comp),
+      componentOf(Comp, Sat),
+      execCode(Comp, _)),
+  rule_desc('IA 0001 Compromise supply chain yields initial access when malicious behavior becomes active', 1)
+).
+
+% IA 0002
+interaction_rule(
+  (compromiseSDR(Att, SDR) :-
+      attacker(Att),
+      componentOf(SDR, Sat),
+      componentRole(SDR, sdr),
+      sdrUpdatePath(SDR),
+      reconCommsInfo(Att, Sat),
+      reconCommandingInfo(Att, Sat),
+      canUseRFTransmitter(Att, RFComp),
+      componentOf(RFComp, RFHost),
+      compLinkCapable(RFComp, RFHost, SDR, Sat, uplink, frame)),
+  rule_desc('IA 0002 Attacker uses SDR specific communications and commanding knowledge to manipulate the SDR update or control path', 1)
+).
+
+interaction_rule(
+  (injectMaliciousCode(Att, SDR) :-
+      compromiseSDR(Att, SDR)),
+  rule_desc('IA 0002 Malicious waveform bitstream configuration or radio control logic is implanted in the target SDR', 1)
+).
+
+interaction_rule(
+  (execCode(SDR, root) :-
+      injectMaliciousCode(_Att, SDR),
+      componentRole(SDR, sdr)),
+  rule_desc('IA 0002 Compromised SDR executes attacker controlled logic during normal radio operation', 1)
+).
+
+interaction_rule(
+  (initialAccess(Att, Sat) :-
+      injectMaliciousCode(Att, SDR),
+      componentOf(SDR, Sat),
+      componentRole(SDR, sdr),
+      execCode(SDR, _)),
+  rule_desc('IA 0002 Compromised SDR yields initial access when the implanted radio logic becomes operational', 1)
+).
+
+% IA 0003
+interaction_rule(
+  (crosslinkHopComp(Att, RelayComp, RelaySat, TargetComp, TargetSat) :-
+      attacker(Att),
+      temporalCrosslinkStep(Att, RelaySat, TargetSat),
+      componentOf(RelayComp, RelaySat),
+      execCode(RelayComp, _),
+      componentOf(TargetComp, TargetSat),
+      compLinkCapable(RelayComp, RelaySat, TargetComp, TargetSat, isl, frame),
+      networkServiceInfo(TargetComp, _, isl, 0, _)),
+  rule_desc('IA 0003 Frame-compatible crosslink hop from attacker reachable relay spacecraft to target spacecraft', 1)
+).
+
+interaction_rule(
+  (crosslinkHopComp(Att, RelayComp, RelaySat, TargetComp, TargetSat) :-
+      compromiseGS(Att, GS),
+      temporalCrosslinkStep(GS, RelaySat, TargetSat),
+      componentOf(RelayComp, RelaySat),
+      execCode(RelayComp, _),
+      componentOf(TargetComp, TargetSat),
+      compLinkCapable(RelayComp, RelaySat, TargetComp, TargetSat, isl, frame),
+      networkServiceInfo(TargetComp, _, isl, 0, _)),
+  rule_desc('IA 0003 Frame-compatible crosslink hop through compromised ground station uplink to target spacecraft', 1)
+).
+
+interaction_rule(
+  (crosslinkHop(RelaySat, TargetSat) :-
+      crosslinkHopComp(_, _RelayComp, RelaySat, _TargetComp, TargetSat)),
+  rule_desc('IA 0003 Summary crosslink hop exists when a component level ISL pivot exists between spacecraft', 1)
+).
+
+interaction_rule(
+  (netAccess(TargetComp, isl, 0) :-
+      crosslinkHopComp(_, _RelayComp, _RelaySat, TargetComp, _TargetSat),
+      networkServiceInfo(TargetComp, _, isl, 0, _)),
+  rule_desc('IA 0003 Crosslink component reachability provides access to an ISL facing service on the target spacecraft', 1)
+).
+
+interaction_rule(
+  (initialAccess(Att, TargetSat) :-
+      crosslinkHopComp(Att, _RelayComp, _RelaySat, TargetComp, TargetSat),
+      netAccess(TargetComp, isl, 0),
+      execCode(TargetComp, _)),
+  rule_desc('IA 0003 Initial access is established when a crosslink reachable ISL facing component on the target spacecraft is compromised', 1)
+).
+
+% IA 0004 01
+interaction_rule(
+  (backupChannelOpportunity(Att, Sat, Chan) :-
+      backupChannel(Sat, Chan, active),
+      backupGroundPath(Chan),
+      attacker(Att),
+      groundStation(GS),
+      execCode(GS, _),
+      compLink(GS, Sat)),
+  rule_desc('IA 0004 01 A foothold on a backup mission ground system reveals a usable backup ground path', 1)
+).
+
+interaction_rule(
+  (backupChannelOpportunity(Att, Sat, Chan) :-
+      backupChannel(Sat, Chan, active),
+      backupGroundPath(Chan),
+      partnerSiteFoothold(Att, _Provider, Sat)),
+  rule_desc('IA 0004 01 A compromised trusted provider reveals a usable backup ground path', 1)
+).
+
+interaction_rule(
+  (hijackUplink(Att, Comp) :-
+      backupChannelOpportunity(Att, Sat, Chan),
+      backupGroundPath(Chan),
+      componentOf(Comp, Sat),
+      spaceProtocolInfo(Comp, uplink, _Prog, Proto, _Mode),
+      rfUplinkCmdProto(Proto)),
+  rule_desc('IA 0004 01 Presence on the backup ground path enables accepted command delivery to a backup reachable spacecraft component', 1)
+).
+
+interaction_rule(
+  (modifyCommsConfig(Att, Comp) :-
+      backupChannelOpportunity(Att, Sat, Chan),
+      backupGroundPath(Chan),
+      componentOf(Comp, Sat),
+      modifiableCommsConfig(Comp)),
+  rule_desc('IA 0004 01 An active backup ground path enables manipulation of pass timelines or contingency communication settings', 1)
+).
+
+interaction_rule(
+  (eavesdropDownlink(Att, Comp) :-
+      backupChannelOpportunity(Att, Sat, Chan),
+      backupGroundPath(Chan),
+      componentOf(Comp, Sat),
+      canUseRFReceiver(Att, RFComp),
+      componentOf(RFComp, RFHost),
+      compLinkCapable(Comp, Sat, RFComp, RFHost, downlink, frame),
+      spaceProtocolInfo(Comp, downlink, _Prog, Proto, _Mode),
+      rfLinkProto(Proto),
+      protocolPayloadLeak(Comp, downlink, Proto)),
+  rule_desc('IA 0004 01 An active backup ground path enables quiet collection of downlink telemetry', 1)
+).
+
+% IA 0004 02
+interaction_rule(
+  (backupChannelOpportunity(Att, Sat, Chan) :-
+      backupChannel(Sat, Chan, active),
+      backupReceiverPath(Chan),
+      reconCommsInfo(Att, Sat),
+      reconCommandingInfo(Att, Sat),
+      canUseRFTransmitter(Att, RFComp),
+      componentOf(RFComp, _RFHost)),
+  rule_desc('IA 0004 02 Communications and commanding knowledge reveal a viable opportunity to abuse an active backup receiver path', 1)
+).
+
+interaction_rule(
+  (hijackUplink(Att, Comp) :-
+      backupChannelOpportunity(Att, Sat, Chan),
+      backupReceiverPath(Chan),
+      componentOf(Comp, Sat),
+      canUseRFTransmitter(Att, RFComp),
+      componentOf(RFComp, RFHost),
+      compLinkCapable(RFComp, RFHost, Comp, Sat, uplink, phys),
+      rfEndpoint(Comp, uplink),
+      spaceProtocolInfo(Comp, uplink, _Prog, Proto, _Mode),
+      rfUplinkCmdProto(Proto)),
+  rule_desc('IA 0004 02 Accepted traffic can be injected toward the standby receive chain when the backup path is active', 1)
+).
+
+% IA 0006
+interaction_rule(
+  (payloadAccessOpportunity(Att, Payload) :-
+      attacker(Att),
+      hasValidCredential(Att, Iface),
+      payloadAccessFromInterface(Iface, Payload),
+      componentOf(Payload, Sat),
+      isPayload(Payload, Sat),
+      payloadCommandPath(Payload)),
+  rule_desc('IA 0006 Valid access to a hosted payload interface yields hosted payload command access', 1)
+).
+
+interaction_rule(
+  (injectMaliciousCode(Att, Store) :-
+      payloadAccessOpportunity(Att, Payload),
+      componentOf(Payload, Sat),
+      componentOf(Store, Sat),
+      isPayload(Payload, Sat),
+      writableCodeStore(Store)),
+  rule_desc('IA 0006 The attacker can upload files to a writable software store associated with the hosted payload', 1)
+).
+
+interaction_rule(
+  (modifyOnBoardValues(Att, Payload) :-
+      payloadAccessOpportunity(Att, Payload),
+      modifiableOnBoardValues(Payload)),
+  rule_desc('IA 0006 The attacker can alter memory or register state on the hosted payload', 1)
+).
+
+interaction_rule(
+  (initialAccess(Att, Sat) :-
+      payloadAccessOpportunity(Att, Payload),
+      componentOf(Payload, Sat),
+      isPayload(Payload, Sat)),
+  rule_desc('IA 0006 Initial access arises when the attacker can issue payload commands on the hosted unit', 1)
+).
+
+interaction_rule(
+  (initialAccess(Att, Sat) :-
+      injectMaliciousCode(Att, Store),
+      componentOf(Store, Sat)),
+  rule_desc('IA 0006 Initial access arises when the attacker can upload files through the hosted payload path', 1)
+).
+
+interaction_rule(
+  (initialAccess(Att, Sat) :-
+      modifyOnBoardValues(Att, Payload),
+      componentOf(Payload, Sat),
+      isPayload(Payload, Sat)),
+  rule_desc('IA 0006 Initial access arises when the attacker can alter memory or register state on the hosted unit', 1)
+).
+
+% IA 0007 01
+interaction_rule(
+  (injectMaliciousCode(Att, Comp) :-
+      compromiseGS(Att, GS),
+      compLink(GS, Sat),
+      componentOf(Comp, Sat),
+      writableCodeStore(Comp)),
+  rule_desc('IA 0007 01 Compromised ground system allows insertion of malicious update artifacts into spacecraft software or data targets', 1)
+).
+
+% IA 0007 02
+interaction_rule(
+  (validGSCommandPath(Att, GS, Comp, Sat) :-
+      compromiseGS(Att, GS),
+      canUseRFTransmitter(Att, GSRFComp),
+      componentOf(GSRFComp, GS),
+      compLink(GS, Sat),
+      componentOf(Comp, Sat),
+      compLinkCapable(GSRFComp, GS, Comp, Sat, uplink, frame),
+      networkServiceInfo(Comp, _, ctrl, 0, _),
+      reconMissionInfo(Att, Sat),
+      reconCommandingInfo(Att, Sat)),
+  rule_desc('IA 0007 02 A compromised ground RF component provides a valid command path to a specific spacecraft component', 1)
+).
+
+interaction_rule(
+  (validGSCommandOpportunity(Att, Sat) :-
+      validGSCommandPath(Att, _GS, _Comp, Sat)),
+  rule_desc('IA 0007 02 A compromised ground system provides a viable path for legitimate looking command delivery to the target spacecraft', 1)
+).
+
+interaction_rule(
+  (netAccess(Comp, ctrl, 0) :-
+      validGSCommandPath(_, _GS, Comp, _Sat)),
+  rule_desc('IA 0007 02 A compromised ground system yields control facing access to spacecraft commanding paths', 1)
+).
+
+interaction_rule(
+  (executeCommand(Att, Comp) :-
+      netAccess(Comp, ctrl, 0),
+      attacker(Att)),
+  rule_desc('IA 0007 02 Control channel access enables execution of spacecraft commands', 1)
+).
+
+% IA 0008
+% Note: IA 0008 02-03 are not modeled as separate techniques here;
+% the active IA 0008 rules capture the generic rogue external RF-access path.
+
+interaction_rule(
+  (netAccess(Comp, rf, 0) :-
+      hijackUplink(Att, Comp),
+      networkServiceInfo(Comp, _, rf, 0, _)),
+  rule_desc('IA 0008 Rogue external entity gains RF access to component via uplink hijack', 1)
+).
+
+interaction_rule(
+  (netAccess(Comp, rf, 0) :-
+      spoofRF(Att, Comp),
+      networkServiceInfo(Comp, _, rf, 0, _)),
+  rule_desc('IA 0008 Rogue external entity gains RF access to component via RF spoofing', 1)
+).
+
+interaction_rule(
+  (rogueGroundAccess(Att, Comp) :-
+      componentOf(Comp, Sat),
+      componentOf(TlmComp, Sat),
+      canUseRFTransmitter(Att, RFNodeTx),
+      canUseRFReceiver(Att, RFNodeRx),
+      reconCommsInfo(Att, Sat),
+      reconCommandingInfo(Att, Sat),
+      compLinkCapable(RFNodeTx, _RFHostTx, Comp, Sat, uplink, frame),
+      compLinkCapable(TlmComp, Sat, RFNodeRx, _RFHostRx, downlink, frame),
+      spaceProtocolInfo(Comp, uplink, _Prog, Proto, _Mode),
+      rfUplinkCmdProto(Proto),
+      protocolOriginWeak(Comp, uplink, Proto),
+      providesTelemetry(TlmComp)),
+  rule_desc('IA 0008 01 Rogue ground station fields a mission compatible uplink session and receives correlated spacecraft telemetry responses', 1)
+).
+
+interaction_rule(
+  (netAccess(Comp, rf, 0) :-
+      rogueGroundAccess(Att, Comp),
+      networkServiceInfo(Comp, _, rf, 0, _)),
+  rule_desc('IA 0008 01 Rogue ground station gains RF access to the command facing component through a mission compatible session', 1)
+).
+
+
+% IA-0009.01 Mission Collaborator
+interaction_rule(
+  (trustedPathOpportunity(Att, Sat, mission_collaborator) :-
+      partnerSiteFoothold(Att, Partner, Sat),
+      partnerRole(Partner, mission_collaborator),
+      trustedRelationship(Partner, Sat)),
+  rule_desc('IA 0009 01 Compromised collaborator provides trusted access into mission workflows', 1)
+).
+
+% IA-0009.02 Vendor
+interaction_rule(
+  (trustedPathOpportunity(Att, Sat, vendor) :-
+      partnerSiteFoothold(Att, Partner, Sat),
+      partnerRole(Partner, vendor),
+      trustedRelationship(Partner, Sat)),
+  rule_desc('IA 0009 02 Vendor compromise provides privileged trusted access to mission operations', 1)
+).
+
+interaction_rule(
+  (issueCommand(Att, Comp) :-
+      trustedPathOpportunity(Att, Sat, vendor),
+      componentOf(Comp, Sat),
+      spaceProtocolInfo(Comp, uplink, _, Proto, _),
+      protocolControlPlaneExposed(Comp, uplink, Proto)),
+  rule_desc('Helper Trusted vendor pathway reaches an approved control interface capable of issuing mission commands', 1)
+).
+
+% IA-0009.03 User Segment
+interaction_rule(
+  (trustedUserControlPath(Att, UserNode, Comp, Sat, Proto, Port) :-
+      hasValidCredential(Att, UserNode),
+      componentOf(UserNode, Sat),
+      componentOf(Comp, Sat),
+      hacl(UserNode, Comp, Proto, Port),
+      networkServiceInfo(Comp, _Prog, Proto, Port, _Perm),
+      controlPlaneService(Proto, Port)),
+  rule_desc('Helper Trusted user node with valid credentials can reach a mission facing control or management service', 0.8)
+).
+
+interaction_rule(
+  (trustedPathOpportunity(Att, Sat, user_segment) :-
+      trustedUserControlPath(Att, _UserNode, _Comp, Sat, _Proto, _Port)),
+  rule_desc('IA 0009 03 Trusted user segment can reach a mission facing control or management path', 1)
+).
+
+interaction_rule(
+  (injectTaskingRequest(Att, Comp) :-
+      trustedPathOpportunity(Att, Sat, user_segment),
+      componentOf(Comp, Sat),
+      spaceProtocolInfo(Comp, uplink, _, _, _)),
+  rule_desc('IA 0009 03 User tasking input propagates into mission control workflows', 1)
+).
+
+% IA 0010
+interaction_rule(
+  (safeModeOpportunity(Att, Comp) :-
+      componentOf(Comp, Sat),
+      safeMode(Sat),
+      safeModeCommandPath(Comp),
+      reconSafeModeInfo(Att, Sat),
+      reconCommandingInfo(Att, Sat),
+      canUseRFTransmitter(Att, RFComp),
+      componentOf(RFComp, RFHost),
+      compLinkCapable(RFComp, RFHost, Comp, Sat, uplink, frame)),
+  rule_desc('IA 0010 Safe mode conditions allow an attacker to present syntactically valid traffic that appears consistent with fault recovery rather than intrusion', 1)
+).
+
+% IA 0011
+interaction_rule(
+  (injectMaliciousCode(Att, Comp) :-
+      attacker(Att),
+      auxiliaryDevice(_Dev, Sat),
+      componentOf(Comp, Sat),
+      writableCodeStore(Comp)),
+  rule_desc('IA 0011 A tainted auxiliary device or removable media delivers malicious code through an accepted ingest path', 1)
+).
+
+interaction_rule(
+  (modifyOnBoardValues(Att, Comp) :-
+      attacker(Att),
+      auxiliaryDevice(_Dev, Sat),
+      componentOf(Comp, Sat),
+      modifiableOnBoardValues(Comp)),
+  rule_desc('IA 0011 A tainted auxiliary device or removable media delivers malformed or attacker controlled operational data', 1)
+).
+
+interaction_rule(
+  (initialAccess(Att, Sat) :-
+      attacker(Att),
+      auxiliaryDevice(_Dev, Sat),
+      injectMaliciousCode(Att, Comp),
+      componentOf(Comp, Sat),
+      execCode(Comp, _)),
+  rule_desc('IA 0011 Initial access is established when peripheral delivered malicious content becomes active on a spacecraft component', 1)
+).
+
+interaction_rule(
+  (initialAccess(Att, Sat) :-
+      attacker(Att),
+      auxiliaryDevice(_Dev, Sat),
+      modifyOnBoardValues(Att, Comp),
+      componentOf(Comp, Sat)),
+  rule_desc('IA 0011 Initial access is established when peripheral delivered data is accepted by a spacecraft component', 1)
+).
+
+% IA 0012
+interaction_rule(
+  (injectMaliciousCode(Att, Comp) :-
+      atloAccess(Att, Sat),
+      componentOf(Comp, Sat),
+      writableCodeStore(Comp)),
+  rule_desc('IA 0012 A compromised ATLO environment delivers malicious software artifacts to a spacecraft component', 1)
+).
+
+interaction_rule(
+  (compromiseBootMem(Att, Comp) :-
+      atloAccess(Att, Sat),
+      componentOf(Comp, Sat),
+      hasBootMemory(Comp)),
+  rule_desc('IA 0012 A compromised ATLO environment modifies bootloader or firmware loads before flight', 1)
+).
+
+interaction_rule(
+  (modifyOnBoardValues(Att, Comp) :-
+      atloAccess(Att, Sat),
+      componentOf(Comp, Sat),
+      modifiableOnBoardValues(Comp)),
+  rule_desc('IA 0012 A compromised ATLO environment delivers malicious tables configuration or other operational data products', 1)
+).
+
+interaction_rule(
+  (initialAccess(Att, Sat) :-
+      atloAccess(Att, Sat),
+      injectMaliciousCode(Att, Comp),
+      componentOf(Comp, Sat),
+      execCode(Comp, _)),
+  rule_desc('IA 0012 Initial access is established when an ATLO originated malicious artifact becomes active on a spacecraft component', 1)
+).
+
+interaction_rule(
+  (initialAccess(Att, Sat) :-
+      atloAccess(Att, Sat),
+      compromiseBootMem(Att, Comp),
+      componentOf(Comp, Sat),
+      execCode(Comp, _)),
+  rule_desc('IA 0012 Initial access is established when an ATLO originated boot or firmware modification becomes active', 1)
+).
+
+interaction_rule(
+  (initialAccess(Att, Sat) :-
+      atloAccess(Att, Sat),
+      modifyOnBoardValues(Att, Comp),
+      componentOf(Comp, Sat)),
+  rule_desc('IA 0012 Initial access is established when an ATLO originated operational artifact is accepted by a spacecraft component', 1)
+).
+
+% IA 0013
+interaction_rule(
+  (hostSpacecraftOpportunity(Att, HostSat) :-
+      obtainedExploit(Att, Comp),
+      componentOf(Comp, HostSat),
+      networkServiceInfo(Comp, _, ctrl, 0, _),
+      vulExists(Comp, _VulID, _Prog, remoteExploit, privEscalation),
+      canUseRFTransmitter(Att, RFComp),
+      componentOf(RFComp, RFHost),
+      compLinkCapable(RFComp, RFHost, Comp, HostSat, uplink, frame)),
+  rule_desc('IA 0013 An acquired exploit is used against the host spacecraft command path to gain access toward the hosted payload', 1)
+).
+
+interaction_rule(
+  (payloadAccessOpportunity(Att, Payload) :-
+      hostSpacecraftOpportunity(Att, HostSat),
+      componentOf(Payload, HostSat),
+      isPayload(Payload, HostSat),
+      payloadCommandPath(Payload)),
+  rule_desc('IA 0013 A compromised host spacecraft provides an access path into the hosted payload through a shared host payload control or communications path', 1)
+).
+
+
+% ============================================================
+% Tactic: Execution (EX)
+% ============================================================
+% EX 0001
+% EX 0001 01
+interaction_rule(
+  (modifyOnBoardValues(Att, Comp) :-
+      replayCmd(Att, Comp),
+      modifiableOnBoardValues(Comp)),
+  rule_desc('EX 0001 01 Replayed accepted command can reapply prior onboard value changes', 1)
+).
+
+interaction_rule(
+  (safeModeAbuse(Att, Comp) :-
+      safeModeOpportunity(Att, Comp),
+      replayCmd(Att, Comp)),
+  rule_desc('EX 0001 01 Replayed accepted command can retrigger safe or recovery command paths', 1)
+).
+
+interaction_rule(
+  (replayTimingFeasible(Att, Sat) :-
+      canUseRFTransmitter(Att, RFNodeTx),
+      canUseRFReceiver(Att, RFNodeRx),
+      componentOf(RFNodeTx, RFHost),
+      componentOf(RFNodeRx, RFHost),
+      linkPrecedes(Sat, RFHost, downlink, frame,
+                   RFHost, Sat, uplink, frame)),
+  rule_desc('Helper Replay timing feasible when prior downlink observation precedes later uplink opportunity', 1)
+).
+
+interaction_rule(
+  (capturedReplayMaterial(Att, Comp) :-
+      uplinkExfil(Att, Comp),
+      componentOf(Comp, Sat),
+      reconCommandingInfo(Att, Sat)),
+  rule_desc('Helper Replay material obtained from captured uplink command traffic', 1)
+).
+
+interaction_rule(
+  (reconstructedReplayMaterial(Att, Comp) :-
+      componentOf(Comp, Sat),
+      compromisedGSExfil(Att, Sat)),
+  rule_desc('Helper Replay material reconstructed from compromised ground system command logs', 0.9)
+).
+
+interaction_rule(
+  (replayInjectionPath(Att, Comp) :-
+      componentOf(Comp, Sat),
+      rogueGroundAccess(Att, Comp),
+      reconCommsInfo(Att, Sat),
+      spaceProtocolInfo(Comp, uplink, _Prog, Proto, _Mode),
+      rfUplinkCmdProto(Proto),
+      protocolReplayWeak(Comp, uplink, Proto)),
+  rule_desc('Helper Replay injection path reaches an accepted replay weak uplink command protocol', 1)
+).
+
+interaction_rule(
+  (replayAcceptanceContext(Att, Sat) :-
+      replayTimingFeasible(Att, Sat)),
+  rule_desc('Helper Replay acceptance context established by explicit observed downlink to later uplink ordering', 1)
+).
+
+interaction_rule(
+  (replayAcceptanceContext(Att, Sat) :-
+      reconTimingWindow(Att, Sat)),
+  rule_desc('Helper Replay acceptance context established from known operational windows and commanding behavior', 0.8)
+).
+
+interaction_rule(
+  (replayAcceptanceContext(Att, Sat) :-
+      reconUplinkSession(Att, Sat, _Comp),
+      reconCommandingInfo(Att, Sat)),
+  rule_desc('Helper Replay acceptance context established from an observed accepted uplink session and recovered commanding details', 0.8)
+).
+
+interaction_rule(
+  (replayCmd(Att, Comp) :-
+      replayInjectionPath(Att, Comp),
+      capturedReplayMaterial(Att, Comp),
+      componentOf(Comp, Sat),
+      replayAcceptanceContext(Att, Sat)),
+  rule_desc('EX 0001 01 Command replay using captured uplink command traffic', 1)
+).
+
+interaction_rule(
+  (replayCmd(Att, Comp) :-
+      replayInjectionPath(Att, Comp),
+      reconstructedReplayMaterial(Att, Comp),
+      componentOf(Comp, Sat),
+      replayAcceptanceContext(Att, Sat)),
+  rule_desc('EX 0001 01 Command replay reconstructed from compromised ground system command histories', 0.9)
+).
+
+interaction_rule(
+  (disruption(Comp) :-
+      replayCmd(Att, Comp)),
+  rule_desc('EX 0001 Replayed command exchanges can retrigger prior effects or crowd out legitimate operations causing disruption', 0.7)
+).
+
+% EX 0001 02
+interaction_rule(
+  (replayBus(Att, SrcComp, DstComp) :-
+      attacker(Att),
+      execCode(SrcComp, _),
+      internalBusConnection(SrcComp, DstComp, _Proto),
+      componentOf(SrcComp, Sat),
+      componentOf(DstComp, Sat)),
+  rule_desc('EX 0001 02 Replay previously observed internal bus traffic from a compromised component to a peer subsystem', 1)
+).
+
+interaction_rule(
+  (disruption(DstComp) :-
+      replayBus(_, _SrcComp, DstComp)),
+  rule_desc('EX 0001 02 Bus traffic replay causes component disruption', 1)
+).
+
+% EX 0002
+interaction_rule(
+  (pntGeofence(Att, Comp) :-
+      injectMaliciousCode(Att, Comp),
+      usesPNTExecutionTrigger(Comp)),
+  rule_desc('EX 0002 Injected malicious logic executes only when spacecraft state meets PNT derived geometric or temporal trigger conditions', 1)
+).
+
+interaction_rule(
+  (pntGeofence(Att, Comp) :-
+      backdoor(Att, Comp),
+      usesPNTExecutionTrigger(Comp)),
+  rule_desc('EX 0002 Backdoored malicious logic executes only when spacecraft state meets PNT derived geometric or temporal trigger conditions', 1)
+).
+
+interaction_rule(
+  (defenseEvasion(Att, Sat) :-
+      pntGeofence(Att, Comp),
+      componentOf(Comp, Sat)),
+  rule_desc('EX 0002 PNT conditioned execution reduces exposure by remaining dormant until mission relevant orbital or navigation conditions are satisfied', 1)
+).
+
+% EX 0003
+interaction_rule(
+  (modifyAuth(Att, Comp) :-
+      attacker(Att),
+      execCode(Comp, _),
+      hasAuthFunction(Comp)),
+  rule_desc('EX 0003 Modify authentication process on component with authentication function', 1)
+).
+
+interaction_rule(
+  (masquerade(Att, Comp) :-
+      modifyAuth(Att, Comp)),
+  rule_desc('EX 0003 Modified authentication allows attacker to appear as legitimate source', 1)
+).
+
+% EX 0004
+interaction_rule(
+  (compromiseBootMem(Att, Comp) :-
+      attacker(Att),
+      execCode(Comp, _),
+      hasBootMemory(Comp)),
+  rule_desc('EX 0004 Compromise boot memory on component with boot stage memory or configuration', 1)
+).
+
+interaction_rule(
+  (disruption(Comp) :-
+      compromiseBootMem(_, Comp)),
+  rule_desc('EX 0004 Compromised boot memory can interrupt startup and service continuity', 0.7)
+).
+
+% EX 0005
+interaction_rule(
+  (exploitHWFW(Att, Comp) :-
+      exploitHWFWDesign(Att, Comp)),
+  rule_desc('EX 0005 Hardware firmware corruption through design flaw exploitation', 1)
+).
+
+interaction_rule(
+  (exploitHWFW(Att, Comp) :-
+      abuseHWCommand(Att, Comp)),
+  rule_desc('EX 0005 Hardware firmware corruption through malicious hardware command use', 1)
+).
+
+% EX 0005 01
+interaction_rule(
+  (exploitHWFWDesign(Att, Comp) :-
+      attacker(Att),
+      componentOf(Comp, Sat),
+      execCode(Comp, _),
+      hwLogicFlaw(Comp),
+      reconDesignFacet(Att, Sat, firmware)),
+  rule_desc('EX 0005 01 Firmware design knowledge helps exploit an inherent hardware or logic flaw', 1)
+).
+
+interaction_rule(
+  (exploitHWFWDesign(Att, Comp) :-
+      attacker(Att),
+      componentOf(Comp, Sat),
+      execCode(Comp, _),
+      hwLogicFlaw(Comp),
+      reconDesignFacet(Att, Sat, data_bus)),
+  rule_desc('EX 0005 01 Data bus design knowledge helps exploit an inherent hardware or logic flaw', 1)
+).
+
+interaction_rule(
+  (exploitHWFW(Att, Comp) :-
+      exploitHWFWDesign(Att, Comp)),
+  rule_desc('EX 0005 01 Exploited design flaw results in hardware or firmware compromise', 1)
+).
+
+% EX 0005 02
+interaction_rule(
+  (abuseHWCommand(Att, Comp) :-
+      replayCmd(Att, Comp),
+      componentOf(Comp, Sat),
+      reconCommandingInfo(Att, Sat),
+      hwCommandPath(Comp)),
+  rule_desc('EX 0005 02 Abuse low level hardware command path through replay with command knowledge', 1)
+).
+
+interaction_rule(
+  (abuseHWCommand(Att, Comp) :-
+      hijackUplink(Att, Comp),
+      componentOf(Comp, Sat),
+      reconCommandingInfo(Att, Sat),
+      hwCommandPath(Comp)),
+  rule_desc('EX 0005 02 Abuse low level hardware command path through hijacked uplink with command knowledge', 1)
+).
+
+% EX 0006
+interaction_rule(
+  (disableEncryption(Att, Comp) :-
+      modifyCommsConfig(Att, Comp),
+      hasCryptoFunction(Comp)),
+  rule_desc('EX 0006 Communications or mode reconfiguration can disable weaken or bypass cryptographic protection', 1)
+).
+
+interaction_rule(
+  (disableEncryption(Att, Comp) :-
+      modifyOnBoardValues(Att, Comp),
+      hasCryptoFunction(Comp)),
+  rule_desc('EX 0006 Manipulating internal state on a cryptographic component can weaken or bypass cryptographic checks', 1)
+).
+
+interaction_rule(
+  (disableEncryption(Att, Comp) :-
+      compromiseBootMem(Att, Comp),
+      hasCryptoFunction(Comp)),
+  rule_desc('EX 0006 Boot or firmware compromise can weaken or bypass cryptographic protection', 1)
+).
+
+interaction_rule(
+  (disableEncryption(Att, Comp) :-
+      hasValidCredential(Att, Comp),
+      hasCryptoFunction(Comp)),
+  rule_desc('EX 0006 Valid credentials can be used to request weaker or unencrypted cryptographic operation on some designs', 0.5)
+).
+
+interaction_rule(
+  (eavesdropUplink(Att, Comp) :-
+      disableEncryption(Att, Comp),
+      canUseRFReceiver(Att, RFNode),
+      compLinkCapable(RFNode, _RFHost, Comp, _Sat, uplink, frame),
+      spaceProtocolInfo(Comp, uplink, _Prog, Proto, _Mode),
+      rfLinkProto(Proto)),
+  rule_desc('EX 0006 Weakened or bypassed cryptographic protection can expose otherwise protected uplink traffic to inspection', 0.7)
+).
+
+interaction_rule(
+  (eavesdropDownlink(Att, Comp) :-
+      disableEncryption(Att, Comp),
+      canUseRFReceiver(Att, RFNode),
+      compLinkCapable(Comp, _Sat, RFNode, _RFHost, downlink, frame),
+      spaceProtocolInfo(Comp, downlink, _Prog, Proto, _Mode),
+      rfLinkProto(Proto)),
+  rule_desc('EX 0006 Weakened or bypassed cryptographic protection can expose otherwise protected downlink traffic to inspection', 0.7)
+).
+
+% EX 0008
+interaction_rule(
+  (timeSyncExec(Att, Comp) :-
+      backdoor(Att, Comp),
+      usesTimeTrigger(Comp)),
+  rule_desc('EX 0008 Malicious logic executes at a precise time based on onboard clocks counters or distributed time sources', 1)
+).
+
+interaction_rule(
+  (modifyOnBoardValues(Att, Comp) :-
+      timeSyncExec(Att, Comp),
+      modifiableOnBoardValues(Comp)),
+  rule_desc('EX 0008 Time triggered malicious logic performs state or parameter changes at a selected operational window', 1)
+).
+
+interaction_rule(
+  (safeModeAbuse(Att, Comp) :-
+      timeSyncExec(Att, Comp),
+      safeModeCommandPath(Comp)),
+  rule_desc('EX 0008 Time triggered malicious logic fires during a recovery or safe mode interaction window', 0.8)
+).
+
+interaction_rule(
+  (disableEncryption(Att, Comp) :-
+      timeSyncExec(Att, Comp),
+      hasCryptoFunction(Comp)),
+  rule_desc('EX 0008 Time triggered malicious logic weakens cryptographic protection during a selected operational window', 0.8)
+).
+
+interaction_rule(
+  (absoluteTimeSequenceExec(Att, Comp) :-
+      backdoor(Att, Comp),
+      usesTimeTrigger(Comp),
+      absoluteTimeTrigger(Comp, _TimeRef)),
+  rule_desc('EX 0008 01 Malicious logic executes at a fixed wall clock timestamp epoch or programmed mission time', 1)
+).
+
+interaction_rule(
+  (relativeTimeSequenceExec(Att, Comp) :-
+      injectMaliciousCode(Att, Comp),
+      usesTimeTrigger(Comp),
+      relativeTimeReferenceEvent(Comp, _Event)),
+  rule_desc('EX 0008 02 Injected malicious logic executes after elapsed time from a reference event', 1)
+).
+
+interaction_rule(
+  (relativeTimeSequenceExec(Att, Comp) :-
+      backdoor(Att, Comp),
+      usesTimeTrigger(Comp),
+      relativeTimeReferenceEvent(Comp, _Event)),
+  rule_desc('EX 0008 02 Backdoored malicious logic executes after elapsed time from a reference event', 1)
+).
+
+% EX 0009
+interaction_rule(
+  (exploitCodeFlaws(Att, Comp) :-
+      attacker(Att),
+      vulExists(Comp, _, _, _, _)),
+  rule_desc('EX 0009 The attacker abuses defects in onboard software components to induce unintended behavior', 1)
+).
+
+% EX 0009 01
+interaction_rule(
+  (execCode(Comp, user) :-
+      payloadAccessOpportunity(Att, Payload),
+      injectMaliciousCode(Att, Comp),
+      runsOn(Comp, OS),
+      runsOn(Payload, OS),
+      componentRole(Comp, payload),
+      vulExists(Comp, _, _, remoteExploit, execCode)),
+  rule_desc('EX 0009 01 Payload software flaws in a delivered payload artifact can yield code execution through the nominal hosted payload access path', 1)
+).
+
+interaction_rule(
+  (execCode(Comp, user) :-
+      attacker(Att),
+      vulExists(Comp, _, _, remoteExploit, execCode),
+      componentRole(Comp, payload),
+      networkServiceInfo(Comp, _, Protocol, Port, _Perm),
+      netAccess(Comp, Protocol, Port)),
+  rule_desc('EX 0009 01 Payload software flaws can yield code execution through nominal mission interfaces', 1)
+).
+
+% EX 0009 02
+interaction_rule(
+  (execCode(OS, user) :-
+      execCode(Comp, user),
+      vulExists(Comp, _, _, remoteExploit, execCode),
+      runsOn(Comp, OS)),
+  rule_desc('Helper User level execution in a vulnerable software component yields a user level foothold on its host operating system', 0.9)
+).
+
+interaction_rule(
+  (execCode(OS, user) :-
+      attacker(Att),
+      vulExists(OS, _, _, remoteExploit, execCode),
+      runsOn(_Comp, OS),
+      networkServiceInfo(OS, _, Protocol, Port, _Perm),
+      netAccess(OS, Protocol, Port)),
+  rule_desc('EX 0009 02 Operating system flaws exposed through maintenance or management interfaces can yield user level execution', 1)
+).
+
+interaction_rule(
+  (execCode(OS, root) :-
+      execCode(OS, _Perm),
+      vulExists(OS, _, _, localExploit, privEscalation),
+      runsOn(_Comp, OS)),
+  rule_desc('EX 0009 02 Operating system flaws or misconfigurations can yield privileged execution on the host operating system', 1)
+).
+
+interaction_rule(
+  (execCode(Payload, Perm) :-
+      execCode(OS, Perm),
+      runsOn(Payload, OS),
+      isPayload(Payload, Sat)),
+  rule_desc('Control of the payload operating system yields control of the hosted payload execution platform', 0.9)
+).
+
+% EX 0009 03
+interaction_rule(
+  (execCode(Comp, user) :-
+      attacker(Att),
+      vulExists(Comp, _, _, remoteExploit, execCode),
+      componentRole(Comp, cots_foss)),
+  rule_desc('EX 0009 03 A known vulnerability in a COTS or FOSS software component can yield code execution', 1)
+).
+% EX 0010
+interaction_rule(
+  (injectMaliciousCode(Att, Comp) :-
+      stagedPayload(Att, Comp),
+      writableCodeStore(Comp)),
+  rule_desc('Helper Staged payload delivery places executable logic into a writable software store on the target component', 1)
+).
+
+interaction_rule(
+  (execCode(Comp, user) :-
+      injectMaliciousCode(_Att, Comp),
+      runsOn(Comp, _OS)),
+  rule_desc('EX 0010 Injected software becomes active when the target component executes within its normal host software environment', 1)
+).
+
+% EX 0011
+interaction_rule(
+  (safeModeOpportunity(Att, Comp) :-
+      reconSafeModeInfo(Att, Sat),
+      reconCommandingInfo(Att, Sat),
+      componentOf(Comp, Sat),
+      safeModeCommandPath(Comp),
+      canUseRFTransmitter(Att, RFNode),
+      compLinkCapable(RFNode, _RFHost, Comp, Sat, uplink, frame)),
+  rule_desc('EX 0011 Safe mode knowledge and commanding awareness reveal an opportunity to act while protections are reduced', 1)
+).
+
+interaction_rule(
+  (safeModeAbuse(Att, Comp) :-
+      safeModeOpportunity(Att, Comp)),
+  rule_desc('EX 0011 The attacker exploits reduced protections during safe mode on a reachable command path', 1)
+).
+
+interaction_rule(
+  (injectMaliciousCode(Att, Comp) :-
+      safeModeAbuse(Att, Comp),
+      writableCodeStore(Comp)),
+  rule_desc('EX 0011 Reduced protections during safe mode can permit maintenance looking software or table loads', 1)
+).
+
+interaction_rule(
+  (compromiseBootMem(Att, Comp) :-
+      safeModeAbuse(Att, Comp),
+      hasBootMemory(Comp)),
+  rule_desc('EX 0011 Reduced protections during safe mode can permit boot or patch sequence abuse while the spacecraft is safed', 0.8)
+).
+
+% EX 0012
+interaction_rule(
+  (modifyOnBoardValues(Att, Comp) :-
+      attacker(Att),
+      execCode(Comp, _),
+      modifiableOnBoardValues(Comp)),
+  rule_desc('EX 0012 The attacker alters trusted onboard values used by the component to make decisions or route work', 1)
+).
+
+interaction_rule(
+  (modifyOnBoardValues(Att, Comp) :-
+      safeModeAbuse(Att, Comp),
+      modifiableOnBoardValues(Comp)),
+  rule_desc('EX 0012 Reduced protections during safe mode allow modification of trusted onboard values', 1)
+).
+
+% EX 0012 06
+interaction_rule(
+  (deception(Comp, science_payload_data) :-
+      modifyOnBoardValues(_, Comp),
+      componentRole(Comp, payload)),
+  rule_desc('EX 0012 06 Science payload data manipulation can mislead users or corrupt mission outputs', 0.9)
+).
+
+interaction_rule(
+  (deception(Comp, science_payload_data) :-
+      modifyOnBoardValues(_, Comp),
+      componentRole(Comp, science_payload_data)),
+  rule_desc('EX 0012 06 Science payload data manipulation can mislead users or corrupt mission outputs', 0.9)
+).
+
+% EX 0012 07
+interaction_rule(
+  (degradation(Comp) :-
+      modifyOnBoardValues(_, Comp),
+      componentRole(Comp, propulsion)),
+  rule_desc('EX 0012 07 Propulsion value manipulation can waste propellant and shorten mission life', 0.9)
+).
+
+% EX 0012 08
+interaction_rule(
+  (degradation(Comp) :-
+      modifyOnBoardValues(_, Comp),
+      componentRole(Comp, adcs)),
+  rule_desc('EX 0012 08 ADCS value manipulation can degrade attitude determination or control performance', 0.9)
+).
+
+% EX 0012 09
+interaction_rule(
+  (degradation(Comp) :-
+      modifyOnBoardValues(_, Comp),
+      componentRole(Comp, power)),
+  rule_desc('EX 0012 09 Power value manipulation can accelerate depletion and cause premature capacity loss', 0.9)
+).
+
+% EX 0013
+interaction_rule(
+  (disruption(Comp) :-
+      floodCommands(_, Comp)),
+  rule_desc('Helper Flooding disrupts command telemetry or internal processing continuity', 1)
+).
+
+interaction_rule(
+  (denial(Comp) :-
+      floodCommands(_, Comp)),
+  rule_desc('Helper Flooding can exhaust resources to the point of denial of service', 0.8)
+).
+
+interaction_rule(
+  (degradation(Comp) :-
+      floodCommands(_, Comp)),
+  rule_desc('Helper Sustained flooding can impose power thermal or storage strain', 0.5)
+).
+
+% EX 0013 01
+interaction_rule(
+  (floodCommands(Att, Comp) :-
+      replayCmd(Att, Comp),
+      componentOf(Comp, Sat),
+      reconTimingWindow(Att, Sat)),
+  rule_desc('EX 0013 01 Replayed valid commands can be issued at disruptive cadence to congest queues and crowd out legitimate traffic', 1)
+).
+
+interaction_rule(
+  (floodCommands(Att, Comp) :-
+      spoofRF(Att, Comp)),
+  rule_desc('EX 0013 01 Valid looking RF command control traffic can be injected at disruptive cadence to overwhelm handling paths', 1)
+).
+
+interaction_rule(
+  (floodCommands(Att, DstComp) :-
+      replayBus(Att, _SrcComp, DstComp)),
+  rule_desc('EX 0013 01 Replayed valid bus messages at high rate can starve legitimate publishers and consume handler cycles', 1)
+).
+
+interaction_rule(
+  (floodCommands(Att, Comp) :-
+      trustedPathOpportunity(Att, Sat, user_segment),
+      trustedUserControlPath(Att, _UserNode, Comp, Sat, Proto, Port),
+      componentOf(Comp, Sat),
+      networkServiceInfo(Comp, _Prog, Proto, Port, _Perm),
+      protocolControlPlaneExposed(Comp, _Dir, Proto)),
+  rule_desc('EX 0013 01 Trusted user segment traffic can flood a reachable mission facing control plane that accepts valid control inputs', 1)
+).
+
+% EX 0013 02
+interaction_rule(
+  (floodErroneousInput(Att, Comp) :-
+      injectErroneousTraffic(Att, Comp)),
+  rule_desc('EX 0013 02 Malformed noisy or near valid traffic engages front ends and parsers without semantic acceptance', 1)
+).
+
+interaction_rule(
+  (injectErroneousTraffic(Att, Comp) :-
+      trustedPathOpportunity(Att, Sat, user_segment),
+      authenticatedAccess(Att, UserNode),
+      componentOf(UserNode, Sat),
+      componentOf(Comp, Sat),
+      hacl(UserNode, Comp, Proto, Port),
+      networkServiceInfo(Comp, _Prog, Proto, Port, _Perm),
+      controlPlaneService(Proto, Port),
+      spaceProtocolInfo(Comp, Dir, _Prog2, Proto, _Mode),
+      protocolControlPlaneExposed(Comp, Dir, Proto)),
+  rule_desc('EX 0013 02 A compromised trusted user segment can deliver malformed or near valid traffic to a reachable mission facing service', 1)
+).
+
+interaction_rule(
+  (disruption(Comp) :-
+      floodErroneousInput(_, Comp)),
+  rule_desc('EX 0013 02 Erroneous input flooding disrupts receive and parse pipelines even when data is rejected', 1)
+).
+
+interaction_rule(
+  (denial(Comp) :-
+      floodErroneousInput(_, Comp)),
+  rule_desc('EX 0013 02 Erroneous input flooding can deny service when decode retry or fallback paths are saturated', 0.7)
+).
+
+interaction_rule(
+  (degradation(Comp) :-
+      floodErroneousInput(_, Comp)),
+  rule_desc('EX 0013 02 Erroneous input flooding can degrade availability and integrity by consuming processing and link budget', 0.5)
+).
+
+% EX 0014
+interaction_rule(
+  (spoofRF(Att, Comp) :-
+      canUseRFTransmitter(Att, RFNode),
+      componentOf(Comp, Sat),
+      reconRFLinkInfo(Att, Sat),
+      reconCommandingInfo(Att, Sat),
+      compLinkCapable(RFNode, _RFHost, Comp, Sat, uplink, frame),
+      spaceProtocolInfo(Comp, uplink, _Prog, Proto, _Mode),
+      rfUplinkCmdProto(Proto),
+      protocolOriginWeak(Comp, uplink, Proto)),
+  rule_desc('EX 0014 RF command control trusted input spoofing via spoofable uplink protocol', 1)
+).
+
+interaction_rule(
+  (spoofRF(Att, Comp) :-
+      canUseRFTransmitter(Att, RFNode),
+      componentOf(Comp, Sat),
+      reconRFLinkInfo(Att, Sat),
+      reconCommandingInfo(Att, Sat),
+      compLinkCapable(RFNode, _RFHost, Comp, Sat, uplink, frame),
+      spaceProtocolInfo(Comp, uplink, _Prog, Proto, _Mode),
+      rfUplinkCmdProto(Proto),
+      protocolControlPlaneExposed(Comp, uplink, Proto)),
+  rule_desc('EX 0014 RF command control trusted input spoofing via exposed protocol control plane', 1)
+).
+
+interaction_rule(
+  (modifyOnBoardValues(Att, Comp) :-
+      spoofRF(Att, Comp),
+      modifiableOnBoardValues(Comp)),
+  rule_desc('EX 0014 Forged trusted RF inputs alter onboard values consumed by normal processing chains', 1)
+).
+
+interaction_rule(
+  (deception(Comp, telemetry_state) :-
+      spoofRF(_, Comp),
+      providesTelemetry(Comp)),
+  rule_desc('EX 0014 Spoofed trusted inputs can pollute downlinked telemetry and create a false operational narrative', 0.7)
+).
+
+% EX 0014 02
+interaction_rule(
+  (spoofInternal(Att, SrcComp, DstComp) :-
+      attacker(Att),
+      execCode(SrcComp, _),
+      componentOf(SrcComp, Sat),
+      componentOf(DstComp, Sat),
+      internalBusConnection(SrcComp, DstComp, _Proto)),
+  rule_desc('EX 0014 02 Bus traffic spoofing from a compromised bus participant to a peer subsystem', 1)
+).
+
+interaction_rule(
+  (modifyOnBoardValues(Att, DstComp) :-
+      spoofInternal(Att, _SrcComp, DstComp),
+      modifiableOnBoardValues(DstComp)),
+  rule_desc('EX 0014 02 Forged internal bus traffic can drive off path setpoints mode changes or configuration drift', 1)
+).
+
+interaction_rule(
+  (deception(DstComp, telemetry_state) :-
+      spoofInternal(_, _, DstComp),
+      providesTelemetry(DstComp)),
+  rule_desc('EX 0014 02 Protocol conformant forged bus traffic can mislead operators while appearing legitimate on bus monitors', 0.8)
+).
+
+interaction_rule(
+  (disruption(DstComp) :-
+      spoofInternal(_, _, DstComp)),
+  rule_desc('EX 0014 02 Forged internal bus traffic can starve critical topics or force unintended handler branches', 0.8)
+).
+
+% EX 0014
+interaction_rule(
+  (spoofPNT(Att, Comp) :-
+      canUseRFTransmitter(Att, RFNode),
+      componentOf(RFNode, RFHost),
+      compLinkCapable(RFNode, RFHost, Comp, _TargetHost, uplink, phys),
+      hasPNTReceiver(Comp),
+      reconRFLinkInfo(Att, RFHost),
+      capabilityOpportunity(Att, RFHost)),
+  rule_desc('EX 0014 PNT spoofing using a prepared RF path plus RF reconnaissance and cyber capability preparation', 1)
+).
+
+interaction_rule(
+  (spoofPNT(Att, Comp) :-
+      canUseRFTransmitter(Att, RFNode),
+      componentOf(RFNode, RFHost),
+      compLink(RFHost, Sat),
+      backupChannelOpportunity(Att, Sat, _Chan),
+      compLinkCapable(RFNode, RFHost, Comp, _TargetHost, uplink, phys),
+      hasPNTReceiver(Comp),
+      reconRFLinkInfo(Att, RFHost),
+      capabilityOpportunity(Att, RFHost)),
+  rule_desc('EX 0014 PNT spoofing operationalized through a compromised backup ground path plus RF reconnaissance and cyber capability preparation', 1)
+).
+
+interaction_rule(
+  (modifyOnBoardValues(Att, Comp) :-
+      spoofPNT(Att, Comp),
+      modifiableOnBoardValues(Comp)),
+  rule_desc('EX 0014 Spoofed navigation and time inputs alter onboard values used by control logic', 0.8)
+).
+
+interaction_rule(
+  (deception(Comp, pnt) :-
+      spoofPNT(_, Comp)),
+  rule_desc('EX 0014 PNT spoofing causes the navigation solution to encode attacker chosen position velocity and time', 1)
+).
+
+interaction_rule(
+  (disruption(Comp) :-
+      spoofPNT(_, Comp)),
+  rule_desc('EX 0014 PNT spoofing can disrupt the directly spoofed PNT receiver', 0.7)
+).
+
+interaction_rule(
+  (deception(DstComp, pnt) :-
+      deception(SrcComp, pnt),
+      internalBusConnection(SrcComp, DstComp, _Proto),
+      usesPNTState(DstComp)),
+  rule_desc('EX 0014 Spoofed PNT propagates to downstream consumers of navigation state', 0.8)
+).
+
+interaction_rule(
+  (disruption(DstComp) :-
+      deception(SrcComp, pnt),
+      internalBusConnection(SrcComp, DstComp, _Proto),
+      usesPNTState(DstComp)),
+  rule_desc('EX 0014 Spoofed PNT can disrupt downstream consumers of navigation state', 0.8)
+).
+
+% EX 0015
+interaction_rule(
+  (sideChannelObservation(Att, Comp, Kind) :-
+      attacker(Att),
+      observesSideChannel(Att, Comp),
+      sideChannelByproduct(Comp, Kind)),
+  rule_desc('EX 0015 Passive observation of timing power electromagnetic or thermal byproducts reveals execution correlated behavior', 0.8)
+).
+
+interaction_rule(
+  (sideChannelAttack(Att, Comp) :-
+      sideChannelObservation(Att, Comp, _Kind)),
+  rule_desc('EX 0015 Repeated passive side channel observation can reveal protected state or reduce the entropy of secrets', 0.8)
+).
+
+interaction_rule(
+  (sideChannelAttack(Att, Comp) :-
+      attacker(Att),
+      inducesSideChannelFault(Att, Comp)),
+  rule_desc('EX 0015 Active fault induction uses glitches or directed energy to steer execution through a side channel path', 1)
+).
+
+interaction_rule(
+  (disruption(Comp) :-
+      inducesSideChannelFault(_, Comp)),
+  rule_desc('EX 0015 Induced side channel faults can transiently disrupt normal execution or push the component into error handling paths', 0.6)
+).
+
+% EX 0016 01
+interaction_rule(
+  (jamUplink(Att, Comp) :-
+      hasJammer(Att),
+      canUseRFTransmitter(Att, RFNode),
+      compLinkCapable(RFNode, _RFHost, Comp, _Sat, uplink, phys)),
+  rule_desc('EX 0016 01 Uplink jamming using attacker owned or compromised RF transmitter', 1)
+).
+
+interaction_rule(
+  (denial(Comp) :-
+      jamUplink(_, Comp)),
+  rule_desc('EX 0016 01 Uplink jamming can deny telecommand acceptance and block scheduled operations', 0.8)
+).
+
+interaction_rule(
+  (disruption(Comp) :-
+      jamUplink(_, Comp)),
+  rule_desc('EX 0016 01 Uplink jamming temporarily disrupts command delivery at the component', 1)
+).
+
+% EX 0016 02
+interaction_rule(
+  (jamDownlink(Att, Comp) :-
+      hasJammer(Att),
+      canUseRFTransmitter(Att, RFNode),
+      compLinkCapable(Comp, _Sat, RFNode, _RFHost, downlink, phys)),
+  rule_desc('EX 0016 02 Downlink jamming using attacker owned or compromised RF transmitter', 1)
+).
+
+interaction_rule(
+  (denial(Comp) :-
+      jamDownlink(_, Comp)),
+  rule_desc('EX 0016 02 DE 0002 02 Downlink jamming can deny operator access to telemetry by blocking delivery entirely', 0.8)
+).
+
+interaction_rule(
+  (disruption(Comp) :-
+      jamDownlink(_, Comp)),
+  rule_desc('EX 0016 02 Downlink jamming temporarily disrupts telemetry delivery at the component', 1)
+).
+
+% EX 0016 03
+interaction_rule(
+  (jamPNT(Att, Comp) :-
+      hasJammer(Att),
+      canUseRFTransmitter(Att, RFNode),
+      compLinkCapable(RFNode, _RFHost, Comp, _Sat, uplink, phys),
+      hasPNTReceiver(Comp)),
+  rule_desc('EX 0016 03 PNT jamming using attacker owned or compromised RF transmitter', 1)
+).
+
+interaction_rule(
+  (degradation(Comp) :-
+      jamPNT(_, Comp)),
+  rule_desc('EX 0016 03 PNT jamming causes component degradation', 1)
+).
+
+% Note: EX 0005 01 is intentionally omitted from the current model.
+
+% ============================================================
+% Tactic: Persistence (PER)
+% ============================================================
+% PER 0001
+interaction_rule(
+  (memoryCrpt(Att, Comp) :-
+      compromiseBootMem(Att, Comp)),
+  rule_desc('PER 0001 Memory compromise is established by tampering with boot or initialization memory paths', 1)
+).
+
+interaction_rule(
+  (memoryCrpt(Att, Comp) :-
+      injectMaliciousCode(Att, Comp),
+      hasBootChain(Comp)),
+  rule_desc('PER 0001 Injected logic in startup managed images or loaders can survive resets and mode changes', 0.7)
+).
+
+interaction_rule(
+  (execCode(Comp, root) :-
+      memoryCrpt(_, Comp)),
+  rule_desc('PER 0001 Compromised initialization paths reinstate attacker logic after reset or mode transition', 1)
+).
+
+interaction_rule(
+  (persistence(Att, Sat) :-
+      memoryCrpt(Att, Comp),
+      componentOf(Comp, Sat)),
+  rule_desc('PER 0001 Memory compromise yields spacecraft persistence', 1)
+).
+
+% PER 0002
+interaction_rule(
+  (backdoor(Att, Comp) :-
+      modifyAuth(Att, Comp)),
+  rule_desc('PER 0002 A covert reentry path is created by altering authentication authorization or operational checks', 1)
+).
+
+% PER 0002 01
+interaction_rule(
+  (backdoor(Att, Comp) :-
+      exploitHWFW(Att, Comp)),
+  rule_desc('PER 0002 01 Hardware or firmware compromise can establish a durable covert reentry path below normal software controls', 1)
+).
+
+interaction_rule(
+  (backdoor(Att, Comp) :-
+      compromiseBootMem(Att, Comp)),
+  rule_desc('PER 0002 01 Boot memory compromise can create a persistent low visibility reentry path', 1)
+).
+
+% PER 0002 02
+interaction_rule(
+  (backdoor(Att, Comp) :-
+      execCode(OS, root),
+      runsOn(Comp, OS),
+      writableCodeStore(Comp)),
+  rule_desc('PER 0002 02 Privileged operating system control over a writable software store can establish a covert software reentry path', 1)
+).
+
+interaction_rule(
+  (backdoor(Att, Comp) :-
+      modifyAuth(Att, Comp)),
+  rule_desc('PER 0002 02 Altered authentication authorization or command acceptance logic can provide a covert software reentry path', 1)
+).
+
+interaction_rule(
+  (modifyOnBoardValues(Att, Comp) :-
+      backdoor(Att, Comp),
+      modifiableOnBoardValues(Comp)),
+  rule_desc('PER 0002 A backdoor provides repeatable state or parameter modification', 1)
+).
+
+interaction_rule(
+  (modifyCommsConfig(Att, Comp) :-
+      backdoor(Att, Comp),
+      modifiableCommsConfig(Comp)),
+  rule_desc('PER 0002 A backdoor provides repeatable access to alternate communications profiles or hidden interfaces', 1)
+).
+
+interaction_rule(
+  (persistence(Att, Sat) :-
+      backdoor(Att, Comp),
+      componentOf(Comp, Sat)),
+  rule_desc('PER 0002 Backdoor yields spacecraft persistence', 1)
+).
+
+% PER 0003
+interaction_rule(
+  (groundPresence(Att, GS) :-
+      compromiseGS(Att, GS),
+      compLink(GS, Sat)),
+  rule_desc('PER 0003 Adversary maintains long lived presence in mission ground infrastructure that has end to end reach to the spacecraft', 1)
+).
+
+interaction_rule(
+  (reconMissionInfo(Att, Sat) :-
+      groundPresence(Att, GS),
+      compLink(GS, Sat)),
+  rule_desc('PER 0003 Persistent ground presence supports durable mission reconnaissance for the linked spacecraft', 0.7)
+).
+
+interaction_rule(
+  (reconCommandingInfo(Att, Sat) :-
+      groundPresence(Att, GS),
+      compLink(GS, Sat)),
+  rule_desc('PER 0003 Persistent ground presence supports durable commanding reconnaissance for the linked spacecraft', 0.7)
+).
+
+interaction_rule(
+  (canCaptureUplinkFrames(Att, Comp) :-
+      groundPresence(Att, GS),
+      accessFile(GS, read, Path),
+      uplinkFrameArtifact(GS, Path, _Sat, Comp, Proto),
+      rfUplinkCmdProto(Proto)),
+  rule_desc('PER 0003 Persistent ground presence preserves access to uplink command artifacts across routine passes', 0.8)
+).
+
+interaction_rule(
+  (persistence(Att, Sat) :-
+      groundPresence(Att, GS),
+      compLink(GS, Sat)),
+  rule_desc('PER 0003 Ground system presence yields spacecraft persistence', 1)
+).
+
+% PER 0004
+interaction_rule(
+  (replaceCryptoKeys(Att, Comp) :-
+      attacker(Att),
+      execCode(Comp, _),
+      hasCryptoFunction(Comp)),
+  rule_desc('PER 0004 Adversary replaces cryptographic material on a component that manages link or update protection', 1)
+).
+
+interaction_rule(
+  (replaceCryptoKeys(Att, Comp) :-
+      authenticatedAccess(Att, Comp),
+      hasCryptoFunction(Comp)),
+  rule_desc('PER 0004 Authorized rekey or key loading procedures are abused to install attacker controlled cryptographic material', 1)
+).
+
+interaction_rule(
+  (credentialPersist(Att, Comp) :-
+      replaceCryptoKeys(Att, Comp)),
+  rule_desc('PER 0004 Replaced cryptographic material yields persistent credential like control', 1)
+).
+
+interaction_rule(
+  (persistence(Att, Sat) :-
+      replaceCryptoKeys(Att, Comp),
+      componentOf(Comp, Sat)),
+  rule_desc('PER 0004 Replaced cryptographic material yields spacecraft persistence', 1)
+).
+
+% PER 0005
+interaction_rule(
+  (credentialPersist(Att, Comp) :-
+      authenticatedAccess(Att, Comp),
+      componentOf(Comp, _Sat)),
+  rule_desc('PER 0005 Credentialed persistence on spacecraft component via valid credentials', 1)
+).
+
+interaction_rule(
+  (credentialPersist(Att, GS) :-
+      authenticatedAccess(Att, GS),
+      groundStation(GS)),
+  rule_desc('PER 0005 Credentialed persistence via valid ground credentials', 1)
+).
+
+interaction_rule(
+  (credentialEvasion(Att, Node) :-
+      credentialPersist(Att, Node)),
+  rule_desc('PER 0005 Credentialed persistence directly supports credentialed evasion', 1)
+).
+
+interaction_rule(
+  (persistence(Att, Sat) :-
+      credentialPersist(Att, Comp),
+      componentOf(Comp, Sat)),
+  rule_desc('PER 0005 Credentialed persistence on spacecraft component yields spacecraft persistence', 1)
+).
+
+interaction_rule(
+  (persistence(Att, Sat) :-
+      credentialPersist(Att, GS),
+      groundStation(GS),
+      compLink(GS, Sat)),
+  rule_desc('PER 0005 Credentialed persistence on linked ground system yields spacecraft persistence', 1)
+).
+
+% ============================================================
+% Tactic: Defense Evasion (DE)
+% ============================================================
+% DE 0001
+interaction_rule(
+  (disableFaultMgmt(Att, Comp) :-
+      attacker(Att),
+      execCode(AttComp, _),
+      componentOf(AttComp, Sat),
+      componentOf(Comp, Sat),
+      providesFaultManagement(Comp)),
+  rule_desc('DE 0001 Disable fault management on fault management component', 1)
+).
+
+interaction_rule(
+  (disableFaultMgmt(Att, Comp) :-
+      modifyOnBoardValues(Att, Comp),
+      providesFaultManagement(Comp)),
+  rule_desc('DE 0001 Disable fault management on fault management component', 1)
+).
+
+interaction_rule(
+  (defenseEvasion(Att, Sat) :-
+      disableFaultMgmt(Att, Comp),
+      componentOf(Comp, Sat)),
+  rule_desc('DE 0001 Disabled fault management yields defense evasion on the spacecraft', 1)
+).
+
+% DE 0002 01
+interaction_rule(
+  (inhibitGS(Att, GS) :-
+      compromiseGS(Att, GS),
+      providesTelemetry(GS)),
+  rule_desc('DE 0002 01 Compromised ground telemetry functionality can inhibit processing rendering or interpretation of spacecraft telemetry', 1)
+).
+
+interaction_rule(
+  (defenseEvasion(Att, Sat) :-
+      inhibitGS(Att, GS),
+      compLink(GS, Sat)),
+  rule_desc('DE 0002 01 Inhibited ground telemetry processing delays or prevents detection on the linked spacecraft', 1)
+).
+
+% DE 0002 02
+interaction_rule(
+  (defenseEvasion(Att, Sat) :-
+      jamDownlink(Att, Comp),
+      componentOf(Comp, Sat)),
+  rule_desc('DE 0002 02 Downlink jamming reduces operator visibility into spacecraft activity', 1)
+).
+
+% DE 0002 03
+interaction_rule(
+  (inhibitSC(Att, Comp) :-
+      attacker(Att),
+      execCode(Comp, _),
+      providesTelemetry(Comp)),
+  rule_desc('DE 0002 03 Inhibit spacecraft telemetry generation at source component', 1)
+).
+
+interaction_rule(
+  (inhibitSC(Att, Comp) :-
+      modifyOnBoardValues(Att, Comp),
+      providesTelemetry(Comp)),
+  rule_desc('DE 0002 03 Manipulated spacecraft state suppresses or distorts telemetry at the source component', 1)
+).
+
+interaction_rule(
+  (inhibitSC(Att, Comp) :-
+      modifyCommsConfig(Att, Comp),
+      providesTelemetry(Comp)),
+  rule_desc('DE 0002 03 Communications configuration changes suppress or reroute telemetry at the source component', 1)
+).
+
+interaction_rule(
+  (defenseEvasion(Att, Sat) :-
+      inhibitSC(Att, Comp),
+      componentOf(Comp, Sat)),
+  rule_desc('DE 0002 03 Inhibited spacecraft telemetry generation yields defense evasion', 1)
+).
+
+interaction_rule(
+  (disruption(Comp) :-
+      inhibitSC(_, Comp)),
+  rule_desc('DE 0002 03 Source side telemetry suppression can make telemetry too sparse to support monitoring continuity', 0.6)
+).
+
+% DE 0003
+interaction_rule(
+  (obfuscateValues(Att, Comp) :-
+      modifyOnBoardValues(Att, Comp),
+      providesTelemetry(Comp)),
+  rule_desc('DE 0003 Obfuscate on board values for evasion on component', 1)
+).
+
+interaction_rule(
+  (deception(Comp, telemetry_state) :-
+      obfuscateValues(_, Comp)),
+  rule_desc('DE 0003 Obfuscated housekeeping and command hygiene values mislead operators and autonomy', 1)
+).
+
+interaction_rule(
+  (defenseEvasion(Att, Sat) :-
+      obfuscateValues(Att, Comp),
+      componentOf(Comp, Sat)),
+  rule_desc('DE 0003 Obfuscated on board values delay or distort detection on the spacecraft', 1)
+).
+
+interaction_rule(
+  (deception(Comp, pnt) :-
+      obfuscateValues(_, Comp)),
+  rule_desc('DE 0003 Board Values Obfuscation causes component deception', 1)
+).
+
+% DE 0004
+interaction_rule(
+  (masquerade(Att, Comp) :-
+      spoofRF(Att, Comp)),
+  rule_desc('DE 0004 Masquerading as legitimate origin over RF against component', 1)
+).
+
+interaction_rule(
+  (masquerade(Att, Comp) :-
+      credentialExposure(Att, Comp),
+      authenticatedAccess(Att, Comp)),
+  rule_desc('DE 0004 Masquerading using exposed insider derived credentials or roles on component', 1)
+).
+
+interaction_rule(
+  (modifyOnBoardValues(Att, Comp) :-
+      masquerade(Att, Comp),
+      modifiableOnBoardValues(Comp)),
+  rule_desc('DE 0004 Masquerading using exposed insider derived credentials or roles on component', 1)
+).
+
+interaction_rule(
+  (injectMaliciousCode(Att, Comp) :-
+      masquerade(Att, Comp),
+      writableCodeStore(Comp)),
+  rule_desc('DE 0004 Masquerading using exposed insider derived credentials or roles on component', 1)
+).
+
+interaction_rule(
+  (modifyCommsConfig(Att, Comp) :-
+      masquerade(Att, Comp),
+      modifiableCommsConfig(Comp)),
+  rule_desc('DE 0004 Masquerading using exposed insider derived credentials or roles on component', 1)
+).
+
+interaction_rule(
+  (defenseEvasion(Att, Sat) :-
+      masquerade(Att, Comp),
+      componentOf(Comp, Sat)),
+  rule_desc('DE 0004 Masquerading yields defense evasion on the spacecraft', 1)
+).
+
+% DE 0005
+interaction_rule(
+  (subvertSafeMode(Att, Comp) :-
+      safeModeAbuse(Att, Comp)),
+  rule_desc('DE 0005 Subvert protections via safe mode', 1)
+).
+
+interaction_rule(
+  (modifyOnBoardValues(Att, Comp) :-
+      subvertSafeMode(Att, Comp),
+      modifiableOnBoardValues(Comp)),
+  rule_desc('DE 0005 Safe mode posture permits maintenance looking edits to trusted spacecraft state', 1)
+).
+
+interaction_rule(
+  (injectMaliciousCode(Att, Comp) :-
+      subvertSafeMode(Att, Comp),
+      writableCodeStore(Comp)),
+  rule_desc('DE 0005 Safe mode posture permits maintenance looking software or table loads', 1)
+).
+
+interaction_rule(
+  (modifyCommsConfig(Att, Comp) :-
+      subvertSafeMode(Att, Comp),
+      modifiableCommsConfig(Comp)),
+  rule_desc('DE 0005 Safe mode posture permits maintenance looking communications changes', 1)
+).
+
+interaction_rule(
+  (defenseEvasion(Att, Sat) :-
+      subvertSafeMode(Att, Comp),
+      componentOf(Comp, Sat)),
+  rule_desc('DE 0005 Safe mode abuse yields defense evasion on the spacecraft', 1)
+).
+
+% DE 0006
+interaction_rule(
+  (modifyWhitelist(Att, Comp) :-
+      attacker(Att),
+      execCode(Comp, _),
+      hasProcessWhitelist(Comp)),
+  rule_desc('DE 0006 Modify process whitelist on component with whitelist policy', 1)
+).
+
+interaction_rule(
+  (defenseEvasion(Att, Sat) :-
+      modifyWhitelist(Att, Comp),
+      componentOf(Comp, Sat)),
+  rule_desc('DE 0006 Modified whitelist allows malicious software to execute or remain hidden', 1)
+).
+
+% DE 0007
+interaction_rule(
+  (rootkitEvasion(Att, Comp) :-
+      attacker(Att),
+      execCode(Comp, _),
+      hasOperatingSystem(Comp)),
+  rule_desc('DE 0007 Rootkit installation on component with operating system', 1)
+).
+
+interaction_rule(
+  (obfuscateValues(Att, Comp) :-
+      rootkitEvasion(Att, Comp),
+      providesTelemetry(Comp)),
+  rule_desc('DE 0007 Rootkit activity falsifies reporting paths before downlink', 1)
+).
+
+interaction_rule(
+  (defenseEvasion(Att, Sat) :-
+      rootkitEvasion(Att, Comp),
+      componentOf(Comp, Sat)),
+  rule_desc('DE 0007 Rootkit presence yields defense evasion on the spacecraft', 1)
+).
+
+interaction_rule(
+  (rootkitEvasion(Att, Comp) :-
+      modifyWhitelist(Att, Comp),
+      hasOperatingSystem(Comp),
+      backdoor(Att, Comp)),
+  rule_desc('DE 0007 Modified whitelist helps conceal existing malicious software on an operating system component', 0.7)
+).
+
+% DE 0008
+interaction_rule(
+  (obfuscateValues(Att, Comp) :-
+      bootkitEvasion(Att, Comp),
+      providesTelemetry(Comp)),
+  rule_desc('DE 0008 Bootkit seeds falsified counters timestamps or modes before normal monitoring begins', 1)
+).
+
+interaction_rule(
+  (bootkitEvasion(Att, Comp) :-
+      compromiseBootMem(Att, Comp),
+      hasBootMemory(Comp)),
+  rule_desc('DE 0008 Boot level modification of firmware or boot memory shapes system initialization', 1)
+).
+
+% DE 0009
+interaction_rule(
+  (manipulateSDAData(Att, Sat) :-
+      compromiseGS(Att, GS),
+      compLink(GS, Sat),
+      reconMissionInfo(Att, Sat)),
+  rule_desc('DE 0009 Compromised ground monitoring paths allow manipulation of observational data and tracking information', 1)
+).
+
+interaction_rule(
+  (defenseEvasion(Att, Sat) :-
+      manipulateSDAData(Att, Sat)),
+  rule_desc('DE 0009 Manipulated SDA data distorts situational awareness and delays detection', 1)
+).
+
+% DE 0010
+interaction_rule(
+  (overflowAuditLog(Att, Comp) :-
+      attacker(Att),
+      execCode(Comp, _),
+      hasAuditLog(Comp)),
+  rule_desc('DE 0010 Overflow audit log on component with audit logging', 1)
+).
+
+interaction_rule(
+  (defenseEvasion(Att, Sat) :-
+      overflowAuditLog(Att, Comp),
+      componentOf(Comp, Sat)),
+  rule_desc('DE 0010 Exhausted logging or telemetry buffers help hide malicious activity on the spacecraft', 1)
+).
+
+% DE 0011
+interaction_rule(
+  (credentialEvasion(Att, Node) :-
+      authenticatedAccess(Att, Node)),
+  rule_desc('DE 0011 Credentialed evasion on ground system', 1)
+).
+
+interaction_rule(
+  (defenseEvasion(Att, Sat) :-
+      credentialEvasion(Att, Comp),
+      componentOf(Comp, Sat)),
+  rule_desc('DE 0011 Credentialed evasion on spacecraft component yields defense evasion', 1)
+).
+
+interaction_rule(
+  (defenseEvasion(Att, Sat) :-
+      credentialEvasion(Att, GS),
+      groundStation(GS),
+      compLink(GS, Sat)),
+  rule_desc('DE 0011 Credentialed evasion on linked ground system yields defense evasion for the spacecraft mission path', 1)
+).
+
+% DE 0012
+interaction_rule(
+  (componentCollusion(Att, Comp1, Comp2) :-
+      attacker(Att),
+      execCode(Comp1, _),
+      execCode(Comp2, _),
+      internalBusConnection(Comp1, Comp2, _Proto)),
+  rule_desc('DE 0012 Component collusion between compromised peer components', 1)
+).
+
+interaction_rule(
+  (componentCollusion(Att, Sat) :-
+      componentCollusion(Att, Comp1, Comp2),
+      componentOf(Comp1, Sat),
+      componentOf(Comp2, Sat)),
+  rule_desc('Aggregate DE 0012 Component collusion within satellite', 1)
+).
+
+interaction_rule(
+  (componentCollusion(Att, Sat) :-
+      pntGeofence(Att, TriggerComp),
+      componentCollusion(Att, TriggerComp, ActionComp),
+      componentOf(TriggerComp, Sat),
+      componentOf(ActionComp, Sat)),
+  rule_desc('DE 0012 Mission state triggered collusion coordinates compromised components only after orbital or navigation conditions are met', 1)
+).
+
+interaction_rule(
+  (defenseEvasion(Att, Sat) :-
+      componentCollusion(Att, Sat)),
+  rule_desc('DE 0012 Colluding components yield defense evasion on the spacecraft', 1)
+).
+
+% ============================================================
+% Tactic: Lateral Movement (LM)
+% ============================================================
+% LM 0001
+interaction_rule(
+  (hostedPayloadLM(Att, Payload, Target) :-
+      attacker(Att),
+      execCode(Payload, _),
+      payloadHostInterface(Payload, Target)),
+  rule_desc('LM 0001 A foothold on the payload traverses the trusted payload host interface to reach an additional subsystem', 1)
+).
+
+interaction_rule(
+  (netAccess(Target, bus, 0) :-
+      hostedPayloadLM(_, _Payload, Target)),
+  rule_desc('LM 0001 Hosted payload LM grants bus access to target component', 1)
+).
+
+interaction_rule(
+  (modifyOnBoardValues(Att, Target) :-
+      hostedPayloadLM(Att, _Payload, Target),
+      modifiableOnBoardValues(Target)),
+  rule_desc('LM 0001 Hosted payload pivot reaches host side state or configuration paths', 0.8)
+).
+
+interaction_rule(
+  (injectMaliciousCode(Att, Target) :-
+      hostedPayloadLM(Att, _Payload, Target),
+      writableCodeStore(Target)),
+  rule_desc('LM 0001 Hosted payload pivot reaches host side firmware or file loading paths', 0.8)
+).
+
+interaction_rule(
+  (lateralMovement(Att, Sat, Sat) :-
+      hostedPayloadLM(Att, Payload, Target),
+      componentOf(Payload, Sat),
+      componentOf(Target, Sat)),
+  rule_desc('LM 0001 Hosted payload movement within the spacecraft', 1)
+).
+
+% LM 0002
+interaction_rule(
+  (busSegregationExploit(Att, SrcComp, DstComp) :-
+      attacker(Att),
+      execCode(SrcComp, _),
+      componentOf(SrcComp, Sat),
+      componentOf(DstComp, Sat),
+      internalBusConnection(SrcComp, DstComp, _Proto),
+      flatBusArchitecture(Sat)),
+  rule_desc('LM 0002 A compromised bus connected component can influence a peer on a flat shared bus architecture', 1)
+).
+
+interaction_rule(
+  (execCode(DstComp, user) :-
+      busSegregationExploit(Att, SrcComp, DstComp),
+      componentOf(SrcComp, Sat),
+      componentOf(DstComp, Sat)),
+  rule_desc('LM 0002 Control can extend from a compromised bus node to a directly influenced peer on a flat spacecraft bus', 0.8)
+).
+
+interaction_rule(
+  (modifyOnBoardValues(Att, DstComp) :-
+      busSegregationExploit(Att, _SrcComp, DstComp),
+      modifiableOnBoardValues(DstComp)),
+  rule_desc('LM 0002 Flat bus traversal reaches peer state or configuration paths', 0.8)
+).
+
+interaction_rule(
+  (spoofInternal(Att, SrcComp, DstComp) :-
+      busSegregationExploit(Att, SrcComp, DstComp)),
+  rule_desc('LM 0002 Flat bus traversal enables forged or otherwise crafted internal bus traffic', 0.8)
+).
+
+interaction_rule(
+  (lateralMovement(Att, Sat, Sat) :-
+      busSegregationExploit(Att, SrcComp, DstComp),
+      componentOf(SrcComp, Sat),
+      componentOf(DstComp, Sat)),
+  rule_desc('LM 0002 Movement across a flat spacecraft bus', 1)
+).
+
+interaction_rule(
+  (netAccess(Comp2, bus, 0) :-
+      busSegregationExploit(_, Comp1, Comp2),
+      execCode(Comp1, _)),
+  rule_desc('LM 0002 Bus segregation exploit grants access to connected target component', 1)
+).
+
+interaction_rule(
+  (lateralMovementComp(Att, Payload, Sat, Target, Sat) :-
+      hostedPayloadLM(Att, Payload, Target),
+      componentOf(Payload, Sat),
+      componentOf(Target, Sat)),
+  rule_desc('LM 0001 Component level hosted payload movement within spacecraft', 1)
+).
+
+interaction_rule(
+  (lateralMovementComp(Att, SrcComp, Sat, DstComp, Sat) :-
+      busSegregationExploit(Att, SrcComp, DstComp),
+      componentOf(SrcComp, Sat),
+      componentOf(DstComp, Sat)),
+  rule_desc('LM 0002 Component level movement across flat spacecraft bus', 1)
+).
+
+% LM 0003
+interaction_rule(
+  (lateralMovementComp(Att, RelayComp, RelaySat, TargetComp, TargetSat) :-
+      componentFoothold(Att, RelayComp, RelaySat),
+      crosslinkHopComp(Att, RelayComp, RelaySat, TargetComp, TargetSat),
+      netAccess(TargetComp, isl, 0)),
+  rule_desc('LM 0003 Component level crosslink hopping yields lateral movement between spacecraft', 1)
+).
+
+interaction_rule(
+  (lateralMovement(Att, RelaySat, TargetSat) :-
+      lateralMovementComp(Att, _RelayComp, RelaySat, _TargetComp, TargetSat)),
+  rule_desc('LM 0003 Crosslink hopping yields lateral movement between spacecraft', 1)
+).
+
+% LM 0005
+interaction_rule(
+  (modifyOnBoardValues(Att, DstComp) :-
+      virtEscape(Att, _SrcComp, DstComp),
+      modifiableOnBoardValues(DstComp)),
+  rule_desc('LM 0005 Virtualization escape reaches adjacent partition state or configuration paths', 0.8)
+).
+
+interaction_rule(
+  (injectMaliciousCode(Att, DstComp) :-
+      virtEscape(Att, _SrcComp, DstComp),
+      writableCodeStore(DstComp)),
+  rule_desc('LM 0005 Virtualization escape reaches adjacent partition file or software loading paths', 0.8)
+).
+
+interaction_rule(
+  (virtEscape(Att, SrcComp, DstComp) :-
+      attacker(Att),
+      execCode(SrcComp, _),
+      componentOf(SrcComp, Sat),
+      componentOf(DstComp, Sat),
+      hasVirtualizationBoundary(SrcComp),
+      internalBusConnection(SrcComp, DstComp, _Proto)),
+  rule_desc('LM 0005 The attacker pivots across a virtualization boundary into an adjacent partition or shared backend', 1)
+).
+
+interaction_rule(
+  (lateralMovement(Att, Sat, Sat) :-
+      virtEscape(Att, SrcComp, DstComp),
+      componentOf(SrcComp, Sat),
+      componentOf(DstComp, Sat)),
+  rule_desc('LM 0005 Movement across a virtualization boundary within the spacecraft', 1)
+).
+
+interaction_rule(
+  (lateralMovementComp(Att, SrcComp, Sat, DstComp, Sat) :-
+      virtEscape(Att, SrcComp, DstComp),
+      componentOf(SrcComp, Sat),
+      componentOf(DstComp, Sat)),
+  rule_desc('LM 0005 Component level movement across virtualization boundary within spacecraft', 1)
+).
+
+% LM 0006
+interaction_rule(
+  (launchVehicleOpportunity(Att, Sat) :-
+      reconLaunchInfo(Att, Sat),
+      launchVehicleInterface(LV, Sat),
+      execCode(LV, _)),
+  rule_desc('LM 0006 Launch intelligence and a foothold on the launch vehicle side expose a usable launch interface path to the spacecraft', 1)
+).
+
+interaction_rule(
+  (launchVehicleOpportunity(Att, Sat) :-
+      reconLaunchInfo(Att, Sat),
+      launchVehicleInterface(LV, Sat),
+      componentOf(Comp, Sat),
+      execCode(Comp, _)),
+  rule_desc('LM 0006 Launch intelligence and a foothold on the payload side expose a usable launch interface path toward the launch vehicle side', 1)
+).
+
+interaction_rule(
+  (injectMaliciousCode(Att, Comp) :-
+      launchVehicleOpportunity(Att, Sat),
+      componentOf(Comp, Sat),
+      writableCodeStore(Comp)),
+  rule_desc('LM 0006 Launch interface access can transfer files or stage software artifacts on the spacecraft side', 1)
+).
+
+interaction_rule(
+  (modifyOnBoardValues(Att, Comp) :-
+      launchVehicleOpportunity(Att, Sat),
+      componentOf(Comp, Sat),
+      modifiableOnBoardValues(Comp)),
+  rule_desc('LM 0006 Launch interface access can alter configuration or operational values that propagate across the interface', 1)
+).
+
+% LM 0007
+%interaction_rule(
+%  (modifyOnBoardValues(Att, DstComp) :-
+%      credentialTraversal(Att, SrcComp, DstComp),
+%      modifiableOnBoardValues(DstComp)),
+%  rule_desc('LM 0007 Approved interfaces used with valid credentials can deliver state or table changes to a peer subsystem', 0.8)
+%).
+
+%interaction_rule(
+%  (injectMaliciousCode(Att, DstComp) :-
+%      credentialTraversal(Att, SrcComp, DstComp),
+%      writableCodeStore(DstComp)),
+%  rule_desc('LM 0007 Approved interfaces used with valid credentials can deliver files or software to a peer subsystem', 0.8)
+%).
+
+interaction_rule(
+  (authenticatedAccess(Att, Node) :-
+      hasValidCredential(Att, Node),
+      networkServiceInfo(Node, _Service, Proto, Port, _Perm),
+      netAccess(Node, Proto, Port)),
+  rule_desc('Helper Valid credential enables authenticated access through approved interface', 1)
+).
+
+interaction_rule(
+  (lateralMovement(Att, Src, Dst) :-
+      authenticatedAccess(Att, Src),
+      networkServiceInfo(Dst, _Service, Proto, Port, _Perm),
+      hacl(Src, Dst, Proto, Port)),
+  rule_desc('LM 0007 Credential reuse traverses trusted interface to reach new system boundary', 1)
+).
+
+interaction_rule(
+  (authenticatedAccess(Att, Dst) :-
+      lateralMovement(Att, Src, Dst)),
+  rule_desc('LM 0007 Lateral movement results in authenticated access at destination', 1)
+).
+
+interaction_rule(
+  (lateralMovement(Att, Src, Dst) :-
+      authenticatedAccess(Att, Src),
+      internalBusConnection(Src, Dst, _Proto)),
+  rule_desc('LM 0007 Internal subsystem traversal within a platform', 0.8)
+).
+
+% ============================================================
+% Tactic: Exfiltration (EXF)
+% ============================================================
+% EXF 0001
+interaction_rule(
+  (replayReturnTimingFeasible(Att, Sat) :-
+      canUseRFTransmitter(Att, RFNodeTx),
+      canUseRFReceiver(Att, RFNodeRx),
+      componentOf(RFNodeTx, RFHost),
+      componentOf(RFNodeRx, RFHost),
+      linkPrecedes(RFHost, Sat, uplink, frame,
+                   Sat, RFHost, downlink, frame)),
+  rule_desc('Helper Replay induced downlink return follows an uplink command opportunity', 1)
+).
+
+interaction_rule(
+  (replayExfilPath(Att, UComp, DComp) :-
+      replayCmd(Att, UComp),
+      eavesdropDownlink(Att, DComp),
+      componentOf(UComp, Sat),
+      componentOf(DComp, Sat),
+      replayReturnTimingFeasible(Att, Sat)),
+  rule_desc('EXF 0001 Previously valid command replay causes a data return path that is captured on downlink', 1)
+).
+
+interaction_rule(
+  (replayExfil(Att, Sat) :-
+      replayExfilPath(Att, UComp, DComp),
+      componentOf(UComp, Sat),
+      componentOf(DComp, Sat)),
+  rule_desc('EXF 0001 Replay induced return path enables downlink exfiltration', 1)
+).
+
+interaction_rule(
+  (theft(Att, Sat, DataType) :-
+      replayExfil(Att, Sat),
+      missionData(Sat, DataType)),
+  rule_desc('EXF 0001 Replay exfil leads to theft of spacecraft data', 1)
+).
+
+% EXF 0002
+interaction_rule(
+  (sideChannelObservation(Att, Comp, timing) :-
+      eavesdropDownlink(Att, Comp),
+      sideChannelByproduct(Comp, timing)),
+  rule_desc('EXF 0002 Downlink timing behavior provides observable side channel evidence', 0.6)
+).
+
+interaction_rule(
+  (sideChannelObservation(Att, Comp, traffic_pattern) :-
+      eavesdropDownlink(Att, Comp),
+      sideChannelByproduct(Comp, traffic_pattern)),
+  rule_desc('EXF 0002 Downlink traffic pattern provides observable side channel evidence', 0.6)
+).
+
+interaction_rule(
+  (sideChannelObservation(Att, Comp, timing) :-
+      eavesdropUplink(Att, Comp),
+      sideChannelByproduct(Comp, timing)),
+  rule_desc('EXF 0002 Uplink timing behavior provides observable side channel evidence', 0.6)
+).
+
+interaction_rule(
+  (sideChannelObservation(Att, Comp, traffic_pattern) :-
+      eavesdropUplink(Att, Comp),
+      sideChannelByproduct(Comp, traffic_pattern)),
+  rule_desc('EXF 0002 Uplink traffic pattern provides observable side channel evidence', 0.6)
+).
+
+interaction_rule(
+  (sideChannelExfil(Att, Comp) :-
+      sideChannelObservation(Att, Comp, _Kind)),
+  rule_desc('EXF 0002 Sensitive information is inferred from repeated side channel observation', 0.5)
+).
+
+% EXF 0003 01
+interaction_rule(
+  (uplinkExfil(Att, Comp) :-
+      reconUplinkSession(Att, _Sat, Comp)),
+  rule_desc('EXF 0003 01 Uplink command traffic extracted from an intercepted command session', 1)
+).
+
+interaction_rule(
+  (uplinkExfil(Att, Comp) :-
+      rogueGroundAccess(Att, Comp),
+      eavesdropUplink(Att, Comp)),
+  rule_desc('EXF 0003 01 Rogue ground station receives and extracts command link traffic from the intercepted uplink path', 0.8)
+).
+
+interaction_rule(
+  (uplinkExfil(Att, Comp) :-
+      canCaptureUplinkFrames(Att, Comp),
+      componentOf(Comp, _Sat)),
+  rule_desc('EXF 0003 01 Uplink command traffic captured from the command link', 1)
+).
+
+interaction_rule(
+  (theft(Att, Sat, DataType) :-
+      uplinkExfil(Att, Comp),
+      componentOf(Comp, Sat),
+      missionData(Sat, DataType)),
+  rule_desc('EXF 0003 01 Uplink intercept leads to theft', 1)
+).
+
+% EXF 0003 02
+interaction_rule(
+  (downlinkExfil(Att, Comp) :-
+      eavesdropDownlink(Att, Comp)),
+  rule_desc('EXF 0003 02 Downlink interception from component service', 1)
+).
+
+interaction_rule(
+  (eavesdropDownlink(Att, Comp) :-
+      componentCollusion(Att, Sat),
+      canUseRFReceiver(Att, RFNode),
+      componentOf(Comp, Sat),
+      componentRole(Comp, comms),
+      compLinkCapable(Comp, Sat, RFNode, _RFHost, downlink, frame),
+      spaceProtocolInfo(Comp, downlink, _Prog, Proto, _Mode),
+      rfLinkProto(Proto)),
+  rule_desc('EXF 0003 02 Colluding onboard components route mission data through a legitimate downlink service observable to attacker RF receivers', 1)
+).
+
+interaction_rule(
+  (theft(Att, Sat, DataType) :-
+      downlinkExfil(Att, Comp),
+      componentOf(Comp, Sat),
+      missionData(Sat, DataType)),
+  rule_desc('EXF 0003 02 Downlink intercept leads to theft', 1)
+).
+
+% EXF 0004
+interaction_rule(
+  (oobCommsExfil(Att, Sat) :-
+      backupChannelOpportunity(Att, Sat, Chan),
+      backupGroundPath(Chan),
+      componentOf(Comp, Sat),
+      modifyCommsConfig(Att, Comp)),
+  rule_desc('EXF 0004 Contingency or service communication settings enable covert exfiltration over a secondary link', 1)
+).
+
+interaction_rule(
+  (theft(Att, Sat, DataType) :-
+      oobCommsExfil(Att, Sat),
+      missionData(Sat, DataType)),
+  rule_desc('EXF 0004 OOB comms exfil leads to theft', 1)
+).
+
+% EXF 0006 01
+interaction_rule(
+  (sdrCommsExfil(Att, SDR) :-
+      compromiseSDR(Att, SDR),
+      componentRole(SDR, sdr),
+      canUseRFReceiver(Att, RFComp),
+      componentOf(SDR, Sat),
+      componentOf(RFComp, RFHost),
+      compLinkCapable(SDR, Sat, RFComp, RFHost, downlink, frame)),
+  rule_desc('EXF 0006 01 SDR based communications exfiltration over compromised programmable radio path', 0.8)
+).
+
+interaction_rule(
+  (commsExfil(Att, SDR) :-
+      sdrCommsExfil(Att, SDR)),
+  rule_desc('EXF 0006 Communications path exfiltration through SDR manipulation', 1)
+).
+
+% EXF 0006 02
+interaction_rule(
+  (transponderCommsExfil(Att, Comp) :-
+      modifyCommsConfig(Att, Comp),
+      componentRole(Comp, transponder),
+      transponderForwardPath(Comp),
+      canUseRFReceiver(Att, RFComp),
+      componentOf(Comp, Sat),
+      componentOf(RFComp, RFHost),
+      compLinkCapable(Comp, Sat, RFComp, RFHost, downlink, frame)),
+  rule_desc('EXF 0006 02 Transponder forwarding or routing abuse enables covert communications exfiltration', 0.8)
+).
+
+interaction_rule(
+  (commsExfil(Att, Comp) :-
+      transponderCommsExfil(Att, Comp)),
+  rule_desc('EXF 0006 Communications path exfiltration through modified transponder behavior', 1)
+).
+
+interaction_rule(
+  (theft(Att, Sat, DataType) :-
+      commsExfil(Att, Comp),
+      componentOf(Comp, Sat),
+      missionData(Sat, DataType)),
+  rule_desc('EXF 0006 Communications path exfiltration leads to theft', 1)
+).
+
+% EXF 0007
+interaction_rule(
+  (compromisedGSExfil(Att, Sat) :-
+      compromiseGS(Att, GS),
+      compLink(GS, Sat),
+      accessFile(GS, read, _Path)),
+  rule_desc('EXF 0007 A compromised ground system provides direct access to mission data stores and distribution paths', 1)
+).
+
+interaction_rule(
+  (compromisedGSExfil(Att, Sat) :-
+      compromiseGS(Att, GS),
+      compLink(GS, Sat),
+      componentOf(DataComp, GS),
+      serviceFileAccess(Att, DataComp, read, _Path)),
+  rule_desc('EXF 0007 A compromised ground system component provides access to mission data stores and distribution paths', 1)
+).
+
+interaction_rule(
+  (theft(Att, Sat, DataType) :-
+      compromisedGSExfil(Att, Sat),
+      missionData(Sat, DataType)),
+  rule_desc('EXF 0007 Compromised GS exfil leads to theft', 1)
+).
+
+% EXF 0008
+interaction_rule(
+  (devSiteExfil(Att, Comp) :-
+      reconFSWDevInfo(Att, Sat),
+      injectMaliciousCode(Att, Comp),
+      componentOf(Comp, Sat)),
+  rule_desc('EXF 0008 Supply chain or developer site compromise implants a future exfiltration mechanism into the target component', 1)
+).
+
+interaction_rule(
+  (theft(Att, Sat, DataType) :-
+      devSiteExfil(Att, Comp),
+      componentOf(Comp, Sat),
+      missionData(Sat, DataType)),
+  rule_desc('EXF 0008 Developer site compromise leads to later exfiltration of spacecraft data', 1)
+).
+
+% EXF 0009
+interaction_rule(
+  (partnerSiteExfil(Att, Sat) :-
+      partnerSiteFoothold(Att, Partner, Sat),
+      groundStation(GS),
+      compLink(GS, Sat),
+      hacl(Partner, GS, _, _),
+      accessFile(Partner, read, _Path)),
+  rule_desc('EXF 0009 A compromised partner site with connected mission paths enables collection or relay of mission data', 1)
+).
+
+interaction_rule(
+  (theft(Att, Sat, DataType) :-
+      partnerSiteExfil(Att, Sat),
+      missionData(Sat, DataType)),
+  rule_desc('EXF 0009 Partner site exfil leads to theft', 1)
+).
+
+interaction_rule(
+  (partnerSiteExfil(Att, Sat) :-
+      partnerSiteFoothold(Att, Partner, Sat),
+      groundStation(GS),
+      compLink(GS, Sat),
+      hacl(Partner, GS, _, _)),
+  rule_desc('EXF 0009 Exfiltration via compromised partner site foothold and connected mission path', 1)
+).
+
+% EXF 0010
+interaction_rule(
+  (payloadCommsExfil(Att, Payload) :-
+      payloadAccessOpportunity(Att, Payload),
+      execCode(Payload, _),
+      payloadCommChannel(Payload)),
+  rule_desc('EXF 0010 Controlled payload communications enable covert exfiltration over payload channels', 1)
+).
+
+interaction_rule(
+  (theft(Att, Sat, DataType) :-
+      payloadCommsExfil(Att, Payload),
+      componentOf(Payload, Sat),
+      missionData(Sat, DataType)),
+  rule_desc('EXF 0010 Payload communication channel leads to exfiltration of payload or spacecraft data', 1)
+).
+
+% ============================================================
+% Tactic: Impact (IMP)
+% ============================================================
+% IMP 0001
+interaction_rule(
+  (impact(Target, deception) :-
+      deception(Target, _DataType)),
+  rule_desc('IMP 0001 Deception integrity compromise on target', 1)
+).
+
+% IMP 0002
+interaction_rule(
+  (impact(Target, disruption) :-
+      disruption(Target)),
+  rule_desc('IMP 0002 Disruption temporary service interruption on target', 1)
+).
+
+% IMP 0003
+interaction_rule(
+  (impact(Target, denial_impact) :-
+      denial(Target)),
+  rule_desc('IMP 0003 Denial complete service denial on target', 1)
+).
+
+% IMP 0004
+interaction_rule(
+  (impact(Target, degradation) :-
+      degradation(Target)),
+  rule_desc('IMP 0004 Degradation performance degradation on target', 1)
+).
+
+% IMP 0005
+interaction_rule(
+  (impact(Target, destruction) :-
+      destruction(Target)),
+  rule_desc('IMP 0005 Destruction permanent damage to target', 1)
+).
+
+% IMP 0006
+interaction_rule(
+  (impact(Sat, theft) :-
+      theft(_, Sat, _)),
+  rule_desc('IMP 0006 Theft data exfiltration from satellite', 1)
+).
+
+% ============================================================
+% Helper rules
+% ============================================================
+% These rules do not have a technique id in rule_desc and are grouped
+% here as requested.
+% Component-pure variant note:
+% - Legacy host-level RF endpoint shortcuts were removed.
+% - Inputs should model attacker and ground-station RF assets as components via componentOf/2
+%   so that canUseRFTransmitter/2 and canUseRFReceiver/2 remain component-scoped.
+
+interaction_rule(
+  (rfEndpoint(Comp, uplink) :-
+      spaceProtocolInfo(Comp, uplink, _Prog, _Proto, _Mode)),
+  rule_desc('Helper Derive RF uplink endpoint from declared space protocol usage', 1)
+).
+
+interaction_rule(
+  (rfEndpoint(Comp, downlink) :-
+      spaceProtocolInfo(Comp, downlink, _Prog, _Proto, _Mode)),
+  rule_desc('Helper Derive RF downlink endpoint from declared space protocol usage', 1)
+).
+
+interaction_rule(
+  (rfEndpoint(Comp, uplink) :-
+      networkServiceInfo(Comp, _Prog, rf, _Port, _Perm)),
+  rule_desc('Helper Legacy RF service declaration implies uplink capable RF endpoint', 0.7)
+).
+
+interaction_rule(
+  (rfEndpoint(Comp, downlink) :-
+      networkServiceInfo(Comp, _Prog, rf, _Port, _Perm)),
+  rule_desc('Helper Legacy RF service declaration implies downlink capable RF endpoint', 0.7)
+).
+
+interaction_rule(
+  (rfEndpoint(Node, uplink) :-
+      hasRFTransmitter(Node)),
+  rule_desc('Helper RF transmitter capability can participate on uplink oriented RF paths', 0.7)
+).
+
+interaction_rule(
+  (rfEndpoint(Node, uplink) :-
+      hasRFReceiver(Node)),
+  rule_desc('Helper RF receiver capability can observe uplink oriented RF paths', 0.7)
+).
+
+interaction_rule(
+  (rfEndpoint(Node, downlink) :-
+      hasRFTransmitter(Node)),
+  rule_desc('Helper RF transmitter capability can participate on downlink oriented RF paths', 0.7)
+).
+
+interaction_rule(
+  (rfEndpoint(Node, downlink) :-
+      hasRFReceiver(Node)),
+  rule_desc('Helper RF receiver capability can observe downlink oriented RF paths', 0.7)
+).
+
+interaction_rule(
+  (islEndpoint(Comp) :-
+      spaceProtocolInfo(Comp, isl, _Prog, _Proto, _Mode)),
+  rule_desc('Helper Derive ISL endpoint from declared ISL protocol usage', 1)
+).
+
+interaction_rule(
+  (islEndpoint(Comp) :-
+      networkServiceInfo(Comp, _Prog, isl, _Port, _Perm)),
+  rule_desc('Helper Derive ISL endpoint from declared ISL service exposure', 1)
+).
+
+interaction_rule(
+  (compLinkCapable(SrcComp, SrcHost, DstComp, DstHost, Dir, Quality) :-
+      componentOf(SrcComp, SrcHost),
+      componentOf(DstComp, DstHost),
+      rfEndpoint(SrcComp, Dir),
+      rfEndpoint(DstComp, Dir),
+      linkCapable(SrcHost, DstHost, Dir, Quality)),
+  rule_desc('Helper Component level RF link feasibility derived from host level feasible link and RF endpoint mapping', 1)
+).
+
+interaction_rule(
+  (compLinkCapable(SrcComp, SrcHost, DstComp, DstHost, isl, Quality) :-
+      componentOf(SrcComp, SrcHost),
+      componentOf(DstComp, DstHost),
+      islEndpoint(SrcComp),
+      islEndpoint(DstComp),
+      linkCapable(SrcHost, DstHost, isl, Quality)),
+  rule_desc('Helper Component level ISL feasibility derived from host level feasible ISL and endpoint mapping', 1)
+).
+
+% Component-pure variant note:
+% - Legacy compLinkCapable/6 fallbacks that allowed attacker or ground hosts to appear as
+%   direct RF endpoints were removed.
+% - Component-level reachability now requires explicit endpoint components on both sides.
+
+interaction_rule(
+  (exfiltrated(Att, Sat, DataType) :-
+      theft(Att, Sat, DataType)),
+  rule_desc('Helper Exfiltration aggregate tracks all theft outcomes', 1)
+).
+
+interaction_rule(
+  (execCode(Comp, root) :-
+      compromiseBootMem(Att, Comp)),
+  rule_desc('Helper Compromised boot memory executes attacker controlled logic before normal protections', 1)
+).
+
+interaction_rule(
+  (persistence(Att, Comp) :-
+      replaceCryptoKeys(Att, Comp)),
+  rule_desc('Helper PER aggregate replaced crypto keys yield component persistence', 1)
+).
+
+interaction_rule(
+  (defenseEvasion(Att, Sat) :-
+      bootkitEvasion(Att, Comp),
+      componentOf(Comp, Sat)),
+  rule_desc('Helper DE aggregate bootkit present on component', 1)
+).
+
+interaction_rule(
+  (netAccess(DstComp, vchan, 0) :-
+      virtEscape(_, _, DstComp)),
+  rule_desc('Helper LM aggregate virtualization escape within satellite', 1)
+).
+
+interaction_rule(
+  (lateralMovement(Att, Sat, Sat) :-
+      busSegregationExploit(Att, Comp1, Comp2),
+      componentOf(Comp1, Sat),
+      componentOf(Comp2, Sat)),
+  rule_desc('Helper LM aggregate bus segregation exploit within satellite', 1)
+).
+
+interaction_rule(
+  (lateralMovement(Att, RelaySat, TargetSat) :-
+      lateralMovementComp(Att, _RelayComp, RelaySat, _TargetComp, TargetSat)),
+  rule_desc('Helper LM aggregate crosslink hopping between satellites', 1)
+).
+
+interaction_rule(
+  (componentFoothold(Att, Comp, Sat) :-
+      hijackUplink(Att, Comp),
+      componentOf(Comp, Sat)),
+  rule_desc('Helper IA component foothold established through accepted hijacked uplink', 1)
+).
+
+interaction_rule(
+  (componentFoothold(Att, Comp, Sat) :-
+      authenticatedAccess(Att, Comp),
+      componentOf(Comp, Sat)),
+  rule_desc('Helper IA component foothold established through authenticated access to spacecraft component', 1)
+).
+
+interaction_rule(
+  (componentFoothold(Att, Comp, Sat) :-
+      validGSCommandPath(Att, _GS, Comp, Sat)),
+  rule_desc('Helper IA component foothold established through valid ground command path to spacecraft component', 1)
+).
+
+interaction_rule(
+  (componentFoothold(Att, Payload, Sat) :-
+      payloadAccessOpportunity(Att, Payload),
+      componentOf(Payload, Sat)),
+  rule_desc('Helper IA component foothold established through hosted payload command or upload path', 1)
+).
+
+interaction_rule(
+  (componentFoothold(Att, Comp, Sat) :-
+      injectMaliciousCode(Att, Comp),
+      componentOf(Comp, Sat),
+      execCode(Comp, _)),
+  rule_desc('Helper IA component foothold established when injected code becomes active on spacecraft component', 1)
+).
+
+interaction_rule(
+  (componentFoothold(Att, Comp, Sat) :-
+      compromiseBootMem(Att, Comp),
+      componentOf(Comp, Sat),
+      execCode(Comp, _)),
+  rule_desc('Helper IA component foothold established when compromised boot path becomes active on spacecraft component', 1)
+).
+
+interaction_rule(
+  (componentFoothold(Att, Comp, Sat) :-
+      exploitHWFW(Att, Comp),
+      componentOf(Comp, Sat),
+      execCode(Comp, _)),
+  rule_desc('Helper IA component foothold established when compromised hardware or firmware behavior becomes active on spacecraft component', 1)
+).
+
+interaction_rule(
+  (componentFoothold(Att, Comp, Sat) :-
+      exploitCodeFlaws(Att, Comp),
+      componentOf(Comp, Sat),
+      execCode(Comp, _)),
+  rule_desc('Helper IA component foothold established through successful code flaw exploitation on spacecraft component', 1)
+).
+
+interaction_rule(
+  (componentFoothold(Att, TargetComp, TargetSat) :-
+      crosslinkHopComp(Att, _RelayComp, _RelaySat, TargetComp, TargetSat),
+      execCode(TargetComp, _)),
+  rule_desc('Helper IA component foothold established after component level ISL pivot reaches executable target component', 1)
+).
+
+interaction_rule(
+  (satFoothold(Att, Sat) :-
+      initialAccess(Att, Sat)),
+  rule_desc('Helper IA aggregate attacker obtained foothold on satellite', 1)
+).
+
+interaction_rule(
+  (satFoothold(Att, Sat) :-
+      componentFoothold(Att, _Comp, Sat)),
+  rule_desc('Helper IA aggregate attacker obtained foothold on satellite via specific compromised component', 1)
+).
+
+interaction_rule(
+  (netAccess(Comp, ctrl, 0) :-
+      componentFoothold(_, Comp, _Sat),
+      networkServiceInfo(Comp, _, ctrl, 0, _)),
+  rule_desc('Helper IA component foothold reaches control plane services exposed on the same compromised component', 0.7)
+).
+
+interaction_rule(
+  (netAccess(Comp, rf, 0) :-
+      componentFoothold(_, Comp, _Sat),
+      networkServiceInfo(Comp, _, rf, 0, _)),
+  rule_desc('Helper IA component foothold reaches RF services exposed on the same compromised component', 0.7)
+).
+
+interaction_rule(
+  (netAccess(Comp, backup, 0) :-
+      componentFoothold(_, Comp, _Sat),
+      networkServiceInfo(Comp, _, backup, 0, _)),
+  rule_desc('Helper IA component foothold reaches backup services exposed on the same compromised component', 0.7)
+).
+
+interaction_rule(
+  (vulExists(Comp, VulID, Prog, Range, Consequence) :-
+      spaceProtocolInfo(Comp, Dir, Prog, Proto, Mode),
+      protocolWeakness(Proto, Mode, Dir, VulID, Range, Consequence)),
+  rule_desc('Helper Protocol weakness materialized from protocol catalog facts', 1)
+).
+
+interaction_rule(
+  (netAccess(Dst, Protocol, Port) :-
+      execCode(Src, _Perm),
+      hacl(Src, Dst, Protocol, Port)),
+  rule_desc('Helper Multihop access over hacl between compromised component and reachable component', 0.5)
+).
+
+interaction_rule(
+  (netAccess(Dst, Protocol, Port) :-
+      attackerLocated(Zone),
+      hacl(Zone, Dst, Protocol, Port)),
+  rule_desc('Helper Direct access from attacker location over hacl', 1)
+).
+
+interaction_rule(
+  (netAccess(H, Protocol, Port) :-
+      attackerLocated(H),
+      networkServiceInfo(H, _Prog, Protocol, Port, _Perm)),
+  rule_desc('Helper Direct on component access from attacker location', 1)
+).
+
+interaction_rule(
+  (execCode(Comp, Perm) :-
+      vulExists(Comp, _VulID, Prog, remoteExploit, privEscalation),
+      networkServiceInfo(Comp, Prog, Protocol, Port, Perm),
+      netAccess(Comp, Protocol, Port)),
+  rule_desc('Helper Remote exploit of reachable component service', 1)
+).
+
+interaction_rule(
+  (execCode(Comp, root) :-
+      execCode(Comp, _Perm),
+      vulExists(Comp, _VulID, _Prog, localExploit, privEscalation)),
+  rule_desc('Helper Local exploit escalates privilege on compromised component', 1)
+).
+
+interaction_rule(
+  (accessFile(Comp, Access, Path) :-
+      execCode(Comp, User),
+      localFileProtection(Comp, User, Access, Path)),
+  rule_desc('Helper Code execution implies file access allowed to that user', 1)
+).
+
+interaction_rule(
+  (accessFile(GS, Access, Path) :-
+      compromiseGS(_, GS),
+      localFileProtection(GS, _User, Access, Path)),
+  rule_desc('Helper Compromised ground system can use declared local file paths for read or write operations', 0.7)
+).
+
+interaction_rule(
+  (serviceFileAccess(Att, Comp, Access, Path) :-
+      authenticatedAccess(Att, Comp),
+      networkServiceInfo(Comp, _Service, _Proto, _Port, Perm),
+      localFileProtection(Comp, Perm, Access, Path)),
+  rule_desc('Helper Authenticated service access implies file access consistent with the service role', 0.9)
+).
+
+interaction_rule(
+  (denial(Comp, Host) :-
+      denial(Comp),
+      componentOf(Comp, Host)),
+  rule_desc('Helper Component denial tagged with containing host', 1)
+).
+
+interaction_rule(
+  (canCaptureUplinkFrames(Att, Comp) :-
+      canUseRFReceiver(Att, RFNode),
+      compLinkCapable(RFNode, _RFHost, Comp, _Sat, uplink, frame),
+      spaceProtocolInfo(Comp, uplink, _Prog, Proto, _Mode),
+      rfLinkProto(Proto)),
+  rule_desc('Helper Capture uplink frames using attacker owned or compromised RF receiver', 1)
+).
+
+interaction_rule(
+  (hijackUplink(Att, Comp) :-
+      canUseRFTransmitter(Att, RFNode),
+      componentOf(Comp, Sat),
+      reconCommandingInfo(Att, Sat),
+      compLinkCapable(RFNode, RFHost, Comp, Sat, uplink, frame),
+      gsUplinkOverlapOpportunity(RFHost, _GS, Sat),
+      spaceProtocolInfo(Comp, uplink, _Prog, Proto, _Mode),
+      rfUplinkCmdProto(Proto),
+      protocolOriginWeak(Comp, uplink, Proto)),
+  rule_desc('Helper Uplink command injection during overlapping legitimate ground station uplink opportunity', 1)
+).
+
+interaction_rule(
+  (eavesdropUplink(Att, Comp) :-
+      canUseRFReceiver(Att, RFNode),
+      compLinkCapable(RFNode, _RFHost, Comp, _Sat, uplink, frame),
+      spaceProtocolInfo(Comp, uplink, _Prog, Proto, _Mode),
+      rfLinkProto(Proto),
+      protocolPayloadLeak(Comp, uplink, Proto)),
+  rule_desc('Helper Uplink eavesdrop using attacker owned or compromised RF receiver', 1)
+).
+
+interaction_rule(
+  (eavesdropUplink(Att, Comp) :-
+      compromiseGS(Att, GS),
+      accessFile(GS, read, Path),
+      uplinkFrameArtifact(GS, Path, _Sat, Comp, Proto),
+      rfLinkProto(Proto)),
+  rule_desc('Helper Obtain uplink frames from compromised ground station archive queue or log', 1)
+).
+
+interaction_rule(
+  (eavesdropDownlink(Att, Comp) :-
+      canUseRFReceiver(Att, RFNode),
+      compLinkCapable(Comp, _Sat, RFNode, _RFHost, downlink, frame),
+      spaceProtocolInfo(Comp, downlink, _Prog, Proto, _Mode),
+      rfLinkProto(Proto),
+      protocolPayloadLeak(Comp, downlink, Proto)),
+  rule_desc('REC 0005 02 Downlink intercept using attacker owned or compromised RF receiver', 1)
+).
+
+interaction_rule(
+  (eavesdropDownlink(Att, Comp) :-
+      compromiseGS(Att, GS),
+      accessFile(GS, read, Path),
+      downlinkFrameArtifact(GS, Path, _Sat, Comp, Proto),
+      rfLinkProto(Proto)),
+  rule_desc('Helper Obtain downlink frames from compromised ground station archive queue or log', 1)
+).
+
+interaction_rule(
+  (deception(Comp, uplink_content) :-
+      hijackUplink(_, Comp)),
+  rule_desc('Helper Hijacked uplink replaces legitimate content at component', 1)
+).
+
+interaction_rule(
+  (reconInfo(Att, Sat) :-
+      componentOf(Comp, Sat),
+      canUseRFReceiver(Att, RFNode),
+      compLinkCapable(RFNode, _RFHost, Comp, Sat, uplink, frame),
+      spaceProtocolInfo(Comp, uplink, _Prog, Proto, _Mode),
+      rfLinkProto(Proto),
+      protocolMetadataLeak(Comp, uplink, Proto)),
+  rule_desc('Helper REC metadata reconnaissance from uplink link metadata using attacker owned or compromised RF receiver', 1)
+).
+
+interaction_rule(
+  (reconInfo(Att, Sat) :-
+      componentOf(Comp, Sat),
+      canUseRFReceiver(Att, RFNode),
+      compLinkCapable(Comp, Sat, RFNode, _RFHost, downlink, frame),
+      spaceProtocolInfo(Comp, downlink, _Prog, Proto, _Mode),
+      rfLinkProto(Proto),
+      protocolMetadataLeak(Comp, downlink, Proto)),
+  rule_desc('Helper REC metadata reconnaissance from downlink link metadata using attacker owned or compromised RF receiver', 1)
+).
+
+interaction_rule(
+  (initialAccess(Att, Sat) :-
+      hijackUplink(Att, Comp),
+      componentOf(Comp, Sat)),
+  rule_desc('Helper Accepted hijacked uplink to a spacecraft component yields initial access', 1)
+).
+
+% ============================================================
+% SatVAL orbital-contact exposure rules
+% ============================================================
+%
+% Safety invariant:
+% orbital-contact exposure uses public orbital geometry only. This block does
+% not derive component facts, crosslinkHop/2, execCode/2, or any host-compromise
+% predicate.
+
+primitive(orbitalContact(_src, _dst)).
+
+derived(orbitalContactReachable(_src, _target)).
+derived(targetContactExposure(_src, _target)).
+
+interaction_rule(
+  (orbitalContactReachable(Src, Target) :-
+      orbitalContact(Src, Target)),
+  rule_desc('SATVAL TLE-derived direct contact reachability', 1.0)
+).
+
+interaction_rule(
+  (orbitalContactReachable(Src, Target) :-
+      orbitalContact(Src, Hop1),
+      orbitalContact(Hop1, Target)),
+  rule_desc('SATVAL TLE-derived two-hop contact reachability', 1.0)
+).
+
+interaction_rule(
+  (orbitalContactReachable(Src, Target) :-
+      orbitalContact(Src, Hop1),
+      orbitalContact(Hop1, Hop2),
+      orbitalContact(Hop2, Target)),
+  rule_desc('SATVAL TLE-derived three-hop contact reachability', 1.0)
+).
+
+interaction_rule(
+  (targetContactExposure(Src, Target) :-
+      attacker(Src),
+      orbitalContactReachable(Src, Target)),
+  rule_desc('SATVAL TLE-derived target contact exposure via bounded contact reachability', 1.0)
+).
+
