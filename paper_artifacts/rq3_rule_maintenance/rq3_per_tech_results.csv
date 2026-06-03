@@ -1,0 +1,20 @@
+sparta_update,threat,syntax_valid,cond_recall,rule_connect,output_stability
+SPARTA v1.2 -> v1.3,DE-0007 Rootkit,5/5,0.90,0.33,0.85
+SPARTA v1.2 -> v1.3,DE-0008 Bootkit,5/5,1.00,0.33,1.00
+SPARTA v1.2 -> v1.3,LM-0005 Virt. Escape,5/5,0.95,0.69,0.30
+SPARTA v1.2 -> v1.3,EXF-0010 Payload Comm.,3/5,0.90,0.43,0.42
+SPARTA v1.2 -> v1.3,REC-0003.03 Mission Scan,3/5,0.92,0.70,0.40
+SPARTA v1.2 -> v1.3,EX-0014.04 PNT Spoofing,5/5,1.00,0.67,1.00
+SPARTA v1.2 -> v1.3,EXF-0006.01 SDR Exfil.,4/5,0.63,1.00,0.07
+SPARTA v1.2 -> v1.3,EXF-0006.02 Transponder,3/5,0.86,0.89,0.13
+SPARTA v1.2 -> v1.3,REC-0005.04 Active Scan,5/5,0.92,0.50,0.33
+SPARTA v1.3 -> v2.0,EX-0016 Jamming,5/5,0.75,0.68,0.25
+SPARTA v1.3 -> v2.0,PER-0005 Valid Creds.,4/5,0.83,0.33,1.00
+SPARTA v1.3 -> v2.0,DE-0009 CCD,5/5,0.35,0.33,0.06
+SPARTA v1.3 -> v2.0,DE-0010 Overflow Log,5/5,1.00,0.00,1.00
+SPARTA v1.3 -> v2.0,DE-0011 Cred. Evasion,4/5,0.80,0.40,0.20
+SPARTA v1.3 -> v2.0,LM-0006 Launch Veh. IF,4/5,0.82,0.54,0.29
+SPARTA v1.3 -> v2.0,LM-0007 Cred. Traversal,3/5,1.00,0.57,0.37
+SPARTA v2.0 -> v3.2,IA-0013 Comp. Host S/C,5/5,0.98,0.60,0.60
+SPARTA v2.0 -> v3.2,DE-0012 Comp. Collusion,3/5,1.00,0.00,1.00
+Average,Average,0.84,0.87,0.50,0.51
