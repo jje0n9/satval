@@ -145,9 +145,9 @@ class SpartaScraper:
                 continue
 
             for li in ul.find_all("li", recursive=False):
-                li_text = li.get_text(strip=True)
+                li_text = li.get_text(" ", strip=True)
                 id_match = re.match(
-                    r"((->:EXF|EX|PER|DE|LM|IA|RD|REC|IMP)-\d{4}(->:\.\d{2})->)",
+                    r"\b((?:EXF|EX|PER|DE|LM|IA|RD|REC|IMP)-\d{4}(?:\.\d{2})?)\b",
                     li_text,
                 )
                 if id_match:
@@ -188,7 +188,7 @@ class SpartaScraper:
                 remainder = parts[1]
 
                 tech_match = re.search(
-                    r"((->:EXF|EX|PER|DE|LM|IA|RD|REC|IMP)-\d{4})", remainder
+                    r"\b((?:EXF|EX|PER|DE|LM|IA|RD|REC|IMP)-\d{4})\b", remainder
                 )
                 if tech_match:
                     if "." in div_id.split(tech_match.group(1))[-1]:
@@ -225,7 +225,7 @@ class SpartaScraper:
                 if a_tag:
                     href = a_tag.get("href", "")
                     id_match = re.search(
-                        r"((->:EXF|EX|PER|DE|LM|IA|RD|REC|IMP)-\d{4})", href
+                        r"\b((?:EXF|EX|PER|DE|LM|IA|RD|REC|IMP)-\d{4})\b", href
                     )
                     if id_match:
                         tech_id = id_match.group(1)

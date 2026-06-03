@@ -27,7 +27,7 @@ def _extract_head_predicates(prolog_text: str) -> set[str]:
     """Extract head predicate names from generated interaction_rule blocks."""
     heads: set[str] = set()
     for rule_m in re.finditer(
-        r"interaction_rule\s*\(\s*\((.+->)\)\s*,\s*rule_desc",
+        r"interaction_rule\s*\(\s*\((.+?)\)\s*,\s*rule_desc",
         prolog_text,
         re.DOTALL,
     ):

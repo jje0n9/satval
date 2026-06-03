@@ -242,7 +242,7 @@ def _find_risk_data_dir(rules_path: Path) -> Path:
 
 def _rule_inner(raw: str) -> tuple[str, str]:
     match = re.search(
-        r"interaction_rule\s*\(\s*\((.+->)\)\s*,\s*rule_desc",
+        r"interaction_rule\s*\(\s*\((.+?)\)\s*,\s*rule_desc",
         raw,
         re.DOTALL,
     )
@@ -330,7 +330,7 @@ def _predicate_name(decl: str) -> str:
 
 
 def _extract_cve_literals(text: str) -> list[str]:
-    return re.findall(r"\b(->:CVE[-_][A-Za-z0-9_.-]+|cve_[A-Za-z0-9_.-]+)\b", text)
+    return re.findall(r"\b(CVE[-_][A-Za-z0-9_.-]+|cve_[A-Za-z0-9_.-]+)\b", text)
 
 
 def _load_csv_keys(path: Path, column: str) -> set[str]:

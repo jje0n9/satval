@@ -10,7 +10,7 @@ from .models import (
 )
 
 _SECTION_HEADER_RE = re.compile(
-    r"^%\s*(->:\[(EXF|EX|PER|DE|LM|IA|RD|REC|IMP)\]|Tactic:\s+.+->\((EXF|EX|PER|DE|LM|IA|RD|REC|IMP)\))",
+    r"^%\s*(?:\[(EXF|EX|PER|DE|LM|IA|RD|REC|IMP)\]|Tactic:\s+.+\((EXF|EX|PER|DE|LM|IA|RD|REC|IMP)\))\s*$",
     re.IGNORECASE,
 )
 
@@ -105,7 +105,7 @@ class RulesParser:
         for i, line in enumerate(lines):
             m = _SECTION_HEADER_RE.match(line.strip())
             if m:
-                tactic_str = (m.group(1) or m.group(2)).upper()
+                tactic_str = next(g for g in m.groups() if g).upper()
                 if tactic_str in seen:
                     continue
                 seen.add(tactic_str)
@@ -200,7 +200,7 @@ class RulesParser:
         sparta_id = normalize_sparta_id(rule_desc_text)
 
         inner_match = re.search(
-            r"interaction_rule\s*\(\s*\((.+->)\)\s*,\s*rule_desc",
+            r"interaction_rule\s*\(\s*\((.+?)\)\s*,\s*rule_desc",
             raw, re.DOTALL
         )
         if not inner_match:

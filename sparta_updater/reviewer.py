@@ -443,7 +443,7 @@ class Reviewer:
 
 def _extract_pred_name(decl: str) -> str | None:
     """Extract a predicate name from primitive/derived declarations."""
-    m = re.match(r"(->:primitive|derived)\((\w+)\(", decl)
+    m = re.match(r"(?:primitive|derived)\((\w+)\(", decl)
     if m:
         return m.group(1)
     m = re.match(r"(\w+)\(", decl)
@@ -457,7 +457,7 @@ def _extract_pred_name(decl: str) -> str | None:
 
 def _extract_tabled_name(decl: str) -> str | None:
     """Extract a predicate name from a table declaration."""
-    m = re.match(r"(->::-\s*table\s+)->(\w+)/\d+", decl.strip())
+    m = re.match(r":-\s*table\s+(\w+)/\d+", decl.strip())
     if m:
         return m.group(1)
     return None

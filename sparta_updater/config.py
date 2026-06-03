@@ -73,7 +73,7 @@ CROSS_REF_STOPWORDS = {
 
 
 SPARTA_ID_IN_DESC_RE = re.compile(
-    r"^(EXF|EX|PER|DE|LM|IA|RD|REC|IMP)\s+(\d{4})(->:\s+(\d{2}))->"
+    r"^(EXF|EX|PER|DE|LM|IA|RD|REC|IMP)\s+(\d{4})(?:\s+(\d{2}))?\b"
 )
 
 
@@ -93,7 +93,7 @@ def normalize_sparta_id(desc_id: str) -> Optional[str]:
     desc_id = desc_id.strip()
     if not desc_id:
         return None
-    if re.match(r"^[A-Z]+-\d{4}(\.\d{2})->$", desc_id):
+    if re.match(r"^(EXF|EX|PER|DE|LM|IA|RD|REC|IMP)-\d{4}(?:\.\d{2})?$", desc_id):
         return desc_id
     m = SPARTA_ID_IN_DESC_RE.match(desc_id)
     if not m:

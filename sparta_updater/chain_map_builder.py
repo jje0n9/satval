@@ -102,7 +102,7 @@ def all_codes(sparta_id: str | None) -> str:
 
 def rule_inner(raw: str) -> tuple[str, str]:
     m = re.search(
-        r"interaction_rule\s*\(\s*\((.+->)\)\s*,\s*rule_desc",
+        r"interaction_rule\s*\(\s*\((.+?)\)\s*,\s*rule_desc",
         raw,
         re.DOTALL,
     )
