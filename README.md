@@ -21,6 +21,7 @@ SatVAL/
   satval_input_generator/        # Scenario/static preprocessing
   risk_assessment/               # Graph summary and path-priority report generation
   sparta_updater/                # SPARTA-based rule maintenance utilities
+  paper_artifacts/               # Supplementary artifacts for the SatVAL paper
   examples/
     common/                      # Shared attacker, ground-station, and satellite YAML files
     e01_rf_replay_from_scratch/  # Example input: scenario.yaml + static.P
@@ -96,6 +97,24 @@ Each sample output directory contains:
 
 - `AttackGraph.pdf`: rendered attack graph for visual inspection
 - `risk_report.html`: ranked path-priority report
+
+## Paper Artifacts
+
+Supplementary materials for the SatVAL paper are stored under:
+
+```text
+paper_artifacts/
+```
+
+Included artifacts:
+
+- `paper_artifacts/rq1a_ground_truth/gt.txt`: manually curated RQ1a
+  ground-truth attack-chain definitions for cases `C1-D`, `C1-S`, and `C2`
+  through `C5`. Each case records the source reference, SPARTA nodes, hard
+  dependency edges, AND/alternative groups where applicable, goal node, and
+  notes used for evaluation.
+- `paper_artifacts/rq3_rule_maintenance/`: supplementary per-technique results
+  for the RQ3 rule-maintenance evaluation.
 
 ## Running Custom Inputs
 

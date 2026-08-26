@@ -1,0 +1,176 @@
+C1-D:
+  source: "Slowik [29], SPARTA mapping table (p.16)"
+  nodes:
+    - LM-0007
+    - IA-0007
+    - RD-0003
+    - RD-0004.02
+    - EX-0010.02
+    - IMP-0002
+
+  hard_edges:
+    - [LM-0007, IA-0007]
+    - [RD-0003, RD-0004.02]
+    - [IA-0007, RD-0004.02]
+    - [RD-0004.02, EX-0010.02]
+    - [EX-0010.02, IMP-0002]
+
+  and_groups:
+    - [RD-0003, IA-0007]
+
+  goal: IMP-0002
+
+  notes:
+    - "LM-0007 is modeled as a prerequisite for IA-0007."
+    - "RD-0003 and IA-0007 are modeled as co-prerequisites for RD-0004.02."
+    - "No ordering edge was added between RD-0003 and IA-0007 because the graph specifies AND, not sequence."
+    - "The final IMP node, IMP-0002, is set as the goal."
+
+
+C1-S: 
+  source: "Slowik [29], SPARTA mapping table (p.16), DDoS threat actor"
+  nodes:
+    - IA-0009.03
+    - EX-0013.01
+    - IMP-0003
+
+  hard_edges:
+    - [IA-0009.03, EX-0013.01]
+    - [EX-0013.01, IMP-0003]
+
+  and_groups: []
+
+  goal: IMP-0003
+
+  notes:
+    - "IA-0009.03 -> EX-0013.01 -> IMP-0003 is modeled as a sequential hard dependency chain."
+    - "The final IMP node, IMP-0003, is set as the goal."
+
+
+C2:
+  source: "Bailey [30], Replay Attack & Command Link Intrusion (slides 13-14)"
+  nodes:
+    - REC-0005.01
+    - IA-0008.01
+    - EXF-0003.01
+    - EX-0001.01
+    - EX-0001
+    - IMP-0002
+
+  hard_edges:
+    - [REC-0005.01, EXF-0003.01]
+    - [IA-0008.01, EXF-0003.01]
+    - [EXF-0003.01, EX-0001.01]
+    - [EX-0001.01, EX-0001]
+    - [EX-0001, IMP-0002]
+
+  and_groups:
+    - [REC-0005.01, IA-0008.01]
+
+  goal: IMP-0002
+
+  notes:
+    - "This GT models the replay-command-link case as an RF interception plus rogue-ground-session path: intercepted uplink command traffic and a mission-compatible transmit/receive session jointly enable replay."
+    - "REC-0005.01 and IA-0008.01 are modeled as co-prerequisites for EXF-0003.01, so no ordering edge is added between them because the graph expresses AND, not sequence."
+    - "EX-0001.01 is used for the concrete replay of captured command traffic, EX-0001 is retained as the parent replay technique, and IMP-0002 is the final service-disruption goal."
+
+C3:
+  source: "Bailey and Roeher [31], An Analysis of the CYSAT 2023 Demo"
+  nodes:
+    - IA-0006
+    - IA-0001.02
+    - EX-0009.01
+    - EX-0009.02
+    - LM-0002
+    - EX-0012.06
+
+  hard_edges:
+    - [IA-0006, EX-0009.01]
+    - [IA-0001.02, EX-0009.01]
+    - [EX-0009.01, EX-0009.02]
+    - [EX-0009.02, LM-0002]
+    - [LM-0002, EX-0012.06]
+
+  observed_nodes:
+    - PER-0002.02
+
+  and_groups:
+    - [IA-0006, IA-0001.02]
+
+  goal: EX-0012.06
+
+  notes:
+    - "Article-faithful GT: initial access is described as a simulated software supply chain attack via the hosted payload, so IA-0006 and IA-0001.02 are modeled as co-prerequisites rather than a strict sequence."
+    - "PER-0002.02 is tracked in observed_nodes because the article explicitly says the researchers established root-level software backdoor persistence."
+    - "PER-0002.02 is not modeled as a hard prerequisite for EX-0012.06 because the article presents persistence as an additional step ('for good measure'), while the mission effect is more directly tied to post-escalation control and bus-mediated access."
+    - "Source ID correction: the source labels 'Obtain Cyber Capabilities' as REC-0003, but this technique belongs to the Resource Development tactic and its SPARTA identifier is RD-0003."
+
+
+C4:
+  source: "Frøseth [19], Section 4.4 (SPARTA)"
+  nodes:
+    - IA-0004.01
+    - IA-0001
+    - RD-0003
+    - REC-0005.04
+    - EX-0014
+    - PER-0003
+    - DE-0009
+    - IMP-0002
+
+  hard_edges:
+    - [REC-0005.04, EX-0014]
+    - [RD-0003, EX-0014]
+    - [EX-0014, IMP-0002]
+
+  and_groups: []
+
+  alternative_groups:
+    - [IA-0004.01, IA-0001]
+
+  alternative_edges:
+    - sources: [IA-0004.01, IA-0001]
+      target: EX-0014
+
+  goal: IMP-0002
+
+  notes:
+    - "IA-0004.01 OR IA-0001 represents alternative ways to obtain the ground-segment foothold/path needed to operationalize spoofing."
+    - "REC-0005.04 and RD-0003 are modeled as complementary prerequisites for EX-0014."
+    - "PER-0003 and DE-0009 are supporting campaign phases described in the paper, but not hard preconditions for the first IMP-0002 on a single vessel."
+
+
+C5:
+  source: "Vanlyssel [32], Scenario 5"
+  nodes:
+    - REC-0001.01
+    - REC-0001.04
+    - IA-0009.02
+    - IA-0001.02
+    - PER-0002.01
+    - EX-0010
+    - EX-0002
+    - DE-0012
+    - EXF-0003.02
+    - IMP-0006
+
+  hard_edges:
+    - [REC-0001.01, IA-0001.02]
+    - [REC-0001.04, IA-0001.02]
+    - [IA-0009.02, IA-0001.02]
+    - [IA-0001.02, PER-0002.01]
+    - [PER-0002.01, EX-0010]
+    - [EX-0010, EX-0002]
+    - [EX-0002, DE-0012]
+    - [DE-0012, EXF-0003.02]
+    - [EXF-0003.02, IMP-0006]
+
+  and_groups:
+    - [REC-0001.01, REC-0001.04, IA-0009.02]
+
+  goal: IMP-0006
+
+  notes:
+    - "REC-0001.01, REC-0001.04, and IA-0009.02 are modeled as co-prerequisites for IA-0001.02."
+    - "No ordering edge was added among REC-0001.01, REC-0001.04, and IA-0009.02 because the graph specifies AND, not sequence."
+    - "The final IMP node, IMP-0006, is set as the goal."
