@@ -111,7 +111,7 @@ def test_relationship_is_no_longer_editable_as_data_flow():
 
 
 def test_export_zip_and_plain_static_import_preserve_operational_relationship(tmp_path):
-    p = load_project(ROOT / 'examples/projects/e01.satval.json')
+    p = load_project(ROOT / 'tests/fixtures/legacy/projects/e01.satval.json')
     p = set_links(p, 'mission_gs', ['sat_main'])
     p = edit(p, {'type': 'update_node', 'id': 'mission_gs', 'label': '임무 지상국'})
     client = TestClient(create_app(tmp_path / 'saved'))

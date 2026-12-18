@@ -55,13 +55,13 @@ def test_native_function_must_match_known_spacecraft_in_static_input():
 
 @pytest.mark.parametrize('name,case',[('e01','e01_rf_replay_from_scratch'),('e02','e02_component_cross_sat_linked')])
 def test_bundled_dfd_contains_current_example_assumptions(name,case):
-    original=import_project(ROOT/f'examples/{case}/static.P',ROOT/f'examples/{case}/scenario.yaml')
-    bundled=load_project(ROOT/f'examples/projects/{name}.satval.json')
+    original=import_project(ROOT/f'tests/fixtures/legacy/{case}/static.P',ROOT/f'tests/fixtures/legacy/{case}/scenario.yaml')
+    bundled=load_project(ROOT/f'tests/fixtures/legacy/projects/{name}.satval.json')
     assert [s.fact.render() for s in original.facts]==[s.fact.render() for s in bundled.facts]
     assert not original.validate()
 
 def test_physical_dfd_respects_transmitter_receiver_roles():
-    p=load_project(ROOT/'examples/projects/e01.satval.json')
+    p=load_project(ROOT/'tests/fixtures/legacy/projects/e01.satval.json')
     report={'links':[{'from':'red_team','to':'sat_main','direction':'uplink','quality':'frame','link':'linkCapable(red_team,sat_main,uplink,frame)'}]}
     links=project_links(p,report)['flows']
     assert links

@@ -29,7 +29,7 @@ def test_goal_selection_rejects_non_actor_and_keeps_advanced_goals():
         edit(p,dict(type='target',id='obc',goal_kind='modifyOnBoardValues',attacker='ttc'))
     with pytest.raises(ValueError,match='Unsupported'):
         edit(p,dict(type='target',id='obc',goal_kind='made_up',attacker='red_team'))
-    e02=load_project(ROOT/'examples/projects/e02.satval.json')
+    e02=load_project(ROOT/'tests/fixtures/legacy/projects/e02.satval.json')
     goal=e02.goals[0].arguments[0]
     updated=edit(e02,dict(type='target',id='target_payload_gateway',goal=goal))
     assert updated.goals==e02.goals

@@ -9,7 +9,7 @@ from .priority import review_priority
 
 
 def example_inputs():
-    orbit = json.loads((ROOT / "examples/sparta_static_demo/operational-proof-orbit.json").read_text(encoding="utf8"))
+    orbit = json.loads((ROOT / "tests/fixtures/legacy/sparta_static_demo/operational-proof-orbit.json").read_text(encoding="utf8"))
     case = next(c for c in CASES if c["id"] == "configuration_impact")
     system, settings, _ = model_from_case(case)
     uplink, = (f for f in system["flows"] if f["kind"] == "uplink")

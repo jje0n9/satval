@@ -17,7 +17,7 @@ CASES = ["e01_rf_replay_from_scratch", "e02_component_cross_sat_linked"]
 
 
 def example(case=CASES[0]):
-    base = ROOT / "examples" / case
+    base = ROOT / "tests" / "fixtures" / "legacy" / case
     return import_project(base / "static.P", base / "scenario.yaml")
 
 
@@ -25,7 +25,7 @@ def example(case=CASES[0]):
 def test_legacy_project_roundtrip_preserves_static_and_engine_config(tmp_path, case):
     project = example(case)
     assert project.validate() == []
-    source = ROOT / "examples" / case
+    source = ROOT / "tests" / "fixtures" / "legacy" / case
     assert project.static_text() == (source / "static.P").read_text(encoding="utf-8")
     project.save(tmp_path / "model.satval.json")
     restored = load_project(tmp_path / "model.satval.json")

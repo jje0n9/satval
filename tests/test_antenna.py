@@ -25,7 +25,7 @@ def engine():
 
 @pytest.fixture
 def sc():
-    return load_scenario(ROOT / 'examples/e01_rf_replay_from_scratch/scenario.yaml')
+    return load_scenario(ROOT / 'tests/fixtures/legacy/e01_rf_replay_from_scratch/scenario.yaml')
 
 
 def test_pattern_half_power_continuity_and_finite_off_axis():
@@ -149,8 +149,8 @@ def test_no_setting_or_explicit_none_preserves_legacy_flags(sc, engine):
 
 
 def test_all_rogue_rf_branches_use_both_endpoint_losses(engine, monkeypatch):
-    sc = load_scenario(ROOT / 'examples/e02_component_cross_sat_linked/scenario.yaml')
-    sc.gs = load_scenario(ROOT / 'examples/e01_rf_replay_from_scratch/scenario.yaml').gs
+    sc = load_scenario(ROOT / 'tests/fixtures/legacy/e02_component_cross_sat_linked/scenario.yaml')
+    sc.gs = load_scenario(ROOT / 'tests/fixtures/legacy/e01_rf_replay_from_scratch/scenario.yaml').gs
     rogue, target = sc.sats
     # Deliberately high power in a synthetic wiring test, independent of antenna realism.
     rogue.ul_tx_pw = rogue.dl_tx_pw = target.dl_tx_pw = 1e12

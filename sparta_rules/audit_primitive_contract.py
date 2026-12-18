@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 GRAPH = ROOT / "tmp/sparta-xlsx-review-20261202/graph-static-contract-v3.json"
 SCHEMA = ROOT / "tmp/sparta-xlsx-review-20261202/static-schema-v3.json"
 DECLARATIONS = ROOT / "sparta_rules/primitive_declarations.P"
-EXAMPLE = ROOT / "examples/sparta_static_demo/static.P"
+EXAMPLE = ROOT / "tests/fixtures/legacy/sparta_static_demo/static.P"
 OUTPUT_JSON = ROOT / "sparta_rules/primitive_readiness.json"
 OUTPUT_MD = ROOT / "docs/sparta-primitive-readiness.md"
 

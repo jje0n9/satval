@@ -93,7 +93,7 @@ def editor_roundtrip(source: Path, work: Path):
         checked(response.status_code == 200, f"Editor API failed at {path}: {response.text[:400]}")
         return response
     uploaded = [{"name": p.name, "text": p.read_text(encoding="utf-8")} for p in
-                [source / "static.P", source / "scenario.yaml", *(ROOT / "examples/common").glob("*.yaml")]]
+                [source / "static.P", source / "scenario.yaml", *(ROOT / "tests/fixtures/legacy/common").glob("*.yaml")]]
     current = post('/api/project/import', {"files": uploaded}).json()
     initial_static = current["static_text"]
     def change(operation):
@@ -150,7 +150,7 @@ def editor_roundtrip(source: Path, work: Path):
 
 
 def verify_case(case: str, directory: Path, full: bool, through_editor: bool = False) -> dict:
-    source = ROOT / "examples" / case
+    source = ROOT / "tests" / "fixtures" / "legacy" / case
     work = directory / case
     work.mkdir(parents=True, exist_ok=True)
     project = import_project(source / "static.P", source / "scenario.yaml")

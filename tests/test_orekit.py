@@ -96,7 +96,7 @@ def test_isl_range_and_earth_tangent_thresholds():
     # Equality is allowed; just inside the Earth is blocked. Scalar/vector agree.
     assert sat_sat_los_clear_vec(np.array([-100.,6371.,0]),np.array([100.,6371.,0]))
     assert not sat_sat_los_clear_vec(np.array([-100.,6370.99,0]),np.array([100.,6370.99,0]))
-    sc=load_scenario(ROOT/'examples/e02_component_cross_sat_linked/scenario.yaml')
+    sc=load_scenario(ROOT/'tests/fixtures/legacy/e02_component_cross_sat_linked/scenario.yaml')
     sc.isl.max_km=200.
     sc.isl.check_los=True
     dates=iter_times(sc.time.start,sc.time.start+timedelta(seconds=sc.time.step_s*2),sc.time.step_s)

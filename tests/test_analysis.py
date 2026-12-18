@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 @pytest.fixture
 def project():
-    return load_project(ROOT/'examples/projects/e01.satval.json')
+    return load_project(ROOT/'tests/fixtures/legacy/projects/e01.satval.json')
 
 
 @pytest.mark.parametrize('source,code', [

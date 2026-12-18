@@ -71,7 +71,7 @@ def test_techniques_come_from_selected_rules_and_steps_follow_dependencies():
 
 
 def test_isl_exact_component_mapping():
-    p = load_project(Path(__file__).resolve().parents[1]/'examples/projects/e02.satval.json')
+    p = load_project(Path(__file__).resolve().parents[1]/'tests/fixtures/legacy/projects/e02.satval.json')
     dfd.prepare(p)
     path = proof([(1, 'OR', 'compLinkCapable(relay_isl_router,sat_relay,target_payload_gateway,sat_target,isl,frame)')])
     result = project_path(p, path, link_report('sat_relay', 'sat_target', 'isl'))

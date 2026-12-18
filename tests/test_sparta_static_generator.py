@@ -7,7 +7,7 @@ from sparta_rules.static_generator import generate_static
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEMO = ROOT / "examples" / "sparta_static_demo"
+DEMO = ROOT / "tests" / "fixtures" / "legacy" / "sparta_static_demo"
 
 
 def fixture():

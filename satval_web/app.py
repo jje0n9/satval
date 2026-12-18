@@ -206,7 +206,7 @@ def create_app(storage: Path | None = None, analysis_directory: Path | None = No
     @app.get("/api/examples/{name}")
     def example(name: str):
         if name == "storage_inventory":
-            project = import_project(ROOT / "examples/storage_inventory/static.P", name="Ground-station storage and local accounts")
+            project = import_project(ROOT / "tests/fixtures/legacy/storage_inventory/static.P", name="Ground-station storage and local accounts")
             for asset, label in {"gs_main": "Mission ground station", "ops_archive": "Operations record store",
                                  "sat_a": "Satellite A", "sat_b": "Satellite B"}.items():
                 project.diagram["nodes"][asset]["label"] = label
@@ -216,7 +216,7 @@ def create_app(storage: Path | None = None, analysis_directory: Path | None = No
             return view(space_example())
         if name not in {"e01", "e02"}:
             raise HTTPException(404, "Example not found.")
-        project = load_project(ROOT / "examples" / "projects" / f"{name}.satval.json")
+        project = load_project(ROOT / "tests" / "fixtures" / "legacy" / "projects" / f"{name}.satval.json")
         project.name = "RF replay attack model" if name == "e01" else "Cross-satellite component model"
         from .templates import analysis_example_layout
         analysis_example_layout(project, name)

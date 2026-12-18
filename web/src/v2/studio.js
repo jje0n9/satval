@@ -6,14 +6,7 @@ import {
   isPlatform, isProvider, isService, serviceUses, groundSessionTargets, onboardCommandFlow,
 } from "./model.js";
 import { renderProof, unmountProof } from "./proof.tsx";
-import prelaunchReview from "../../../examples/projects/prelaunch-review.satval-v2.json";
-import operationalContact from "../../../examples/projects/operational-contact.satval-v2.json";
-import c1d from "../../../examples/projects/c1-d-acidrain-assumption.satval-v2.json";
-import c1s from "../../../examples/projects/c1-s.satval-v2.json";
-import c2 from "../../../examples/projects/c2-replay-dfd.satval-v2.json";
 import c3 from "../../../examples/projects/c3-opsat-evidence.satval-v2.json";
-import c4 from "../../../examples/projects/c4-maritime-spoofing-source.satval-v2.json";
-import c5 from "../../../examples/projects/c5-spychain-scenario5.satval-v2.json";
 const savedProjectsKey = "satval.v2.savedProjects";
 function savedProjects() {
   try {
@@ -55,14 +48,7 @@ async function start() {
     return;
   }
   const examples = new Map([
-    ["c1-d", { project: c1d, title: "C1-D · KA-SAT modem" }],
-    ["c1-s", { project: c1s, title: "C1-S · KA-SAT service" }],
-    ["c2", { project: c2, title: "C2 · Command replay" }],
-    ["c3", { project: c3, title: "C3 · OPS-SAT" }],
-    ["c4", { project: c4, title: "C4 · Maritime GPS spoofing" }],
-    ["c5", { project: c5, title: "C5 · SpyChain" }],
-    ["prelaunch-review", { project: prelaunchReview, title: "Haesol 1 · integration test example", link: "#example-link" }],
-    ["operational-contact", { project: operationalContact, title: "Haesol 2 · operational orbit example", link: "#operational-example-link" }],
+    ["c3", { project: c3, title: "OPS-SAT security demonstration", link: "#example-link" }],
   ]);
   const noContact = exampleId === "operational-editor" && query.get("window") === "no-contact";
   if (exampleId === "operational-editor") {
@@ -375,7 +361,7 @@ async function start() {
     button("page-" + target, label, true) +
     "</div>";
   const quiet = (text) => '<p class="quiet">' + esc(text) + "</p>";
-  let draftKey = saved ? "satval.v2.savedDraft." + saved.id : example ? "satval.v2.example." + exampleId + (exampleId === "c1-d" ? ".v6" : exampleId === "c5" ? ".v6" : "") + (noContact ? ".no-contact" : "") : newId ? "satval.v2.newDraft." + newId : "satval.v2.project";
+  let draftKey = saved ? "satval.v2.savedDraft." + saved.id : example ? "satval.v2.example." + exampleId + (noContact ? ".no-contact" : "") : newId ? "satval.v2.newDraft." + newId : "satval.v2.project";
   let draftStorage = saved || example ? sessionStorage : localStorage;
   let activeSavedId = saved?.id || null;
   let report = null,
@@ -426,94 +412,12 @@ async function start() {
       try {
         const v = JSON.parse(raw);
         checkModel(v);
-        if (example?.project === c1d && v.caseStudy?.id === "C1-D" &&
-            (v.caseStudy.revision || 0) < c1d.model.caseStudy.revision)
-          updateC1dDraft(v);
-        if (example?.project === c1s && v.caseStudy?.id === "C1-S" &&
-            (v.caseStudy.revision || 0) < c1s.model.caseStudy.revision) {
-          if (!Object.keys(v.scenario.profiles || {}).length)
-            v.scenario.link_mode = "off";
-          v.caseStudy = structuredClone(c1s.model.caseStudy);
-        }
-        if (example?.project === c2 && v.caseStudy?.id === "C2" &&
-            (v.caseStudy.revision || 0) < c2.model.caseStudy.revision) {
-          if (!v.scenario.start && !v.scenario.end)
-            v.scenario.link_mode = "off";
-          v.caseStudy = structuredClone(c2.model.caseStudy);
-          if (v.scenario.entry === "ground_radio") v.scenario.entry = "sat_comms";
-          for (const resource of c2.model.resources)
-            if (!v.resources.some(r => r.id === resource.id)) v.resources.push(structuredClone(resource));
-          for (const edge of c2.model.edges)
-            if (!v.edges.some(e => e.id === edge.id)) v.edges.push(structuredClone(edge));
-          if (!v.resource) v.resource = c2.model.resource;
-        }
-        if (example?.project === c5 && v.caseStudy?.id === "C5" &&
-            (v.caseStudy.revision || 0) < c5.model.caseStudy.revision) {
-          if (!v.scenario.goal) {
-            v.scenario.goal = c5.model.scenario.goal;
-            v.scenario.target = c5.model.scenario.target;
-            v.scenario.goal_flow = c5.model.scenario.goal_flow;
-            v.scenario.goal_data = c5.model.scenario.goal_data;
-          }
-          if (!v.scenario.event) {
-            v.scenario.event = c5.model.scenario.event;
-            v.scenario.event_target = c5.model.scenario.event_target;
-            v.scenario.event_basis = c5.model.scenario.event_basis;
-          }
-          if (v.scenario.event === c5.model.scenario.event && !v.scenario.event_basis)
-            v.scenario.event_basis = c5.model.scenario.event_basis;
-          v.caseStudy = structuredClone(c5.model.caseStudy);
-          for (const group of c5.model.groups)
-            if (!v.groups.some(g => g.id === group.id)) v.groups.push(structuredClone(group));
-          for (const resource of c5.model.resources)
-            if (!v.resources.some(r => r.id === resource.id)) v.resources.push(structuredClone(resource));
-        }
         m = v;
       } catch {
         notice = "The saved draft could not be read.";
       }
     }
     lastKey = modelKey();
-  }
-  function updateC1dDraft(draft) {
-    const source = c1d.model;
-    const oldRevision = draft.caseStudy.revision || 0;
-    if (!draft.caseStudy.historicalGoal && !draft.scenario.goal &&
-        draft.scenario.entry === source.scenario.entry && draft.scenario.target === source.scenario.target)
-      draft.scenario.goal = source.scenario.goal;
-    draft.caseStudy = structuredClone(source.caseStudy);
-    if (oldRevision < 6 && !draft.resources.some(r => r.id === "acidrain_payload")) {
-      const acidrain = source.resources.find(r => r.id === "acidrain_payload");
-      if (acidrain) draft.resources.push(structuredClone(acidrain));
-    }
-    if (oldRevision >= 3) return;
-    if (oldRevision < 2) updateC1dTopology(draft, source);
-    const login = draft.resources.find(r => r.id === "vpn_login");
-    const standardFlow = draft.edges.some(e => e.id === "management_session" && e.from === "turin_vpn" && e.to === "modem_management");
-    if (login?.type === "credential" && login.mode === "held" && login.service === "turin_vpn" &&
-        login.scope === "login" && login.sessionTarget === undefined && standardFlow &&
-        groundSessionTargets(login, draft).some(n => n.id === "modem_management")) {
-      const original = source.resources.find(r => r.id === login.id);
-      login.sessionTarget = original.sessionTarget;
-      login.evidence = structuredClone(original.evidence);
-    }
-  }
-  function updateC1dTopology(draft, source) {
-    const area = draft.groups.find(g => g.id === "turin");
-    if (!area) return;
-    const vpn = draft.nodes.find(n => n.id === "turin_vpn");
-    if (vpn) vpn.evidence = structuredClone(source.nodes.find(n => n.id === vpn.id).evidence);
-    if (JSON.stringify(area.layout) === "[12,18,388,125]")
-      area.layout = [...source.groups.find(g => g.id === area.id).layout];
-    const subscribers = draft.groups.find(g => g.id === "subscribers");
-    if (JSON.stringify(subscribers?.layout) === "[112,216,185,112]")
-      subscribers.layout = [...source.groups.find(g => g.id === subscribers.id).layout];
-    const ids = new Set([...draft.nodes, ...draft.groups, ...draft.edges, ...draft.resources].map(o => o.id));
-    if (ids.has("modem_management")) return;
-    draft.nodes.push(structuredClone(source.nodes.find(n => n.id === "modem_management")));
-    const units = new Set(draft.nodes.map(n => n.id));
-    for (const e of source.edges.filter(e => e.from === "modem_management" || e.to === "modem_management"))
-      if (units.has(e.from) && units.has(e.to) && !ids.has(e.id)) draft.edges.push(structuredClone(e));
   }
   function changePage(page, pick = "") {
     m.page = page;

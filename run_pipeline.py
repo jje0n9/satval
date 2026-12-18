@@ -85,7 +85,7 @@ def parse_args() -> argparse.Namespace:
 
 def resolve_paths(args: argparse.Namespace) -> tuple[Path, Path, Path, Path]:
     if args.example:
-        case_dir = ROOT / "examples" / args.example
+        case_dir = ROOT / "tests" / "fixtures" / "legacy" / args.example
         scenario = case_dir / "scenario.yaml"
         static = case_dir / "static.P"
         out_dir = Path(args.out_dir) if args.out_dir else ROOT / "examples" / "output" / args.example

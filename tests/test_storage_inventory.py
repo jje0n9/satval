@@ -8,7 +8,7 @@ from satval_web.app import import_files
 from satval_web.editor import edit
 
 
-EXAMPLE = Path(__file__).resolve().parents[1] / "examples/storage_inventory/static.P"
+EXAMPLE = Path(__file__).resolve().parents[1] / "tests/fixtures/legacy/storage_inventory/static.P"
 
 
 def reopen(text):

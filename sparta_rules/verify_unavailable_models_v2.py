@@ -8,7 +8,7 @@ from sparta_rules.build_real_orbit_fixture_v2 import model, OUT
 from sparta_rules.static_generator import compute_orbit_calculations, generate_static
 
 ROOT = Path(__file__).resolve().parents[1]
-SCENARIO = ROOT / "examples/sparta_static_demo/multi_station_scenario.yaml"
+SCENARIO = ROOT / "tests/fixtures/legacy/sparta_static_demo/multi_station_scenario.yaml"
 
 
 def main() -> None:

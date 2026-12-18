@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 @pytest.fixture
 def project():
-    return load_project(ROOT / 'examples/projects/e01.satval.json')
+    return load_project(ROOT / 'tests/fixtures/legacy/projects/e01.satval.json')
 
 
 @pytest.fixture
@@ -128,7 +128,7 @@ def test_export_keeps_legacy_inputs_and_saved_layout(client,name):
     result=client.get('/api/examples/'+name)
     assert result.status_code==200
     payload=result.json()['project']
-    original=load_project(ROOT/f'examples/projects/{name}.satval.json')
+    original=load_project(ROOT/f'tests/fixtures/legacy/projects/{name}.satval.json')
     exported=client.post('/api/project/export',json={'project':payload})
     assert exported.status_code==200
     with zipfile.ZipFile(io.BytesIO(exported.content)) as archive:
@@ -140,10 +140,10 @@ def test_export_keeps_legacy_inputs_and_saved_layout(client,name):
 
 
 def test_uploaded_includes_only_read_uploaded_texts():
-    base=ROOT/'examples/e01_rf_replay_from_scratch'
-    files=[{'name':p.name,'text':p.read_text(encoding='utf-8')} for p in [base/'static.P',base/'scenario.yaml',*(ROOT/'examples/common').glob('*.yaml')]]
+    base=ROOT/'tests/fixtures/legacy/e01_rf_replay_from_scratch'
+    files=[{'name':p.name,'text':p.read_text(encoding='utf-8')} for p in [base/'static.P',base/'scenario.yaml',*(ROOT/'tests/fixtures/legacy/common').glob('*.yaml')]]
     imported=import_files(files)
-    original=load_project(ROOT/'examples/projects/e01.satval.json')
+    original=load_project(ROOT/'tests/fixtures/legacy/projects/e01.satval.json')
     assert imported.scenario==original.scenario
     assert imported.static_text()==original.static_text()
     files=[{'name':'static.P','text':'attacker(a).'}, {'name':'scenario.yaml','text':'include:\n  attacker: C:/Windows/win.ini\n'}]

@@ -226,7 +226,7 @@ def main() -> None:
         "",
         "## C03~C06: 기존 SatVAL 계산과 새 모델의 접점",
         "",
-        "이 접점의 실행 코드는 [SPARTA static.P 생성 절차](sparta-static-p-generation.md)에 있다. `examples/sparta_static_demo/static.P`와 증거 JSON은 실제 SatVAL 시나리오로 생성·검증한 예시다. 아래 표의 C05·C06은 자산/노출 입력이 확인된 가지에만 적용된다.",
+        "이 접점의 실행 코드는 [SPARTA static.P 생성 절차](sparta-static-p-generation.md)에 있다. `tests/fixtures/legacy/sparta_static_demo/static.P`와 증거 JSON은 실제 SatVAL 시나리오로 생성·검증한 예시다. 아래 표의 C05·C06은 자산/노출 입력이 확인된 가지에만 적용된다.",
         "",
         "여기서 ‘생성기’는 시나리오 입력을 계산해 MulVAL 입력 사실을 출력하는 전처리 코드를 뜻한다. 기존 SatVAL은 이미 RF·궤도 접촉 계산과 창 압축을 수행해 `input.P`에 기록한다. 아래의 ‘추가 연결’은 새 DFD와 조건 코드를 그 계산에 맞추는 범위이며, 궤도 계산을 새로 만들라는 뜻이 아니다.",
         "",

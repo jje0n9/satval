@@ -26,7 +26,7 @@ def analysis_example_layout(p, name):
 
 
 def space_example():
-    source = load_project(Path(__file__).resolve().parents[1] / "examples/projects/e01.satval.json")
+    source = load_project(Path(__file__).resolve().parents[1] / "tests/fixtures/legacy/projects/e01.satval.json")
     p = Project("Space-system DFD example", scenario=deepcopy(source.scenario))
     p.diagram["layout_version"] = 2
     for predicate, asset in (("attacker", "red_team"), ("groundStation", "mission_gs"), ("satellite", "sat_main")):

@@ -29,7 +29,7 @@ def test_cli_rejects_invalid_rf_even_without_explicit_rules(tmp_path):
     assert not (tmp_path/'input.P').exists()
 
 def test_dfd_import_reports_invalid_rf_and_export_is_blocked(tmp_path):
-    project=load_project(ROOT/'examples/projects/e02.satval.json')
+    project=load_project(ROOT/'tests/fixtures/legacy/projects/e02.satval.json')
     project.add_fact('rfEndpoint(relay_rf_frontend, isl).')
     client=TestClient(create_app(tmp_path/'projects'))
     response=client.post('/api/project/import',json={'files':[

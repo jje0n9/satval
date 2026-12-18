@@ -15,7 +15,7 @@ def main():
     jobs=JobManager(output/'runs')
     summaries=[]
     for name,project_file in [('user_snapshot',old/'project.json'),
-        ('e01',ROOT/'examples/projects/e01.satval.json'),('e02',ROOT/'examples/projects/e02.satval.json')]:
+        ('e01',ROOT/'tests/fixtures/legacy/projects/e01.satval.json'),('e02',ROOT/'tests/fixtures/legacy/projects/e02.satval.json')]:
         project=load_project(project_file)
         job=jobs.start(project)
         deadline=time.monotonic()+180

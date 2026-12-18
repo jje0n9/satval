@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 @pytest.mark.parametrize('name',['e01','e02'])
 def test_editor_exports_and_reimports_visuals_and_exact_static(name,tmp_path):
-    p=load_project(ROOT/f'examples/projects/{name}.satval.json')
+    p=load_project(ROOT/f'tests/fixtures/legacy/projects/{name}.satval.json')
     initial=p.static_text(); view(p)
     asset=p.graph()['nodes'][-1]['id']
     p=edit(p,{'type':'update_node','id':asset,'label':'표시 이름 / 사용자 정의'})
@@ -107,7 +107,7 @@ def test_source_removes_goal_and_changes_containment_without_stale_visual_semant
 
 @pytest.mark.parametrize('name',['e01','e02'])
 def test_example_layout_preserves_facts_and_spatial_containment(name):
-    p=load_project(ROOT/f'examples/projects/{name}.satval.json')
+    p=load_project(ROOT/f'tests/fixtures/legacy/projects/{name}.satval.json')
     before=p.static_text();scenario=deepcopy(p.scenario)
     analysis_example_layout(p,name)
     for n in view(p)['graph']['nodes']:
@@ -123,7 +123,7 @@ def test_annotation_requires_boolean_opt_out():
 
 
 def test_physical_overlay_uses_terminals_and_reports_missing_terminals():
-    p=load_project(ROOT/'examples/projects/e01.satval.json')
+    p=load_project(ROOT/'tests/fixtures/legacy/projects/e01.satval.json')
     report={'links':[{'from':'red_team','to':'sat_main','direction':'uplink','quality':'frame','link':'linkCapable(red_team, sat_main, uplink, frame)','windows':[]},
                      {'from':'mission_gs','to':'sat_main','direction':'uplink','quality':'frame','link':'linkCapable(mission_gs, sat_main, uplink, frame)','windows':[]}]}
     before=p.to_dict();result=project_links(p,report);flows=result['flows']
@@ -148,7 +148,7 @@ def test_physical_overlay_uses_terminals_and_reports_missing_terminals():
 
 
 def test_standalone_attacker_connects_to_ttc_but_never_to_isl_only_component():
-    p=load_project(ROOT/'examples/projects/e02.satval.json')
+    p=load_project(ROOT/'tests/fixtures/legacy/projects/e02.satval.json')
     for statement in list(p.facts):
         if statement.fact.signature=='componentOf/2' and statement.fact.arguments[1]=='red_team':
             p.remove_fact(statement.id)
@@ -163,7 +163,7 @@ def test_standalone_attacker_connects_to_ttc_but_never_to_isl_only_component():
 
 @pytest.mark.parametrize('name',['e01','e02'])
 def test_real_physical_preview_produces_rf_and_isl_without_changing_static(name,tmp_path):
-    p=load_project(ROOT/f'examples/projects/{name}.satval.json');before=p.to_dict()
+    p=load_project(ROOT/f'tests/fixtures/legacy/projects/{name}.satval.json');before=p.to_dict()
     result=calculate(p,tmp_path/'cache')
     assert result['flows'] and all(f['origin']=='computed' for f in result['flows'])
     assert any(f['kind']=='rf' for f in result['flows'])
@@ -174,7 +174,7 @@ def test_real_physical_preview_produces_rf_and_isl_without_changing_static(name,
 
 
 def test_computed_rf_isl_routes_roundtrip_without_changing_analysis():
-    p=load_project(ROOT/'examples/projects/e02.satval.json'); view(p)
+    p=load_project(ROOT/'tests/fixtures/legacy/projects/e02.satval.json'); view(p)
     before=p.static_text();scenario=deepcopy(p.scenario);physical=calculate(p)
     selected=[next(f for f in physical['flows'] if f['kind']=='rf' and f['component_level']),
               next(f for f in physical['flows'] if f['kind']=='isl')]

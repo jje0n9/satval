@@ -145,7 +145,7 @@ def test_migration_preserves_legacy_engine_inputs():
     from pathlib import Path
     from satval_project import load_project
     for name in ('e01','e02'):
-        p=load_project(Path(__file__).resolve().parents[1]/f'examples/projects/{name}.satval.json')
+        p=load_project(Path(__file__).resolve().parents[1]/f'tests/fixtures/legacy/projects/{name}.satval.json')
         static,scenario=p.static_text(),deepcopy(p.scenario)
         dfd.prepare(p)
         assert p.static_text()==static and p.scenario==scenario

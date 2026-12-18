@@ -9,8 +9,8 @@ from sparta_rules.static_generator import compute_orbit_calculations, generate_s
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEMO = ROOT / "examples" / "sparta_static_demo"
-ORBIT = ROOT / "examples" / "e01_rf_replay_from_scratch" / "scenario.yaml"
+DEMO = ROOT / "tests" / "fixtures" / "legacy" / "sparta_static_demo"
+ORBIT = ROOT / "tests" / "fixtures" / "legacy" / "e01_rf_replay_from_scratch" / "scenario.yaml"
 
 
 @unittest.skipUnless(os.getenv("SPARTA_RUN_ORBIT_TESTS") == "1", "Orekit integration opt-in")
