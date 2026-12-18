@@ -27,37 +27,37 @@ import PointingNotice from "./PointingNotice";
 
 const ACTIVE = ["queued", "running", "cancelling"];
 const STATE: Record<string, string> = {
-  queued: "준비 중",
-  running: "분석 중",
-  cancelling: "중지 중",
-  completed: "완료",
-  failed: "실행 실패",
-  cancelled: "중지됨",
-  interrupted: "중단됨",
+  queued: "Queued",
+  running: "Analyzing",
+  cancelling: "Stopping",
+  completed: "Completed",
+  failed: "Run failed",
+  cancelled: "Stopped",
+  interrupted: "Interrupted",
 };
 const TITLES: Record<string, string> = {
-  replayCmd: "명령 재전송",
-  replayBus: "버스 명령 재전송",
-  spoofRF: "RF 명령 위조",
-  executeCommand: "명령 실행",
-  modifyOnBoardValues: "탑재 값 변조",
-  netAccess: "서비스 도달",
-  execCode: "코드 실행 권한",
-  lateralMovementComp: "구성요소 간 횡적 이동",
-  crosslinkHopComp: "위성 간 링크 이동",
-  busSegregationExploit: "내부 버스 경계 통과",
-  exploitCodeFlaws: "코드 결함 악용",
-  componentFoothold: "구성요소 접근 기반",
-  initialAccess: "초기 접근",
-  theft: "임무 데이터 유출",
-  denial: "서비스 거부",
-  impact: "임무 영향",
-  backdoor: "백도어",
-  activatedMaliciousCode: "악성 코드 활성화",
-  acceptedCommand: "수용된 명령",
-  reconRFLinkInfo: "RF 링크 정보 확보",
-  reconCommandingInfo: "명령 정보 확보",
-  protocolOriginWeak: "명령 출처 검증 취약",
+  replayCmd: "Command replay",
+  replayBus: "Bus command replay",
+  spoofRF: "RF command spoofing",
+  executeCommand: "Command execution",
+  modifyOnBoardValues: "Onboard value manipulation",
+  netAccess: "Service reached",
+  execCode: "Code execution permission",
+  lateralMovementComp: "Lateral movement between components",
+  crosslinkHopComp: "Cross-satellite link movement",
+  busSegregationExploit: "Cross internal-bus boundary",
+  exploitCodeFlaws: "Exploit code flaw",
+  componentFoothold: "Component foothold",
+  initialAccess: "Initial access",
+  theft: "Mission data exfiltration",
+  denial: "Denial of service",
+  impact: "Mission impact",
+  backdoor: "Backdoor",
+  activatedMaliciousCode: "Malicious code activation",
+  acceptedCommand: "Accepted command",
+  reconRFLinkInfo: "RF link information acquired",
+  reconCommandingInfo: "Command information acquired",
+  protocolOriginWeak: "Weak command-origin validation",
 };
 const titleOf = (label: string) =>
   TITLES[label.split("(")[0]] || label.split("(")[0];
@@ -67,7 +67,7 @@ const metric = (value: number) =>
     : value < 0.001
       ? value.toExponential(3)
       : value.toPrecision(4);
-const timeLabel = (value: string) => new Date(value).toLocaleString();
+const timeLabel = (value: string) => new Date(value).toLocaleString("en-US");
 
 function EvidenceNode({ data }: { data: Dict }) {
   const node = data.proof as ProofNodeRecord;
@@ -76,10 +76,10 @@ function EvidenceNode({ data }: { data: Dict }) {
       <Handle type="target" position={Position.Left} />
       <span>
         {node.type === "AND"
-          ? "규칙 · 모든 조건 필요"
+          ? "Rule · all prerequisites required"
           : node.type === "LEAF"
-            ? "입력 사실"
-            : node.sparta_id || "도출 상태"}
+            ? "Input fact"
+            : node.sparta_id || "Derived state"}
       </span>
       <strong>
         {node.type === "AND" ? node.label.split(" (")[0] : titleOf(node.label)}
@@ -125,22 +125,22 @@ function PathGraph({
   return (
     <>
       <div className="analysis-section-head">
-        <h3>공격 경로 연결 구조</h3>
+        <h3>Attack-path dependency graph</h3>
         <label className="analysis-inline">
           <input
             type="checkbox"
             checked={full}
             onChange={(e) => setFull(e.target.checked)}
           />{" "}
-          전체 조건·규칙 표시
+          Show all prerequisites and rules
         </label>
       </div>
       <p className="analysis-caption">
-        화살표는 전제조건 → 후속 결과입니다. 같은 결과로 모이는 조건은 함께
-        필요할 수 있으며, 시간순 실행 순서를 뜻하지 않습니다. 노드를 선택하면
-        근거가 표시됩니다.
+        Arrows run from prerequisites to results. Conditions converging on one result may all be
+        required; the graph is not a chronological sequence. Select a node to view
+        its evidence.
       </p>
-      <div className="proof-canvas" aria-label="선택한 공격 경로 그래프">
+      <div className="proof-canvas" aria-label="Selected attack-path graph">
         <ReactFlow
           key={path.path_id + String(full)}
           nodes={nodes}
@@ -323,7 +323,7 @@ export default function AnalysisPanel({
       const body = await response.json();
       if (!response.ok) {
         setInputIssues(body.issues || []);
-        throw new Error(body.detail || "분석을 시작하지 못했습니다.");
+        throw new Error(body.detail || "Could not start the analysis.");
       }
       setJob(body);
       setTab("threats");
@@ -400,10 +400,10 @@ export default function AnalysisPanel({
       <div className="analysis-heading">
         <div>
           <span className="eyebrow">THREAT ANALYSIS</span>
-          <h1>위협 분석</h1>
+          <h1>Threat analysis</h1>
           <p>
-            현재 DFD와 시나리오로 공격 목표의 도달 가능성과 근거 경로를
-            확인합니다.
+            The current DFD and scenario are used to check goal reachability and proof
+            paths.
           </p>
         </div>
         <button
@@ -422,45 +422,45 @@ export default function AnalysisPanel({
           ) : (
             <Play size={17} />
           )}{" "}
-          {active ? "분석 실행 중" : "분석 실행"}
+          {active ? "Analysis running" : "Run analysis"}
         </button>
       </div>
       <div className="analysis-setup">
         <div>
           <strong>
-            현재 공격 목표 <span className="count-pill">{goals.length}</span>
+            Current attack goals <span className="count-pill">{goals.length}</span>
           </strong>
           {goals.length ? (
             goals.map((g, i) => <code key={i}>{g}</code>)
           ) : (
-            <p>Target 요소에서 공격 목표를 먼저 설정하세요.</p>
+            <p>Select an attack goal on a target element first.</p>
           )}
           <button className="text-button" onClick={() => onEdit("dfd")}>
-            DFD에서 목표·조건 확인 <ArrowUpRight size={13} />
+            Check goals and conditions in DFD <ArrowUpRight size={13} />
           </button>
         </div>
         <label>
-          위험도 평가 환경
+          Risk assessment environment
           <select
             value={environment}
             onChange={(e) => setEnvironment(e.target.value)}
             disabled={active}
           >
             <option value="low">Low</option>
-            <option value="med">Medium · 기본</option>
+            <option value="med">Medium · default</option>
             <option value="high">High</option>
           </select>
         </label>
         <label>
-          목표별 경로 탐색 상한
+          Path enumeration limit per goal
           <select
             value={limit}
             onChange={(e) => setLimit(Number(e.target.value))}
             disabled={active}
           >
-            <option value={100}>100개</option>
-            <option value={1000}>1,000개</option>
-            <option value={5000}>5,000개</option>
+            <option value={100}>100</option>
+            <option value={1000}>1,000</option>
+            <option value={5000}>5,000</option>
           </select>
         </label>
       </div>
@@ -468,8 +468,8 @@ export default function AnalysisPanel({
         <div className="analysis-notice warning">
           <AlertCircle size={18} />
           <div>
-            입력 검증 오류 {validation.length}개를 먼저 해결해 주세요.
-            <button onClick={() => onEdit("dfd")}>DFD 입력 확인</button>
+            Validation errors {validation.length} must be resolved first.
+            <button onClick={() => onEdit("dfd")}>DFD Review inputs</button>
             {validation.map((i, n) => (
               <p key={n}>{i.message}</p>
             ))}
@@ -479,23 +479,23 @@ export default function AnalysisPanel({
       {unresolved.length > 0 && (
         <section
           className="analysis-flow-preflight"
-          aria-label="데이터 흐름 분석 범위"
+          aria-label="Data flow analysis scope"
         >
           <div className="analysis-section-head">
-            <h2>Data flow {unresolved.length}개 · 통신 세부 조건 미지정</h2>
-            <button onClick={onConversion}>DFD에서 변환 상태 보기</button>
+            <h2>{unresolved.length} data flows with unspecified communication details</h2>
+            <button onClick={onConversion}>View conversion status in DFD</button>
           </div>
           <p>
-            현재 상태로 분석할 수 있습니다. 아래 흐름은 DFD에 보존되지만,
-            선만으로 버스 접근·네트워크 접근·공격 권한을 가정하지 않습니다. 해당
-            통신 조건이 필요한 공격 경로는 현재 분석에 포함되지 않을 수
-            있습니다.
+            You can analyze the current state. The following flows remain in the DFD, but
+            the lines alone do not imply bus, network, or attacker access. Attack paths
+            that need those communication conditions may be absent from this
+            analysis.
           </p>
           <p className="analysis-caption">
-            연결 설정은 선택 사항입니다. 실제 통신 방식을 알고 있다면 내부
-            버스나 네트워크 접근으로 구체화할 수 있습니다. RF·ISL은 단말 속성과
-            시나리오로 별도 계산합니다. 위협 미식별은 안전하다는 판정이
-            아닙니다.
+            Connection details are optional. If the actual communication mode is known,
+            specify internal-bus or network access. RF/ISL is calculated from terminal properties
+            and the scenario. Failure to find a threat does not establish
+            safety.
           </p>
           <ul className="analysis-unresolved-flows">
             {unresolved.map((f) => (
@@ -510,24 +510,24 @@ export default function AnalysisPanel({
                   </code>
                 </div>
                 <button
-                  aria-label={`${f.label} 연결 설정`}
+                  aria-label={`${f.label} Connection settings`}
                   disabled={busy}
                   onClick={() => onFlowEdit(f.id)}
                 >
-                  세부 설정
+                  Detailed settings
                 </button>
               </li>
             ))}
           </ul>
           <div className="analysis-preflight-examples">
-            <span>통신·보안 가정을 포함한 분석 예제도 열 수 있습니다.</span>
-            <button onClick={onExamples}>분석 예제 열기</button>
+            <span>You can also open an analysis example with communication and security assumptions.</span>
+            <button onClick={onExamples}>Open analysis example</button>
           </div>
         </section>
       )}
       {view.project.extensions.example_note && (
         <details className="analysis-notice analysis-assumptions">
-          <summary>예제의 통신·보안 가정</summary>
+          <summary>Example communication and security assumptions</summary>
           <p>{view.project.extensions.example_note}</p>
           {view.project.extensions.connection_assumptions?.map(
             (a: Dict, i: number) => (
@@ -548,7 +548,7 @@ export default function AnalysisPanel({
           <AlertCircle size={18} />
           <div>
             {inputIssues.length
-              ? "분석을 시작하지 못했습니다. 아래 항목을 확인하세요."
+              ? "Could not start the analysis. Check the items below."
               : error}
             {inputIssues.map((i, n) => (
               <p key={n}>{i.message}</p>
@@ -558,7 +558,7 @@ export default function AnalysisPanel({
       )}
       <div className="analysis-history">
         <History size={16} />
-        <label htmlFor="analysis-history">분석 기록</label>
+        <label htmlFor="analysis-history">Analysis history</label>
         <select
           id="analysis-history"
           value={job?.id || ""}
@@ -568,21 +568,21 @@ export default function AnalysisPanel({
             setError("");
           }}
         >
-          <option value="">실행 기록 선택</option>
+          <option value="">Select a run</option>
           {history.map((h) => (
             <option key={h.id} value={h.id}>
               {h.project_name} · {timeLabel(h.created_at)} · {STATE[h.state]}
             </option>
           ))}
         </select>
-        <span>실행 당시 입력과 결과를 보관합니다.</span>
+        <span>Inputs and results from each run are retained.</span>
       </div>
       {stale && (
         <div className="analysis-notice warning">
           <AlertCircle size={18} />
           <p>
-            현재 모델과 다른 입력의 결과입니다. DFD·시나리오 또는 분석 엔진이
-            변경되었습니다. 현재 설정의 결과를 보려면 새로 분석하세요.
+            This result uses inputs that differ from the current model. The DFD, scenario, or engine
+            has changed. Run analysis again to see results for the current settings.
           </p>
         </div>
       )}
@@ -602,13 +602,13 @@ export default function AnalysisPanel({
             <strong>
               {STATE[job.state]}
               {active && job.goal_index > 0
-                ? ` · 목표 ${job.goal_index}/${job.goal_count}`
+                ? ` · goal ${job.goal_index}/${job.goal_count}`
                 : ""}
             </strong>
             <p>{job.message}</p>
             <small>
-              {timeLabel(job.created_at)} · 평가 환경{" "}
-              {job.options.environment.toUpperCase()} · 탐색 상한{" "}
+              {timeLabel(job.created_at)} · Assessment environment{" "}
+              {job.options.environment.toUpperCase()} · Enumeration limit{" "}
               {job.options.max_paths.toLocaleString()}
             </small>
           </div>
@@ -619,17 +619,17 @@ export default function AnalysisPanel({
                 disabled={job.state === "cancelling"}
               >
                 <Square size={14} />
-                분석 중지
+                Stop analysis
               </button>
             ) : (
               <a className="button" href={`/api/analyses/${job.id}/download`}>
                 <Download size={15} />
-                실행 기록 다운로드
+                Download run record
               </a>
             )}
             <button onClick={() => setTab("records")}>
               <FileText size={15} />
-              로그
+              Log
             </button>
           </div>
         </div>
@@ -637,15 +637,15 @@ export default function AnalysisPanel({
       {!job && (
         <div className="analysis-empty">
           <ShieldCheck size={44} />
-          <h2>모델을 공격 경로로 확인하세요</h2>
+          <h2>Explore attack paths in the model</h2>
           <p>
-            DFD의 구성요소·속성과 시나리오의 물리 조건을 함께 분석합니다.
+            Analyze DFD components and properties together with physical scenario conditions.
             <br />
-            위의 분석 실행을 누르면 위협 목록과 목표까지의 근거 경로가
-            표시됩니다.
+            Select Run analysis to display threats and proof paths to the
+            selected goals.
           </p>
           <small>
-            로컬 Docker Desktop과 wilbercui/mulval 이미지가 필요합니다.
+            Local Docker Desktop and the wilbercui/mulval image are required.
           </small>
         </div>
       )}
@@ -654,31 +654,31 @@ export default function AnalysisPanel({
           <PointingNotice report={result.rf_pointing} />
           <div className="analysis-metrics">
             <div>
-              <span>식별된 위협</span>
+              <span>Identified threats</span>
               <b>{result.threats.length}</b>
-              <small>기법·후속 결과 기준</small>
+              <small>Grouped by technique and result</small>
             </div>
             <div>
-              <span>공격 경로</span>
+              <span>Attack paths</span>
               <b>{result.paths.length}</b>
-              <small>중복 기법 조합을 묶은 대표 증명</small>
+              <small>Representative proofs with duplicate technique combinations grouped</small>
             </div>
             <div>
-              <span>도달한 목표</span>
+              <span>Reached goals</span>
               <b>
                 {result.goals.filter((g: Dict) => g.reachable).length}
                 <small> / {result.goals.length}</small>
               </b>
-              <small>설정한 목표 기준</small>
+              <small>Among selected goals</small>
             </div>
           </div>
           <p className="analysis-caption">{result.scope}</p>
           {!!result.connection_coverage?.logical_count && (
             <p className="notice warning">
-              이 실행에는 통신 세부 조건이 없는 Data flow{" "}
-              {result.connection_coverage.logical_count}개가 포함되어 있습니다.
-              이 흐름은 도식에 보존되며 통신 접근 사실로는 사용되지 않았습니다.
-              해당 조건에 의존하는 경로는 식별되지 않을 수 있습니다.
+              This run includes Generic data flows without communication details:{" "}
+              {result.connection_coverage.logical_count}.
+              These flows remain in the diagram and were not used as communication-access facts.
+              Paths depending on those conditions may not be found.
             </p>
           )}
         </>
@@ -692,7 +692,7 @@ export default function AnalysisPanel({
               onClick={() => setTab("threats")}
             >
               <ShieldCheck size={16} />
-              식별된 위협{result ? ` ${result.threats.length}` : ""}
+              Identified threats{result ? ` ${result.threats.length}` : ""}
             </button>
             <button
               role="tab"
@@ -700,7 +700,7 @@ export default function AnalysisPanel({
               onClick={() => setTab("paths")}
             >
               <GitBranch size={16} />
-              공격 경로{result ? ` ${result.paths.length}` : ""}
+              Attack paths{result ? ` ${result.paths.length}` : ""}
             </button>
             <button
               role="tab"
@@ -708,18 +708,18 @@ export default function AnalysisPanel({
               onClick={() => setTab("records")}
             >
               <FileText size={16} />
-              입력·실행 기록
+              Inputs and run record
             </button>
           </div>
           {result?.goals.some((g: Dict) => !g.reachable) && (
             <div className="analysis-notice warning">
               <AlertCircle size={18} />
               <div>
-                <strong>일부 목표의 도달 경로가 식별되지 않았습니다.</strong>
+                <strong>No path was found for some goals.</strong>
                 <p>
-                  현재 입력과 분석 기간에서 목표가 도출되지 않았다는 뜻입니다.
-                  입력·실행 기록에서 가능한 분기의 입력 조건을 검토할 수
-                  있습니다.
+                  The goals were not derived from the current inputs and analysis period.
+                  Review input conditions for possible branches in Inputs and run record.
+                  analysis.
                 </p>
                 {result.goals
                   .filter((g: Dict) => !g.reachable)
@@ -732,12 +732,12 @@ export default function AnalysisPanel({
           {tab === "threats" && result && (
             <div className="analysis-card">
               <div className="analysis-section-head">
-                <h2>식별된 위협</h2>
+                <h2>Identified threats</h2>
                 <label className="analysis-search">
                   <Search size={16} />
                   <input
-                    aria-label="위협 검색"
-                    placeholder="기법 ID, 구성요소, 후속 결과 검색"
+                    aria-label="Search threats"
+                    placeholder="Search by technique ID, component, or result"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                   />
@@ -747,10 +747,10 @@ export default function AnalysisPanel({
                 <table className="analysis-table">
                   <thead>
                     <tr>
-                      <th>기법</th>
-                      <th>후속 결과</th>
-                      <th>관련 구성요소</th>
-                      <th>근거</th>
+                      <th>Technique</th>
+                      <th>Subsequent result</th>
+                      <th>Related components</th>
+                      <th>Evidence</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -780,10 +780,10 @@ export default function AnalysisPanel({
                               setVisibleCount(50);
                             }}
                           >
-                            관련 경로 {t.path_ids.length}개
+                            {t.path_ids.length} related paths
                           </button>
                           <details>
-                            <summary>규칙·전제조건</summary>
+                            <summary>Rules and prerequisites</summary>
                             {t.rules.map((r: Dict, i: number) => (
                               <div className="rule-evidence" key={i}>
                                 <code>{r.label}</code>
@@ -807,8 +807,8 @@ export default function AnalysisPanel({
               </div>
               {threatList.length === 0 && (
                 <p className="analysis-empty-small">
-                  표시할 위협이 없습니다. 검색 조건 또는 목표 도달 여부를
-                  확인하세요.
+                  No threats to show. Check the search filters or whether the goal was
+                  reached.
                 </p>
               )}
             </div>
@@ -817,13 +817,13 @@ export default function AnalysisPanel({
             <>
               {result.goals.some((g: Dict) => g.enumeration?.truncated) && (
                 <div className="analysis-notice warning">
-                  경로 탐색 상한에 도달했습니다. 표시된 경로는 전체 가능한
-                  경로의 일부입니다.
+                  The path enumeration limit was reached. Displayed paths are only some of the
+                  possible paths.
                 </div>
               )}
               <p className="analysis-caption">
-                {result.enumeration_note} 위험도는 기존 NRS와 시간 기회 계산을
-                사용한 비교 지표입니다.
+                {result.enumeration_note} Relative risk uses the existing NRS and temporal opportunity calculations
+                as a comparison metric.
               </p>
               {threatFilter && (
                 <div className="analysis-filter">
@@ -832,7 +832,7 @@ export default function AnalysisPanel({
                       result.threats.find((t: Dict) => t.id === threatFilter)
                         ?.technique
                     }{" "}
-                    관련 경로만 표시 중
+                    Showing related paths only
                   </span>
                   <button
                     onClick={() => {
@@ -840,20 +840,20 @@ export default function AnalysisPanel({
                       setPathId(result.paths[0]?.id || "");
                     }}
                   >
-                    필터 해제
+                    Clear filter
                   </button>
                 </div>
               )}
               {paths.length === 0 ? (
                 <div className="analysis-card analysis-empty-small">
-                  표시할 대표 공격 경로가 없습니다. 목표와 입력 조건, 탐색
-                  상한을 확인하세요.
+                  No representative attack paths to display. Check the goal, inputs, and
+                  enumeration limit.
                 </div>
               ) : (
                 <div className="analysis-path-layout">
                   <aside
                     className="analysis-path-list"
-                    aria-label="공격 경로 목록"
+                    aria-label="Attack-path list"
                   >
                     {paths.slice(0, visibleCount).map((p) => (
                       <button
@@ -862,35 +862,34 @@ export default function AnalysisPanel({
                         onClick={() => setPathId(p.id)}
                       >
                         <span>
-                          경로 {p.rank}
+                          Path {p.rank}
                           <b>{metric(p.risk)}</b>
                         </span>
                         <strong>{titleOf(p.goal)}</strong>
                         <code>{p.goal}</code>
                         <small>
-                          위협 {p.threat_ids.length}개 · 증명 노드{" "}
-                          {p.proof_nodes}개
+                          {p.threat_ids.length} threats · {p.proof_nodes} proof nodes
                         </small>
                       </button>
                     ))}
                     {paths.length > visibleCount && (
                       <button onClick={() => setVisibleCount((v) => v + 50)}>
-                        경로 더 보기 ({visibleCount}/{paths.length})
+                        Show more paths ({visibleCount}/{paths.length})
                       </button>
                     )}
                   </aside>
                   <div className="analysis-path-detail analysis-card">
                     {!path ? (
                       <p>
-                        <LoaderCircle size={16} className="spin" /> 경로를
-                        불러오는 중…
+                        <LoaderCircle size={16} className="spin" /> Load path
+                        Loading…
                       </p>
                     ) : (
                       <>
                         <div className="analysis-section-head">
-                          <h2>경로 {selectedSummary?.rank}</h2>
+                          <h2>path {selectedSummary?.rank}</h2>
                           <span className="risk-value">
-                            상대 위험도 {metric(selectedSummary?.risk || 0)}
+                            Relative risk {metric(selectedSummary?.risk || 0)}
                           </span>
                         </div>
                         <code className="goal-code">
@@ -901,12 +900,12 @@ export default function AnalysisPanel({
                           disabled={!path.dfd}
                           onClick={() => setShowDfdPath(true)}
                         >
-                          <GitBranch size={17} /> DFD에서 경로 보기
+                          <GitBranch size={17} /> View path in DFD
                         </button>
                         {!path.dfd && (
                           <p className="hint">
-                            이 기록에는 DFD 스냅샷이 없습니다. 새 분석을 실행해
-                            주세요.
+                            This run has no DFD snapshot. Run a new analysis
+                            to create one.
                           </p>
                         )}
                         <PathGraph
@@ -918,8 +917,8 @@ export default function AnalysisPanel({
                           <div className="selected-proof">
                             <h3>
                               {selectedNode.type === "LEAF"
-                                ? "입력 사실"
-                                : "선택한 결과의 근거"}
+                                ? "Input fact"
+                                : "Evidence for selected result"}
                             </h3>
                             <code>{selectedNode.label}</code>
                             <div className="asset-actions">
@@ -933,7 +932,7 @@ export default function AnalysisPanel({
                                     <summary>
                                       {n.type === "AND"
                                         ? n.label
-                                        : "필요 조건: " + n.label}
+                                        : "Required condition: " + n.label}
                                     </summary>
                                     <ul>
                                       {(n.type === "AND"
@@ -956,43 +955,42 @@ export default function AnalysisPanel({
                             })}
                             {selectedNode.type === "LEAF" && (
                               <p>
-                                실행 당시의 모델·시나리오 또는 규칙 사전에
-                                제공된 사실입니다.
+                                Provided by the model, scenario, or rule catalog at run time.
+                                This is an input fact.
                               </p>
                             )}
                           </div>
                         ) : (
                           <p className="analysis-caption">
-                            그래프에서 노드를 선택하면 적용 규칙과 필요한
-                            전제조건을 확인할 수 있습니다.
+                            Select a graph node to see the applied rule and its
+                            prerequisites.
                           </p>
                         )}
                         <details className="temporal-evidence">
                           <summary>
-                            RF·ISL 접촉 근거 {path.link_evidence?.length || 0}개
-                            · 순서·연쇄 조건{" "}
-                            {path.temporal_opportunities.length}개
+                            {path.link_evidence?.length || 0} RF/ISL contact records ·{" "}
+                            {path.temporal_opportunities.length} ordering conditions
                           </summary>
                           {path.link_evidence?.map((link: Dict, i: number) => (
                             <div key={`link-${i}`}>
                               <code>{link.link}</code>
                               <p>
-                                총 접촉 시간 {link.total_duration_sec}초 ·{" "}
-                                {link.total_passes}개 표본 구간 · UTC
+                                Total contact time {link.total_duration_sec} seconds ·{" "}
+                                {link.total_passes}sampled windows · UTC
                               </p>
                               {link.windows?.map((w: Dict, j: number) => (
                                 <p key={j}>
-                                  {w.start} → {w.end} ({w.duration_sec}초
-                                  {w.duration_sec === 0 ? ", 순간 표본" : ""})
+                                  {w.start} → {w.end} ({w.duration_sec} seconds
+                                  {w.duration_sec === 0 ? ", instantaneous sample" : ""})
                                 </p>
                               ))}
                             </div>
                           ))}
                           {!!path.link_evidence?.length && (
                             <p className="hint">
-                              시나리오 표본 간격 {path.sample_step_seconds}초로
-                              계산한 접촉입니다. 각 링크의 가용성과 공격 단계의
-                              시간 순서는 별개입니다.
+                              Contacts were calculated at {path.sample_step_seconds}-second
+                              intervals. Link availability and attack-step
+                              temporal order are separate.
                             </p>
                           )}
                           {path.temporal_opportunities.length ? (
@@ -1001,8 +999,8 @@ export default function AnalysisPanel({
                                 <div key={i}>
                                   <code>{t.relation}</code>
                                   <p>
-                                    기회 계수 {metric(t.factor)} · 유효 기간{" "}
-                                    {t.duration_sec}초
+                                    Opportunity factor {metric(t.factor)} · Valid duration{" "}
+                                    {t.duration_sec} seconds
                                   </p>
                                   {t.consumed_links?.map((l: string) => (
                                     <code key={l}>{l}</code>
@@ -1012,8 +1010,8 @@ export default function AnalysisPanel({
                             )
                           ) : (
                             <p>
-                              이 경로에는 별도의 순서·연쇄 시간 조건이 없습니다.
-                              일반 RF 접촉이 없다는 뜻은 아닙니다.
+                              This path has no separate ordering or chaining-time condition.
+                              This does not mean no RF contact occurred.
                             </p>
                           )}
                         </details>
@@ -1026,32 +1024,32 @@ export default function AnalysisPanel({
           )}
           {tab === "records" && (
             <div className="analysis-card">
-              <h2>분석 입력과 실행 기록</h2>
+              <h2>Analysis inputs and run record</h2>
               <dl className="analysis-records">
-                <dt>프로젝트</dt>
+                <dt>Project</dt>
                 <dd>{job.project_name}</dd>
-                <dt>규칙 SHA-256</dt>
+                <dt>rule SHA-256</dt>
                 <dd>
                   <code>{job.rules_sha256}</code>
                 </dd>
-                <dt>실행 시각</dt>
+                <dt>Run time</dt>
                 <dd>{timeLabel(job.created_at)}</dd>
-                <dt>완료 시각</dt>
+                <dt>Completion time</dt>
                 <dd>
-                  {job.finished_at ? timeLabel(job.finished_at) : "진행 중"}
+                  {job.finished_at ? timeLabel(job.finished_at) : "In progress"}
                 </dd>
               </dl>
               <p>
-                다운로드에는 실행 당시 DFD 프로젝트, static.P, scenario.yaml,
-                규칙 스냅샷, 계산 입력, 목표별 그래프·경로와 로그가 포함됩니다.
+                The download includes the DFD project, static.P, scenario.yaml,
+                rule snapshot, calculated inputs, per-goal graphs and paths, and logs.
               </p>
               {result?.input_contracts && (
                 <details>
-                  <summary>가능한 목표 분기의 입력 조건 점검</summary>
+                  <summary>Check input conditions for possible goal branches</summary>
                   <p>
-                    아래 목록은 모든 공격에 필수인 조건 목록이 아닙니다. 다른
-                    규칙 분기로 목표에 도달할 수도 있으므로, 실제 시스템에서
-                    확인한 사실만 추가하세요.
+                    This list does not contain prerequisites for every attack. Other
+                    rule branches may reach the goal. Add only facts verified in the
+                    actual system.
                   </p>
                   <div className="contract-tags">
                     {result.input_contracts.missing_contract_types_on_possible_goal_branches?.map(
@@ -1064,7 +1062,7 @@ export default function AnalysisPanel({
               )}
               {result && result.warnings.length > 0 && (
                 <details>
-                  <summary>입력 주의 사항 {result.warnings.length}개</summary>
+                  <summary>{result.warnings.length} input warnings</summary>
                   <ul>
                     {result.warnings.map((w: Dict, i: number) => (
                       <li key={i}>{w.message}</li>
@@ -1073,22 +1071,22 @@ export default function AnalysisPanel({
                 </details>
               )}
               <h3>
-                실행 로그 <small>최근 24 KB</small>
+                Run log <small>Last 24 KB</small>
               </h3>
               <pre className="analysis-log">
-                {log || "아직 실행 로그가 없습니다."}
+                {log || "No run log is available yet."}
               </pre>
             </div>
           )}
           {active && tab !== "records" && (
             <div className="analysis-empty-small">
-              <LoaderCircle size={20} className="spin" /> 분석이 완료되면 결과가
-              자동으로 표시됩니다. 다른 화면에서 모델을 편집해도 이 실행은 시작
-              당시 입력을 사용합니다.
+              <LoaderCircle size={20} className="spin" /> Results appear automatically when the analysis finishes.
+              This run uses the inputs present when it started, even if you edit the model
+              in another view.
             </div>
           )}
           {job.state === "completed" && !result && (
-            <p className="analysis-empty-small">결과를 불러오는 중…</p>
+            <p className="analysis-empty-small">Loading results…</p>
           )}
         </>
       )}

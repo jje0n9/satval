@@ -43,21 +43,21 @@ export const isMountable = (r) => r.mode === "held" && !isPlatform(r.type) &&
 export function assumptionIssue(r, model) {
   const providerExists = () => model.groups.some((g) => g.id === r.provider && isProvider(g));
   if (r.mode === "possible")
-    return providerExists() ? "" : "DFD에서 조달처를 선택하세요.";
-  if (r.mode !== "held") return "초기 보유 또는 조달 가능 여부를 확인하세요.";
+    return providerExists() ? "" : "Select an acquisition source in the DFD.";
+  if (r.mode !== "held") return "Specify whether the resource is initially held or can be acquired.";
   if (r.assetRef) {
     if (!isPlatform(r.type) || !model.groups.some((g) => g.kind === "sat" && g.id === r.assetRef))
-      return "현재 DFD에 있는 위성을 선택하세요.";
+      return "Select a satellite in the current DFD.";
     if (model.resources.some((item) => item.id !== r.id && item.assetRef === r.assetRef))
-      return "이 DFD 위성은 다른 초기 자산에 이미 등록되어 있습니다.";
+      return "This DFD satellite is already registered under another initial asset.";
   }
   if (r.type === "credential" && (!model.nodes.some((n) => n.id === r.service && isService(n)) ||
       !credentialUses.includes(r.scope)))
-    return "자격 증명을 사용할 DFD 서비스와 권한 범위를 선택하세요.";
+    return "Select the DFD service and permission scope for the credential.";
   if (r.sessionTarget && !groundSessionTargets(r, model).some(n => n.id === r.sessionTarget))
-    return "이 로그인으로 접속할 지상 관리망 요소를 다시 선택하세요.";
+    return "Reselect the ground management element reachable with this login.";
   if (r.type === "service_right" && (!providerExists() || !serviceUses.includes(r.scope)))
-    return "이용권을 발급한 서비스 제공자와 이용 범위를 선택하세요.";
+    return "Select the service provider that issued the access right and its scope.";
   const supplierModules = r.modules?.length ? r.modules : [r.module].filter(Boolean);
   if (r.type === "supplier_insider" &&
       (!model.groups.some(g => g.id === r.provider && g.kind === "supplier") ||
@@ -65,15 +65,15 @@ export function assumptionIssue(r, model) {
          !model.nodes.some(n => n.id === module &&
            model.groups.some(g => g.id === n.asset && g.kind === "sat") &&
            [...(fixedRoles[n.st] || []), ...(n.v.roles || [])].includes("software_module")))))
-    return "공급업체와 발사 전에 수정할 위성 소프트웨어 모듈을 선택하세요.";
+    return "Select the supplier and satellite software module modifiable before launch.";
   if (r.mount?.length && (!isPlatform(r.type) ||
       r.mount.some((id) => !model.resources.some((item) => item.id === id && isMountable(item)))))
-    return "현재 초기 보유 목록에서 탑재 장비를 다시 선택하세요.";
+    return "Reselect onboard equipment from the initially held resources.";
   if (model.scenario.link_mode === "off" && r.contact === "assumed" &&
       !model.edges.some(f => f.id === r.flow && f.v.medium !== "optical" &&
         ((r.type === "rf_receiver" && ["uplink", "downlink"].includes(f.kind)) ||
          (r.type === "rf_transmitter" && f.kind === "uplink"))))
-    return "OFF 접촉 가정에는 RF 수신기와 상향·하향링크 또는 RF 송신기와 상향링크를 선택하세요.";
+    return "For an OFF contact assumption, select an RF receiver and an uplink or downlink, or an RF transmitter and an uplink.";
   return "";
 }
 const utc = (value) => value && value.replace(/Z$/, "") + "Z";
@@ -92,14 +92,14 @@ function compileOrbit(model, settings, system) {
   const frequencies = { ...(sc.frequencies || {}) };
   if (sc.freq_name || sc.freq_hz) {
     if (!sc.freq_name || !(Number(sc.freq_hz) > 0))
-      throw Error("주파수 이름과 양수 Hz 값이 필요합니다.");
+      throw Error("A frequency name and positive Hz value are required.");
     frequencies[sc.freq_name] = Number(sc.freq_hz);
   }
   for (const g of model.groups) {
     const p = profiles[g.id] || {};
     if (g.kind === "sat" && (p.line1 || p.line2)) {
       if (!p.line1 || !p.line2)
-        throw Error(g.name + "의 TLE 두 줄을 입력하세요.");
+        throw Error(g.name + ": enter both TLE lines.");
       sats.push({
         id: g.id,
         orbit: { tle: { name: g.id, line1: p.line1, line2: p.line2 } },
@@ -116,7 +116,7 @@ function compileOrbit(model, settings, system) {
     if (g.kind === "ground") {
       if (p.start || p.end || p.mission) {
         if (!p.start || !p.end || !p.mission || p.end <= p.start)
-          throw Error(g.name + "의 운용 위성과 시작·종료 시각을 확인하세요.");
+          throw Error(g.name + ": check the served satellite and start and end times.");
         settings.station_operations.push({
           station: g.id,
           satellite: p.mission,
@@ -131,7 +131,7 @@ function compileOrbit(model, settings, system) {
           Math.abs(+p.lat) > 90 ||
           Math.abs(+p.lon) > 180
         )
-          throw Error(g.name + "의 위도·경도를 확인하세요.");
+          throw Error(g.name + ": check latitude and longitude.");
         stations.push({
           id: g.id,
           location: { lat_deg: +p.lat, lon_deg: +p.lon, alt_m: +p.alt || 0 },
@@ -232,7 +232,7 @@ export function compileModel(model, stencils) {
         )
       )
         throw Error(
-          n.name + "의 AI 모델 입력 흐름 또는 연결된 저장소를 선택하세요.",
+          n.name + ": select an AI model input flow or connected data store.",
         );
       roles.push("ai_model");
     }
@@ -253,7 +253,7 @@ export function compileModel(model, stencils) {
     };
     for (const row of stock) {
       if (!row.subject)
-        throw Error(n.name + "의 저장 데이터 대상 자산을 선택하세요.");
+        throw Error(n.name + ": select the asset described by the stored data.");
       unit.stores.push({ kind: row.kind, subject: row.subject });
       if (row.scope === "public")
         system.public_material.push({ subject: row.subject, kind: row.kind });
@@ -267,7 +267,7 @@ export function compileModel(model, stencils) {
       );
       if (prior && prior.role !== role)
         throw Error(
-          g.name + "에 대한 같은 지상국의 임무 역할이 서로 다릅니다.",
+          g.name + ": mission roles for the same ground station conflict.",
         );
       if (!prior)
         system.ground_roles.push({ station: n.asset, satellite: g.id, role });
@@ -304,14 +304,14 @@ export function compileModel(model, stencils) {
   if (settings.link_mode === "on") {
     for (const kind of sc.public || []) {
       if (!sc.public_subject)
-        throw Error("공개 자료가 가리키는 자산을 선택하세요.");
+        throw Error("Select the asset referenced by the public material.");
       system.public_material.push({ subject: sc.public_subject, kind });
     }
   }
   if (sc.event) {
-    if (!sc.event_target) throw Error("외부 사건의 대상 요소를 선택하세요.");
+    if (!sc.event_target) throw Error("Select the target element of the external event.");
     if (settings.link_mode === "off" && !sc.event_basis?.trim())
-      throw Error("OFF 사건 가정에는 사건 설명이 필요합니다.");
+      throw Error("Describe the event assumption in OFF mode.");
     settings.events.push({ target: sc.event_target, event: sc.event,
       ...(sc.event_basis ? { basis: sc.event_basis.trim() } : {}) });
   }

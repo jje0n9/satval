@@ -36,7 +36,7 @@ def proof_sets(graph):
     try:
         order = list(TopologicalSorter(requires).static_order())
     except CycleError:
-        return [], "순환 의존성이 있어 전체 경로 순위를 확정할 수 없습니다."
+        return [], "A cyclic dependency prevents ranking all paths."
     counts, sizes, depths = {}, {}, {}
     for n in order:
         deps = requires[n]
@@ -45,7 +45,7 @@ def proof_sets(graph):
         sizes[n] = 1 + sum(sizes[d] for d in deps)
         depths[n] = 1 + max((depths[d] for d in deps), default=0)
         if depths[n] > 120 or sizes[n] * counts[n] > 100000:
-            return [], "경로 조합이 검토 한도를 초과하여 전체 순위를 계산하지 않았습니다."
+            return [], "Path combinations exceeded the review limit, so the full ranking was not calculated."
     return enumerate_proof_scenarios(root, nodes, requires, None, 120), None
 
 
@@ -71,7 +71,7 @@ def review_priority(graph, facts, goal, entry, time=None):
     review = {"paths": [], "message": None, "goal": goal, "impact": catalog().get(goal),
               "without_entry": 0}
     if not graph["reachable"]:
-        review["message"] = "이 분석 기간에 목표에 도달한 경로가 없습니다."
+        review["message"] = "No path reached the goal during this analysis period."
         return review
     paths, review["message"] = proof_sets(graph)
     by_id = {n["id"]: n for n in graph["nodes"]}
@@ -85,13 +85,13 @@ def review_priority(graph, facts, goal, entry, time=None):
         techniques = Counter(n["sparta_id"] for n in items if n.get("sparta_id") and n["sparta_id"] != goal)
         issues, steps = [], []
         if not techniques:
-            issues.append("발생 가능성을 대응할 선행 기법이 없습니다.")
+            issues.append("No preceding technique maps to a likelihood score.")
         for sid, occurrences in sorted(techniques.items()):
             levels = catalog().get(sid)
             if not levels:
-                issues.append(sid + "의 NRS 발생 가능성 출처가 없습니다.")
+                issues.append(sid + " has no NRS likelihood source.")
             if occurrences > 1:
-                issues.append(sid + "의 복수 규칙이 같은 단계인지 확인해야 합니다.")
+                issues.append(sid + " has multiple rules that may represent the same step.")
             steps.append({"id": sid, "weights": {
                 env: NRS_L_TO_PROB[levels[env + "_L"]] for env in ("high", "med", "low")
             } if levels else None})
@@ -106,11 +106,11 @@ def review_priority(graph, facts, goal, entry, time=None):
                 coverage_cache[key] = sampled_coverage(key, facts, time)
             coverage = coverage_cache[key]
             if coverage is None:
-                issues.append("이 연결의 접촉 지속시간 근거가 없습니다.")
+                issues.append("No contact-duration evidence exists for this link.")
         elif len(links) > 1:
-            issues.append("복수 연결의 단계별 사용 및 선후·중첩 조건을 검증한 지속시간이 필요합니다.")
+            issues.append("Duration must be validated for how multiple links are used and ordered or overlapped.")
         if any(n.get("predicate") == "physicalOpportunity" for n in items):
-            issues.append("물리적 접근 기회의 시간 적용 범위를 확인해야 합니다.")
+            issues.append("Verify the time scope of the physical access opportunity.")
         review["paths"].append({"id": path_id_for_nodes(path), "steps": steps,
                                 "coverage": coverage, "issues": issues})
     return review

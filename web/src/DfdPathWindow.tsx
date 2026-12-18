@@ -6,21 +6,21 @@ import { displayFlows } from "./physicalFlows";
 import type { Dict, Flow, View } from "./types";
 
 const TITLES: Record<string, string> = {
-  canUseRFTransmitter: "공격자 송신 장비 확보",
-  canUseRFReceiver: "공격자 수신 장비 확보",
-  reconRFLinkInfo: "RF 링크 정보 확보",
-  reconCommandingInfo: "명령 정보 확보",
-  activeScanRF: "능동 RF 스캔",
-  rogueGroundAccess: "비인가 지상국 접근",
-  spoofRF: "RF 명령 위조",
-  netAccess: "서비스 접근",
-  execCode: "코드 실행",
-  spoofInternal: "내부 버스 메시지 위장",
-  operationAccess: "작업 권한 확보",
-  modifyOnBoardValues: "탑재 값 변경",
-  replayCmd: "명령 재전송",
-  lateralMovementComp: "구성요소 간 이동",
-  crosslinkHopComp: "위성 간 링크 이동",
+  canUseRFTransmitter: "Attacker transmitter acquired",
+  canUseRFReceiver: "Attacker receiver acquired",
+  reconRFLinkInfo: "RF link information acquired",
+  reconCommandingInfo: "Command information acquired",
+  activeScanRF: "Active RF scan",
+  rogueGroundAccess: "Unauthorized ground-station access",
+  spoofRF: "RF command spoofing",
+  netAccess: "Service access",
+  execCode: "Code execution",
+  spoofInternal: "Internal-bus message spoofing",
+  operationAccess: "Operational permission acquired",
+  modifyOnBoardValues: "Onboard value changed",
+  replayCmd: "Command replay",
+  lateralMovementComp: "Movement between components",
+  crosslinkHopComp: "Cross-satellite link movement",
 };
 const title = (label: string) =>
   TITLES[label.split("(")[0]] || label.split("(")[0];
@@ -130,13 +130,13 @@ export default function DfdPathWindow({
       <header className="dfd-path-header">
         <div>
           <span className="eyebrow">ATTACK PATH ON DFD</span>
-          <h2 id="dfd-path-title">경로 {rank} · DFD에서 보기</h2>
+          <h2 id="dfd-path-title">path {rank} · View in DFD</h2>
           <p>
-            {dfd.project_name} · {new Date(createdAt).toLocaleString()} 실행
-            당시 모델
+            {dfd.project_name} · model at analysis time{" "}
+            {new Date(createdAt).toLocaleString("en-US")}
           </p>
         </div>
-        <button onClick={onClose} aria-label="DFD 경로 창 닫기">
+        <button onClick={onClose} aria-label="Close DFD path window">
           <X size={20} />
         </button>
       </header>
@@ -144,24 +144,24 @@ export default function DfdPathWindow({
         <div className="dfd-path-legend">
           <span>
             <i className="used" />
-            경로에 사용된 요소·연결
+            Elements and flows used by the path
           </span>
           <span>
             <i className="focused" />
-            선택한 단계·항목
+            Selected step or item
           </span>
           <span>
-            <i />그 밖의 DFD
+            <i />Other DFD elements
           </span>
         </div>
         <div>
           <button onClick={() => fit(true)}>
             <Focus size={15} />
-            경로에 맞춤
+            Fit to path
           </button>
           <button onClick={() => fit(false)}>
             <Maximize size={15} />
-            전체 DFD
+            Full DFD
           </button>
         </div>
       </div>
@@ -182,13 +182,13 @@ export default function DfdPathWindow({
             highlight={highlight}
           />
         )}
-        <aside className="dfd-path-sidebar" aria-label="DFD 경로 단계와 근거">
+        <aside className="dfd-path-sidebar" aria-label="DFD path steps and evidence">
           <h3>
-            <Route size={17} /> 경로 단계
+            <Route size={17} /> Path steps
           </h3>
           <p className="hint">
-            번호는 증명 의존관계를 따라 읽는 순서입니다. 실제 공격 시간 순서나
-            성공을 보장하지 않습니다.
+            Numbers follow proof dependencies; they do not guarantee the actual chronological order
+            or success of an attack.
           </p>
           <button
             className="dfd-path-reset"
@@ -197,7 +197,7 @@ export default function DfdPathWindow({
               setSelected(null);
             }}
           >
-            경로 전체 강조
+            Highlight full path
           </button>
           <div className="dfd-path-step-list">
             {steps.map((s, index) => (
@@ -213,7 +213,7 @@ export default function DfdPathWindow({
                 <b>{index + 1}</b>
                 <span>
                   <strong>{title(s.label)}</strong>
-                  <small>{s.techniques.join(" · ") || "성립 조건"}</small>
+                  <small>{s.techniques.join(" · ") || "Required condition"}</small>
                 </span>
               </button>
             ))}
@@ -222,7 +222,7 @@ export default function DfdPathWindow({
             <section
               ref={evidencePanel}
               className="dfd-path-evidence"
-              aria-label="선택한 단계 근거"
+              aria-label="Selected step evidence"
             >
               <h3>{title(step.label)}</h3>
               <code>{step.label}</code>
@@ -236,7 +236,7 @@ export default function DfdPathWindow({
               </p>
               {!!step.depends_on.length && (
                 <p>
-                  선행 조건 단계:{" "}
+                  Prerequisite steps:{" "}
                   {step.depends_on
                     .map(
                       (id: number) => steps.findIndex((s) => s.id === id) + 1,
@@ -244,19 +244,19 @@ export default function DfdPathWindow({
                     .join(", ")}
                 </p>
               )}
-              <h4>필요한 조건</h4>
+              <h4>Required conditions</h4>
               <ul>
                 {step.prerequisites.map((n: Dict) => (
                   <li key={n.id}>
                     <code>{n.label}</code>
                     <small>
-                      {n.type === "LEAF" ? "입력 사실" : "규칙으로 도출"}
+                      {n.type === "LEAF" ? "Input fact" : "Derived by rule"}
                     </small>
                   </li>
                 ))}
               </ul>
               <details>
-                <summary>적용 규칙</summary>
+                <summary>Applied rule</summary>
                 {step.rules.map((r: string) => (
                   <code key={r}>{r}</code>
                 ))}
@@ -267,7 +267,7 @@ export default function DfdPathWindow({
             <section
               ref={evidencePanel}
               className="dfd-path-evidence"
-              aria-label="선택한 DFD 요소 근거"
+              aria-label="Selected DFD element evidence"
             >
               <h3>{asset?.label || flow?.label || selected}</h3>
               {!!flow && (
@@ -280,7 +280,7 @@ export default function DfdPathWindow({
               ))}
               {related.length ? (
                 <>
-                  <h4>관련 단계</h4>
+                  <h4>Related steps</h4>
                   {related.map((s) => (
                     <button
                       key={s.id}
@@ -295,26 +295,26 @@ export default function DfdPathWindow({
                 </>
               ) : (
                 <p className="hint">
-                  이 요소에 연결되는 기법 단계가 없습니다. DFD에 존재하는 모든
-                  연결이 선택한 공격 경로에 사용되지는 않습니다.
+                  No technique step is linked to this element. Not all
+                  DFD flows are used in the selected attack path.
                 </p>
               )}
             </section>
           )}
           {!step && !selected && (
             <p className="hint">
-              단계를 누르면 해당 위치가 주황색으로 표시됩니다. DFD의 요소나
-              연결을 눌러 관련 근거를 확인할 수도 있습니다.
+              Select a step to highlight its location in orange. Select a DFD element or
+              flow to inspect related evidence.
             </p>
           )}
           {!!dfd.unmapped_connections.length && (
             <details className="dfd-path-evidence">
               <summary>
-                DFD 연결로 특정하지 못한 근거 {dfd.unmapped_connections.length}
-                개
+                Evidence not mapped to a DFD flow {dfd.unmapped_connections.length}
+                items
               </summary>
               <p className="hint">
-                단말 또는 연결을 특정할 수 없어 선을 추가하지 않았습니다.
+                No line was added because a terminal or connection could not be identified.
               </p>
               {dfd.unmapped_connections.map((s: string) => (
                 <code key={s}>{s}</code>
@@ -324,8 +324,8 @@ export default function DfdPathWindow({
         </aside>
       </div>
       <footer className="dfd-path-footer">
-        분석에 사용된 가정에서 도출한 경로입니다. 선은 데이터 흐름 방향이며,
-        실제 공격 성공을 확인한 결과는 아닙니다.
+        This path is derived from the analysis assumptions. Lines follow data-flow direction;
+        it does not confirm that an attack succeeded.
       </footer>
     </dialog>
   );

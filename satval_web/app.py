@@ -49,27 +49,27 @@ def import_files(files: list[dict], name: str | None = None) -> Project:
     for item in files:
         filename = str(item["name"]).replace("\\", "/").split("/")[-1]
         if filename in texts:
-            raise ValueError(f"같은 이름의 파일이 여러 개입니다: {filename}")
+            raise ValueError(f"Multiple files have the same name: {filename}")
         texts[filename] = item["text"]
     statics = [key for key in texts if key.lower().endswith(".p")]
     scenarios = [key for key in texts if key.lower() in {"scenario.yaml", "scenario.yml"}]
     if len(statics) != 1 or (len(texts) > 1 and len(scenarios) != 1):
-        raise ValueError("static.P 한 개를 선택하세요. 시나리오를 포함하려면 scenario.yaml과 참조하는 YAML도 함께 선택해 주세요.")
+        raise ValueError("Select one static.P. To include a scenario, also select scenario.yaml and its referenced YAML files.")
     data = json_values(yaml.load(texts[scenarios[0]], Loader=UniqueKeyLoader)) if scenarios else {}
     if not isinstance(data, dict):
-        raise ValueError("scenario.yaml은 하나의 YAML 객체여야 합니다.")
+        raise ValueError("scenario.yaml must contain one YAML object.")
     with tempfile.TemporaryDirectory(prefix="satval-import-") as directory:
         base = Path(directory)
         includes = data.get("include")
         if includes:
             if not isinstance(includes, dict):
-                raise ValueError("include는 YAML 객체여야 합니다.")
+                raise ValueError("include must be a YAML object.")
             def uploaded(reference):
                 if not isinstance(reference, str):
-                    raise ValueError("include에는 파일 이름을 입력해 주세요.")
+                    raise ValueError("Enter a file name in include.")
                 key = reference.replace("\\", "/").split("/")[-1]
                 if key not in texts or not key.lower().endswith((".yaml", ".yml")):
-                    raise ValueError(f"include 파일을 함께 선택해 주세요: {reference}")
+                    raise ValueError(f"Also select the include file: {reference}")
                 safe_name = uuid4().hex + ".yaml"
                 (base / safe_name).write_text(texts[key], encoding="utf-8")
                 return safe_name
@@ -80,7 +80,7 @@ def import_files(files: list[dict], name: str | None = None) -> Project:
             if isinstance(satellites, str):
                 satellites = [satellites]
             if not isinstance(satellites, list):
-                raise ValueError("include.satellites에는 파일 목록을 입력해 주세요.")
+                raise ValueError("include.satellites must contain a list of files.")
             resolved["satellites"] = [uploaded(s) for s in satellites]
             data["include"] = resolved
         scenario_path = base / "scenario.yaml" if scenarios else None
@@ -89,7 +89,7 @@ def import_files(files: list[dict], name: str | None = None) -> Project:
         (base / "static.P").write_text(texts[statics[0]], encoding="utf-8")
         project = import_project(base / "static.P", scenario_path, name=name)
         if name is None and project.name == base.name:
-            project.name = "가져온 모델"
+            project.name = "Imported model"
         project.provenance["uploaded_files"] = list(texts)
         return project
 
@@ -111,9 +111,9 @@ def create_app(storage: Path | None = None, analysis_directory: Path | None = No
     async def local_requests(request: Request, call_next):
         origin = request.headers.get("origin")
         if origin and urlparse(origin).hostname not in {"127.0.0.1", "localhost", "testserver"}:
-            return JSONResponse({"detail": "로컬 편집 화면에서만 요청할 수 있습니다."}, status_code=403)
+            return JSONResponse({"detail": "This request is allowed only from the local editor."}, status_code=403)
         if int(request.headers.get("content-length", "0")) > 10 * 1024 * 1024:
-            return JSONResponse({"detail": "프로젝트 크기는 10 MB 이하여야 합니다."}, status_code=413)
+            return JSONResponse({"detail": "Projects must be 10 MB or smaller."}, status_code=413)
         return await call_next(request)
 
     @app.exception_handler(ValueError)
@@ -125,7 +125,7 @@ def create_app(storage: Path | None = None, analysis_directory: Path | None = No
 
     def saved_path(identifier: str) -> Path:
         if not re.fullmatch(r"[0-9a-f]{32}", identifier):
-            raise HTTPException(400, "올바르지 않은 저장 ID입니다.")
+            raise HTTPException(400, "Invalid save ID.")
         return storage / f"{identifier}.satval.json"
 
     def list_saved():
@@ -159,7 +159,7 @@ def create_app(storage: Path | None = None, analysis_directory: Path | None = No
 
     def analysis_lookup(job_id):
         try: return jobs.status(job_id)
-        except KeyError as exc: raise HTTPException(404, '분석 기록을 찾을 수 없습니다.') from exc
+        except KeyError as exc: raise HTTPException(404, 'Analysis record not found.') from exc
 
     @app.get('/api/analyses/{job_id}')
     def analysis_status(job_id: str):
@@ -179,7 +179,7 @@ def create_app(storage: Path | None = None, analysis_directory: Path | None = No
     def analysis_path(job_id: str, path_id: str):
         analysis_lookup(job_id)
         try: return jobs.path(job_id, path_id)
-        except KeyError as exc: raise HTTPException(404, '공격 경로를 찾을 수 없습니다.') from exc
+        except KeyError as exc: raise HTTPException(404, 'Attack path not found.') from exc
 
     @app.get('/api/analyses/{job_id}/log')
     def analysis_log(job_id: str):
@@ -206,25 +206,25 @@ def create_app(storage: Path | None = None, analysis_directory: Path | None = No
     @app.get("/api/examples/{name}")
     def example(name: str):
         if name == "storage_inventory":
-            project = import_project(ROOT / "examples/storage_inventory/static.P", name="지상국 저장소와 로컬 계정")
-            for asset, label in {"gs_main": "임무 지상국", "ops_archive": "운용 기록 저장소",
-                                 "sat_a": "위성 A", "sat_b": "위성 B"}.items():
+            project = import_project(ROOT / "examples/storage_inventory/static.P", name="Ground-station storage and local accounts")
+            for asset, label in {"gs_main": "Mission ground station", "ops_archive": "Operations record store",
+                                 "sat_a": "Satellite A", "sat_b": "Satellite B"}.items():
                 project.diagram["nodes"][asset]["label"] = label
             return view(project)
         if name == "space_dfd":
             from .templates import space_example
             return view(space_example())
         if name not in {"e01", "e02"}:
-            raise HTTPException(404, "예제를 찾을 수 없습니다.")
+            raise HTTPException(404, "Example not found.")
         project = load_project(ROOT / "examples" / "projects" / f"{name}.satval.json")
-        project.name = "RF 재전송 공격 모델" if name == "e01" else "위성 간 구성요소 연결 모델"
+        project.name = "RF replay attack model" if name == "e01" else "Cross-satellite component model"
         from .templates import analysis_example_layout
         analysis_example_layout(project, name)
         return view(project)
 
     @app.post("/api/project/new")
     def new(body: dict):
-        return view(new_project(body.get("name", "새 시스템 모델")))
+        return view(new_project(body.get("name", "New system model")))
 
     @app.post("/api/project/view")
     def project_view(body: dict):
@@ -258,7 +258,7 @@ def create_app(storage: Path | None = None, analysis_directory: Path | None = No
     def restore(identifier: str):
         path = saved_path(identifier)
         if not path.exists():
-            raise HTTPException(404, "저장된 프로젝트가 없습니다.")
+            raise HTTPException(404, "Saved project not found.")
         return view(load_project(path))
 
     @app.post("/api/project/export")
@@ -266,7 +266,7 @@ def create_app(storage: Path | None = None, analysis_directory: Path | None = No
         project = Project.from_dict(body["project"])
         issues = project.validate()
         if any(i.severity == "error" for i in issues):
-            return JSONResponse({"detail": "입력 검증의 오류를 해결한 뒤 내보내 주세요.",
+            return JSONResponse({"detail": "Resolve input validation errors before exporting.",
                                  "issues": [i.to_dict() for i in issues]}, status_code=422)
         conversion = conversion_report(project)
         buffer = io.BytesIO()
@@ -285,13 +285,13 @@ def create_app(storage: Path | None = None, analysis_directory: Path | None = No
     @app.get("/")
     def index():
         if not (dist / "index.html").exists():
-            raise HTTPException(503, "web 폴더에서 pnpm build를 먼저 실행해 주세요.")
+            raise HTTPException(503, "Run pnpm build in the web directory first.")
         return FileResponse(dist / "index.html")
 
     @app.get("/legacy.html")
     def legacy_editor():
         if not (dist / "legacy.html").exists():
-            raise HTTPException(503, "web 폴더에서 pnpm build를 실행해 주세요.")
+            raise HTTPException(503, "Run pnpm build in the web directory.")
         return FileResponse(dist / "legacy.html")
 
     @app.get("/favicon.svg", include_in_schema=False)

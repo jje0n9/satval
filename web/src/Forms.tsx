@@ -36,7 +36,7 @@ export function Modal({
     >
       <div className="modal-head">
         <h2>{title}</h2>
-        <button className="icon-button" aria-label="닫기" onClick={close}>
+        <button className="icon-button" aria-label="Close" onClick={close}>
           <X size={19} />
         </button>
       </div>
@@ -65,7 +65,7 @@ export function AssetSelect({
         onChange={(e) => change(e.target.value)}
         required={!empty}
       >
-        {empty && <option value="">없음</option>}
+        {empty && <option value="">None</option>}
         {nodes.map((n) => (
           <option key={n.id} value={n.id}>
             {n.label} · {n.id}
@@ -117,7 +117,7 @@ export function AddNodeForm({
       }}
     >
       <label>
-        표시 이름
+        Display name
         <input
           autoFocus
           value={label}
@@ -126,21 +126,21 @@ export function AddNodeForm({
         />
       </label>
       <label>
-        요소 ID
+        Element ID
         <input
           value={id}
           pattern="[a-z][A-Za-z0-9_]*"
-          title="소문자로 시작하는 영문·숫자·밑줄"
+          title="Lowercase initial letter, letters, digits, and underscores"
           onChange={(e) => setId(e.target.value)}
           required
         />
       </label>
       <p className="hint">
-        ID는 입력 코드에서 사용하는 고유 이름입니다. 생성 후에는 유지됩니다.
+        The ID is the unique name used in generated inputs and stays fixed after creation.
       </p>
       {!["satellite", "attacker", "ground_station"].includes(kind) && (
         <AssetSelect
-          label="추가할 영역 (선택)"
+          label="Area to add to (optional)"
           nodes={nodes.filter((n) => n.container)}
           value={parent}
           change={setParent}
@@ -149,9 +149,9 @@ export function AddNodeForm({
       )}
       <div className="modal-actions">
         <button type="button" onClick={close}>
-          취소
+          Cancel
         </button>
-        <button className="primary">요소 추가</button>
+        <button className="primary">Add element</button>
       </div>
     </form>
   );
@@ -218,19 +218,19 @@ export function FlowForm({
         nodes={nodes}
         value={source}
         change={setSource}
-        label="출발 요소"
+        label="Source element"
       />
       <AssetSelect
         nodes={nodes}
         value={target}
         change={setTarget}
-        label="도착 요소"
+        label="Destination element"
       />
       <label>
-        연결 종류
+        Connection type
         <select required value={kind} onChange={(e) => setKind(e.target.value)}>
           <option value="" disabled>
-            분석에 사용할 연결 종류를 선택하세요
+            Select a connection type for analysis
           </option>
           {Object.entries(FLOW_KINDS).map(([k, v]) => (
             <option key={k} value={k}>
@@ -240,19 +240,19 @@ export function FlowForm({
         </select>
       </label>
       <label>
-        전달 데이터 / 흐름 이름
+        Carried data / flow name
         <input
           value={label}
           onChange={(e) => setLabel(e.target.value)}
-          placeholder="예: 제어 명령, 텔레메트리, 부트 이미지"
+          placeholder="For example: control command, telemetry, boot image"
         />
       </label>
       {design ? (
         <>
           <div className="notice">
             {kind === "data_flow"
-              ? "프로토콜·포트 없이 데이터 흐름을 추가할 수 있습니다. DFD에 보존되며, 이 선만으로 통신 접근 권한이나 취약점을 가정하지 않습니다. 구체적인 통신 조건을 분석하려면 연결 종류를 선택할 수 있습니다."
-              : "RF·ISL은 시나리오로 계산합니다. 같은 방향의 같은 단말 쌍에 계산 결과가 생기면 이 주석과 하나의 선으로 표시됩니다."}
+              ? "A data flow can be added without a protocol or port. It remains in the DFD and alone implies neither access nor a vulnerability. Select a connection type when communication details are known."
+              : "RF and ISL links are calculated from the scenario. A calculated link for the same endpoint pair and direction is displayed with this annotation as one line."}
           </div>
           <label className="inline-check">
             <input
@@ -260,21 +260,21 @@ export function FlowForm({
               checked={excluded}
               onChange={(e) => setExcluded(e.target.checked)}
             />
-            이 흐름을 분석에서 제외하는 주석으로 지정
+            Mark this flow as an annotation excluded from analysis
           </label>
         </>
       ) : (
         <>
           {kind && (
             <p className="hint">
-              이 연결은 static.P의{" "}
+              This connection is extracted as a static.P{" "}
               {kind === "internal_bus" ? "internalBusConnection" : "hacl"}{" "}
-              사실로 추출됩니다.
+              fact.
             </p>
           )}
           {kind && (
             <label>
-              프로토콜
+              Protocol
               <input
                 required
                 pattern="[a-z][A-Za-z0-9_]*"
@@ -285,7 +285,7 @@ export function FlowForm({
           )}
           {kind === "network_access" && (
             <label>
-              포트
+              Port
               <input
                 type="number"
                 min={0}
@@ -301,10 +301,10 @@ export function FlowForm({
       )}
       <div className="modal-actions">
         <button type="button" onClick={close}>
-          취소
+          Cancel
         </button>
         <button className="primary" disabled={!source || !target || !kind}>
-          {flow ? "연결 수정" : "연결 추가"}
+          {flow ? "Edit connection" : "Add connection"}
         </button>
       </div>
     </form>
@@ -328,7 +328,7 @@ export function FactForm({
   if (statement?.fact && !options[statement.fact.predicate])
     options[statement.fact.predicate] = [
       statement.fact.predicate,
-      statement.fact.arguments.map((_, i) => `인자 ${i + 1}`),
+      statement.fact.arguments.map((_, i) => `Argument ${i + 1}`),
     ];
   const [predicate, setPredicate] = useState(
     statement?.fact?.predicate || "networkServiceInfo",
@@ -352,7 +352,7 @@ export function FactForm({
       }}
     >
       <label>
-        속성 종류
+        Properties Type
         <select
           value={predicate}
           disabled={!!statement}
@@ -387,14 +387,14 @@ export function FactForm({
         </label>
       ))}
       <p className="hint">
-        값은 Prolog 인자로 저장됩니다. 이름은 영문 atom을, 공백·경로·CVE 이름은
-        작은따옴표로 감싸 입력하세요. 예: 'CVE-2026-1234'.
+        Values are saved as Prolog arguments. Use an English atom for names; enclose spaces, paths, and CVE names
+        in single quotes, for example 'CVE-2026-1234'.
       </p>
       <div className="modal-actions">
         <button type="button" onClick={close}>
-          취소
+          Cancel
         </button>
-        <button className="primary">속성 적용</button>
+        <button className="primary">Apply properties</button>
       </div>
     </form>
   );

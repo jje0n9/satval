@@ -36,10 +36,10 @@ export default function PublicSources({
 
   return (
     <section className="public-sources" aria-labelledby="public-sources-title">
-      <h3 id="public-sources-title">공개 자료</h3>
+      <h3 id="public-sources-title">Public material</h3>
       <p className="hint">
-        이 위성의 공개 자료에서 확인한 정보를 선택하세요. 미선택은 공개 근거를
-        아직 입력하지 않았다는 뜻입니다.
+        Select information found in public material about this satellite. An unselected item
+        means no public evidence has been entered yet.
       </p>
       {groups.map(({ label, items, advanced }) => {
         const advancedCount = advanced ? count(advanced) : 0;
@@ -48,15 +48,15 @@ export default function PublicSources({
           <details className="public-source-group" key={label}>
             <summary>
               {label}
-              {total > 0 && <span className="count-pill">{total}개 선택</span>}
+              {total > 0 && <span className="count-pill">{total}selected</span>}
             </summary>
             {checkboxes(items)}
             {advanced && (
               <details className="public-source-advanced">
                 <summary>
-                  통신 상세 항목
+                  Communication details
                   {advancedCount > 0 && (
-                    <span className="count-pill">{advancedCount}개 선택</span>
+                    <span className="count-pill">{advancedCount}selected</span>
                   )}
                 </summary>
                 {checkboxes(advanced)}

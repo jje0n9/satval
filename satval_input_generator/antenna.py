@@ -27,30 +27,30 @@ def parse_antenna(raw, *, satellite=False):
     if raw is None:
         return None
     if not isinstance(raw, dict):
-        raise ValueError("rf.antenna: 안테나 설정은 객체여야 합니다.")
+        raise ValueError("rf.antenna: antenna settings must be an object.")
     unknown = set(raw) - {"mode", "target_id", "beamwidth_deg", "max_loss_db"}
     if unknown:
-        raise ValueError(f"rf.antenna: 지원하지 않는 필드 {sorted(unknown)}")
+        raise ValueError(f"rf.antenna: unsupported fields {sorted(unknown)}")
     mode = raw.get("mode")
     if not isinstance(mode, str) or mode not in {"none", "nadir", "target"}:
-        raise ValueError("rf.antenna.mode: none, nadir, target 중 선택하세요.")
+        raise ValueError("rf.antenna.mode: choose none, nadir, or target.")
     if mode == "none":
         return None
     if mode == "nadir" and not satellite:
-        raise ValueError("rf.antenna: 지구 아래 방향(nadir)은 위성에서만 사용할 수 있습니다.")
+        raise ValueError("rf.antenna: nadir pointing is available only for satellites.")
     target = raw.get("target_id")
     if mode == "target" and (not isinstance(target, str) or not target.strip()):
-        raise ValueError("rf.antenna.target_id: 추적할 위성·지상국·공격자를 선택하세요.")
+        raise ValueError("rf.antenna.target_id: select a satellite, ground station, or attacker to track.")
     try:
         if any(isinstance(raw.get(k), bool) for k in ("beamwidth_deg", "max_loss_db")):
             raise ValueError()
         width, loss = float(raw.get("beamwidth_deg", 30)), float(raw.get("max_loss_db", 30))
     except (ValueError, TypeError):
-        raise ValueError("rf.antenna: 빔 폭과 최대 감쇠는 숫자여야 합니다.") from None
+        raise ValueError("rf.antenna: beamwidth and maximum attenuation must be numeric.") from None
     if not math.isfinite(width) or not 0 < width <= 180:
-        raise ValueError("rf.antenna.beamwidth_deg: 빔 폭은 0 초과 180도 이하여야 합니다.")
+        raise ValueError("rf.antenna.beamwidth_deg: beamwidth must be greater than 0 and at most 180 degrees.")
     if not math.isfinite(loss) or not 3 <= loss <= 120:
-        raise ValueError("rf.antenna.max_loss_db: 최대 감쇠는 3~120 dB여야 합니다.")
+        raise ValueError("rf.antenna.max_loss_db: maximum attenuation must be from 3 to 120 dB.")
     return AntennaConfig(mode, target if mode == "target" else None, width, loss)
 
 
@@ -64,14 +64,14 @@ def validate_antennas(entities):
         needed = [entity]
         if config.mode == "target":
             if config.target_id == entity.id or config.target_id not in by_id:
-                raise ValueError(f"{entity.id}: 안테나 추적 대상 {config.target_id!r}이 없거나 자기 자신입니다.")
+                raise ValueError(f"{entity.id}: antenna target {config.target_id!r} is missing or refers to itself.")
             needed.append(by_id[config.target_id])
         for item in needed:
             if hasattr(item, "tle_l1"):
                 if not item.tle_l1 or not item.tle_l2:
-                    raise ValueError(f"{item.id}: 안테나 지향 계산에 기존 TLE 두 줄이 필요합니다.")
+                    raise ValueError(f"{item.id}: antenna pointing calculation requires two TLE lines.")
             elif item.lat is None or item.lon is None:
-                raise ValueError(f"{item.id}: 안테나 지향 계산에 기존 위도·경도가 필요합니다.")
+                raise ValueError(f"{item.id}: antenna pointing calculation requires latitude and longitude.")
 
 
 def angular_loss_db(angle_deg, config):
@@ -85,7 +85,7 @@ def angular_loss_db(angle_deg, config):
 def separation_deg(a, b):
     na, nb = np.linalg.norm(a), np.linalg.norm(b)
     if not math.isfinite(float(na + nb)) or na < 1e-12 or nb < 1e-12:
-        raise ValueError("안테나 방향을 계산할 수 없습니다. 대상과의 위치가 같거나 잘못되었습니다.")
+        raise ValueError("Cannot calculate antenna direction. The target position is identical or invalid.")
     # atan2 avoids the loss of precision of acos near boresight.
     return math.degrees(math.atan2(float(np.linalg.norm(np.cross(a / na, b / nb))),
                                    float(np.dot(a / na, b / nb))))

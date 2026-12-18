@@ -17,13 +17,13 @@ def remember_store(p, node):
 
 def change_host(p, node, host, nodes):
     if host is not None and (host not in nodes or "host_accounts" not in nodes[host] or host == node["id"]):
-        raise ValueError("자료를 보관할 호스트를 선택하세요.")
+        raise ValueError("Select a host for the stored data.")
     info = node["storage"]
     if host is None and info["fact_ids"]:
-        raise ValueError("보관 자료나 권한이 있는 저장소에는 호스트가 필요합니다.")
+        raise ValueError("A store with data or permissions must have a host.")
     if host and any(n["id"] != node["id"] and n.get("storage", {}).get("host") == host
                     and n["storage"]["path"] == info["path"] for n in nodes.values()):
-        raise ValueError("이 호스트에 같은 ID의 저장소가 이미 있습니다.")
+        raise ValueError("A store with this ID already exists on the host.")
     meta = remember_store(p, node)
     if host != info["host"]:
         for s in p.facts:
@@ -45,24 +45,24 @@ def edit_inventory(p, node, nodes, op):
     info = node.get("storage")
     if action == "host_account":
         if "host_accounts" not in node:
-            raise ValueError("로컬 로그인 계정은 호스트에 추가하세요.")
+            raise ValueError("Add local login accounts to a host.")
         value = op["account"]
         predicate, args = "hostAccount", [node["id"], value]
     else:
         if info is None:
-            raise ValueError("데이터 저장소를 선택하세요.")
+            raise ValueError("Select a data store.")
         if action == "storage_host":
             change_host(p, node, op["host"], nodes)
             return
         host, path = info["host"], info["path"]
         if not host:
-            raise ValueError("자료를 보관할 호스트를 먼저 지정하세요.")
+            raise ValueError("Set the storage host first.")
         if action == "storage_material":
             sat, value = op["satellite"], op["material"]
             if nodes.get(sat, {}).get("kind") != "satellite" and sat not in info["materials"]:
-                raise ValueError("자료의 대상 위성을 선택하세요.")
+                raise ValueError("Select the satellite that the data concerns.")
             if value not in MATERIALS and value not in info["materials"].get(sat, []):
-                raise ValueError("보관할 자료 종류를 선택하세요.")
+                raise ValueError("Select a stored-data type.")
             predicate, args = "dataArtifact", [host, path, sat, value]
         else:
             value = op["role"]
@@ -70,11 +70,11 @@ def edit_inventory(p, node, nodes, op):
         remember_store(p, node)
     enabled = op["enabled"]
     if type(enabled) is not bool or not isinstance(value, str):
-        raise ValueError("항목과 선택 여부를 확인하세요.")
+        raise ValueError("Check the item and its selected state.")
     matches = [s for s in p.facts if s.fact.predicate == predicate and list(map(atom, s.fact.arguments)) == args]
     if enabled and not matches:
         if not ATOM.fullmatch(value):
-            raise ValueError("ID는 소문자로 시작하는 영문·숫자·밑줄로 입력하세요.")
+            raise ValueError("Enter an ID starting with a lowercase letter and containing letters, digits, or underscores.")
         p.add_fact(Fact(predicate, args).render() + ".")
     for statement in matches[1:] if enabled else matches:
         p.remove_fact(statement.id)

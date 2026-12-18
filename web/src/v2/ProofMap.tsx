@@ -29,24 +29,24 @@ export function ProofMap({ diagram, leaves, title, inspect, names, entryId, targ
   return <div className="proof-explorer proof-map">
     <div className="surface proof-map-surface"><Canvas view={view} selected={selected} select={select}
       busy={false} readOnly perimeterPorts showIds={false} highlight={highlight} loadKey={0} command={async () => false}
-      connect={() => {}} ready={() => {}} ariaLabel={leaves ? "목표 도출 근거를 표시한 DFD" : "예시 시스템 DFD"} /></div>
-    <aside className="proof-inspector" aria-label="DFD 선택 항목">
-      <h3>{selected ? label(selected) : leaves ? "목표 도출에 쓰인 흐름" : "시스템 데이터 흐름"}</h3>
+      connect={() => {}} ready={() => {}} ariaLabel={leaves ? "DFD showing goal evidence" : "Example system DFD"} /></div>
+    <aside className="proof-inspector" aria-label="Selected DFD item">
+      <h3>{selected ? label(selected) : leaves ? "Flows used in the goal proof" : "System data flows"}</h3>
       {selected && <p>{edge ? label(edge.source) + " → " + label(edge.target) :
-        node?.entry ? "선택한 시작 요소" : node?.target ? "선택한 목표 요소" : "DFD 요소"}</p>}
-      {leaves && !selected && <p>계산 근거에 포함된 흐름은 굵은 청록색, 그 밖의 설계 흐름은 회색으로 표시합니다. 여러 대안이 있으면 각 대안의 근거를 함께 표시합니다.</p>}
+        node?.entry ? "Selected entry element" : node?.target ? "Selected target element" : "DFD element"}</p>}
+      {leaves && !selected && <p>Flows used in the proof appear in bold teal; other design flows appear in gray. Evidence for alternative paths is shown together.</p>}
       {!selected && <>
-        <p className="proof-origin">시작 요소 · {label(entryId)}<br/>목표 요소 · {label(targetId)}</p>
-        <h4>{leaves ? "근거에 포함된 흐름" : "데이터 흐름"} · {leaves ? usedFlows.length : diagram.flows.length}개</h4>
+        <p className="proof-origin">Entry element · {label(entryId)}<br/>Target element · {label(targetId)}</p>
+        <h4>{leaves ? "Flows in the proof" : "Data flows"} · {leaves ? usedFlows.length : diagram.flows.length}</h4>
         <ul>{(leaves ? usedFlows : diagram.flows).map(f => <li key={f.id}><button type="button" onClick={() => select(f.id)}>
           <small>{label(f.source)} → {label(f.target)}</small>{label(f.id)}</button></li>)}</ul>
       </>}
       {selected && <>
-        {leaves && <><h4>이 항목과 연결된 계산 근거</h4>
+        {leaves && <><h4>Calculated evidence for this item</h4>
           {refs.has(selected) ? <ul>{refs.get(selected)!.map(id => <li key={id}><button type="button"
             onClick={() => inspect?.(id)}>{title?.(id)}</button></li>)}</ul> :
-            <p>이 항목을 참조하는 근거가 이번 목표의 계산 결과에 없습니다.</p>}</>}
-        <button type="button" className="ctl proof-all-flows" onClick={() => select(null)}>흐름 목록으로</button>
+            <p>No proof of this goal references this item.</p>}</>}
+        <button type="button" className="ctl proof-all-flows" onClick={() => select(null)}>Back to flow list</button>
       </>}
     </aside>
   </div>;

@@ -213,7 +213,7 @@ class Project:
                 raise ValueError("Port must be an integer from 0 to 65535")
             fact = Fact("hacl", [source, target, protocol, str(port)])
         elif kind == "ground_link":
-            raise ValueError("지상국–위성 운용 관계는 자산 영역 속성에서 설정해 주세요.")
+            raise ValueError("Set ground-station to satellite operational relationships in the asset-area properties.")
         else:
             raise ValueError(f"Unsupported flow kind: {kind}")
         return self.add_fact(fact.render() + ".")
@@ -294,7 +294,7 @@ class Project:
             node["target"] = node["id"] in self.analysis.get("target_ids", [])
         for flow in flows:
             flow.setdefault("arguments", [])
-        boundaries = [{"x": 40, "y": 40, "width": 600, "height": 360, "label": "신뢰 경계", "members": [], **deepcopy(b)}
+        boundaries = [{"x": 40, "y": 40, "width": 600, "height": 360, "label": "Trust boundary", "members": [], **deepcopy(b)}
                       for b in self.diagram.get("boundaries", [])]
         return {"nodes": list(nodes.values()), "flows": flows, "relationships": relationships,
                 "boundaries": boundaries,

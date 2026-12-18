@@ -4,10 +4,10 @@ import { AssetIcon } from "./Canvas";
 import { KINDS, type Catalog } from "./types";
 
 const groups = {
-  basic: "기본",
-  space: "위성",
-  ground: "지상국",
-  shared: "공통",
+  basic: "Basic",
+  space: "Satellite",
+  ground: "Ground station",
+  shared: "Common",
 };
 export default function Palette({
   catalog,
@@ -28,7 +28,7 @@ export default function Palette({
       {
         label: KINDS[key],
         dfd_type: key,
-        description: "직접 이름과 속성을 지정하는 기본 DFD 요소",
+        description: "Basic DFD element with a custom name and properties",
         group: "basic",
       },
     ]),
@@ -51,35 +51,35 @@ export default function Palette({
   );
   return (
     <>
-      <div className="library-regions" aria-label="영역 추가">
+      <div className="library-regions" aria-label="Add area">
         {["satellite", "ground_station"].map((kind) => (
           <button key={kind} disabled={busy} onClick={() => add(kind)}>
             <AssetIcon kind={kind} size={16} />
-            {KINDS[kind]} 영역
+            {KINDS[kind]} area
             <Plus size={12} />
           </button>
         ))}
         <button disabled={busy} onClick={boundary}>
           <Shield size={16} />
-          신뢰 경계
+          Trust boundary
           <Plus size={12} />
         </button>
       </div>
       <div className="library-search">
         <Search size={14} />
         <input
-          aria-label="구성요소 검색"
-          placeholder="구성요소 검색"
+          aria-label="Search components"
+          placeholder="Search components"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
         {query && (
-          <button aria-label="검색 지우기" onClick={() => setQuery("")}>
+          <button aria-label="Clear search" onClick={() => setQuery("")}>
             ×
           </button>
         )}
       </div>
-      <div className="library-tabs" role="tablist" aria-label="구성요소 분류">
+      <div className="library-tabs" role="tablist" aria-label="Component categories">
         {Object.entries(groups).map(([key, label]) => (
           <button
             key={key}
@@ -102,14 +102,14 @@ export default function Palette({
         role="tabpanel"
         aria-label={
           search
-            ? "검색 결과"
-            : `${groups[group as keyof typeof groups]} 구성요소`
+            ? "Search results"
+            : `${groups[group as keyof typeof groups]} components`
         }
       >
         <span className="eyebrow">
           {search
-            ? "전체 검색"
-            : `${groups[group as keyof typeof groups]} 구성요소`}{" "}
+            ? "Search all"
+            : `${groups[group as keyof typeof groups]} components`}{" "}
           <b>{items.length}</b>
         </span>
         {items.map(([kind, item]) => (
@@ -127,12 +127,12 @@ export default function Palette({
             <Plus size={12} />
           </button>
         ))}
-        {!items.length && <p className="hint">일치하는 구성요소가 없습니다.</p>}
+        {!items.length && <p className="hint">No matching components.</p>}
       </div>
       <div className="palette-help">
         <p>
-          영역 안에 요소를 배치하고 연결점을 이어 주세요. 경계의 빈 곳과 흐름의
-          선·라벨을 끌어 옮길 수 있습니다.
+          Place elements inside an area and connect their handles. Drag an empty boundary region or a flow
+          line or label to move it.
         </p>
       </div>
     </>

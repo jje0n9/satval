@@ -59,16 +59,16 @@ const EMPTY_CATALOG: Catalog = {
   saved: [],
 };
 const issueLabels: Record<string, string> = {
-  missing_goal: "공격 목표가 아직 지정되지 않았습니다.",
-  missing_entry: "공격 시작점 Entry를 지정하세요.",
-  attacker_count: "물리 공격자 1개가 필요합니다.",
-  satellite_count: "물리 위성을 1개 이상 추가하세요.",
-  missing_tle: "위성 TLE Line 1과 Line 2를 입력하세요.",
-  time_order: "종료 시각은 시작 시각 이후여야 합니다.",
+  missing_goal: "No attack goal has been selected.",
+  missing_entry: "Select an attack Entry.",
+  attacker_count: "Add one physical attacker.",
+  satellite_count: "Add at least one physical satellite.",
+  missing_tle: "Enter both satellite TLE lines.",
+  time_order: "The end time must follow the start time.",
   frequency_reference:
-    "장비의 주파수 이름을 시나리오 주파수 목록에 등록하세요.",
-  design_flow: "설계 흐름은 static.P에 통신 가능 사실로 추출되지 않습니다.",
-  diagram_only_node: "이 DFD 요소에는 분석용 속성 또는 소속 설정이 필요합니다.",
+    "Register the equipment frequency name in the scenario frequency list.",
+  design_flow: "A design flow alone does not generate a communication-reachability fact in static.P.",
+  diagram_only_node: "This DFD element needs analysis properties or a parent asset.",
 };
 
 export default function App() {
@@ -106,17 +106,17 @@ export default function App() {
     let live = true;
     setPhysical(null);
     if (Object.keys(view.project.scenario).length === 0) {
-      setPhysicalStatus("RF·ISL 계산에는 시나리오 설정이 필요합니다.");
+      setPhysicalStatus("RF and ISL calculation requires scenario settings.");
       return;
     }
-    setPhysicalStatus("RF·ISL 계산 중…");
+    setPhysicalStatus("RF·ISL Calculating…");
     const snapshot = view;
     const timer = setTimeout(() => {
       api<Dict>("/project/physical", { project: snapshot.project })
         .then((result) => {
           if (live && current.current?.physical_key === result.fingerprint) {
             setPhysical(result);
-            setPhysicalStatus(`계산된 RF·ISL ${result.flows.length}개`);
+            setPhysicalStatus(`Calculated ${result.flows.length} RF and ISL flows`);
           }
         })
         .catch((err) => {
@@ -177,10 +177,10 @@ export default function App() {
             });
             setSavedId(draft.savedId || null);
             setSavedHash(draft.savedHash || "");
-            notice("이 브라우저의 작업을 복원했습니다.");
+            notice("Restored the work from this browser.");
           } catch {
             initial = await api<View>("/examples/space_dfd");
-            notice("복원할 수 없는 임시 저장 대신 예제를 열었습니다.");
+            notice("Could not restore the draft; opened an example.");
           }
         } else initial = await api<View>("/examples/space_dfd");
         if (live) install(initial);
@@ -204,7 +204,7 @@ export default function App() {
       );
     } catch {
       setError(
-        "브라우저 임시 저장 공간이 부족합니다. 로컬 저장 또는 프로젝트 다운로드를 사용하세요.",
+        "Browser storage is full. Save locally or download the project.",
       );
     }
   }, [view, savedId, savedHash]);
@@ -256,7 +256,7 @@ export default function App() {
       });
       setSavedId(result.id);
       setSavedHash(JSON.stringify(snapshot.project));
-      notice("이 PC에 프로젝트를 저장했습니다.");
+      notice("Saved the project on this computer.");
     });
   };
   const undo = () => {
@@ -311,7 +311,7 @@ export default function App() {
   };
   const canReplace = () =>
     !dirty ||
-    confirm("현재 작업은 로컬 저장하지 않았습니다. 다른 모델을 열까요?");
+    confirm("The current work has not been saved locally. Open another model?");
   const openProject = async (path: string, id: string | null = null) => {
     if (!canReplace()) return;
     await run(async () => replace(await api<View>(path), id));
@@ -334,8 +334,8 @@ export default function App() {
       replace(next);
       notice(
         all.length === 1 && all[0].name.toLowerCase().endsWith(".p")
-          ? "static.P를 열었습니다. 분석 시나리오를 복원하려면 scenario.yaml도 함께 열어 주세요."
-          : "파일을 가져왔습니다.",
+          ? "Opened static.P. Also open scenario.yaml to restore the analysis scenario."
+          : "Imported the file.",
       );
     });
     if (importRef.current) importRef.current.value = "";
@@ -361,7 +361,7 @@ export default function App() {
         throw new Error(result.detail);
       }
       download(await response.blob(), "satval-inputs.zip");
-      notice("분석 입력 ZIP을 다운로드했습니다.");
+      notice("Downloaded the analysis-input ZIP.");
     });
   };
   const position = () => {
@@ -380,7 +380,7 @@ export default function App() {
     await command({
       type: "boundary",
       spatial: true,
-      label: "새 신뢰 경계",
+      label: "New trust boundary",
       x: p.x - 40,
       y: p.y - 80,
       width: 520,
@@ -406,12 +406,12 @@ export default function App() {
         <h2>SatVAL</h2>
         <p>
           {bootFailed
-            ? "편집기를 열 수 없습니다."
-            : "시스템 모델을 불러오는 중…"}
+            ? "Could not open the editor."
+            : "Loading the system model…"}
         </p>
         {error && <p className="form-error">{error}</p>}
         {bootFailed && (
-          <button onClick={() => location.reload()}>다시 시도</button>
+          <button onClick={() => location.reload()}>Try again</button>
         )}
       </div>
     );
@@ -429,26 +429,26 @@ export default function App() {
             onClick={() => setMode("dfd")}
           >
             <Workflow size={16} />
-            DFD 모델
+            DFD model
           </button>
           <button
             className={mode === "scenario" ? "active" : ""}
             onClick={() => setMode("scenario")}
           >
             <Settings2 size={16} />
-            시나리오 설정
+            Scenario settings
           </button>
           <button
             className={mode === "analysis" ? "active" : ""}
             onClick={() => setMode("analysis")}
           >
             <Shield size={16} />
-            위협 분석
+            Threat analysis
           </button>
         </nav>
         <div className="local-badge">
           <i />
-          로컬 워크스페이스
+          Local workspace
         </div>
       </header>
       <div className="project-toolbar">
@@ -458,7 +458,7 @@ export default function App() {
           </span>
           <div>
             <input
-              aria-label="프로젝트 이름"
+              aria-label="Project name"
               key={view.project.name}
               defaultValue={view.project.name}
               onBlur={(e) => {
@@ -475,10 +475,10 @@ export default function App() {
             />
             <span>
               {busy
-                ? "변경 적용 중…"
+                ? "Applying changes…"
                 : dirty
-                  ? "저장하지 않은 변경 사항"
-                  : "로컬에 저장됨"}
+                  ? "Unsaved changes"
+                  : "Saved locally"}
               <i className={dirty ? "unsaved" : "saved"} />
             </span>
           </div>
@@ -486,11 +486,11 @@ export default function App() {
         <div className="toolbar-actions">
           <button onClick={() => void openDialog()} disabled={busy}>
             <FolderOpen size={16} />
-            열기
+            Open
           </button>
           <button onClick={() => void save()} disabled={busy}>
             <Save size={16} />
-            저장
+            Save
           </button>
           <button
             className="primary"
@@ -498,7 +498,7 @@ export default function App() {
             disabled={busy}
           >
             <Download size={16} />
-            내보내기
+            Export
             <ChevronDown size={13} />
           </button>
         </div>
@@ -507,7 +507,7 @@ export default function App() {
         <div className="error-banner" role="alert">
           <CircleAlert size={17} />
           <span>{error}</span>
-          <button aria-label="오류 닫기" onClick={() => setError("")}>
+          <button aria-label="Close error" onClick={() => setError("")}>
             <X size={16} />
           </button>
         </div>
@@ -518,7 +518,7 @@ export default function App() {
             <aside className="palette">
               <div className="panel-title">
                 <Plus size={16} />
-                요소 라이브러리
+                Element library
               </div>
               <div className="palette-content">
                 <Palette
@@ -538,7 +538,7 @@ export default function App() {
                 />
                 <div className="asset-list">
                   <span className="eyebrow">
-                    모델 요소 <b>{view.graph.nodes.length}</b>
+                    Model elements <b>{view.graph.nodes.length}</b>
                   </span>
                   {view.graph.nodes.map((n) => (
                     <button
@@ -566,23 +566,22 @@ export default function App() {
             <section className="editor-main">
               <div className="canvas-toolbar">
                 <div>
-                  <span className="canvas-title">시스템 다이어그램</span>
+                  <span className="canvas-title">System diagram</span>
                   <span className="count">
-                    {view.graph.nodes.length} 요소 · 편집 연결{" "}
-                    {view.graph.flows.length}개 · 계산{" "}
+                    {view.graph.nodes.length} elements · {view.graph.flows.length} edited flows ·{" "}
                     {
                       displayed!.graph.flows.filter(
                         (f) => f.origin === "computed",
                       ).length
                     }
-                    개
+                    calculated flows
                   </span>
                 </div>
                 <div className="canvas-tools">
                   <button
                     className="icon-button"
-                    aria-label="실행 취소"
-                    title="실행 취소 · Ctrl+Z"
+                    aria-label="Undo"
+                    title="Undo · Ctrl+Z"
                     disabled={!history.past.length || busy}
                     onClick={undo}
                   >
@@ -590,8 +589,8 @@ export default function App() {
                   </button>
                   <button
                     className="icon-button"
-                    aria-label="다시 실행"
-                    title="다시 실행 · Ctrl+Shift+Z"
+                    aria-label="Redo"
+                    title="Redo · Ctrl+Shift+Z"
                     disabled={!history.future.length || busy}
                     onClick={redo}
                   >
@@ -600,12 +599,12 @@ export default function App() {
                   <span className="tool-separator" />
                   <button
                     className="small"
-                    title="출발·도착 요소를 목록에서 선택해 연결합니다. 요소의 연결점을 드래그해도 같은 설정을 열 수 있습니다. RF·ISL 물리 연결은 시나리오로 계산합니다."
+                    title="Select source and destination elements from the list to connect them, or drag a connection handle. Physical RF and ISL links are calculated from the scenario."
                     disabled={!view.graph.nodes.length || busy}
                     onClick={() => setModal({ type: "flow" })}
                   >
                     <Link2 size={14} />
-                    연결 추가
+                    Add connection
                   </button>
                 </div>
               </div>
@@ -616,23 +615,23 @@ export default function App() {
                     checked={showPhysical}
                     onChange={(e) => setShowPhysical(e.target.checked)}
                   />
-                  계산된 RF·ISL 표시
+                  Show calculated RF and ISL
                 </label>
                 <span>{physicalStatus}</span>
                 <span className="hint">
-                  회색 실선: 설계 흐름 · 회색 점선: 분석 제외 주석 · 청록 실선:
-                  계산된 RF·ISL
+                  Gray solid: design flow · gray dashed: excluded annotation · teal solid:
+                  Calculated RF and ISL
                 </span>
               </div>
               {physical?.fingerprint === view.physical_key &&
                 physical.unmapped_links?.length > 0 && (
                   <details className="physical-notices">
                     <summary>
-                      RF·ISL 단말 미지정 연결 {physical.unmapped_links.length}개
+                      RF/ISL links with unspecified endpoints: {physical.unmapped_links.length}
                     </summary>
                     <p>
-                      통신 가능한 자산 쌍이지만 단말이 지정되지 않았습니다. 아래
-                      영역에 해당 통신 요소를 배치하면 연결선이 표시됩니다.
+                      These assets can communicate, but their terminal elements have not been selected. Place the relevant
+                      communications elements in their areas to display the connection.
                     </p>
                     {physical.unmapped_links.map((link: Dict) => (
                       <div
@@ -643,8 +642,8 @@ export default function App() {
                           {link.direction === "isl"
                             ? "ISL"
                             : link.direction === "uplink"
-                              ? "RF 업링크"
-                              : "RF 다운링크"}
+                              ? "RF uplink"
+                              : "RF downlink"}
                         </span>
                         {link.missing_hosts.map((id: string) => (
                           <button
@@ -654,7 +653,7 @@ export default function App() {
                           >
                             {view.graph.nodes.find((n) => n.id === id)?.label ||
                               id}
-                            : {link.kind.toUpperCase()} 단말 미지정
+                            : {link.kind.toUpperCase()} terminal not specified
                           </button>
                         ))}
                       </div>
@@ -677,8 +676,8 @@ export default function App() {
                 <div className="output-tabs">
                   <div>
                     {[
-                      ["validation", "입력 검증"],
-                      ["conversion", "DFD ↔ 분석 입력"],
+                      ["validation", "Input validation"],
+                      ["conversion", "DFD ↔ analysis input"],
                       ["static", "static.P"],
                       ["scenario", "scenario.yaml"],
                     ].map(([key, label]) => (
@@ -709,7 +708,7 @@ export default function App() {
                   <button
                     className="icon-button"
                     aria-label={
-                      expanded ? "검증 패널 접기" : "검증 패널 펼치기"
+                      expanded ? "Collapse validation panel" : "Expand validation panel"
                     }
                     onClick={() => setExpanded(!expanded)}
                   >
@@ -727,8 +726,8 @@ export default function App() {
                         {!view.issues.length ? (
                           <div className="validation-ok">
                             <Check size={19} />
-                            입력 검증을 통과했습니다. 분석 입력으로 내보낼 수
-                            있습니다.
+                            Validation passed. You can export the analysis inputs.
+                            analysis.
                           </div>
                         ) : (
                           view.issues.map((issue, i) => (
@@ -745,7 +744,7 @@ export default function App() {
                               }}
                             >
                               <span>
-                                {issue.severity === "error" ? "오류" : "주의"}
+                                {issue.severity === "error" ? "Error" : "Warning"}
                               </span>
                               <div>
                                 {issueLabels[issue.code] || issue.message}
@@ -780,7 +779,7 @@ export default function App() {
         ) : mode === "analysis" ? (
           <Suspense
             fallback={
-              <div className="analysis-page">분석 화면을 불러오는 중…</div>
+              <div className="analysis-page">Loading the analysis screen…</div>
             }
           >
             <AnalysisPanel
@@ -816,16 +815,16 @@ export default function App() {
           <section className="scenario-page">
             <div className="scenario-intro">
               <span className="eyebrow">PHYSICAL SCENARIO</span>
-              <h1>분석 환경 설정</h1>
+              <h1>Analysis environment settings</h1>
               <p>
-                분석 시간과 공통 RF·ISL 조건을 설정합니다.
+                Set the analysis period and common RF/ISL conditions.
                 <br />
-                장비별 궤도·좌표·송수신 값은 DFD 요소의 물리 설정에서
-                편집하세요.
+                Edit each device's orbit, coordinates, and radio values in its DFD physical properties.
+                Edit the values.
               </p>
               <div className="notice">
-                모든 시각은 UTC 기준입니다. 설정을 적용하면 scenario.yaml
-                미리보기에 반영됩니다.
+                All times use UTC. Applying these settings updates scenario.yaml
+                and its preview.
               </div>
             </div>
             <div className="scenario-card">
@@ -847,15 +846,15 @@ export default function App() {
       <footer className="status-bar">
         <span>
           <i className="status-dot" />
-          모델 편집 준비됨
+          Model ready for editing
         </span>
         <span>
           {errors > 0
-            ? `${errors}개 오류`
+            ? `${errors}errors`
             : warnings > 0
-              ? `${warnings}개 주의`
-              : "입력 검증 통과"}
-          <span className="status-separator">/</span>RF·ISL 파란선은 계산 결과
+              ? `${warnings}warnings`
+              : "Input validation passed"}
+          <span className="status-separator">/</span>Blue RF/ISL lines show calculated results
           <span className="status-separator">/</span>SatVAL 0.2
         </span>
       </footer>
@@ -877,16 +876,16 @@ export default function App() {
         <Modal
           title={
             modal.type === "node"
-              ? `${catalog.component_templates[modal.kind]?.label || KINDS[modal.kind]} 추가`
+              ? `${catalog.component_templates[modal.kind]?.label || KINDS[modal.kind]} Add`
               : modal.type === "flow"
-                ? "연결 설정"
+                ? "Connection settings"
                 : modal.type === "fact"
-                  ? "보안 속성 설정"
+                  ? "Security properties"
                   : modal.type === "open"
-                    ? "프로젝트 열기"
+                    ? "Open project"
                     : modal.type === "new"
-                      ? "새 프로젝트"
-                      : "모델 내보내기"
+                      ? "New project"
+                      : "Export model"
           }
           close={() => setModal(null)}
         >
@@ -931,27 +930,27 @@ export default function App() {
             <div className="open-content">
               <div className="open-actions">
                 <button onClick={() => setModal({ type: "new" })}>
-                  <Plus size={17} />새 프로젝트
+                  <Plus size={17} />New project
                 </button>
                 <button onClick={() => importRef.current?.click()}>
                   <Upload size={17} />
-                  파일 가져오기
+                  Import files
                 </button>
               </div>
               <p className="hint">
-                DFD와 속성은 static.P 하나로 열 수 있습니다. 시나리오도
-                복원하려면 scenario.yaml과 참조하는 YAML을 함께 선택하세요.
-                .satval.json은 프로젝트 전체를 엽니다.
+                DFD and properties can be restored from one static.P. To restore the scenario as well,
+                select scenario.yaml and its referenced YAML files.
+                A .satval.json file opens the entire project.
               </p>
-              <h3>시작 예제</h3>
+              <h3>Starter examples</h3>
               <button
                 className="project-row"
                 disabled={busy}
                 onClick={() => void openProject("/examples/storage_inventory")}
               >
                 <div>
-                  <strong>지상국 저장소와 로컬 계정</strong>
-                  <small>위성 두 대의 보관 자료와 운용 기록 읽기 권한</small>
+                  <strong>Ground-station storage and local account</strong>
+                  <small>Read permission for stored data and operating records from two satellites</small>
                 </div>
                 <ArrowUpRight size={17} />
               </button>
@@ -962,10 +961,10 @@ export default function App() {
               >
                 <span className="example-number">DFD</span>
                 <div>
-                  <strong>우주시스템 DFD 예제</strong>
+                  <strong>Space-system DFD example</strong>
                   <small>
-                    분석 가능 · RF 침해 → 내부 버스 → OBC 값 변경 · 가상 보안
-                    가정 포함
+                    Analyzable · RF compromise → internal bus → OBC value change · hypothetical security
+                    assumptions included
                   </small>
                 </div>
                 <ArrowUpRight size={17} />
@@ -977,8 +976,8 @@ export default function App() {
               >
                 <span className="example-number">01</span>
                 <div>
-                  <strong>RF 재전송 공격</strong>
-                  <small>원본 분석 입력 · 계산된 RF 업링크·다운링크</small>
+                  <strong>RF replay attack</strong>
+                  <small>Original analysis inputs · calculated RF uplink and downlink</small>
                 </div>
                 <ArrowUpRight size={17} />
               </button>
@@ -989,12 +988,12 @@ export default function App() {
               >
                 <span className="example-number">02</span>
                 <div>
-                  <strong>위성 간 구성요소 연결</strong>
-                  <small>원본 분석 입력 · 내부 버스 · 계산된 RF·ISL</small>
+                  <strong>Cross-satellite component connection</strong>
+                  <small>Original inputs · internal bus · calculated RF and ISL</small>
                 </div>
                 <ArrowUpRight size={17} />
               </button>
-              <h3>이 PC에 저장된 프로젝트</h3>
+              <h3>Projects saved on this computer</h3>
               {catalog.saved.length ? (
                 catalog.saved.map((p) => (
                   <button
@@ -1007,7 +1006,7 @@ export default function App() {
                     <div>
                       <strong>{p.name}</strong>
                       <small>
-                        {new Date(p.modified * 1000).toLocaleString("ko-KR")}
+                        {new Date(p.modified * 1000).toLocaleString("en-US")}
                       </small>
                     </div>
                     <ArrowUpRight size={17} />
@@ -1015,7 +1014,7 @@ export default function App() {
                 ))
               ) : (
                 <p className="hint">
-                  저장된 프로젝트가 없습니다. 상단 ‘저장’ 버튼으로 추가하세요.
+                  No projects are saved. Use Save at the top to add one.
                 </p>
               )}
             </div>
@@ -1032,20 +1031,20 @@ export default function App() {
               }}
             >
               <label>
-                프로젝트 이름
+                Project name
                 <input
                   name="name"
                   autoFocus
-                  defaultValue="새 시스템 모델"
+                  defaultValue="New system model"
                   required
                 />
               </label>
               <div className="modal-actions">
                 <button type="button" onClick={() => setModal(null)}>
-                  취소
+                  Cancel
                 </button>
                 <button className="primary" disabled={busy}>
-                  만들기
+                  Create
                 </button>
               </div>
             </form>
@@ -1061,13 +1060,13 @@ export default function App() {
                     }),
                     "project.satval.json",
                   );
-                  notice("프로젝트 파일을 다운로드했습니다.");
+                  notice("Downloaded the project file.");
                 }}
               >
                 <FileJson size={25} />
                 <div>
-                  <strong>프로젝트 파일</strong>
-                  <p>DFD 배치, 속성, 시나리오와 목표를 모두 보관합니다.</p>
+                  <strong>Project file</strong>
+                  <p>Preserves DFD layout, properties, scenario, and goals.</p>
                   <code>project.satval.json</code>
                 </div>
                 <Download size={17} />
@@ -1079,28 +1078,28 @@ export default function App() {
               >
                 <Code2 size={25} />
                 <div>
-                  <strong>분석 입력 패키지</strong>
-                  <p>기존 SatVAL 파이프라인에 전달할 입력입니다.</p>
-                  <code>static.P + scenario.yaml + 프로젝트 + 변환 보고서</code>
+                  <strong>Analysis-input package</strong>
+                  <p>Inputs for the original SatVAL pipeline.</p>
+                  <code>static.P + scenario.yaml + project + conversion report</code>
                 </div>
                 <Download size={17} />
               </button>
               {errors > 0 && (
                 <div className="notice warning">
-                  검증 오류 {errors}개를 해결하면 분석 입력을 내보낼 수
-                  있습니다. 프로젝트 초안은 언제든 다운로드할 수 있습니다.
+                  Validation errors {errors} must be resolved before analysis inputs can be exported
+                  . You can download a project draft at any time.
                 </div>
               )}
               {view.conversion.logical_count > 0 && (
                 <div className="notice warning">
-                  일반 Data flow {view.conversion.logical_count}개도 DFD
-                  주석으로 보관합니다. 이 선만으로 분석용 통신 접근 사실을
-                  생성하지 않습니다.
+                  The {view.conversion.logical_count} generic data flows are stored as
+                  DFD annotations. The lines alone do not create communication access
+                  facts for analysis.
                 </div>
               )}
               <p className="hint">
-                DFD 배치·신뢰 경계·명시한 주석도 static.P 주석에 보관됩니다.
-                계산된 RF·ISL은 분석 시 재생성됩니다.
+                DFD layout, trust boundaries, and explicit annotations are stored in static.P comments.
+                Calculated RF/ISL links are regenerated during analysis.
               </p>
             </div>
           )}

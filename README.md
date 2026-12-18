@@ -1,92 +1,28 @@
 # SatVAL
 
-SatVAL is a Datalog-based attack graph generation and prioritization framework
-for satellite-ground systems. It extends MulVAL-style rule-based reasoning with
-SPARTA-based inference rules and physical feasibility verification for
-space-link availability, temporal ordering, and temporal overlap.
+SatVAL is a local threat-modeling tool for satellite–ground systems. You draw a
+data-flow diagram (DFD), describe the operating scenario and attacker starting
+resources, then generate `static.P` and a MulVAL attack graph using
+[SPARTA](https://sparta.aerospace.org/) based rules. The graph shows which
+prerequisites and techniques support the selected impact goal. SatVAL can also
+rank derived paths using SPARTA Notional Risk Scores and communication time.
 
-The repository contains the SatVAL rule set, scenario preprocessing tools, an
-integrated MulVAL execution pipeline, risk-informed path prioritization based
-on SPARTA Notional Risk Score (NRS) values and contact-window durations, and an
-auxiliary LLM-assisted rule-maintenance utility. Bundled examples can be
-regenerated from source inputs, with small representative outputs included for
-quick inspection.
+The model can contain multiple satellites, ground stations, user segments, and
+suppliers. A DFD flow records the intended system connection. With **Contact
+calculation ON**, SatVAL additionally checks the analysis time, satellite
+orbits, ground-station locations, and RF inputs before using a space link.
+With **Contact calculation OFF**, it uses the DFD's declared mission links
+without claiming that a real contact was physically verified.
 
-The current browser studio uses `satval_rules_v2.P`. It lets you draw a system
-DFD, choose an Entry and goal element, set attacker assumptions, and inspect
-the resulting attack graph. Scenario contact checks can be ON (orbit, time,
-station position, and RF inputs) or OFF (declared DFD links only). Saved v2
-example projects include the C1-D through C5 studies under
-`examples/projects/`.
+## Start the web tool
 
-Orbital preprocessing now uses **Orekit 13.1.9** through JPype, with Java 21
-provided by the Python environment and a pinned offline Earth-orientation /
-leap-second dataset. Existing TLE scenarios and sampled contact semantics are
-preserved. Skyfield is retained only as a development reference for regression
-comparisons. Optional [RF antenna pointing](docs/rf-pointing.md) adds nadir or
-configured-target tracking with an explicit simplified gain pattern; legacy
-inputs need no new fields. Operating modes, equipment schedules and eclipse
-policies are deferred pending standards/mission research. ISL remains the
-existing range/LOS/profile model. See [the migration plan and validation
-results](docs/orekit-migration.md).
-
-## Repository Layout
-
-```text
-SatVAL/
-  SatVAL_rules.P                 # SatVAL/MulVAL rule file
-  satval_rules_v2.P              # Current browser-studio rule file
-  run_pipeline.py                # Integrated preprocessing -> MulVAL -> prioritization pipeline
-  satval_input_generator/        # Scenario/static preprocessing
-  satval_project/                # Versioned project model, DFD projection and .P/YAML adapters
-  satval_web/                    # Local DFD editor API and transactional editing commands
-  web/                           # React/TypeScript browser studio
-  risk_assessment/               # Graph summary and path-priority report generation
-  sparta_updater/                # SPARTA-based rule maintenance utilities
-  paper_artifacts/               # Supplementary artifacts for the SatVAL paper
-  examples/
-    common/                      # Shared attacker, ground-station, and satellite YAML files
-    e01_rf_replay_from_scratch/  # Example input: scenario.yaml + static.P
-    e02_component_cross_sat_linked/
-    projects/                    # Editable original and v2 example projects
-    sample_outputs/              # Representative AttackGraph.pdf and risk_report.html files
-```
-
-## Project Model and File Conversion (Phase 1)
-
-The first UI milestone adds a versioned project format and a Python/CLI adapter.
-It imports existing `static.P` and scenario YAML (including shared files), exposes
-nodes and declared flows for the DFD editor, saves layout and analysis
-selection, and exports inputs accepted by the existing pipeline. The browser
-editor is available in Phase 2 below. SQLite rule management is a subsequent milestone.
+Requirements: Python 3.10+, Node.js 22.12+, pnpm 11, and Docker Desktop with
+the `wilbercui/mulval` image for attack-graph calculation. The Python
+requirements install the Orekit runtime and its bundled data for orbital
+preprocessing. Graphviz is optional for PDF graph export.
 
 ```powershell
-.\.venv\Scripts\python.exe -m satval_project inspect examples\projects\e01.satval.json
-.\.venv\Scripts\python.exe -m satval_project validate examples\projects\e01.satval.json
-.\.venv\Scripts\python.exe -m satval_project export examples\projects\e01.satval.json --out-dir examples\output\project_export\e01
-```
-
-See [the project-model guide](docs/project-model.md) for import/export commands,
-the Python editing API, preservation guarantees, limitations and validation.
-
-## Browser DFD Editor (Phase 2)
-
-Edit standard DFD and satellite-system elements, connections, trust boundaries,
-security properties, Entry/Target and physical scenario settings in a local browser.
-Edit `static.P` in the browser and apply it back to the DFD. Exported `.P` files
-carry layout, labels, trust boundaries and flow routing in a Prolog comment, so
-reimporting `.P` with inline scenario YAML restores the diagram. Unmapped design
-flows must be assigned an analysis type or explicitly marked as annotations before
-exporting an analysis bundle. The bundle includes a per-flow conversion report.
-
-The two original examples now show RF/ISL edges calculated by the existing physical
-engine, with contact windows and host/component-level evidence. Computed edges are
-regenerated when inputs change. Their curves and labels can be dragged without
-changing the computed endpoints or analysis inputs. Design RF/ISL lines do not assert
-physical connectivity. Full original-versus-editor-export analysis equivalence can
-be reproduced with `python -m satval_project.verify --with-mulval --through-editor`.
-
-```powershell
+python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-web.txt
 cd web
 pnpm install --frozen-lockfile
@@ -95,296 +31,133 @@ cd ..
 .\.venv\Scripts\python.exe -m satval_web
 ```
 
-Open <http://127.0.0.1:8765>. The frontend requires Node.js 22.12+ and pnpm 11.
-After setup, `start-editor.cmd` also starts the editor on Windows. Docker is only
-needed when running the analysis pipeline, not for editing.
-See [the Korean browser-editor guide](docs/browser-editor.md) for the UI workflow,
-file handling, limits and development commands.
+Open <http://127.0.0.1:8765>. After the first setup on Windows, you can also
+start the server with `start-editor.cmd`.
 
-## Browser Threat Analysis
+## What to enter on each screen
 
-After applying the DFD properties, attack goals and scenario settings, open
-**위협 분석 → 분석 실행**. The server snapshots the project, static facts, scenario
-and reviewed rules, then runs the existing preprocessing, MulVAL and NRS tools
-as a background job. Multiple attack goals are evaluated separately. Docker
-Desktop and the local `wilbercui/mulval` image must be available.
+### 1. System DFD
 
-The result view provides technique/conclusion-specific threats, their actual
-deriving rules and prerequisites, ranked attack paths, a dependency graph with
-optional complete AND/OR evidence, and RF/ISL timing evidence. Arrows show
-prerequisite-to-result dependencies, not a total temporal attack sequence.
-Results concern the selected goals; an unreachable goal is distinct from an
-engine failure and is not a finding of safety.
+Add an asset area for each satellite, ground station, supplier, or user segment.
+Drag a stencil from the right-hand palette into an asset area, or double-click
+the stencil to place it. Select an element to edit its name and properties.
+Connect elements with data flows. The flow's direction and carried data should
+match the system you are modeling.
 
-Runs can be stopped, reopened after a page reload, and downloaded with their
-inputs, rule snapshot, per-goal graphs/paths and logs. Changing model semantics
-or the engine marks the earlier result as belonging to different inputs;
-moving diagram elements without changing semantics does not. Local run
-artifacts are stored under `workspace_data/analyses/`, separate from saved
-projects. The server runs one job at a time, limits proof enumeration to 5,000
-per goal and applies stage timeouts. Restarting the server marks unfinished
-records as interrupted.
+For example, draw **Ground station A** with a ground transceiver and
+**Satellite A** with a communications module and C&DH module:
 
-Web execution accepts grounded declared primitive facts and declared derived
-goals. Opaque Prolog directives/rules and assertions of derived states are
-blocked at execution. Existing import/export preservation remains available;
-explicit initial execution should use `initialExecution`.
-
-## Requirements
-
-- Python 3.10+
-- Docker with access to a MulVAL image, default: `wilbercui/mulval`
-- Graphviz `dot` for `AttackGraph.pdf` rendering
-- Python dependencies listed in `requirements.txt`
-
-Install the Python dependencies from the repository root:
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```text
+Ground transceiver --[Uplink; command]--> Satellite communications
+Satellite communications --[Internal bus; command]--> C&DH
+Satellite communications --[Downlink; telemetry]--> Ground transceiver
 ```
 
-On Linux/macOS, activate the virtual environment in the usual way and run the
-same `pip install -r requirements.txt` command.
+Select **Ground transceiver** as the attack Entry, **C&DH** as the target
+element, and an applicable SPARTA impact as the final goal. Entry identifies
+where the attack path begins; it does not by itself grant the attacker access.
+Set the satellite's initial mode on the satellite asset, for example
+`Operational` or `Safe`. Element properties such as functions, flow
+protection, and stored data are chosen only where they apply.
 
-## Quick Start
+Use the **Contact calculation** switch on this screen. ON verifies the
+scenario's space-link inputs; OFF uses the drawn mission-link lines and locks
+the contact-input fields on the Scenario screen.
 
-Run a bundled example end to end:
+### 2. Scenario
+
+The chosen Entry, target element, and final goal carry over from the DFD.
+With Contact calculation ON, enter:
+
+1. **Time, location, and orbit:** analysis start/end in UTC; two TLE lines for
+   each satellite; latitude and longitude for each ground station. The sample
+   interval starts at 60 seconds and can be changed in Advanced settings.
+2. **Per-link communications:** configure only the uplinks, downlinks, and
+   crosslinks drawn in the DFD. For an RF flow, enter the center frequency,
+   transmitter power and antenna gain, and receiver gain, noise figure, and
+   required SNR. Modulation and waveform checks are optional advanced inputs.
+3. **Review inputs:** inspect missing values, then calculate contacts.
+
+Use the bundled **Operational orbit example** to see a complete ON-mode
+scenario with working TLE, station, time, and RF inputs. For a case without
+reliable orbit or station data, switch Contact calculation OFF in System DFD
+and keep the DFD links as explicit modeling assumptions.
+
+### 3. Attacker assumptions
+
+Add only resources the attacker has at the beginning of the scenario, or
+separately mark resources available for later acquisition. Available resource
+types include RF receivers and transmitters, jammers, exploit tools,
+credentials, service rights, supplier access, and controlled space assets.
+Select the DFD service, flow, asset, or permission scope that each resource
+actually applies to.
+
+For example, a ground-service login credential needs a target service and
+`login` scope. An RF transmitter needs its target uplink. In OFF mode, an
+assumed RF frame contact is a separate explicit assumption; selecting an RF
+device alone does not establish contact.
+
+### 4. Attack graph
+
+Choose **Calculate graph** after completing the preceding screens. SatVAL
+generates the facts in `static.P`, runs MulVAL with
+`satval_rules_v2.P`, and displays:
+
+- **Logic graph:** the selected goal, SPARTA techniques, helper rules, and
+  prerequisite facts. AND requires all incoming prerequisites; OR represents
+  alternative derivations.
+- **DFD path:** the model elements and flows referenced by the proof.
+- **Path priority:** a comparison of derived paths when scoring inputs exist.
+
+The result screen also shows calculated mission contacts and lets you download
+the generated `static.P`. A goal that is not reached means the current
+inputs and rules did not derive it; it is not a general safety verdict.
+
+## Example projects
+
+Open examples from **Open → Built-in examples** or **Open → Case projects**.
+The editable source files are in [`examples/projects`](examples/projects/).
+
+| Project | What it demonstrates |
+| --- | --- |
+| Pre-launch example | A ground test environment, test records, and a supplier |
+| Operational orbit example | A satellite and ground station with ON-mode contact inputs |
+| C1-D · KA-SAT modem | Ground management access and subscriber-modem disruption |
+| C1-S · KA-SAT service | Customer-segment requests and service flooding |
+| C2 · Command replay | A satellite command path and replay assumptions |
+| C3 · OPS-SAT | A hosted experiment and onboard software path |
+| C4 · Maritime GPS spoofing | A vessel, satellite links, and a separate GPS receiver |
+| C5 · SpyChain | Supply-chain access and onboard telemetry flow |
+
+These projects illustrate modeling choices for the cited cases. Some use
+explicit assumptions where public sources do not provide full orbit, timing,
+or device details.
+
+**Save** stores the working project in this browser. **Export** downloads a
+project JSON file for backup or exchange. **Open → Project JSON file** loads
+that file on another machine. The JSON project preserves the DFD, scenario,
+attacker assumptions, and goal; `static.P` is the generated rule-engine input,
+not a substitute for the editable project.
+
+## Repository components
+
+| Path | Purpose |
+| --- | --- |
+| [`satval_rules_v2.P`](satval_rules_v2.P) | SPARTA-based MulVAL rules used by the current web studio |
+| [`web/`](web/) and [`satval_web/`](satval_web/) | Browser interface and local API |
+| [`satval_project/`](satval_project/) | Project model, validation, and import/export |
+| [`satval_input_generator/`](satval_input_generator/) | `static.P`, scenario, orbit, and link preprocessing |
+| [`risk_assessment/`](risk_assessment/) | Path scoring and reports |
+| [`sparta_updater/`](sparta_updater/) | Rule-maintenance workflow |
+| [`SatVAL_rules.P`](SatVAL_rules.P) | Earlier rule set used by the original pipeline examples |
+
+The original command-line pipeline remains available:
 
 ```powershell
 .\.venv\Scripts\python.exe .\run_pipeline.py --example e01_rf_replay_from_scratch
 .\.venv\Scripts\python.exe .\run_pipeline.py --example e02_component_cross_sat_linked
 ```
 
-Each run performs:
-
-1. SatVAL input generation from `scenario.yaml` and `static.P`
-2. MulVAL attack-graph generation through Docker
-3. Graph summary generation
-4. Risk-informed path-priority report generation
-5. Optional attack-graph PDF rendering through Graphviz
-
-Generated outputs are written to:
-
-```text
-examples/output/<case>/
-```
-
-This directory is ignored by Git because it contains reproducible intermediate
-and final runtime artifacts.
-
-## Example Inputs and Sample Outputs
-
-The example inputs are:
-
-```text
-examples/e01_rf_replay_from_scratch/scenario.yaml
-examples/e01_rf_replay_from_scratch/static.P
-examples/e02_component_cross_sat_linked/scenario.yaml
-examples/e02_component_cross_sat_linked/static.P
-```
-
-The `scenario.yaml` files reference shared YAML components under
-`examples/common/`, such as attacker, ground-station, and satellite
-definitions.
-
-Representative outputs are included under:
-
-```text
-examples/sample_outputs/<case>/
-```
-
-Each sample output directory contains:
-
-- `AttackGraph.pdf`: rendered attack graph for visual inspection
-- `risk_report.html`: ranked path-priority report
-
-## Paper Artifacts
-
-Supplementary materials for the SatVAL paper are stored under:
-
-```text
-paper_artifacts/
-```
-
-Included artifacts:
-
-- `paper_artifacts/rq1a_ground_truth/gt.txt`: manually curated RQ1a
-  ground-truth attack-chain definitions for cases `C1-D`, `C1-S`, and `C2`
-  through `C5`. Each case records the source reference, SPARTA nodes, hard
-  dependency edges, AND/alternative groups where applicable, goal node, and
-  notes used for evaluation.
-- `paper_artifacts/rq3_rule_maintenance/`: supplementary per-technique results
-  for the RQ3 rule-maintenance evaluation.
-
-## Running Custom Inputs
-
-Use `--scenario` and `--static` instead of `--example`:
-
-```powershell
-.\.venv\Scripts\python.exe .\run_pipeline.py `
-  --scenario path\to\scenario.yaml `
-  --static path\to\static.P `
-  --out-dir output\my_case
-```
-
-Useful options:
-
-- `--rules`: choose a different rule file
-- `--docker-image`: choose a different MulVAL Docker image
-- `--skip-mulval`: run preprocessing only
-- `--skip-risk`: skip path-priority analysis
-- `--skip-graph-pdf`: skip Graphviz PDF rendering
-- `--risk-env high|med|low`: select the NRS environment profile
-
-## Running Modules Separately
-
-Preprocessing only:
-
-```powershell
-.\.venv\Scripts\python.exe -m satval_input_generator `
-  --scenario examples\e01_rf_replay_from_scratch\scenario.yaml `
-  --static examples\e01_rf_replay_from_scratch\static.P `
-  --rules SatVAL_rules.P `
-  --out examples\output\e01_rf_replay_from_scratch\input.P
-```
-
-Path prioritization on an existing MulVAL graph:
-
-```powershell
-.\.venv\Scripts\python.exe -m risk_assessment `
-  --mode risk-report `
-  --vertices examples\output\e01_rf_replay_from_scratch\VERTICES.CSV `
-  --arcs examples\output\e01_rf_replay_from_scratch\ARCS.CSV `
-  --out examples\output\e01_rf_replay_from_scratch\risk_report.html
-```
-
-## Reviewed Rule Semantics and Verification
-
-The 2026-11-05 revision uses explicit, target-scoped permissions, artifact
-contents, command effects, activation conditions, and physical opportunities.
-See [the update report](docs/rule-update-2026-11-05/report.html),
-[input contracts](docs/rule-contracts.html), and
-[the source rationale](docs/rule-audit-2026-11-05/source-rationale.html).
-The two example inputs explicitly document their added assumptions; their
-previous versions are preserved under `docs/rule-update-2026-11-05/example-baseline/`.
-
-```powershell
-.\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\python.exe -m satval_rules.verify --xsb --examples
-.\.venv\Scripts\python.exe -m satval_project.verify --with-mulval --through-editor
-```
-
-The XSB and full-pipeline checks require the local `wilbercui/mulval` Docker
-image. `run_pipeline.py` now selects the complete rules with MulVAL `-r`,
-rather than appending MulVAL defaults that could bypass the reviewed guards.
-Preprocessing derives its default dependency index from the selected rules
-and writes `input_rule_contracts.json`. This is a possible missing-input
-inventory across alternative goal branches, not a safety verdict or a list
-of conditions that every attack must satisfy. The legacy execution model
-supports one attacker per analysis; separate multiple attackers into scenarios.
-Legacy IMP-0001 through IMP-0006 labels remain for NRS compatibility, so this
-revision does not claim a complete migration to the latest SPARTA taxonomy.
-
-The [489-clause exhaustive audit](docs/rule-exhaustive-2026-11-05/report.html)
-is preserved as the pre-fix record. Its six findings are addressed in the
-[repair and revalidation report](docs/rule-fixes-2026-11-05/report.html).
-The current program has **501 clauses**: 21 modified, 4 consolidated/removed,
-and 16 added, retaining 125 technique IDs. Every clause has a primitive-supported
-XSB witness; all 1,515 immediate-premise omission checks block their branch.
-All 3,485 producer/consumer candidates are classified, including constant and
-catalog exclusions. Sixty-six targeted repair cases check blocked counterexamples
-and preserved legitimate routes. Both example DFD round-trips retain their
-generated facts, attack graphs, proofs, and risk under the current rules.
-
-The changes require reachable command-capable roles, readable replay artifacts,
-explicit code activation, matching exploit/service identities, and data provenance
-for each exfiltration route. `rfEndpoint/2` accepts only `uplink` or `downlink`;
-ISL terminals use `islEndpoint/1`. CLI and DFD import/export share this check.
-No primitive was added in this repair; the existing `exfilChannelData/4` contract
-now also supports the `developer` channel. New intermediate states are derived
-by rules, not assertions to add to input files.
-
-These checks cover all clauses and adjacent rule pairs, but do not enumerate
-every possible system, value, or timing configuration. They are not a universal
-proof of every rule's security semantics. The historical report generator is
-guarded against overwriting the old evidence with the new program.
-
-```powershell
-.\.venv\Scripts\python.exe -m pytest -q --junitxml=examples/output/rule_fixes/pytest.xml
-.\.venv\Scripts\python.exe -m satval_rules.verify --xsb --examples --out-dir examples/output/rule_fixes/regression
-.\.venv\Scripts\python.exe -m satval_rules.exhaustive --xsb --out-dir examples/output/rule_fixes/exhaustive
-.\.venv\Scripts\python.exe -m satval_rules.direct_audit --manifest examples/output/rule_fixes/exhaustive/manifest.json --out-dir examples/output/rule_fixes/direct
-.\.venv\Scripts\python.exe -m satval_rules.audit_followups --manifest examples/output/rule_fixes/exhaustive/manifest.json --out-dir examples/output/rule_fixes/followups
-.\.venv\Scripts\python.exe -m satval_project.verify --with-mulval --through-editor --out-dir examples/output/rule_fixes/roundtrip
-.\.venv\Scripts\python.exe -m satval_rules.repair_report
-```
-
-## SPARTA Rule Updater
-
-The updater defaults to `satval_rules_v2.P`. Its offline context check compares
-the chain and description sheets to the selected rules. For a v2 source it
-also checks predicate names and arities in the clauses, then compares the
-saved JSON index entries and source digest to the source when the index exists.
-Add `--technique ID` to see how many existing rule summaries cover that ID.
-The Pass 2 count is the number of declared derived names without a producer.
-
-```powershell
-.\.venv\Scripts\python.exe -m sparta_updater --check-context
-```
-
-The packaged v2 workbook is `sparta_updater/satval_rules_v2.context.xlsx`.
-After editing a rules file, use `--refresh-context` with the same `--rules`
-selection to rebuild both artifacts offline. `--rules SatVAL_rules.P`
-selects the legacy workbook and index. Local research runs are excluded from
-the repository.
-The updater checks v2 signatures during draft validation and again before
-writing the reviewed clauses and declarations.
-
-To compare the selected rules with the live SPARTA catalog, run
-
-```powershell
-.\.venv\Scripts\python.exe -m sparta_updater --diff-only
-```
-
-Diff-only runs do not require an LLM backend. Rule generation supports local
-Ollama and Claude backends; use `--backend` and `--model` to select a backend
-and model. Claude support requires the optional `anthropic` package and an
-Anthropic API key. Applying generated rules should be reviewed carefully before
-committing.
-
-### SPARTA Description 변경 추적과 근거 검토
-
-`--diff-only`는 원문 판본, 공식 URL, Description 전문, 문장별 추가·교체·삭제, 같은 TECH ID의 기존 rule ID를 JSON에 기록한다.
-기본 비교 대상은 해당 규칙 파일에서 마지막으로 읽기에 성공한 설명이다. 처음 본 원문과 공식 신규 공지는 구분한다.
-누락된 페이지를 폐기로 처리하지 않는다. 조회 이력과 실제 추가된 rule ID 이력은 별도로 저장한다.
-기본 출력 위치는 `workspace_data/sparta_updater/<규칙 파일명>/`이며 실행마다 별도 JSON을 만든다.
-
-```powershell
-.\.venv\Scripts\python.exe -m sparta_updater --diff-only --technique IA-0013
-.\.venv\Scripts\python.exe -m sparta_updater --source-review --from-diff "1단계에서 출력된 JSON 경로" --backend ollama
-```
-
-`--from-diff`는 1단계에서 읽은 두 판본과 규칙 파일 해시를 그대로 사용한다. `--technique`를 추가하면 해당 TECH만 검토한다.
-`--source-bundle`과 `--previous-bundle`에 각각 현재·이전 SPARTA STIX 번들을 주면 보관된 판본을 오프라인으로 비교할 수 있다.
-두 번들을 지정한 전체 검토는 설명이 바뀐 항목과 추가된 항목을 대상으로 한다. 동일한 항목도 ID를 지정하면 검토할 수 있다.
-
-카드는 `techniques[TECH].evidence_review.cards`에 있다. `V2-xxxx.P1`은 첫 번째 전제, `V2-xxxx.H`는 결론,
-`source.N`은 기존 절과 독립적으로 원문에서 읽은 주장이다. 출처별 인용, 적용 범위, 필수·조건부·예시 구분, 등급과 이유가 남는다.
-전제 간 AND·OR에는 별도 인용이 필요하다. `associated_rule_ids`는 같은 TECH의 검토 대상이며,
-`affected_draft_cards`는 같은 규칙 판본의 과거 카드가 이번에 바뀐 문장을 실제로 인용한 경우다.
-`unresolved`는 근거 부족이라는 검토 결과다. `incomplete`는 카드 누락, 잘못된 인용, 모델 응답 오류 등으로 검토 자체가 미완료인 경우다.
-이 경우 CLI는 JSON을 저장하고 종료 코드 2를 반환한다. 인용 일치는 자동 검사하고, 인용이 주장의 의미까지 지지하는지는 사람이 확인한다.
-
-`--review-assumptions`는 사례 가정 ID와 원문 문자열을 담은 JSON을 받는다.
-`--evidence-input`은 작성해 둔 카드를 LLM 호출 없이 검증한다.
-`sparta_updater/examples/v31_evidence_review.json`에는 보관된 v3.1에 대한 IA-0013과 DE-0012 예시가 있다.
-`--source-review`는 근거 보고서를 작성하고 종료한다.
-
-## Notes
-
-- `examples/output/` is intentionally ignored by Git.
-- `examples/sample_outputs/` is intentionally tracked because it contains small
-  representative PDF/HTML outputs.
-- `AttackGraph.pdf` generation requires Graphviz. If `dot` is unavailable, the
-  rest of the pipeline can still run.
+See the [browser guide](docs/browser-editor.md),
+[project-model guide](docs/project-model.md), and
+[orbit migration notes](docs/orekit-migration.md) for implementation details.

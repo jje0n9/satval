@@ -120,7 +120,7 @@ export default function DateTimeField({
         type="button"
         className={`date-trigger ${open ? "active" : ""}`}
         disabled={disabled}
-        aria-label={`${label} 날짜 선택${parts ? `, ${parts.date}` : ""}`}
+        aria-label={`${label} Select date${parts ? `, ${parts.date}` : ""}`}
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={open ? `${id}-calendar` : undefined}
@@ -134,15 +134,15 @@ export default function DateTimeField({
         }}
       >
         <CalendarDays size={17} />
-        <span>{parts ? parts.date.replaceAll("-", ". ") : "날짜 선택"}</span>
-        <span className="date-trigger-hint">달력</span>
+        <span>{parts ? parts.date.replaceAll("-", ". ") : "Select date"}</span>
+        <span className="date-trigger-hint">Calendar</span>
       </button>
-      <div className="time-controls" aria-label={`${label} 시간`}>
+      <div className="time-controls" aria-label={`${label} Time`}>
         {(
           [
-            ["hour", "시", 24],
-            ["minute", "분", 60],
-            ["second", "초", 60],
+            ["hour", "Hour", 24],
+            ["minute", "Minute", 60],
+            ["second", "Second", 60],
           ] as const
         ).map(([key, unit, length]) => (
           <label key={key}>
@@ -166,7 +166,7 @@ export default function DateTimeField({
       </div>
       {Boolean(value) && !parts && (
         <p className="form-error">
-          기존 시각을 읽을 수 없습니다. 달력에서 날짜를 다시 선택해 주세요.
+          Cannot read the existing time. Reselect the date in the calendar.
         </p>
       )}
       {open && (
@@ -174,16 +174,16 @@ export default function DateTimeField({
           className="calendar-popover"
           role="dialog"
           id={`${id}-calendar`}
-          aria-label={`${label} 달력`}
+          aria-label={`${label} Calendar`}
         >
           <div className="calendar-heading">
             <strong>
-              날짜 선택 <span>UTC</span>
+              Select date <span>UTC</span>
             </strong>
             <button
               type="button"
               className="icon-button"
-              aria-label="달력 닫기"
+              aria-label="Close calendar"
               onClick={close}
             >
               <X size={15} />
@@ -193,14 +193,14 @@ export default function DateTimeField({
             <button
               type="button"
               className="icon-button"
-              aria-label="이전 달"
+              aria-label="Previous month"
               disabled={year === 1 && month === 0}
               onClick={() => navigate(moveMonth(focused, -1))}
             >
               <ChevronLeft size={17} />
             </button>
             <select
-              aria-label="연도"
+              aria-label="Year"
               value={year}
               onChange={(e) =>
                 navigate(
@@ -220,12 +220,12 @@ export default function DateTimeField({
                 (_, i) => Math.min(1900, year) + i,
               ).map((y) => (
                 <option key={y} value={y}>
-                  {y}년
+                  {y}
                 </option>
               ))}
             </select>
             <select
-              aria-label="월"
+              aria-label="Month"
               value={month}
               onChange={(e) =>
                 navigate(
@@ -242,14 +242,14 @@ export default function DateTimeField({
             >
               {Array.from({ length: 12 }, (_, m) => (
                 <option key={m} value={m}>
-                  {m + 1}월
+                  {new Intl.DateTimeFormat("en", { month: "long" }).format(new Date(2020, m, 1))}
                 </option>
               ))}
             </select>
             <button
               type="button"
               className="icon-button"
-              aria-label="다음 달"
+              aria-label="Next month"
               disabled={year === 9999 && month === 11}
               onClick={() => navigate(moveMonth(focused, 1))}
             >
@@ -257,7 +257,7 @@ export default function DateTimeField({
             </button>
           </div>
           <span className="sr-only" aria-live="polite" id={`${id}-month`}>
-            {year}년 {month + 1}월
+            {new Intl.DateTimeFormat("en", { month: "long" }).format(new Date(2020, month, 1))} {year}
           </span>
           <table
             className="calendar-grid"
@@ -266,8 +266,8 @@ export default function DateTimeField({
           >
             <thead>
               <tr>
-                {["일", "월", "화", "수", "목", "금", "토"].map((day) => (
-                  <th key={day} scope="col" abbr={`${day}요일`}>
+                {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day) => (
+                  <th key={day} scope="col" abbr={day}>
                     {day}
                   </th>
                 ))}
@@ -285,7 +285,7 @@ export default function DateTimeField({
                         <button
                           type="button"
                           data-date={date}
-                          aria-label={`${date} 선택`}
+                          aria-label={`${date} Select`}
                           aria-current={date === today ? "date" : undefined}
                           className={`${date === parts?.date ? "selected" : ""} ${date === today ? "today" : ""}`}
                           tabIndex={date === focused ? 0 : -1}
@@ -308,7 +308,7 @@ export default function DateTimeField({
               className="text-button"
               onClick={() => choose(today)}
             >
-              오늘 (UTC)
+              Today (UTC)
             </button>
             <button
               type="button"
@@ -318,7 +318,7 @@ export default function DateTimeField({
                 close();
               }}
             >
-              지우기
+              Clear
             </button>
           </div>
         </div>

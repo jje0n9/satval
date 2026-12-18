@@ -13,33 +13,33 @@ from . import onboard
 from .storage import move_store
 
 COMPONENTS = {
-    "radio": ("TT&C 통신", "process", "명령 수신과 텔레메트리 송신을 담당하는 통신 처리 기능", ["hasRFReceiver", "hasRFTransmitter"]),
-    "cdh": ("C&DH / OBC", "process", "명령 처리·데이터 관리·탑재 컴퓨터 기능", ["modifiableOnBoardValues"]),
-    "flight_software": ("비행 소프트웨어", "process", "탑재 컴퓨터에서 실행되는 비행 제어 소프트웨어", ["hasOperatingSystem"]),
-    "bootloader": ("부트로더", "process", "부트 이미지로부터 소프트웨어를 기동하는 기능", ["hasBootMemory", "hasBootChain"]),
-    "mass_memory": ("탑재 데이터 저장소", "data_store", "임무 데이터·명령·텔레메트리를 보관하는 저장소", []),
-    "payload": ("탑재체 처리", "process", "임무에 따른 센서·탑재체 데이터 처리 기능", ["payloadCommandPath"]),
-    "adcs": ("자세 결정·제어", "process", "자세 센서 데이터를 처리하고 자세 제어 명령을 만드는 ADCS 기능", []),
-    "eps": ("전력 제어", "process", "전력 상태 텔레메트리와 전력계 제어 명령을 처리하는 기능", ["electricalPowerSubsystem"]),
-    "thermal_control": ("열 제어", "process", "온도 측정과 히터 제어 명령을 처리하는 기능", []),
-    "propulsion": ("추진 제어", "process", "추진계 명령과 상태 데이터를 처리하는 기능", ["propulsionSubsystem"]),
-    "isl_router": ("ISL 라우터", "process", "위성 간 링크를 통한 데이터 전달 기능", ["islEndpoint"]),
-    "ground_command": ("지상 명령 처리", "process", "운용 명령 구성·검증과 위성 제어 기능", []),
-    "ground_access": ("지상 접근 서비스", "process", "운용자 세션과 지상 시스템 접근을 처리하는 서비스", []),
-    "ground_transceiver": ("지상 송수신 처리", "process", "지상국 업링크·다운링크 데이터 처리 기능", ["hasRFReceiver", "hasRFTransmitter"]),
-    "mission_database": ("임무 데이터베이스", "data_store", "지상 명령·텔레메트리·임무 데이터를 보관하는 저장소", []),
-    "user_terminal": ("사용자 단말 처리", "process", "사용자 구간의 송수신과 데이터 요청 처리 기능", []),
-    "rpod": ("랑데부·근접운용 (RPOD)", "process", "상대 항법 데이터와 접근·도킹 명령을 처리하는 기능", []),
-    "pnt_payload": ("항법 탑재체 (PNT)", "process", "위치·항법·시각 정보를 제공하는 탑재체 기능", []),
-    "scientific_payload": ("과학 탑재체", "process", "과학 관측 명령과 센서 측정 데이터를 처리하는 기능", ["payloadCommandPath"]),
-    "space_environment": ("우주 환경", "external_entity", "관측·항법 센서에 외부 입력을 제공하는 우주 환경", []),
-    "ground_tracking": ("추적·거리 측정", "process", "위성 추적과 거리·도플러 측정 데이터를 처리하는 기능", []),
-    "ground_payload": ("지상 탑재체 데이터 처리", "process", "수신한 탑재체 데이터를 복원·처리·배포하는 기능", []),
-    "ground_mission_analysis": ("임무 계획·분석", "process", "궤도·접촉 일정·임무 계획을 분석하고 운용 일정을 만드는 기능", []),
-    "file_system": ("파일 시스템", "data_store", "운영체제·응용 프로그램의 파일을 보관하는 저장소", []),
-    "database": ("데이터베이스", "data_store", "구조화된 설정·운용·임무 데이터를 보관하는 저장소", []),
-    "operator": ("운용자 / 사용자", "external_entity", "모델링 대상 시스템과 명령·요청·응답을 주고받는 사람", []),
-    "os_process": ("OS 프로세스", "process", "시스템 호출과 입출력 요청을 처리하는 운영체제 프로세스", ["hasOperatingSystem"]),
+    "radio": ("TT&C communications", "process", "Communications processor for command reception and telemetry transmission", ["hasRFReceiver", "hasRFTransmitter"]),
+    "cdh": ("C&DH / OBC", "process", "Command processing, data management, and onboard computing", ["modifiableOnBoardValues"]),
+    "flight_software": ("Flight software", "process", "Flight-control software running on the onboard computer", ["hasOperatingSystem"]),
+    "bootloader": ("Boot loader", "process", "Starts software from a boot image", ["hasBootMemory", "hasBootChain"]),
+    "mass_memory": ("Onboard data store", "data_store", "Stores mission data, commands, and telemetry", []),
+    "payload": ("Payload processing", "process", "Processes mission sensor and payload data", ["payloadCommandPath"]),
+    "adcs": ("Attitude determination and control", "process", "ADCS function that processes attitude sensor data and produces control commands", []),
+    "eps": ("Power control", "process", "Processes power telemetry and electrical-power control commands", ["electricalPowerSubsystem"]),
+    "thermal_control": ("Thermal control", "process", "Processes temperature measurements and heater commands", []),
+    "propulsion": ("Propulsion control", "process", "Processes propulsion commands and status data", ["propulsionSubsystem"]),
+    "isl_router": ("ISL router", "process", "Transfers data over an intersatellite link", ["islEndpoint"]),
+    "ground_command": ("Ground command processing", "process", "Prepares and validates operational commands and spacecraft control", []),
+    "ground_access": ("Ground access service", "process", "Handles operator sessions and access to ground systems", []),
+    "ground_transceiver": ("Ground transmission and reception", "process", "Processes ground-station uplink and downlink data", ["hasRFReceiver", "hasRFTransmitter"]),
+    "mission_database": ("Mission database", "data_store", "Stores ground commands, telemetry, and mission data", []),
+    "user_terminal": ("User-terminal processing", "process", "Handles user-segment transmission, reception, and data requests", []),
+    "rpod": ("Rendezvous and proximity operations (RPOD)", "process", "Processes relative navigation data and approach or docking commands", []),
+    "pnt_payload": ("Navigation payload (PNT)", "process", "Payload providing positioning, navigation, and timing information", []),
+    "scientific_payload": ("Science payload", "process", "Processes science-observation commands and sensor data", ["payloadCommandPath"]),
+    "space_environment": ("Space environment", "external_entity", "Space environment providing external inputs to observation and navigation sensors", []),
+    "ground_tracking": ("Tracking and ranging", "process", "Processes satellite tracking, range, and Doppler measurements", []),
+    "ground_payload": ("Ground payload-data processing", "process", "Reconstructs, processes, and distributes received payload data", []),
+    "ground_mission_analysis": ("Mission planning and analysis", "process", "Analyzes orbit, contact schedule, and mission plan to create an operations schedule", []),
+    "file_system": ("File system", "data_store", "Stores operating-system and application files", []),
+    "database": ("Database", "data_store", "Stores structured configuration, operations, and mission data", []),
+    "operator": ("Operator / user", "external_entity", "Person exchanging commands, requests, and responses with the modeled system", []),
+    "os_process": ("OS process", "process", "Operating-system process handling system calls and I/O requests", ["hasOperatingSystem"]),
 }
 HOSTS = {"satellite", "ground_station", "attacker"}
 
@@ -219,7 +219,7 @@ def synchronize(p):
             continue
         parents = [box for box in inside_containers(boxes[node["id"]], boxes) if box["asset"]]
         if len(parents) > 1 and not contains(parents[1], parents[0]):
-            raise ValueError("서로 겹친 자산 영역에 요소가 놓였습니다. 한 영역 안으로 옮겨 주세요.")
+            raise ValueError("An element is inside overlapping asset areas. Move it into one area.")
         parent = parents[0]["id"] if parents else None
         if parent == node.get("parent_id"):
             continue
@@ -243,14 +243,14 @@ def synchronize(p):
 def resize(p, identifier, values):
     boxes = rectangles(p)
     if identifier not in boxes or not boxes[identifier]["container"]:
-        raise ValueError("크기를 변경할 영역을 찾을 수 없습니다.")
+        raise ValueError("Area to resize not found.")
     old = boxes[identifier]
     new = {**old, **values}
     if new["width"] < 220 or new["height"] < 180:
-        raise ValueError("영역은 최소 220 × 180이어야 합니다.")
+        raise ValueError("An area must be at least 220 × 180.")
     children = [b for b in boxes.values() if b["id"] != identifier and contains(old, b)]
     if any(not contains(new, child) for child in children):
-        raise ValueError("내부 요소가 경계 밖으로 나갑니다. 요소를 먼저 옮긴 뒤 경계를 줄여 주세요.")
+        raise ValueError("An element would fall outside the boundary. Move the element before shrinking the area.")
     target = p.diagram["nodes"].setdefault(identifier, {}) if old["asset"] else next(b for b in p.diagram["boundaries"] if b["id"] == identifier)
     target.update(values)
     synchronize(p)
@@ -280,7 +280,7 @@ def add_component(p, identifier, template, label, parent=None):
 def place_in(p, asset, container):
     boxes = rectangles(p)
     if container not in boxes or not boxes[container]["container"]:
-        raise ValueError("구성요소를 담을 자산 영역을 선택해 주세요.")
+        raise ValueError("Select an asset area for the component.")
     outer = boxes[container]
     occupied = [b for key, b in boxes.items() if key not in {asset, container} and contains(outer, b)]
     width, height = boxes[asset]["width"], boxes[asset]["height"]
@@ -291,4 +291,4 @@ def place_in(p, asset, container):
                        and box["y"] < b["y"] + b["height"] + 16 and box["y"] + height + 16 > b["y"] for b in occupied):
                 put_position(p, asset, box["x"], box["y"])
                 return
-    raise ValueError("영역에 여유 공간이 없습니다. 경계를 넓힌 뒤 다시 추가해 주세요.")
+    raise ValueError("The area has no room. Expand it before adding another element.")

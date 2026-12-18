@@ -62,7 +62,7 @@
     "groups": [
       {
         "id": "experiment_service",
-        "name": "Thales 실험 지상 소프트웨어",
+        "name": "Thales experiment ground software",
         "kind": "ground_service",
         "layout": [
           20,
@@ -115,7 +115,7 @@
       },
       {
         "id": "hosted_payload",
-        "name": "SEPP 호스티드 실험 환경",
+        "name": "SEPP hosted experiment environment",
         "asset": "opsat",
         "st": "Space Segment Scientific Payload Module Process",
         "x": 540,
@@ -135,7 +135,7 @@
       },
       {
         "id": "payload_software",
-        "name": "exp237 실험 앱",
+        "name": "exp237 experiment app",
         "asset": "opsat",
         "st": "Generic Space System Process",
         "x": 735,
@@ -155,7 +155,7 @@
       },
       {
         "id": "onboard_os",
-        "name": "탑재 운영체제",
+        "name": "Onboard operating system",
         "asset": "opsat",
         "st": "OS Process",
         "x": 1180,
@@ -170,7 +170,7 @@
       },
       {
         "id": "bus_peer",
-        "name": "space-shell-root 서비스",
+        "name": "space-shell-root service",
         "asset": "opsat",
         "st": "Generic Space System Process",
         "x": 1155,
@@ -193,7 +193,7 @@
       },
       {
         "id": "camera",
-        "name": "카메라 페이로드",
+        "name": "Camera payload",
         "asset": "opsat",
         "st": "Space Segment Scientific Payload Module Process",
         "x": 715,
@@ -269,7 +269,7 @@
     "edges": [
       {
         "id": "experiment_upload",
-        "name": "실험 소프트웨어 전달",
+        "name": "Experiment software delivery",
         "from": "experiment_portal",
         "to": "hosted_payload",
         "kind": "generic",
@@ -288,7 +288,7 @@
       },
       {
         "id": "payload_load",
-        "name": "취약 코드 탑재",
+        "name": "Vulnerable code loading",
         "from": "hosted_payload",
         "to": "payload_software",
         "kind": "intra_segment",
@@ -306,7 +306,7 @@
       },
       {
         "id": "software_os_call",
-        "name": "운영체제 명령 실행",
+        "name": "Operating-system command execution",
         "from": "payload_software",
         "to": "onboard_os",
         "kind": "intra_segment",
@@ -324,7 +324,7 @@
       },
       {
         "id": "can_message",
-        "name": "CAN 버스 메시지",
+        "name": "CAN bus message",
         "from": "payload_software",
         "to": "bus_peer",
         "kind": "intra_segment",
@@ -346,7 +346,7 @@
       },
       {
         "id": "can_supervisor",
-        "name": "실험 앱에서 supervisor로 가는 CAN 경로",
+        "name": "CAN route from experiment app to supervisor",
         "from": "payload_software",
         "to": "supervisor",
         "kind": "intra_segment",
@@ -369,7 +369,7 @@
       },
       {
         "id": "camera_data",
-        "name": "카메라 영상 데이터",
+        "name": "Camera image data",
         "from": "camera",
         "to": "supervisor",
         "kind": "intra_segment",
@@ -388,7 +388,7 @@
       },
       {
         "id": "ground_parameter",
-        "name": "실험 파라미터",
+        "name": "Experiment parameter",
         "from": "experiment_portal",
         "to": "ground_mo_proxy",
         "kind": "ground_to_ground",
@@ -407,7 +407,7 @@
       },
       {
         "id": "proxy_parameter",
-        "name": "우주 앱 파라미터 전달",
+        "name": "Space-app parameter delivery",
         "from": "ground_mo_proxy",
         "to": "nmf",
         "kind": "generic",
@@ -426,7 +426,7 @@
       },
       {
         "id": "nmf_parameter",
-        "name": "NMF에서 exp237로 전달",
+        "name": "NMF to exp237 delivery",
         "from": "nmf",
         "to": "payload_software",
         "kind": "intra_segment",
@@ -445,7 +445,7 @@
       },
       {
         "id": "supervisor_images",
-        "name": "supervisor 영상 제공",
+        "name": "Supervisor image delivery",
         "from": "supervisor",
         "to": "payload_software",
         "kind": "intra_segment",
@@ -479,7 +479,7 @@
     "resources": [
       {
         "id": "experiment_access",
-        "name": "실험용 페이로드 접속 자격",
+        "name": "Experiment-payload access credential",
         "type": "credential",
         "mode": "held",
         "service": "experiment_portal",
@@ -493,7 +493,7 @@
       },
       {
         "id": "prepared_exploit",
-        "name": "준비된 역직렬화 exploit",
+        "name": "Prepared deserialization exploit",
         "type": "exploit_tool",
         "mode": "held",
         "role": "flight_software",

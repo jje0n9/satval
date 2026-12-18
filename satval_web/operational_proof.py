@@ -35,7 +35,7 @@ def compare(folder):
     entry_key = ("entryPoint", (entry,))
     frame_key = ("link", (ground, sat, uplink["id"], "rf_frame"))
     if not {entry_key, frame_key} <= baseline.facts.keys():
-        raise RuntimeError("계산 입력에서 시작 사실 또는 상향 프레임 접촉을 확인하지 못했습니다.")
+        raise RuntimeError("Start facts or uplink frame contact were not found in the calculated inputs.")
 
     runs = []
     graph = None

@@ -25,9 +25,9 @@ def test_selected_goal_is_declared_roundtrips_target_and_does_not_add_capabiliti
 
 def test_goal_selection_rejects_non_actor_and_keeps_advanced_goals():
     p=space_example()
-    with pytest.raises(ValueError,match='공격자'):
+    with pytest.raises(ValueError,match='attacker'):
         edit(p,dict(type='target',id='obc',goal_kind='modifyOnBoardValues',attacker='ttc'))
-    with pytest.raises(ValueError,match='지원하지 않는'):
+    with pytest.raises(ValueError,match='Unsupported'):
         edit(p,dict(type='target',id='obc',goal_kind='made_up',attacker='red_team'))
     e02=load_project(ROOT/'examples/projects/e02.satval.json')
     goal=e02.goals[0].arguments[0]

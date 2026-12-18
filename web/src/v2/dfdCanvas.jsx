@@ -45,7 +45,7 @@ export function projectDfd(model, shape, modeLabel) {
         group.kind,
       initialModeLabel:
         group.kind === "sat"
-          ? modeLabel(model.scenario.modes[group.id] || "미지정")
+          ? modeLabel(model.scenario.modes[group.id] || "Not specified")
           : undefined,
       width: w * scale,
       height: h * scale,
@@ -231,13 +231,13 @@ export function mountDfd(
           loadKey={0}
           busy={false}
           readOnly={choosingScope}
-          ariaLabel={choosingScope ? "시나리오 범위 DFD" : "DFD 캔버스"}
+          ariaLabel={choosingScope ? "Scenario scope DFD" : "DFD canvas"}
           restoreViewport={Boolean(model.viewport)}
           trackViewport
           nodeDragThreshold={0}
           perimeterPorts
           showIds={false}
-          containmentHint="소속 자산은 속성에서 변경합니다"
+          containmentHint="Change the parent asset in Properties"
         />,
       );
     },

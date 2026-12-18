@@ -28,9 +28,9 @@ def extract_metadata(source: str) -> tuple[str, dict | None]:
     try:
         value = json.loads(base64.urlsafe_b64decode(match[1] + "=" * (-len(match[1]) % 4)))
     except (ValueError, UnicodeError) as exc:
-        raise ValueError("DFD 주석 메타데이터를 읽을 수 없습니다.") from exc
+        raise ValueError("Could not read DFD annotation metadata.") from exc
     if not isinstance(value, dict) or value.get("version") != 1 or not isinstance(value.get("facts"), list):
-        raise ValueError("지원하지 않는 DFD 주석 메타데이터입니다.")
+        raise ValueError("Unsupported DFD annotation metadata.")
     return source[:match.start()], value
 
 
@@ -43,7 +43,7 @@ def restore_metadata(project, metadata: dict) -> None:
     flow_bindings = defaultdict(list)
     for item in metadata["facts"]:
         if not isinstance(item, dict) or not isinstance(item.get("text"), str) or not isinstance(item.get("id"), str) or item["id"] in seen:
-            raise ValueError("DFD 주석의 사실 식별자가 올바르지 않습니다.")
+            raise ValueError("Invalid fact ID in DFD annotation.")
         bindings[item["text"]].append(item["id"])
         term = parse_term(item["text"])
         if term and term.predicate in FLOW_TYPES:

@@ -64,10 +64,10 @@ export default function Inspector({
     <aside className="inspector">
       <div className="panel-title">
         <SlidersHorizontal size={16} />
-        속성
+        Properties
         <button
           className="icon-button inspector-close"
-          aria-label="속성 패널 닫기"
+          aria-label="Close Properties panel"
           onClick={close}
         >
           <X size={16} />
@@ -83,14 +83,14 @@ export default function Inspector({
           <span className="eyebrow">CONNECTION</span>
           <h2>
             {flow.origin === "computed"
-              ? "RF·ISL 물리 계산 결과"
+              ? "Calculated physical RF/ISL result"
               : FLOW_KINDS[flow.kind]}
           </h2>
           {flow.label && <h3>{flow.label}</h3>}
           {!!flow.crosses_boundaries?.length && (
             <div className="notice">
-              신뢰 경계 {flow.crosses_boundaries.length}개를 통과하는
-              흐름입니다.
+              Trust boundary {flow.crosses_boundaries.length}passing
+              trust boundaries.
             </div>
           )}
           <div className="flow-direction">
@@ -103,27 +103,27 @@ export default function Inspector({
               {!!flow.design_flows?.length && (
                 <div className="merged-flow-design">
                   <p className="hint">
-                    설계 흐름과 계산 결과를 하나의 선으로 표시합니다. 입력한
-                    이름과 경로는 보관됩니다.
+                    The design flow and calculated result appear as one line. The entered
+                    The name and path are preserved.
                   </p>
                   {flow.design_flows.map((design) => (
                     <div key={design.id}>
                       <p>
-                        <b>입력한 흐름:</b>{" "}
+                        <b>Entered flow:</b>{" "}
                         {design.label || FLOW_KINDS[design.kind]}
                       </p>
                       {design.analysis_excluded !== true && (
                         <p className="notice warning">
-                          입력한 흐름은 DFD에 보존됩니다. RF·ISL 통신 가능성은
-                          단말 속성과 시나리오로 계산하며, 선만 그렸다는 이유로
-                          실제 연결이나 공격 권한을 가정하지 않습니다.
+                          The entered flow remains in the DFD. RF/ISL connectivity is calculated
+                          from terminal properties and the scenario. Drawing a line alone does not imply
+                          physical contact or attack permission.
                         </p>
                       )}
                       <button
                         disabled={busy}
                         onClick={() => modal({ type: "flow", flow: design })}
                       >
-                        {design.analysis_excluded ? "주석 수정" : "흐름 수정"}
+                        {design.analysis_excluded ? "Edit annotation" : "Edit flow"}
                       </button>
                       <button
                         className="subtle"
@@ -132,7 +132,7 @@ export default function Inspector({
                           void command({ type: "delete_flow", id: design.id })
                         }
                       >
-                        {design.analysis_excluded ? "주석 삭제" : "흐름 삭제"}
+                        {design.analysis_excluded ? "Delete annotation" : "Delete flow"}
                       </button>
                     </div>
                   ))}
@@ -140,13 +140,13 @@ export default function Inspector({
               )}
               <div className="notice">
                 {flow.component_level
-                  ? "단말 선언과 호스트 통신 가능성을 결합한 구성요소 연결입니다."
-                  : "외부 공격자와 통신 단말 사이의 통신 가능성입니다. 단말을 별도로 모델링한 공격자는 해당 송수신 요소에 연결됩니다."}
+                  ? "A component link combining declared terminals and host connectivity."
+                  : "Communication opportunity between an external attacker and a terminal. An attacker with a separate terminal is linked to that transceiver element."}
               </div>
               <p className="hint">
-                선·라벨을 끌어 곡선 경로를 조정할 수 있습니다. 연결 대상과
-                방향은 계산 결과를 따르며, 경로 이동은 분석 입력을 바꾸지
-                않습니다.
+                Drag the line or label to adjust its curve. Endpoints and
+                direction follow the calculation; moving the path does not change
+                analysis inputs.
               </p>
               <button
                 disabled={busy || !flow.route_offset}
@@ -158,17 +158,17 @@ export default function Inspector({
                   })
                 }
               >
-                경로 자동 정렬
+                Auto-layout path
               </button>
               <p>
-                품질: {flow.quality === "frame" ? "프레임 호환" : "물리 연결"} ·{" "}
-                {flow.evidence?.total_passes}개 접촉 구간
+                Quality: {flow.quality === "frame" ? "Frame compatible" : "Physical link"} ·{" "}
+                {flow.evidence?.total_passes}contact windows
               </p>
               <p className="hint">
                 {flow.source_host} → {flow.target_host} · {flow.direction}
               </p>
               <details open className="physical-evidence">
-                <summary>계산 근거 · UTC</summary>
+                <summary>Calculated evidence · UTC</summary>
                 {flow.evidence?.facts.map((fact) => (
                   <code key={fact}>{fact}</code>
                 ))}
@@ -181,28 +181,28 @@ export default function Inspector({
                 ))}
               </details>
               <p className="hint">
-                자동 계산된 선입니다. 단말의 RF·ISL 속성 또는 호스트 물리
-                설정·분석 시간을 바꾸면 다시 계산됩니다. static.P에 계산 결과를
-                고정하지 않습니다.
+                This line is calculated. Changes to terminal RF/ISL properties, host physical
+                settings, or analysis time recalculate it. The calculated result is not
+                fixed in static.P.
               </p>
             </>
           ) : (
             <>
               <p className="hint">
                 {flow.origin === "design"
-                  ? "프로젝트에 보관되는 설계선입니다. 물리적 통신 가능성을 의미하지 않습니다."
-                  : "기존 분석 엔진의 입력 사실로 추출되는 연결입니다."}
+                  ? "A design line stored in the project; it does not establish physical connectivity."
+                  : "A connection exported as an input fact for the original analysis engine."}
               </p>
               {flow.arguments.length > 0 && (
-                <p>프로토콜 / 포트: {flow.arguments.join(" · ")}</p>
+                <p>Protocol / port: {flow.arguments.join(" · ")}</p>
               )}
               <button onClick={() => modal({ type: "flow", flow })}>
                 <Pencil size={14} />
-                연결 수정
+                Edit connection
               </button>
               <p className="hint">
-                선·라벨을 끌면 경로가 바뀝니다. 양 끝점에 마우스를 올린 뒤 다른
-                요소의 연결점으로 끌면 다시 연결됩니다.
+                Drag the line or label to change its path. Hover over an endpoint and drag it to another
+                another element's handle to reconnect it.
               </p>
               <button
                 disabled={busy || !flow.route_offset}
@@ -214,7 +214,7 @@ export default function Inspector({
                   })
                 }
               >
-                경로 자동 정렬
+                Auto-layout path
               </button>
               <button
                 className="danger subtle"
@@ -223,17 +223,17 @@ export default function Inspector({
                 }
               >
                 <Trash2 size={14} />
-                연결 삭제
+                Delete connection
               </button>
               <p className="hint">
                 {flow.origin === "declared"
                   ? view.project.statements.find((s) => s.id === flow.id)
-                      ?.fact && "static.P에 반영되는 연결입니다."
+                      ?.fact && "This connection is included in static.P."
                   : flow.analysis_excluded
-                    ? "분석에서 제외한 주석입니다. DFD 주석에 보관됩니다."
+                    ? "An analysis-excluded annotation stored in DFD comments."
                     : ["rf", "isl"].includes(flow.kind)
-                      ? "통신 가능성은 단말 속성과 시나리오로 계산합니다. 설계선 자체는 연결 성립을 보장하지 않습니다."
-                      : "일반 Data flow입니다. 분석·내보내기가 가능하며, 통신 세부 조건은 선택 사항입니다."}
+                      ? "Communication is calculated from terminal properties and the scenario. A design line alone does not guarantee contact."
+                      : "This is a generic data flow. Analysis and export remain available; communication details are optional."}
               </p>
             </>
           )}
@@ -248,18 +248,18 @@ export default function Inspector({
       ) : (
         <div className="inspector-empty">
           <SlidersHorizontal size={27} />
-          <h3>요소를 선택하세요</h3>
+          <h3>Select an element</h3>
           <p>
-            요소의 속성, 물리 설정과
+            View an element's properties and physical settings, and
             <br />
-            공격 시작점·목표를 편집합니다.
+            edit its attack Entry and target status.
           </p>
           <div className="mini-guide">
             <span>
-              <b className="entry">ENTRY</b>공격 시작 위치
+              <b className="entry">ENTRY</b>Attack entry location
             </span>
             <span>
-              <b className="target">TARGET</b>보호할 대상 자산
+              <b className="target">TARGET</b>Asset to protect
             </span>
           </div>
         </div>
@@ -268,10 +268,10 @@ export default function Inspector({
   );
 }
 const modeLabels: Record<string, string> = {
-  "": "미지정",
-  nominal: "정상",
-  safe: "안전",
-  test: "시험",
+  "": "Not specified",
+  nominal: "Nominal",
+  safe: "Safe",
+  test: "Test",
 };
 
 function OperatingMode({
@@ -298,8 +298,8 @@ function OperatingMode({
     <section className="property-section">
       <label>
         {asset.kind === "satellite"
-          ? "위성 운용 모드"
-          : "이 구성요소의 운용 모드"}
+          ? "Satellite operating mode"
+          : "Operating mode of this component"}
         <select
           value={mode}
           disabled={busy}
@@ -323,7 +323,7 @@ function OperatingMode({
       </label>
       {parent?.kind === "satellite" && (
         <p className="hint">
-          소속 위성 모드: {modeLabels[satelliteMode] ?? satelliteMode} (
+          Parent satellite mode: {modeLabels[satelliteMode] ?? satelliteMode} (
           {parent.label})
         </p>
       )}
@@ -384,20 +384,20 @@ function AssetProperties({
           className={tab === "basic" ? "active" : ""}
           onClick={() => setTab("basic")}
         >
-          기본
+          Basic
         </button>
         <button
           className={tab === "security" ? "active" : ""}
           onClick={() => setTab("security")}
         >
-          보안 속성
+          Security properties
         </button>
         {physical && (
           <button
             className={tab === "physical" ? "active" : ""}
             onClick={() => setTab("physical")}
           >
-            물리 설정
+            Physical settings
           </button>
         )}
       </div>
@@ -417,7 +417,7 @@ function AssetProperties({
               }}
             >
               <label>
-                표시 이름
+                Display name
                 <input
                   value={label}
                   onChange={(e) => setLabel(e.target.value)}
@@ -426,7 +426,7 @@ function AssetProperties({
               </label>
               {!asset.container && (
                 <label>
-                  DFD 형태
+                  DFD shape
                   <select value={dfd} onChange={(e) => setDfd(e.target.value)}>
                     {["process", "data_store", "external_entity"].map((k) => (
                       <option key={k} value={k}>
@@ -438,11 +438,11 @@ function AssetProperties({
               )}
               {!asset.container && (
                 <p className="hint">
-                  포함 영역:{" "}
+                  Containing area:{" "}
                   {view.graph.nodes.find((n) => n.id === asset.parent_id)
-                    ?.label || "영역 밖"}
+                    ?.label || "Outside an area"}
                   <br />
-                  요소를 영역 안팎으로 드래그해 변경하세요.
+                  Drag the element into or out of an area to change this.
                 </p>
               )}
               {asset.container && (
@@ -458,12 +458,12 @@ function AssetProperties({
                       })
                     }
                   />
-                  이 자산 영역을 신뢰 경계로 표시
+                  Mark this asset area as a trust boundary
                 </label>
               )}
               {asset.description && <p className="hint">{asset.description}</p>}
               <button className="full" disabled={busy}>
-                기본 속성 적용
+                Apply default properties
               </button>
             </form>
             {asset.operating_mode !== undefined && (
@@ -474,7 +474,7 @@ function AssetProperties({
             )}
             {asset.onboard_functions !== undefined && (
               <section className="property-section">
-                <h3>탑재 기능</h3>
+                <h3>Onboard functions</h3>
                 <div className="capabilities">
                   {Object.entries(catalog.onboard_functions).map(
                     ([name, label]) => (
@@ -515,7 +515,7 @@ function AssetProperties({
               />
             )}
             <section className="property-section">
-              <h3>공격 시작점과 목표</h3>
+              <h3>Attack entry and goals</h3>
               <div className="role-buttons">
                 <button
                   className={asset.entry ? "role-entry active" : ""}
@@ -523,7 +523,7 @@ function AssetProperties({
                   onClick={() => void command({ type: "entry", id: asset.id })}
                 >
                   <Flag size={14} />
-                  {asset.entry ? "Entry 설정됨" : "Entry 지정"}
+                  {asset.entry ? "Entry selected" : "Set Entry"}
                 </button>
                 <button
                   className={asset.target ? "role-target active" : ""}
@@ -534,39 +534,39 @@ function AssetProperties({
                         (s) => s.fact?.predicate === "attackGoal",
                       ) ||
                       confirm(
-                        "Target을 변경하면 기존 공격 목표가 해제됩니다. 변경할까요?",
+                        "Changing the target clears the current attack goals. Continue?",
                       )
                     )
                       void command({ type: "target", id: asset.id });
                   }}
                 >
                   <Crosshair size={14} />
-                  {asset.target ? "Target 설정됨" : "Target 지정"}
+                  {asset.target ? "Target selected" : "Set target"}
                 </button>
               </div>
               <p className="hint">
-                Entry는 공격 시작 위치입니다. 공격자의 초기 능력은 ‘보안
-                속성’에서 설정하세요.
+                Entry is the attack starting point. Set the attacker's initial capabilities under Security
+                properties.
               </p>
               {asset.target && (
                 <GoalEditor {...{ asset, view, catalog, command, busy }} />
               )}
             </section>
             <section className="property-section">
-              <h3>요소 관리</h3>
+              <h3>Manage element</h3>
               <button
                 className="danger full"
                 onClick={() => {
                   if (
                     confirm(
-                      `‘${asset.label}’와 소속 구성요소, 관련 연결·속성을 삭제할까요? 실행 취소할 수 있습니다.`,
+                      `Delete '${asset.label}' and its child components, related flows, and properties? This can be undone.`,
                     )
                   )
                     void command({ type: "delete_node", id: asset.id });
                 }}
               >
                 <Trash2 size={14} />
-                요소 삭제
+                Delete element
               </button>
             </section>
           </>
@@ -583,7 +583,7 @@ function AssetProperties({
             {asset.host_accounts !== undefined && (
               <HostAccounts {...{ asset, command, busy }} />
             )}
-            <h3>기능 및 초기 능력</h3>
+            <h3>Functions and initial capabilities</h3>
             <div className="capabilities">
               {Object.entries(catalog.capabilities).map(
                 ([predicate, label]) => (
@@ -612,18 +612,18 @@ function AssetProperties({
             </div>
             <section className="property-section">
               <div className="section-title">
-                <h3>서비스·취약점·프로토콜</h3>
+                <h3>Services, vulnerabilities, and protocols</h3>
                 <button
                   className="icon-button"
-                  title="보안 속성 추가"
-                  aria-label="보안 속성 추가"
+                  title="Add security property"
+                  aria-label="Add security property"
                   onClick={() => modal({ type: "fact", asset })}
                 >
                   <Plus size={17} />
                 </button>
               </div>
               <p className="hint">
-                자격증명·물리 접근 등 초기 조건도 속성으로 추가할 수 있습니다.
+                Initial conditions such as credentials and physical access can also be added as properties.
               </p>
               {facts
                 .filter(
@@ -646,7 +646,7 @@ function AssetProperties({
                     </div>
                     <button
                       className="icon-button"
-                      aria-label={`${s.fact!.predicate} 수정`}
+                      aria-label={`${s.fact!.predicate} Edit`}
                       onClick={() =>
                         modal({ type: "fact", asset, statement: s })
                       }
@@ -655,7 +655,7 @@ function AssetProperties({
                     </button>
                     <button
                       className="icon-button danger"
-                      aria-label={`${s.fact!.predicate} 삭제`}
+                      aria-label={`${s.fact!.predicate} Delete`}
                       onClick={() =>
                         void command({ type: "delete_fact", id: s.id })
                       }
@@ -669,7 +669,7 @@ function AssetProperties({
                 onClick={() => modal({ type: "fact", asset })}
               >
                 <Plus size={14} />
-                속성 추가
+                Properties Add
               </button>
             </section>
           </>
@@ -715,7 +715,7 @@ function BoundaryProperties({
       <span className="eyebrow">TRUST BOUNDARY</span>
       <h2>
         <Shield size={18} />
-        신뢰 경계
+        Trust boundary
       </h2>
       <form
         onSubmit={async (e) => {
@@ -730,7 +730,7 @@ function BoundaryProperties({
         }}
       >
         <label>
-          경계 이름
+          Boundary name
           <input
             value={value.label}
             onChange={(e) => setValue({ ...value, label: e.target.value })}
@@ -739,7 +739,7 @@ function BoundaryProperties({
         <div className="field-grid">
           {(["width", "height"] as const).map((key) => (
             <label key={key}>
-              {key === "width" ? "너비" : "높이"}
+              {key === "width" ? "Width" : "Height"}
               <input
                 type="number"
                 min={key === "width" ? 220 : 180}
@@ -752,21 +752,21 @@ function BoundaryProperties({
           ))}
         </div>
         <p className="hint">
-          경계의 제목·테두리·빈 내부를 끌면 내부 요소가 함께 이동합니다. 크기를
-          줄이기 전에는 내부 요소가 새 경계 안에 들어가도록 배치하세요.
+          Dragging the boundary title, border, or empty interior moves its elements. Before shrinking
+          it, place the elements within the new boundary.
         </p>
-        <h3>영역 안의 요소 · {boundary.members.length}</h3>
+        <h3>Elements inside the area · {boundary.members.length}</h3>
         <div className="contained-list">
           {boundary.members.map((id) => (
             <span key={id}>{nodes.find((n) => n.id === id)?.label || id}</span>
           ))}
           {!boundary.members.length && (
             <p className="hint">
-              요소 전체를 영역 안으로 옮기면 자동으로 포함됩니다.
+              Move the entire element into the area to include it automatically.
             </p>
           )}
         </div>
-        <button className="full">경계 적용</button>
+        <button className="full">Apply boundary</button>
       </form>
       <button
         className="danger full subtle"
@@ -775,7 +775,7 @@ function BoundaryProperties({
         }
       >
         <Trash2 size={14} />
-        경계 삭제 · 내부 요소 유지
+        Delete boundary · keep elements
       </button>
     </div>
   );

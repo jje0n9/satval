@@ -102,7 +102,7 @@ function Ports({
               bottom: "auto",
               transform: "translate(-50%, -50%)",
             }}
-            aria-label={`${label} ${id} 연결점`}
+            aria-label={`${label} ${id} connection handle`}
           />
         ))}
       </>
@@ -122,7 +122,7 @@ function Ports({
           id={id}
           type="source"
           position={position}
-          aria-label={`${label} ${id} 연결점`}
+          aria-label={`${label} ${id} connection handle`}
         />
       ))}
     </>
@@ -170,15 +170,15 @@ function ContainerNode({ id, data, selected }: NodeProps) {
           {n ? <AssetIcon kind={n.kind} size={16} /> : <Shield size={15} />}
           <strong title={String(data.label)}>{String(data.label)}</strong>
           <span>
-            {n ? KINDS[n.kind] || "시스템 영역" : "신뢰 경계"}
-            {n?.initialModeLabel && ` · 시작 모드 ${n.initialModeLabel}`}
+            {n ? KINDS[n.kind] || "system area" : "Trust boundary"}
+            {n?.initialModeLabel && ` · Initial mode ${n.initialModeLabel}`}
           </span>
           {n?.entry && <b className="entry">ENTRY</b>}
           {n?.target && <b className="target">TARGET</b>}
         </div>
         {Boolean(data.empty) && (
           <div className="container-empty">
-            구성요소를 이 영역 안에 배치하세요
+            Place components inside this area
           </div>
         )}
       </div>
@@ -207,7 +207,7 @@ export default function Canvas({
   nodeDragThreshold,
   perimeterPorts = false,
   showIds = true,
-  containmentHint = "영역 안에 배치하면 포함 관계가 반영됩니다",
+  containmentHint = "Place an element inside an area to set its containment",
   highlight,
 }: {
   view: Pick<View, "graph">;
@@ -448,7 +448,7 @@ export default function Canvas({
   return (
     <div
       className={`canvas ${readOnly ? "readonly-canvas" : ""}`}
-      aria-label={ariaLabel ?? (readOnly ? "공격 경로 DFD" : "DFD 캔버스")}
+      aria-label={ariaLabel ?? (readOnly ? "Attack paths DFD" : "DFD canvas")}
     >
       <ReactFlow
         key={loadKey}
@@ -534,11 +534,11 @@ export default function Canvas({
       {!nodes.length && (
         <div className="empty-canvas">
           <Cpu size={38} />
-          <h2>시스템을 그려 보세요</h2>
+          <h2>Draw a system</h2>
           <p>
-            위성·지상국 영역을 만들고 구성요소를 안에 배치하세요.
+            Create satellite and ground-station areas, then place components inside them.
             <br />
-            연결선은 요소 사이의 데이터 흐름을 나타냅니다.
+            Connections show data flows between elements.
           </p>
         </div>
       )}
@@ -546,15 +546,15 @@ export default function Canvas({
         <div className="canvas-legend">
           <span>
             <i />
-            데이터 흐름 →
+                Data flow →
           </span>
           <span>
             <i className="annotation-line" />
-            분석 제외 주석
+            Excluded annotation
           </span>
           <span>
             <i className="trust-line" />
-            신뢰 경계
+            Trust boundary
           </span>
           <span>{containmentHint}</span>
         </div>

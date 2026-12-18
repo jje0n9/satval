@@ -1,9 +1,9 @@
 // Presentation for the fixed operational comparison. All proof inputs come
 // from the same fixture endpoint used by the comparison page.
 export const studyNames = {
-  gs1: "모의 지상국", s1: "모의 운용 위성", e1: "지상 운용 단말", g1: "지상국 송수신 모듈",
-  c1: "위성 통신 모듈", unit1: "전력 제어 모듈", cred1: "시험 계정", r1: "지상 운용망",
-  u1: "임무 상향링크", bus1: "탑재 명령 버스", proof_downlink: "원격측정 하향링크",
+  gs1: "Demo ground station", s1: "Demo operational satellite", e1: "Ground operations terminal", g1: "Ground-station transceiver",
+  c1: "Satellite communications module", unit1: "Power control module", cred1: "Test account", r1: "Ground operations network",
+  u1: "Mission uplink", bus1: "Onboard command bus", proof_downlink: "Telemetry downlink",
 };
 const name = id => studyNames[id] || id;
 const utcField = value => value.replace(/Z$/, "");
@@ -15,7 +15,7 @@ const flowTypes = {
 
 export async function loadStudyInputs() {
   const response = await fetch("/api/v2/examples/operational-proof/inputs");
-  if (!response.ok) throw Error("운용 위성 예시 입력을 불러오지 못했습니다.");
+  if (!response.ok) throw Error("Could not load the operational-satellite example inputs.");
   return response.json();
 }
 

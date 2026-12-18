@@ -30,13 +30,13 @@ export default function MissionRelations({
       ...saved,
     ]),
   ];
-  const title = ground ? "운용 대상 위성" : "관련 지상국";
+  const title = ground ? "Served satellite" : "Related ground station";
   return (
     <section className="property-section mission-relations">
       <h3>{title}</h3>
       <p className="hint">
-        운용 관계를 지정합니다. 여러 자산을 선택할 수 있으며 양쪽 영역에 함께
-        반영됩니다. 실제 RF 통신 가능성은 시나리오에서 계산합니다.
+        Select operational relationships. You can select multiple assets; the relationship is stored on
+        both sides. Actual RF connectivity is calculated from the scenario.
       </p>
       <form
         onSubmit={async (e) => {
@@ -69,7 +69,7 @@ export default function MissionRelations({
                   {node?.label || id}
                   <code>{id}</code>
                   {node?.kind !== opposite && (
-                    <small>자산 종류 확인 필요</small>
+                    <small>Asset type needs review</small>
                   )}
                 </span>
               </label>
@@ -78,14 +78,14 @@ export default function MissionRelations({
         </div>
         {!candidates.length && (
           <p className="hint">
-            {ground ? "위성" : "지상국"} 영역을 추가하면 선택할 수 있습니다.
+            Add a {ground ? "satellite" : "ground station"} area to make it selectable.
           </p>
         )}
         <button
           className="full"
           disabled={busy || JSON.stringify([...selected].sort()) === savedKey}
         >
-          운용 관계 적용
+          Apply operational relationships
         </button>
       </form>
     </section>

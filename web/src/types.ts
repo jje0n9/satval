@@ -160,21 +160,21 @@ export interface Catalog {
   saved: { id: string; name: string; modified: number }[];
 }
 export const KINDS: Record<string, string> = {
-  process: "프로세스",
-  data_store: "데이터 저장소",
-  external_entity: "외부 개체",
-  satellite: "위성",
-  ground_station: "지상국",
-  attacker: "공격자",
-  radio: "RF 송수신기",
-  component: "구성요소",
+  process: "Process",
+  data_store: "Data store",
+  external_entity: "External entity",
+  satellite: "Satellite",
+  ground_station: "Ground station",
+  attacker: "Attacker",
+  radio: "RF transceiver",
+  component: "components",
 };
 export const FLOW_KINDS: Record<string, string> = {
-  data_flow: "Data flow",
-  internal_bus: "내부 버스",
-  network_access: "네트워크 접근",
-  rf: "RF 설계 주석",
-  isl: "ISL 설계 주석",
+  data_flow: "    Data flow",
+  internal_bus: "Internal bus",
+  network_access: "Network access",
+  rf: "RF design annotation",
+  isl: "ISL design annotation",
 };
 export async function api<T>(path: string, body?: unknown): Promise<T> {
   const response = await fetch(

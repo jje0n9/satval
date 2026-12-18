@@ -60,15 +60,15 @@ export default function GoalEditor({
     : "";
   return (
     <details className="goal-editor" open>
-      <summary>공격 목표 설정</summary>
+      <summary>Set attack goal</summary>
       <p className="hint">
-        대상: <strong>{asset.label}</strong>. 목표를 선택해도 공격 성공이나
-        취약점이 입력에 추가되지는 않습니다.
+        Target: <strong>{asset.label}</strong>. Selecting a goal does not add attack success or
+        a vulnerability to the inputs.
       </p>
       {goals.length > 1 && (
         <p className="notice warning">
-          현재 목표 {goals.length}개는 유지 중입니다. 적용하면 선택한 목표 한
-          개로 교체됩니다.
+          {goals.length} current goals remain. Applying this selection replaces them with
+          one selected goal.
         </p>
       )}
       <label className="inline-check">
@@ -80,34 +80,34 @@ export default function GoalEditor({
             if (e.target.checked && !text.trim()) setText(expression);
           }}
         />
-        고급: 목표 식 직접 입력
+        Advanced: enter goal expression
       </label>
       {advanced ? (
         <label>
-          목표 표현식
+          Goal expression
           <textarea
-            aria-label="목표 표현식"
+            aria-label="Goal expression"
             rows={3}
             value={text}
             onChange={(e) => setText(e.target.value)}
           />
           <span className="hint">
-            목록에 없는 목표와 기존 고급 식을 지원합니다. 적용할 식 한 개를
-            입력하세요.
+            Supports goals not in the list and existing advanced expressions. Enter one
+            expression to apply.
           </span>
         </label>
       ) : (
         <>
           {needsActor && (
             <AssetSelect
-              label="공격자"
+              label="Attacker"
               nodes={actors}
               value={attacker}
               change={setAttacker}
             />
           )}
           <label>
-            원하는 공격 결과
+            Desired attack outcome
             <select value={kind} onChange={(e) => setKind(e.target.value)}>
               {templates.map((t) => (
                 <option key={t.id} value={t.id}>
@@ -118,10 +118,10 @@ export default function GoalEditor({
           </label>
           <p className="hint">{template?.description}</p>
           {needsActor && !actors.length && (
-            <p className="form-error">공격자 요소를 먼저 추가하세요.</p>
+            <p className="form-error">Add an attacker element first.</p>
           )}
           <details>
-            <summary>생성되는 분석식 보기</summary>
+            <summary>View generated analysis expression</summary>
             <code>{expression}</code>
           </details>
         </>
@@ -139,7 +139,7 @@ export default function GoalEditor({
           )
         }
       >
-        공격 목표 적용
+        Apply attack goal
       </button>
     </details>
   );

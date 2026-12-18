@@ -45,7 +45,7 @@ def test_onboard_functions_follow_the_provider_through_edit_move_and_export():
     assert {n['id']: n.get('onboard_functions') for n in dfd.project_graph(p)['nodes']}['relay_a'] == ['relay']
     p = edit(p, dict(type='update_node', id='obc_a', parent_id=None))
     assert not inventory(p)
-    with pytest.raises(ValueError, match='위성 소속'):
+    with pytest.raises(ValueError, match='satellite component'):
         edit(p, dict(type='onboard_function', id='obc_a', function='tasking', enabled=True))
     p = edit(p, dict(type='update_node', id='obc_a', parent_id='sat_b'))
     assert inventory(p) == expected
@@ -134,7 +134,7 @@ def test_moving_inner_region_to_another_asset_reparents_contents():
 def test_region_resize_cannot_clip_children_and_failure_is_atomic():
     p=fixture()
     original=p.to_dict()
-    with pytest.raises(ValueError,match='내부 요소'):
+    with pytest.raises(ValueError,match='outside the boundary'):
         edit(p,{'type':'container_resize','id':'sat_a','width':220,'height':180})
     assert p.to_dict()==original
     p=edit(p,{'type':'container_resize','id':'sat_a','width':700,'height':600})

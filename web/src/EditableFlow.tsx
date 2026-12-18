@@ -111,10 +111,10 @@ export default function EditableFlow(props: EdgeProps) {
       >
         <title>
           {props.data?.readOnly
-            ? "선택하여 이 연결의 분석 근거 확인"
+            ? "Select to inspect analysis evidence for this connection"
             : props.data?.computed
-              ? "드래그하여 경로 이동 · 클릭하여 계산 근거와 접촉 시간 확인"
-              : "드래그하여 흐름 경로 이동 · 끝점은 다른 요소에 다시 연결"}
+              ? "Drag to move the path · click to inspect calculated evidence and contact times"
+              : "Drag to move the flow path · reconnect an endpoint to another element"}
         </title>
       </path>
       <EdgeLabelRenderer>
@@ -126,13 +126,13 @@ export default function EditableFlow(props: EdgeProps) {
           style={{
             transform: `translate(-50%, -50%) translate(${x}px, ${y}px)`,
           }}
-          aria-label={`${props.label || "데이터 흐름"} ${props.data?.readOnly ? "분석 근거" : "경로 이동"}`}
+          aria-label={`${props.label || "    Data flow"} ${props.data?.readOnly ? "Analysis evidence" : "Move path"}`}
           title={
             props.data?.readOnly
-              ? "선택하여 이 연결의 분석 근거 확인"
+              ? "Select to inspect analysis evidence for this connection"
               : props.data?.computed
-                ? "드래그하여 경로 이동 · 클릭하여 계산 근거와 접촉 시간 확인"
-                : "드래그하여 경로 이동 · 선택 후 양 끝점을 끌어 다시 연결"
+                ? "Drag to move the path · click to inspect calculated evidence and contact times"
+                : "Drag to move the path · select and drag an endpoint to reconnect"
           }
           {...handlers}
           onClick={(e) => {

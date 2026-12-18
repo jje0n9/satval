@@ -15,9 +15,9 @@ const nav = (page, tab) => page.locator('nav [data-page="' + tab + '"]').click()
     await page.locator(".project-open-menu > summary").click();
     await page.locator("#example-link").click();
     await page.locator('[data-object="test_console"]').waitFor();
-    assert.equal(await page.locator("#studio-count").textContent(), "4개 요소 · 3개 흐름");
+    assert.equal(await page.locator("#studio-count").textContent(), "4 elements · 3 flows");
     await nav(page, "scenario");
-    assert.match(await page.locator(".scope-summary").innerText(), /검증 콘솔/);
+    assert.match(await page.locator(".scope-summary").innerText(), /Verification console/);
     assert.equal(await page.locator('[data-key="sc.step"]').inputValue(), "60");
     await nav(page, "actor");
     assert.equal(await page.locator('[data-key="res.service"]').inputValue(), "manifest_db");

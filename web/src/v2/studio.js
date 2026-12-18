@@ -46,7 +46,7 @@ async function start() {
   const savedId = query.get("saved");
   const saved = savedId ? savedProjects().find(row => row.id === savedId) : null;
   if (savedId && !saved) {
-    body.textContent = "저장된 프로젝트를 찾을 수 없습니다. 열기에서 다른 프로젝트를 선택하세요.";
+    body.textContent = "No saved project was found. Choose another project from Open.";
     return;
   }
   if (exampleId === "operational-proof") {
@@ -55,21 +55,21 @@ async function start() {
     return;
   }
   const examples = new Map([
-    ["c1-d", { project: c1d, title: "C1-D · KA-SAT 모뎀" }],
-    ["c1-s", { project: c1s, title: "C1-S · KA-SAT 서비스" }],
-    ["c2", { project: c2, title: "C2 · 명령 재전송" }],
+    ["c1-d", { project: c1d, title: "C1-D · KA-SAT modem" }],
+    ["c1-s", { project: c1s, title: "C1-S · KA-SAT service" }],
+    ["c2", { project: c2, title: "C2 · Command replay" }],
     ["c3", { project: c3, title: "C3 · OPS-SAT" }],
-    ["c4", { project: c4, title: "C4 · 해상 GPS 스푸핑" }],
+    ["c4", { project: c4, title: "C4 · Maritime GPS spoofing" }],
     ["c5", { project: c5, title: "C5 · SpyChain" }],
-    ["prelaunch-review", { project: prelaunchReview, title: "해솔 1호 · 통합시험 예시", link: "#example-link" }],
-    ["operational-contact", { project: operationalContact, title: "해솔 2호 · 운용 궤도 예시", link: "#operational-example-link" }],
+    ["prelaunch-review", { project: prelaunchReview, title: "Haesol 1 · integration test example", link: "#example-link" }],
+    ["operational-contact", { project: operationalContact, title: "Haesol 2 · operational orbit example", link: "#operational-example-link" }],
   ]);
   const noContact = exampleId === "operational-editor" && query.get("window") === "no-contact";
   if (exampleId === "operational-editor") {
     const {loadStudyInputs, operationalProject} = await import("./operationalProject.js");
     examples.set(exampleId, {
       project: operationalProject(await loadStudyInputs(), noContact),
-      title: "운용 링크 검증 · 일반 편집기",
+      title: "Operational link verification · legacy editor",
     });
   }
   const example = examples.get(exampleId);
@@ -98,29 +98,29 @@ async function start() {
     groundRadio = "Ground Segment Transmission and Reception Module Process";
   // SPACE.tb7 GenericElements, in template order. Each root is itself placeable.
   const paletteFamilies = [
-    ["Generic Space System Process", "프로세스", "proc"],
-    ["Generic Space System Data Store", "데이터 저장소", "store"],
-    ["Generic External Entity", "외부 주체", "external"],
-    ["Generic Space System Data Flow", "데이터 흐름", "flow"],
-    ["Generic Trust Line Boundary", "신뢰 경계선"],
-    ["Generic Trust Border Boundary", "신뢰 경계 영역"],
-    ["Free Text Annotation", "텍스트 주석"],
+    ["Generic Space System Process", "Process", "proc"],
+    ["Generic Space System Data Store", "Data store", "store"],
+    ["Generic External Entity", "External entity", "external"],
+    ["Generic Space System Data Flow", "Data flow", "flow"],
+    ["Generic Trust Line Boundary", "Trust boundary line"],
+    ["Generic Trust Border Boundary", "Trust boundary area"],
+    ["Free Text Annotation", "Text annotation"],
   ];
   const paletteRoots = new Set(paletteFamilies.map(([s]) => s));
   const openFamilies = new Set([paletteFamilies[0][0]]);
   const searchCollapsed = new Set();
   const shortName = {
-    [comm]: "위성 통신 모듈",
+    [comm]: "Satellite communications module",
     [cdh]: "C&DH",
-    [groundRadio]: "지상 송수신 모듈",
-    "Generic Space System Process": "일반 프로세스",
-    "Generic Space System Data Store": "일반 저장소",
-    "Generic Space System Data Flow": "일반 데이터 흐름",
-    "Generic External Entity": "외부 주체",
+    [groundRadio]: "Ground transceiver module",
+    "Generic Space System Process": "Generic process",
+    "Generic Space System Data Store": "Generic data store",
+    "Generic Space System Data Flow": "Generic data flow",
+    "Generic External Entity": "External entity",
     Database: "Database",
     "Crosslink Communication": "Crosslink",
     "Uplink or Downlink Communication": "Uplink / Downlink",
-    "Intra Segment Link": "내부 버스",
+    "Intra Segment Link": "Internal bus",
   };
   const displayType = (name) =>
     shortName[name] ||
@@ -141,14 +141,14 @@ async function start() {
     return "external";
   }
   const groupLabel = {
-    process_action: "임무 기능",
-    sensor_function: "센서 기능",
-    monitor_log_fdir: "감시·기록·고장 복구",
-    update_load: "적재·업데이트",
-    safe_action: "Safe에서 허용되는 동작",
-    physical_interface: "물리 인터페이스",
-    safe_flow_behavior: "Safe에서 달라지는 흐름",
-    flow_content: "전달 데이터",
+    process_action: "Mission function",
+    sensor_function: "Sensor function",
+    monitor_log_fdir: "Monitoring, logging, and fault recovery",
+    update_load: "Loading and updates",
+    safe_action: "Actions allowed in Safe mode",
+    physical_interface: "Physical interface",
+    safe_flow_behavior: "Flow behavior in Safe mode",
+    flow_content: "Carried data",
   };
   const tx = (x) => lex[x] || String(x).replaceAll("_", " "),
     esc = (x) =>
@@ -178,7 +178,7 @@ async function start() {
       makeNode("cdh", cdh, "C&DH", "a", 222, 122),
       makeNode("peer", comm, "COMMS B", "b", 423, 122),
       makeNode("gs", groundRadio, "GS Tx/Rx", "g", 93, 315),
-      makeNode("db", "Database", "임무 DB", "g", 378, 315),
+      makeNode("db", "Database", "Mission database", "g", 378, 315),
     ];
     nodes[4].v.stock = [{ kind: "command_history", subject: "a", origin: "" }];
     const edge = (id, name, kind, from, to, data, bend) => ({
@@ -196,9 +196,9 @@ async function start() {
       page: "dfd",
       selected: "db",
       groups: [
-        { id: "a", name: "위성 A", kind: "sat" },
-        { id: "b", name: "위성 B", kind: "sat" },
-        { id: "g", name: "임무 지상국", kind: "ground" },
+        { id: "a", name: "Satellite A", kind: "sat" },
+        { id: "b", name: "Satellite B", kind: "sat" },
+        { id: "g", name: "Mission ground station", kind: "ground" },
       ],
       nodes,
       edges: [
@@ -232,7 +232,7 @@ async function start() {
         ),
         edge(
           "log",
-          "상태 기록",
+          "Status records",
           "ground_to_ground",
           "gs",
           "db",
@@ -279,7 +279,7 @@ async function start() {
       resourceMode: "held",
     };
   }
-  if (newId) root.querySelector(".mast small").textContent = "새 프로젝트";
+  if (newId) root.querySelector(".mast small").textContent = "New project";
   let m = saved ? structuredClone(saved.model) : example ? structuredClone(example.project.model) : newId ? blank() : initial(),
     scopePick = "",
     search = "",
@@ -331,7 +331,7 @@ async function start() {
     esc(label) +
     " · " +
     stored.length +
-    (key === "public" ? "개 선택" : "") +
+    (key === "public" ? "selected" : "") +
     "</summary>" +
     values
       .map(
@@ -366,10 +366,10 @@ async function start() {
   const footer = (target, label) =>
     '<div class="foot"><small>' +
     {
-      dfd: "설계 모델",
-      scenario: "분석 환경",
-      actor: "초기 자원",
-      result: "입력 검토",
+      dfd: "Design model",
+      scenario: "Analysis environment",
+      actor: "Initial resources",
+      result: "Input review",
     }[m.page] +
     "</small>" +
     button("page-" + target, label, true) +
@@ -417,7 +417,7 @@ async function start() {
     try {
       draftStorage.setItem(draftKey, JSON.stringify(m));
     } catch {
-      notice = "브라우저 저장 공간이 부족합니다. 내보내기에서 프로젝트 JSON을 저장하세요.";
+      notice = "Browser storage is full. Export the project JSON to save your work.";
     }
   }
   function restoreDraft() {
@@ -470,7 +470,7 @@ async function start() {
         }
         m = v;
       } catch {
-        notice = "저장된 초안을 읽지 못했습니다.";
+        notice = "The saved draft could not be read.";
       }
     }
     lastKey = modelKey();
@@ -540,15 +540,15 @@ async function start() {
         ),
       );
     root.querySelector("#studio-heading").textContent = {
-      dfd: "시스템 DFD",
-      scenario: "시나리오",
-      actor: "공격자 가정",
-      result: "공격 그래프",
+      dfd: "System DFD",
+      scenario: "Scenario",
+      actor: "Attacker assumptions",
+      result: "Attack graph",
     }[m.page];
     root.querySelector("#studio-count").textContent =
       m.page === "dfd"
-        ? m.nodes.length + "개 요소 · " + m.edges.length + "개 흐름"
-        : "모델 검토";
+        ? m.nodes.length + " elements · " + m.edges.length + " flows"
+        : "Review model";
     if (m.page !== "dfd") closeCanvas();
     if (m.page !== "dfd" || !canvas)
       body.innerHTML = {
@@ -571,7 +571,7 @@ async function start() {
       scope.hidden = !choosing;
       const next = body.querySelector(".foot button");
       next.dataset.do = choosing ? "page-scenario" : "start-scope";
-      next.textContent = choosing ? "시나리오로 →" : "DFD 확정 · 범위 선택";
+      next.textContent = choosing ? "Continue to scenario →" : "Confirm DFD and select scope";
       if (choosing) scope.innerHTML = scopePanel();
       else {
         shelf();
@@ -593,19 +593,19 @@ async function start() {
   function dfdView() {
     const linkMode = m.scenario.link_mode || "on";
     return (
-      '<div class="work"><section class="drawing"><div class="mapbar"><strong>임무 구성도</strong><div class="actions edit-tools">' +
-      '<span class="link-mode-label">접촉 계산</span><button type="button" class="link-mode-switch" data-do="toggle-link-mode" role="switch" aria-checked="' +
-      (linkMode === "on") + '" aria-label="시간·궤도 기반 접촉 계산" title="ON: 시간·궤도 기반 계산, OFF: DFD 링크만 사용"><span class="link-mode-state">' +
+      '<div class="work"><section class="drawing"><div class="mapbar"><strong>Mission diagram</strong><div class="actions edit-tools">' +
+      '<span class="link-mode-label">Contact calculation</span><button type="button" class="link-mode-switch" data-do="toggle-link-mode" role="switch" aria-checked="' +
+      (linkMode === "on") + '" aria-label="Time and orbit based contact calculation" title="ON: calculate contacts from time and orbit; OFF: use DFD links"><span class="link-mode-state">' +
       linkMode.toUpperCase() + '</span><span class="link-mode-track"><span class="link-mode-thumb"></span></span></button>' +
-      button("asset-sat", "+ 위성") +
-      button("asset-ground", "+ 지상국") +
-      button("cancel", pending ? "배치 취소" : "선택 모드") +
-      '</div></div><div class="surface" id="studio-surface"></div><p class="status" aria-live="polite" id="studio-status"></p></section><div class="dock-width-resizer" role="separator" aria-label="캔버스와 속성 영역 너비 조절" aria-orientation="vertical" tabindex="0"></div><aside class="dock edit-dock"><div class="panetitle"><h3>스텐실</h3><small>' +
+      button("asset-sat", "+ Satellite") +
+      button("asset-ground", "+ Ground station") +
+      button("cancel", pending ? "Cancel placement" : "Select mode") +
+      '</div></div><div class="surface" id="studio-surface"></div><p class="status" aria-live="polite" id="studio-status"></p></section><div class="dock-width-resizer" role="separator" aria-label="Resize canvas and properties" aria-orientation="vertical" tabindex="0"></div><aside class="dock edit-dock"><div class="panetitle"><h3>Stencils</h3><small>' +
       stencils.length +
-      '종</small></div><div class="search"><input aria-label="스텐실 검색" placeholder="스텐실 검색" id="studio-search" value="' +
+      ' types</small></div><div class="search"><input aria-label="Search stencils" placeholder="Search stencils" id="studio-search" value="' +
       esc(search) +
-      '"></div><div class="shelf" id="studio-list"></div><div class="dock-height-resizer" role="separator" aria-label="스텐실과 속성 영역 높이 조절" aria-orientation="horizontal" tabindex="0"></div><div class="panetitle"><h3>속성</h3><small id="studio-scope"></small></div><div class="props" id="studio-inspector"></div></aside><aside class="dock scope-dock" aria-label="DFD 범위 선택" hidden></aside></div>' +
-      footer("scenario", "시나리오 →")
+      '"></div><div class="shelf" id="studio-list"></div><div class="dock-height-resizer" role="separator" aria-label="Resize stencil and properties" aria-orientation="horizontal" tabindex="0"></div><div class="panetitle"><h3>Properties</h3><small id="studio-scope"></small></div><div class="props" id="studio-inspector"></div></aside><aside class="dock scope-dock" aria-label="Select DFD scope" hidden></aside></div>' +
+      footer("scenario", "Scenario →")
     );
   }
   function shelf() {
@@ -648,7 +648,7 @@ async function start() {
           ? '<button type="button" class="branch-toggle" data-family="' +
             esc(base) +
             '" aria-label="' +
-            esc(label + " 하위 스텐실") +
+            esc(label + " child stencils") +
             '" aria-expanded="' +
             open +
             '" aria-controls="family-' +
@@ -673,7 +673,7 @@ async function start() {
       })
       .join("");
     root.querySelector("#studio-list").innerHTML =
-      html || quiet("검색 결과 없음");
+      html || quiet("No matching stencils");
   }
   function zone(g) {
     return assetZone(g, m.groups);
@@ -754,22 +754,22 @@ async function start() {
     canvas.render(m, Boolean(scopePick), [...selectedIds]);
     if (scopePick) {
       root.querySelector("#studio-status").textContent = notice || (scopePick === "entry"
-        ? "공격자가 처음 접근할 DFD 요소를 선택하세요. 선택만으로 장악이 성립하지는 않습니다."
-        : "캔버스에서 목표로 삼을 자산 또는 구성요소를 선택하세요.");
+        ? "Select the first DFD element the attacker reaches. Selection alone does not imply compromise."
+        : "Select the target asset or component on the canvas.");
       return;
     }
     root.querySelector('[data-do="cancel"]').textContent = pending
-      ? "배치 취소"
-      : "선택 모드";
+      ? "Cancel placement"
+      : "Select mode";
     root.querySelector("#studio-status").textContent =
       notice ||
       (pending
         ? shape(template) === "flow"
           ? pending.from
-            ? "도착 요소를 선택하세요."
-            : "출발 요소를 선택하세요."
-          : "캔버스에서 배치할 위치를 선택하세요."
-        : "요소나 화살표를 선택하면 오른쪽에 속성이 표시됩니다.");
+            ? "Select the destination element."
+            : "Select the source element."
+          : "Select a placement location on the canvas."
+        : "Select an element or flow to view its properties on the right.");
   }
   let draft = null;
   function newDraft(st) {
@@ -808,17 +808,17 @@ async function start() {
         if (!current && !candidates.length) break;
         const options = candidates.map(e => [e.id, e.name + " → " + byId(e.to).name]);
         if (current && !candidates.some(e => e.id === current))
-          options.push([current, current + " · 경로 확인 필요"]);
-        fields.push(select("경로 " + (index + 1) + " · 다음 명령 흐름", "cmdRoute." + index + "." + step,
-          options, current, current ? "여기서 종료" : "추가할 흐름 선택"));
+          options.push([current, current + " · Route needs review"]);
+        fields.push(select("path " + (index + 1) + " · Next command flow", "cmdRoute." + index + "." + step,
+          options, current, current ? "End here" : "Select the next flow"));
         const selected = candidates.find(e => e.id === current);
         if (!selected) break;
         nextFrom = selected.to;
         seen.add(nextFrom);
       }
     }
-    return fields.length ? '<fieldset><legend>동일 명령 전달 경로</legend>' +
-      quiet("입출력이 하나씩인 데이터 전달 요소는 자동으로 연결됩니다. 분기점에서는 실제로 명령을 이어 보내는 흐름을 선택하세요.") +
+    return fields.length ? '<fieldset><legend>Command forwarding route</legend>' +
+      quiet("Single-input, single-output forwarding nodes connect automatically. At a branch, select the flow that carries the command onward.") +
       fields.join("") + "</fieldset>" : "";
   }
   const storeKinds = () => C.data_kinds;
@@ -826,7 +826,7 @@ async function start() {
     const value = m.scenario.modes[g.id];
     if (showOptions)
       return (
-        '<fieldset class="mode-picker"><legend>위성 시작 모드</legend><div>' +
+        '<fieldset class="mode-picker"><legend>Satellite initial mode</legend><div>' +
         C.initial_modes
           .map(
             (mode) =>
@@ -844,11 +844,11 @@ async function start() {
         "</div></fieldset>"
       );
     return select(
-      "위성 시작 모드",
+      "Satellite initial mode",
       "mode." + g.id,
       C.initial_modes,
       value,
-      value ? undefined : "미지정",
+      value ? undefined : "Not specified",
     );
   }
   function supportedSafeActions(o) {
@@ -877,40 +877,40 @@ async function start() {
       panel = root.querySelector("#studio-inspector");
     if (!panel) return;
     if (!template && selectedIds.size > 1) {
-      root.querySelector("#studio-scope").textContent = selectedIds.size + "개 선택";
-      panel.innerHTML = quiet("Ctrl을 누른 채 요소나 흐름을 클릭해 선택을 바꿀 수 있습니다.") +
-        button("delete-selection", "선택한 항목 삭제");
+      root.querySelector("#studio-scope").textContent = selectedIds.size + " selected";
+      panel.innerHTML = quiet("Hold Ctrl while clicking elements or flows to change the selection.") +
+        button("delete-selection", "Delete selected items");
       return;
     }
     if (!o) {
       root.querySelector("#studio-scope").textContent = "";
-      panel.innerHTML = quiet("속성을 볼 요소나 흐름을 선택하세요.");
+      panel.innerHTML = quiet("Select an element or flow to view its properties.");
       return;
     }
     root.querySelector("#studio-scope").textContent = template
-      ? "배치할 스텐실"
+      ? "Stencil to place"
       : o.st
-        ? "선택한 요소"
-        : "자산 그룹";
+        ? "Selected element"
+        : "Asset group";
     if (!o.st) {
       panel.innerHTML =
-        input("자산 이름", "name", o.name) +
+        input("Asset name", "name", o.name) +
         (o.kind === "sat"
           ? ""
           : select(
-              "자산 유형",
+              "Asset type",
               "groupKind",
               [
-                ["ground", "지상국"],
-                ["ground_service", "지상 서비스 영역"],
-                ["supplier", "공급기관"],
-                ["partner", "협력기관"],
-                ["user_segment", "사용자 영역"],
+                ["ground", "Ground station"],
+                ["ground_service", "Ground service area"],
+                ["supplier", "Supplier"],
+                ["partner", "Partner"],
+                ["user_segment", "User segment"],
               ],
               o.kind,
             )) +
         (o.kind === "sat"
-          ? modeField(o, true) + button("page-scenario", "시나리오 열기")
+          ? modeField(o, true) + button("page-scenario", "Open scenario")
           : "");
       return;
     }
@@ -922,26 +922,26 @@ async function start() {
       '</div><div class="type">' +
       esc(o.st) +
       "</div>" +
-      input("표시 이름", "name", o.name);
+      input("Display name", "name", o.name);
     if (template) h += quiet(shape(o.st) === "flow"
-      ? "출발 요소와 도착 요소를 차례로 클릭하세요."
-      : "캔버스의 원하는 위치를 클릭하거나 스텐실을 더블클릭해 배치하세요.");
+      ? "Click the source element, then the destination element."
+      : "Click a canvas location or double-click a stencil to place it.");
     if (shape(o.st) === "flow") {
       if (!template) h += quiet(byId(o.from).name + " → " + byId(o.to).name);
       h +=
-        select("흐름 유형", "kind", C.flow_kinds, o.kind) +
-        choices("data", "전달 데이터", C.data_kinds, o.data);
+        select("Flow type", "kind", C.flow_kinds, o.kind) +
+        choices("data", "Carried data", C.data_kinds, o.data);
       if (!template) h += commandRouteFields(o);
       if (groups.includes("command_auth") && o.data.includes("command"))
         h += select(
-          "명령 인증",
+          "Command authentication",
           "v.command_auth",
           ["unknown", "used", "not_used"],
           v.command_auth || "unknown",
         );
       if (groups.includes("content_encryption"))
         h += select(
-          "내용 암호화",
+          "Content encryption",
           "v.content_encryption",
           ["unknown", "used", "not_used"],
           v.content_encryption || "unknown",
@@ -949,20 +949,20 @@ async function start() {
       if (groups.includes("bus_integrity"))
         h +=
           select(
-            "버스 송신원 인증",
+            "Bus source authentication",
             "v.bus_integrity",
             ["unknown", "used", "not_used"],
             v.bus_integrity || "unknown",
           ) +
           select(
-            "버스 파티션 간 격리",
+            "Bus partition isolation",
             "v.partition_isolation",
             ["unknown", "used", "not_used"],
             v.partition_isolation || "unknown",
           );
       if (groups.includes("rf_link_class"))
         h += select(
-          "RF 대역 · 광",
+          "RF band or optical",
           "v.medium",
           ["unknown", "vhf", "uhf", "s", "l", "x", "ka", "optical"],
           v.medium || "unknown",
@@ -973,64 +973,64 @@ async function start() {
       )
         h += choices(
           "safe",
-          "Safe에서 달라지는 흐름",
+          "Flow behavior in Safe mode",
           C.safe_flow_behavior,
           v.safe || [],
         );
     } else if (o.st !== "Free Text Annotation") {
-      h += select("소속 자산", "asset", pairs(m.groups), o.asset);
+      h += select("Parent asset", "asset", pairs(m.groups), o.asset);
       const owner = byId(o.asset);
       if (owner?.kind === "sat" && shape(o.st) !== "bound")
         h +=
-          '<div class="mode-context"><span>소속 위성 시작 모드<br><strong>' +
+          '<div class="mode-context"><span>Parent satellite initial mode<br><strong>' +
           esc(owner.name) +
           " · " +
-          esc(tx(m.scenario.modes[owner.id] || "미지정")) +
+          esc(tx(m.scenario.modes[owner.id] || "Not specified")) +
           "</strong></span>" +
-          (template ? "" : button("owner-properties", "위성 속성")) +
+          (template ? "" : button("owner-properties", "Satellite properties")) +
           "</div>";
       const defaults =
         o.st === comm ? ["command_receive", "telemetry_transmit"] : [];
       if (defaults.length)
         h +=
-          '<div class="note"><strong>기본 기능 · 자동 적용</strong><br>' +
+          '<div class="note"><strong>Default functions · applied automatically</strong><br>' +
           defaults.map(tx).join(" · ") +
           "</div>";
       if (o.st === groundRadio)
-        h += '<div class="note">기본 기능 · RF 송신 및 수신</div>';
+        h += '<div class="note">Default functions · RF transmission and reception</div>';
       const defaultRoles = fixedRoles[o.st] || [];
       if (defaultRoles.length)
-        h += quiet("기본 역할 · " + defaultRoles.map(tx).join(" · "));
+        h += quiet("Default roles · " + defaultRoles.map(tx).join(" · "));
       const optionalRoles = (C.roles_by_stencil[o.st] || []).filter(
         (r) => !defaultRoles.includes(r),
       );
       if (optionalRoles.length)
-        h += choices("roles", "선택 역할", optionalRoles, v.roles || []);
+        h += choices("roles", "Optional roles", optionalRoles, v.roles || []);
       if (groups.includes("store_inventory")) {
         h +=
-          "<h3>저장 데이터</h3>" +
+          "<h3>Stored data</h3>" +
           (v.stock || [])
             .map(
               (row, i) =>
                 '<div class="record">' +
                 select(
-                  "데이터 종류",
+                  "Data type",
                   "stock." + i + ".kind",
                   storeKinds(),
                   row.kind,
                 ) +
                 select(
-                  "공개 범위",
+                  "Publication scope",
                   "stock." + i + ".scope",
                   ["unknown", "public", "restricted"],
                   row.scope || "unknown",
                 ) +
                 select(
-                  "자료가 가리키는 자산",
+                  "Asset described by the data",
                   "stock." + i + ".subject",
                   pairs(m.groups),
                   row.subject,
-                  "미지정",
+                  "Not specified",
                 ) +
                 ([
                   "command_history",
@@ -1039,18 +1039,18 @@ async function start() {
                   "accepted_data_export_command",
                 ].includes(row.kind)
                   ? select(
-                      "기록 원본 흐름",
+                      "Source flow for the record",
                       "stock." + i + ".origin",
                       pairs(m.edges),
                       row.origin,
-                      "미확인",
+                      "Unknown",
                     )
                   : "") +
-                button("del-stock-" + i, "항목 삭제") +
+                button("del-stock-" + i, "Delete item") +
                 "</div>",
             )
             .join("") +
-          button("add-stock", "+ 데이터 추가");
+          button("add-stock", "+ Add data");
       }
       const available = (C.functions_by_stencil[o.st] || []).filter(
         (x) => !defaults.includes(x),
@@ -1071,7 +1071,7 @@ async function start() {
           groups.includes("store_inventory")
         ) {
           h += quiet(
-            "로그와 버스 기록은 저장 데이터에 대상 자산과 함께 추가하세요.",
+            "Add logs and bus records as stored data with the asset they describe.",
           );
           continue;
         }
@@ -1088,7 +1088,7 @@ async function start() {
         if (extra.length)
           h += choices(
             "supported_actions",
-            "복구·정비 지원 동작",
+            "Supported recovery and maintenance actions",
             extra,
             (v.supported_actions || v.safe_actions || []).filter((a) =>
               extra.includes(a),
@@ -1103,13 +1103,13 @@ async function start() {
               v.safe_actions || [],
             )
           : quiet(
-              "Safe 허용 동작을 지정하려면 먼저 이 요소가 지원하는 복구·정비 또는 적재 동작을 선택하세요.",
+              "Select a supported recovery, maintenance, or loading action before allowing it in Safe mode.",
             );
       }
       if (groups.includes("physical_interface"))
         h += choices(
           "interfaces",
-          "설계에 있는 인터페이스",
+          "Interfaces in the design",
           C.interfaces,
           v.interfaces || [],
         );
@@ -1119,7 +1119,7 @@ async function start() {
             ? satellites()
                 .map((g) =>
                   select(
-                    g.name + " 임무 역할",
+                    g.name + " Mission role",
                     "v.role_" + g.id,
                     ["unknown", ...C.ground_roles],
                     v["role_" + g.id] || "unknown",
@@ -1127,19 +1127,19 @@ async function start() {
                 )
                 .join("")
             : quiet(
-                "소속 자산을 지상국으로 지정하면 위성별 임무 역할을 선택할 수 있습니다.",
+                "Assign the element to a ground station to select its mission role for each satellite.",
               );
       if (groups.includes("ai_model_use"))
         h +=
           select(
-            "AI 모델 사용",
+            "Uses an AI model",
             "v.ai",
             ["unknown", "used", "not_used"],
             v.ai || "unknown",
           ) +
           (v.ai === "used"
             ? select(
-                "모델 출처",
+                "Model origin",
                 "v.model",
                 pairs([
                   ...m.nodes.filter(
@@ -1150,39 +1150,39 @@ async function start() {
                   ...m.edges.filter((e) => e.to === o.id),
                 ]),
                 v.model,
-                "미지정",
+                "Not specified",
               )
             : "");
       if (groups.includes("auth_processor_flow"))
         h += select(
-          "인증을 처리하는 명령 흐름",
+          "Command flow handled by authentication",
           "v.auth",
           pairs(m.edges.filter((e) => e.data.includes("command"))),
           v.auth,
-          "미지정",
+          "Not specified",
         );
       if (groups.includes("payload_host_relation"))
-        h += quiet("위성 소속과 연결한 버스 흐름이 호스트 관계를 나타냅니다.");
+        h += quiet("Satellite ownership and connected bus flows define the hosting relationship.");
       if (groups.includes("operator_relation"))
         h += select(
-          "별도 운영 주체",
+          "Separate operator",
           "v.operator",
           pairs(m.groups.filter((g) => g.id !== o.asset)),
           v.operator,
-          "소속 자산과 동일",
+          "Same as parent asset",
         );
     }
     panel.innerHTML = h;
   }
   // Selectable proof endpoints. EXF is an observation endpoint, not an IMP replacement.
   const goalNames = {
-    "IMP-0007": "기존 기능 오용", "IMP-0008": "상태·모드 조작",
-    "IMP-0009": "설정 조작", "IMP-0010": "데이터 조작",
-    "IMP-0011": "명령·데이터 흐름 조작", "IMP-0012": "소프트웨어·펌웨어·프로그래머블 로직 조작",
-    "IMP-0013": "자원 고갈·경합", "IMP-0014": "시각·동기 조작",
-    "EXF-0003.02": "하향 자료 포착",
+    "IMP-0007": "Misuse of existing functionality", "IMP-0008": "State or mode manipulation",
+    "IMP-0009": "Configuration manipulation", "IMP-0010": "Data manipulation",
+    "IMP-0011": "Command and data flow manipulation", "IMP-0012": "Software, firmware, or programmable logic manipulation",
+    "IMP-0013": "Resource exhaustion or contention", "IMP-0014": "Time or synchronization manipulation",
+    "EXF-0003.02": "Capture downlink data",
   };
-  const goalLabel = (id) => goalNames[id] ? id + " · " + goalNames[id] : id || "미지정";
+  const goalLabel = (id) => goalNames[id] ? id + " · " + goalNames[id] : id || "Not specified";
   const entryUnits = () => m.nodes.filter((n) => shape(n.st) !== "bound" && n.st !== "Free Text Annotation");
   const scopeTargets = () => [...m.groups, ...entryUnits()];
   const goalTargets = () => m.scenario.goal === "EXF-0003.02"
@@ -1192,21 +1192,21 @@ async function start() {
   function scopePanel() {
     const sc = m.scenario;
     const picker = (key, label, elements) =>
-      '<div class="scope-field">' + select(label, "sc." + key, pairs(elements), sc[key], "선택") +
+      '<div class="scope-field">' + select(label, "sc." + key, pairs(elements), sc[key], "Select") +
       '<button type="button" class="ctl" data-do="pick-' + key +
-      '" aria-label="' + label + ' 캔버스에서 지정" aria-pressed="' + (scopePick === key) + '">' +
-      (scopePick === key ? "캔버스에서 선택 중" : "캔버스에서 지정") + '</button></div>';
-    return '<div class="panetitle"><h3>시나리오 범위</h3></div><div class="bodypad">' +
-      picker("entry", "공격 시작 요소 (Entry)", entryUnits()) +
-      quiet("공격자가 처음 접근하는 DFD 요소입니다. 접근 성공은 공격자 가정과 규칙으로 판정합니다.") +
-      picker("target", "목표 요소", goalTargets()) +
-      select("최종 목표", "sc.goal", Object.keys(goalNames).map((id) => [id, goalLabel(id)]), sc.goal, "미지정") +
+      '" aria-label="' + label + ' Set on canvas" aria-pressed="' + (scopePick === key) + '">' +
+      (scopePick === key ? "Selecting on canvas" : "Set on canvas") + '</button></div>';
+    return '<div class="panetitle"><h3>Scenario scope</h3></div><div class="bodypad">' +
+      picker("entry", "Attack entry element", entryUnits()) +
+      quiet("This is the first DFD element the attacker reaches. Attacker assumptions and rules determine whether access succeeds.") +
+      picker("target", "Target element", goalTargets()) +
+      select("Final goal", "sc.goal", Object.keys(goalNames).map((id) => [id, goalLabel(id)]), sc.goal, "Not specified") +
       (sc.goal === "EXF-0003.02" ?
-        select("포착할 하향 흐름", "sc.goal_flow", pairs(goalFlows()), sc.goal_flow, "선택") +
-        select("포착할 데이터", "sc.goal_data",
+        select("Downlink to capture", "sc.goal_flow", pairs(goalFlows()), sc.goal_flow, "Select") +
+        select("Data to capture", "sc.goal_data",
           (m.edges.find((e) => e.id === sc.goal_flow)?.data || []).filter((k) =>
-            ["telemetry", "status_event", "payload_science"].includes(k)), sc.goal_data, "선택") : "") +
-      button("page-dfd", "DFD 다시 편집") + '</div>';
+            ["telemetry", "status_event", "payload_science"].includes(k)), sc.goal_data, "Select") : "") +
+      button("page-dfd", "Edit DFD again") + '</div>';
   }
   function profileInputs(g, direction = "basic") {
     const sc = m.scenario,
@@ -1220,38 +1220,38 @@ async function start() {
       g.kind === "sat"
         ? modeField(g) + tleLine(1) + tleLine(2)
         : '<div class="station-coordinates">' +
-          input("위도 (°)", prefix + "lat", p.lat, "number", "any") +
-          input("경도 (°)", prefix + "lon", p.lon, "number", "any") +
-          "</div><details><summary>고급 설정 · 고도와 별도 운용 시간</summary>" +
-          input("고도 (m) · 비워두면 0", prefix + "alt", p.alt, "number", "any") +
+          input("Latitude (°)", prefix + "lat", p.lat, "number", "any") +
+          input("Longitude (°)", prefix + "lon", p.lon, "number", "any") +
+          "</div><details><summary>Advanced · altitude and separate operation window</summary>" +
+          input("Altitude (m) · 0 if blank", prefix + "alt", p.alt, "number", "any") +
           select(
-            "운용 대상 위성",
+            "Served satellite",
             prefix + "mission",
             pairs(satellites()),
             p.mission,
-            "미지정",
+            "Not specified",
           ) +
           input(
-            "운용 시작 · UTC",
+            "Operation start · UTC",
             prefix + "start",
             p.start,
             "datetime-local",
           ) +
-          input("운용 종료 · UTC", prefix + "end", p.end, "datetime-local");
+          input("Operation end · UTC", prefix + "end", p.end, "datetime-local");
     const channel = (key, title, transmit) => {
       const values = p.rf?.[key] || {},
         k = prefix + "rf." + key + ".";
       const numeric = transmit
         ? [
-            ["power_w", "송신 전력 (W)"],
-            ["antenna_gain_dbi", "안테나 이득 (dBi)"],
-            ["bandwidth_hz", "대역폭 (Hz)"],
+            ["power_w", "Transmit power (W)"],
+            ["antenna_gain_dbi", "Antenna gain (dBi)"],
+            ["bandwidth_hz", "Bandwidth (Hz)"],
           ]
         : [
-            ["antenna_gain_dbi", "안테나 이득 (dBi)"],
-            ["bandwidth_hz", "대역폭 (Hz)"],
-            ["noise_figure_db", "잡음 지수 (dB)"],
-            ["required_snr_db", "요구 SNR (dB)"],
+            ["antenna_gain_dbi", "Antenna gain (dBi)"],
+            ["bandwidth_hz", "Bandwidth (Hz)"],
+            ["noise_figure_db", "Noise figure (dB)"],
+            ["required_snr_db", "Required SNR (dB)"],
           ];
       return (
         '<section class="scenario-channel"><h4>' +
@@ -1260,24 +1260,24 @@ async function start() {
         numeric
           .map(([n, label]) => input(label, k + n, values[n], "number"))
           .join("") +
-        '</div><details><summary>변조·파형 호환성 확인</summary>' +
-        input("변조 방식", k + "modulation", values.modulation || "") +
-        input("파형", k + "waveform", values.waveform || "") +
+        '</div><details><summary>Check modulation and waveform compatibility</summary>' +
+        input("Modulation", k + "modulation", values.modulation || "") +
+        input("Waveform", k + "waveform", values.waveform || "") +
         "</details></section>"
       );
     };
     if (direction === "basic")
       return '<details class="asset-profile" data-profile="' + esc(g.id) + '"><summary>' +
         esc(g.name) + '</summary>' + identity + (g.kind === "ground" ?
-        quiet("별도 운용 시간을 지정하지 않으면 분석 시간 전체를 사용합니다.") + "</details>" : "") +
+        quiet("If no separate operation window is set, the entire analysis period is used.") + "</details>" : "") +
         "</details>";
     const channels = direction === "uplink"
-      ? (g.kind === "sat" ? channel("uplink_rx", "상향 수신기", false) : channel("uplink_tx", "상향 송신기", true))
+      ? (g.kind === "sat" ? channel("uplink_rx", "Uplink receiver", false) : channel("uplink_tx", "Uplink transmitter", true))
       : direction === "downlink"
-        ? (g.kind === "sat" ? channel("downlink_tx", "하향 송신기", true) : channel("downlink_rx", "하향 수신기", false))
-        : g.kind === "sat" ? '<details><summary>교차링크 프로필</summary>' +
-          [["protocol", "프로토콜"], ["frame_class", "프레임 유형"],
-            ["auth_domain", "인증 도메인"], ["role", "역할"]]
+        ? (g.kind === "sat" ? channel("downlink_tx", "Downlink transmitter", true) : channel("downlink_rx", "Downlink receiver", false))
+        : g.kind === "sat" ? '<details><summary>Crosslink profile</summary>' +
+          [["protocol", "Protocol"], ["frame_class", "Frame type"],
+            ["auth_domain", "Authentication domain"], ["role", "Role"]]
             .map(([n, label]) => input(label, prefix + "isl." + n, p.isl?.[n])).join("") +
           "</details>" : "";
     return (
@@ -1287,11 +1287,11 @@ async function start() {
   }
   function radioFlowInputs(edge) {
     const first = byId(byId(edge.from)?.asset), second = byId(byId(edge.to)?.asset);
-    const title = edge.kind === "uplink" ? "상향링크" : edge.kind === "downlink" ? "하향링크" : "교차링크";
+    const title = edge.kind === "uplink" ? "Uplink" : edge.kind === "downlink" ? "Downlink" : "Crosslink";
     let content = "";
-    if (!first || !second) content = quiet("연결된 자산을 DFD에서 확인하세요.");
+    if (!first || !second) content = quiet("Check the connected assets in the DFD.");
     else if (edge.v?.medium === "optical")
-      content = quiet("광 지향 계산은 현재 지원하지 않습니다. DFD의 흐름은 유지되지만 ON 접촉 판정에는 사용되지 않습니다.");
+      content = quiet("Optical pointing calculation is unavailable. The DFD flow remains, but it is excluded from ON contact verification.");
     else if (edge.kind === "crosslink")
       content = '<div class="scenario-radio-pair">' + profileInputs(first, "crosslink") +
         profileInputs(second, "crosslink") + '</div>';
@@ -1299,7 +1299,7 @@ async function start() {
       const ground = first.kind === "ground" ? first : second;
       const sat = first.kind === "sat" ? first : second;
       if (ground.kind !== "ground" || sat.kind !== "sat")
-        content = quiet("상향·하향 흐름은 지상국과 위성의 구성요소를 연결해야 합니다.");
+        content = quiet("Uplink and downlink flows must connect ground-station and satellite components.");
       else {
         const direction = edge.kind === "uplink" ? "up" : "down";
         const gp = m.scenario.profiles[ground.id] || {}, sp = m.scenario.profiles[sat.id] || {};
@@ -1307,10 +1307,10 @@ async function start() {
         const hz = m.scenario.frequencies?.[name] || "";
         const tx = edge.kind === "uplink" ? ground : sat;
         const rx = edge.kind === "uplink" ? sat : ground;
-        content = input("중심 주파수 (Hz) · 연결된 두 자산에 함께 설정", "flowFrequency." + edge.id, hz, "number") +
+        content = input("Center frequency (Hz) · set on both connected assets", "flowFrequency." + edge.id, hz, "number") +
           '<div class="scenario-radio-pair">' + profileInputs(tx, edge.kind) +
           profileInputs(rx, edge.kind) + '</div>' +
-          quiet("변조·파형을 양쪽 모두 비워두면 설계상 호환된다고 가정합니다. 확인하려면 각 장비의 고급 항목에 입력하세요.");
+          quiet("If modulation and waveform are blank on both ends, compatibility is assumed by design. Enter values under each device's advanced settings to verify them.");
       }
     }
     return '<details class="scenario-block scenario-flow-profile" data-flow-profile="' + esc(edge.id) + '"><summary>' +
@@ -1336,20 +1336,20 @@ async function start() {
     const sc = m.scenario;
     const line = (label, status, ok) => '<div class="scenario-ready-row"><strong>' + esc(label) +
       '</strong><span class="' + (ok ? "ready" : "missing") + '">' + esc(status) + '</span></div>';
-    let result = line("분석 시간", sc.start && sc.end && sc.start < sc.end ? "입력됨" : "시작·종료 시각 필요", Boolean(sc.start && sc.end && sc.start < sc.end));
+    let result = line("Analysis period", sc.start && sc.end && sc.start < sc.end ? "Entered" : "Start and end times required", Boolean(sc.start && sc.end && sc.start < sc.end));
     for (const g of m.groups) {
       const p = sc.profiles[g.id] || {};
-      if (g.kind === "sat") result += line(g.name + " 궤도", p.line1 && p.line2 ? "TLE 입력됨" : "TLE 두 줄 필요", Boolean(p.line1 && p.line2));
-      if (g.kind === "ground") result += line(g.name + " 위치", p.lat !== "" && p.lat != null && p.lon !== "" && p.lon != null ? "위치 입력됨" : "위도·경도 필요", p.lat !== "" && p.lat != null && p.lon !== "" && p.lon != null);
+      if (g.kind === "sat") result += line(g.name + " orbit", p.line1 && p.line2 ? "TLE Entered" : "Both TLE lines required", Boolean(p.line1 && p.line2));
+      if (g.kind === "ground") result += line(g.name + " location", p.lat !== "" && p.lat != null && p.lon !== "" && p.lon != null ? "Location entered" : "Latitude and longitude required", p.lat !== "" && p.lat != null && p.lon !== "" && p.lon != null);
     }
     for (const edge of m.edges.filter(e => ["uplink", "downlink"].includes(e.kind))) {
       const a = byId(byId(edge.from)?.asset), b = byId(byId(edge.to)?.asset);
       const ground = a?.kind === "ground" ? a : b, sat = a?.kind === "sat" ? a : b;
       const role = Boolean(ground && sat && m.nodes.some(n => n.asset === ground.id &&
         n.v?.["role_" + sat.id] && n.v["role_" + sat.id] !== "unknown"));
-      result += line(edge.name + " 지상국 임무 역할", role ? "DFD에서 지정됨" : "DFD 지상국 요소에서 지정 필요", role);
+      result += line(edge.name + " Ground station Mission role", role ? "Set in DFD" : "Set on the DFD ground-station element", role);
       const ready = rfInputsReady(edge);
-      result += line(edge.name + " RF", ready ? "계산 입력 준비됨" : "주파수·송수신기 값 중 누락", Boolean(ready));
+      result += line(edge.name + " RF", ready ? "Calculation inputs ready" : "Frequency or transceiver values missing", Boolean(ready));
     }
     return '<div class="scenario-readiness">' + result + '</div>';
   }
@@ -1359,90 +1359,90 @@ async function start() {
     const rfFlows = m.edges.filter(e => ["uplink", "downlink", "crosslink"].includes(e.kind));
     const profiles = (kind, heading) => {
       const assets = m.groups.filter(g => g.kind === kind);
-      return '<section class="scenario-block"><header><h3>' + heading + '</h3><small>' + assets.length + '개</small></header>' +
+      return '<section class="scenario-block"><header><h3>' + heading + '</h3><small>' + assets.length + ' assets</small></header>' +
         (assets.length ? assets.map(g => profileInputs(g)).join("") :
-          quiet("DFD에 등록된 " + (kind === "sat" ? "위성이" : "지상국이") + " 없습니다.")) +
+          quiet("No " + (kind === "sat" ? "satellites" : "ground stations") + " are registered in the DFD.")) +
         "</section>";
     };
-    const scope = '<section class="scenario-scope-strip"><strong>DFD에서 가져온 범위</strong><span>시작: ' +
-      esc(byId(sc.entry)?.name || "미지정") + '</span><span>목표 요소: ' +
-      esc(byId(sc.target)?.name || "미지정") + '</span><span>최종 목표: ' +
-      esc(goalLabel(sc.goal)) + '</span>' + button("start-scope", "DFD에서 변경") + '</section>';
-    const stages = '<div class="scenario-steps" role="group" aria-label="시나리오 입력 단계">' +
-      [["basics", "1 시간·위치·궤도"], ["radio", "2 링크별 통신 설정"], ["review", "3 입력 확인"]]
+    const scope = '<section class="scenario-scope-strip"><strong>Scope from DFD</strong><span>Entry: ' +
+      esc(byId(sc.entry)?.name || "Not specified") + '</span><span>Target element: ' +
+      esc(byId(sc.target)?.name || "Not specified") + '</span><span>Final goal: ' +
+      esc(goalLabel(sc.goal)) + '</span>' + button("start-scope", "Change in DFD") + '</section>';
+    const stages = '<div class="scenario-steps" role="group" aria-label="Scenario input steps">' +
+      [["basics", "1 Time, location, and orbit"], ["radio", "2 Per-link communications"], ["review", "3 Review inputs"]]
         .map(([step, title]) => '<button type="button" class="ctl scenario-step ' +
           (scenarioStep === step ? "picked" : "") + '" data-do="scenario-step-' + step +
           '" aria-pressed="' + (scenarioStep === step) + '"' + (linkMode === "off" ? " disabled" : "") + '>' + title + '</button>').join("") + '</div>';
-    const basic = '<div class="scenario-stage"><section class="scenario-block"><header><h3>분석 시간 · UTC</h3><small>모든 접촉 계산에 적용</small></header><div class="pair">' +
-      input("시작 · UTC", "sc.start", sc.start, "datetime-local") +
-      input("종료 · UTC", "sc.end", sc.end, "datetime-local") +
-      '</div><details><summary>고급 설정 · 샘플 간격</summary>' +
-      input("궤도 샘플 간격 (초)", "sc.step", sc.step, "number", 1) +
-      quiet("새 프로젝트는 60초로 시작합니다. 짧은 접촉을 더 세밀하게 확인할 때 변경하세요.") +
+    const basic = '<div class="scenario-stage"><section class="scenario-block"><header><h3>Analysis period · UTC</h3><small>Used for all contact calculations</small></header><div class="pair">' +
+      input("Start · UTC", "sc.start", sc.start, "datetime-local") +
+      input("End · UTC", "sc.end", sc.end, "datetime-local") +
+      '</div><details><summary>Advanced · sample interval</summary>' +
+      input("Orbit sample interval (seconds)", "sc.step", sc.step, "number", 1) +
+      quiet("New projects start with a 60-second interval. Reduce it to inspect short contacts in more detail.") +
       '</details></section><div class="scenario-asset-grid">' +
-      profiles("sat", "위성 궤도") + profiles("ground", "지상국 위치") +
-      '</div><div class="actions scenario-stage-actions">' + button("scenario-step-radio", "링크별 설정 →") + '</div></div>';
-    const radio = '<div class="scenario-stage"><p class="note">DFD에 그린 RF 흐름만 표시합니다. 연결된 두 자산의 주파수를 한 번에 설정합니다. 같은 자산의 같은 방향 흐름은 현재 하나의 장비 채널을 공유합니다.</p>' +
+      profiles("sat", "Satellite orbits") + profiles("ground", "Ground-station locations") +
+      '</div><div class="actions scenario-stage-actions">' + button("scenario-step-radio", "Per-link settings →") + '</div></div>';
+    const radio = '<div class="scenario-stage"><p class="note">Only RF flows drawn in the DFD are shown. Set the frequency for both connected assets together. Flows in the same direction on an asset currently share one equipment channel.</p>' +
       (rfFlows.length ? rfFlows.map(radioFlowInputs).join("") :
-        '<section class="scenario-block">' + quiet("DFD에 상향·하향·교차링크가 없습니다.") + '</section>') +
-      (rfFlows.some(e => e.kind === "crosslink") ? '<details class="scenario-block"><summary>교차링크 공통 설정</summary>' +
-        input("최대 교차링크 거리 (km)", "sc.isl_range", sc.isl_range, "number") +
-        select("지구 차폐 검사", "sc.los", ["unknown", "used", "not_used"], sc.los || "unknown") + '</details>' : "") +
-      '<details class="scenario-block"><summary>고급 설정 · 기존 주파수 이름과 표</summary>' +
-        quiet("기존 프로젝트의 주파수 이름을 확인하거나 여러 링크에 같은 주파수를 지정할 때 사용합니다.") +
+        '<section class="scenario-block">' + quiet("No uplink, downlink, or crosslink is drawn in the DFD.") + '</section>') +
+      (rfFlows.some(e => e.kind === "crosslink") ? '<details class="scenario-block"><summary>Common crosslink settings</summary>' +
+        input("Maximum crosslink range (km)", "sc.isl_range", sc.isl_range, "number") +
+        select("Earth-occlusion check", "sc.los", ["unknown", "used", "not_used"], sc.los || "unknown") + '</details>' : "") +
+      '<details class="scenario-block"><summary>Advanced · legacy frequency names and table</summary>' +
+        quiet("Use this to inspect legacy frequency names or assign the same frequency to multiple links.") +
         m.groups.map(g => { const p = sc.profiles[g.id] || {}; return '<div class="scenario-frequency-names"><strong>' + esc(g.name) + '</strong>' +
-          input("상향 주파수 이름", "profile." + g.id + ".up", p.up || "") +
-          input("하향 주파수 이름", "profile." + g.id + ".down", p.down || "") + '</div>'; }).join("") +
+          input("Uplink frequency name", "profile." + g.id + ".up", p.up || "") +
+          input("Downlink frequency name", "profile." + g.id + ".down", p.down || "") + '</div>'; }).join("") +
         frequencyTable(sc) + '</details><div class="actions scenario-stage-actions">' +
-        button("scenario-step-basics", "← 시간·궤도") + button("scenario-step-review", "입력 확인 →") + '</div></div>';
-    const extras = '<details class="scenario-block"><summary>공격 경로 관련 가정 · 필요한 경우만</summary>' +
-      select("외부 사건", "sc.event", C.scenario_events, sc.event, "없음") +
-      (sc.event ? select("사건 대상", "sc.event_target", pairs(scopeTargets()), sc.event_target, "선택") +
-        input("사건 가정 설명", "sc.event_basis", sc.event_basis || "") : "") +
-      '<details><summary>공개 출처의 자료</summary>' +
-        select("자료가 설명하는 자산", "sc.public_subject", pairs(m.groups), sc.public_subject, "미지정") +
-        choices("public", "공개된 자료 종류", ["design_config", "spacecraft_descriptors", "known_weaknesses", "command_history"], sc.public || []) +
+        button("scenario-step-basics", "← Time and orbit") + button("scenario-step-review", "Review inputs →") + '</div></div>';
+    const extras = '<details class="scenario-block"><summary>Attack-path assumptions · only when needed</summary>' +
+      select("External event", "sc.event", C.scenario_events, sc.event, "None") +
+      (sc.event ? select("Event target", "sc.event_target", pairs(scopeTargets()), sc.event_target, "Select") +
+        input("Event assumption description", "sc.event_basis", sc.event_basis || "") : "") +
+      '<details><summary>Public-source material</summary>' +
+        select("Asset described by the material", "sc.public_subject", pairs(m.groups), sc.public_subject, "Not specified") +
+        choices("public", "Types of public material", ["design_config", "spacecraft_descriptors", "known_weaknesses", "command_history"], sc.public || []) +
       '</details></details>';
-    const review = '<div class="scenario-stage"><section class="scenario-block"><h3>계산 전 입력 확인</h3>' +
-      scenarioReadiness() + quiet("입력 완료는 접촉 성공을 뜻하지 않습니다. 실제 접촉 여부는 계산 결과에서 확인하세요.") +
+    const review = '<div class="scenario-stage"><section class="scenario-block"><h3>Review inputs before calculation</h3>' +
+      scenarioReadiness() + quiet("Complete inputs do not imply contact. Check the calculated results for actual contact.") +
       '</section>' + extras + '<div class="actions scenario-stage-actions">' +
-      button("scenario-step-radio", "← 링크 설정") + button("review-input", "입력 확인") +
-      (rfFlows.length ? button("mission-contacts", "접촉 계산") : "") +
+      button("scenario-step-radio", "← Link settings") + button("review-input", "Review inputs") +
+      (rfFlows.length ? button("mission-contacts", "Contact calculation") : "") +
       '</div><p class="fb" id="studio-feedback" aria-live="polite"></p></div>';
-    return (linkMode === "off" ? '<div class="scenario-off-notice" role="status"><strong>접촉 계산 OFF · 시나리오 입력 잠김</strong><span>DFD에 그린 임무 링크와 공격자 가정으로 분석합니다. ON으로 전환하려면 시스템 DFD의 스위치를 사용하세요.</span></div>' : "") +
+    return (linkMode === "off" ? '<div class="scenario-off-notice" role="status"><strong>Contact calculation OFF · scenario inputs locked</strong><span>Analysis uses the mission links drawn in the DFD and the attacker assumptions. Use the switch in System DFD to turn ON contact calculation.</span></div>' : "") +
       scope + stages + '<fieldset class="scenario-form' + (linkMode === "off" ? ' is-disabled' : '') + '"' +
       (linkMode === "off" ? ' disabled aria-disabled="true"' : '') + '>' +
       (scenarioStep === "basics" ? basic : scenarioStep === "radio" ? radio : review) +
-      '</fieldset>' + footer("actor", "공격자 가정 →");
+      '</fieldset>' + footer("actor", "Attacker assumptions →");
   }
   function resourceCategory(type) {
-    if (["credential", "service_right", "supplier_insider"].includes(type)) return "권한";
-    if (isPlatform(type) || ["decoy", "emp_asset", "kinetic_asset", "laser_hpm"].includes(type)) return "자산";
-    return "장비·도구";
+    if (["credential", "service_right", "supplier_insider"].includes(type)) return "Permissions";
+    if (isPlatform(type) || ["decoy", "emp_asset", "kinetic_asset", "laser_hpm"].includes(type)) return "Assets";
+    return "Equipment and tools";
   }
   function resourceTypePicker(label, attr, current, blank) {
-    const groups = ["장비·도구", "자산", "권한"].map((category) => {
+    const groups = ["Equipment and tools", "Assets", "Permissions"].map((category) => {
       const options = C.attacker_resource_types.filter((type) => resourceCategory(type) === category);
       return '<optgroup label="' + category + '">' +
         options.map((type) => option(type, tx(type), current)).join("") + "</optgroup>";
     });
     return '<label class="field">' + label + "<select " + attr + ">" +
-      (blank ? option("", "종류 선택", current) : "") + groups.join("") + "</select></label>";
+      (blank ? option("", "Select a type", current) : "") + groups.join("") + "</select></label>";
   }
   function resourceForm(x) {
-    if (!x) return quiet("목록에서 자원을 선택하거나 새 자원을 추가하세요.");
+    if (!x) return quiet("Select a resource from the list or add one.");
     let h =
-      input("자원 이름", "res.name", x.name) +
-      resourceTypePicker("자원 종류", 'data-key="res.type"', x.type);
+      input("Resource name", "res.name", x.name) +
+      resourceTypePicker("Resource type", 'data-key="res.type"', x.type);
     if (x.mode === "possible")
       return (
         h +
         select(
-          "조달처",
+          "Source of acquisition",
           "res.provider",
           pairs(m.groups.filter(isProvider)),
           x.provider,
-          "미지정",
+          "Not specified",
         )
       );
     if (
@@ -1456,7 +1456,7 @@ async function start() {
     )
       h +=
         select(
-          "대상 데이터 흐름 · 선택만으로 접촉은 성립하지 않음",
+          "Target data flow · selection alone does not establish contact",
           "res.flow",
           pairs(
             m.edges.filter((f) =>
@@ -1469,79 +1469,79 @@ async function start() {
             ),
           ),
           x.flow,
-          "미지정",
+          "Not specified",
         ) +
         select(
-          "장비 대역",
+          "Equipment band",
           "res.band",
           ["unknown", "vhf", "uhf", "s", "l", "x", "ka"],
           x.band || "unknown",
         );
     if ((m.scenario.link_mode || "on") === "off" && ["rf_receiver", "rf_transmitter"].includes(x.type))
-      h += select("이 장비의 프레임 접촉 가정", "res.contact",
-        [["unknown", "가정하지 않음"], ["assumed", x.type === "rf_receiver" ?
-          (m.edges.find(f => f.id === x.flow)?.kind === "downlink" ? "선택한 하향링크의 프레임 수신 가능" : "선택한 상향링크의 프레임 관측 가능") :
-          "선택한 상향링크 수신기로 프레임 송신 가능"]],
-        x.contact || "unknown") + quiet("OFF 모드의 분석 가정입니다. 실제 RF 접촉이나 명령 수락을 계산·확인한 결과는 아닙니다.");
+      h += select("Frame-contact assumption for this device", "res.contact",
+        [["unknown", "Not assumed"], ["assumed", x.type === "rf_receiver" ?
+          (m.edges.find(f => f.id === x.flow)?.kind === "downlink" ? "Can receive frames on the selected downlink" : "Can observe frames on the selected uplink") :
+          "Can transmit frames to the selected uplink receiver"]],
+        x.contact || "unknown") + quiet("This is an OFF-mode analysis assumption, not a calculated RF contact or accepted command.");
     if (x.type === "credential")
       h +=
         select(
-          "대상 서비스",
+          "Target service",
           "res.service",
           pairs(m.nodes.filter(isService)),
           x.service,
-          "미지정",
+          "Not specified",
         ) +
         select(
-          "자격 범위",
+          "Credential scope",
           "res.scope",
           credentialUses,
           x.scope,
-          "미지정",
+          "Not specified",
         );
     if (x.type === "credential" && x.scope === "login") {
       const targets = groundSessionTargets(x, m);
       if (targets.length || x.sessionTarget)
-        h += select("이 로그인으로 접속 가능한 지상 관리망", "res.sessionTarget", pairs(targets),
-          x.sessionTarget, "미지정");
+        h += select("Ground management network reachable with this login", "res.sessionTarget", pairs(targets),
+          x.sessionTarget, "Not specified");
     }
     if (x.type === "service_right")
       h +=
         select(
-          "서비스 제공자",
+          "Service provider",
           "res.provider",
           pairs(m.groups.filter(isProvider)),
           x.provider,
-          "미지정",
+          "Not specified",
         ) +
         select(
-          "이용 범위",
+          "Access scope",
           "res.scope",
           serviceUses,
           x.scope,
-          "미지정",
+          "Not specified",
         );
     if (x.type === "supplier_insider")
-      h += select("접근 가능한 공급업체", "res.provider",
-        pairs(m.groups.filter(g => g.kind === "supplier")), x.provider, "미지정") +
-        choices("modules", "발사 전에 수정 가능한 위성 소프트웨어 모듈",
+      h += select("Accessible supplier", "res.provider",
+        pairs(m.groups.filter(g => g.kind === "supplier")), x.provider, "Not specified") +
+        choices("modules", "Satellite software modules modifiable before launch",
           m.nodes.filter(n => m.groups.some(g => g.id === n.asset && g.kind === "sat") &&
             [...(fixedRoles[n.st] || []), ...(n.v.roles || [])].includes("software_module")).map(n => n.id),
           x.modules || (x.module ? [x.module] : []));
     if (["exploit_tool", "maintenance_tool"].includes(x.type))
       h += select(
-        "대상 역할",
+        "Target role",
         "res.role",
         [...new Set(Object.values(C.roles_by_stencil).flat())].sort(),
         x.role,
-        "미지정",
+        "Not specified",
       );
     if (isPlatform(x.type))
       h += select(
-        "통제하는 위성", "res.assetRef", pairs(satellites()), x.assetRef, "DFD 외부의 독립 자산",
+        "Controlled satellite", "res.assetRef", pairs(satellites()), x.assetRef, "Independent asset outside the DFD",
       ) + choices(
         "mount",
-        "탑재 장비",
+        "Onboard equipment",
         m.resources
           .filter(isMountable)
           .map((y) => y.id),
@@ -1573,10 +1573,10 @@ async function start() {
       !v.scenario?.modes ||
       !v.scenario?.profiles
     )
-      throw Error("SatVAL v2 모델 구조를 확인하세요.");
+      throw Error("Check the SatVAL v2 model structure.");
     if (v.scenario.link_mode === undefined) v.scenario.link_mode = "on";
     if (!["on", "off"].includes(v.scenario.link_mode))
-      throw Error("링크 판정 모드는 ON 또는 OFF여야 합니다.");
+      throw Error("Link verification mode must be ON or OFF.");
     const all = arrays.flatMap((k) => v[k]),
       ids = new Set();
     for (const x of all) {
@@ -1594,7 +1594,7 @@ async function start() {
         ids.has(x.id) ||
         typeof x.name !== "string"
       )
-        throw Error("요소 ID 또는 이름을 확인하세요.");
+        throw Error("Check the element ID or name.");
       ids.add(x.id);
     }
     const groupIds = new Set(v.groups.map((g) => g.id)),
@@ -1606,7 +1606,7 @@ async function start() {
         g.layout &&
         (!tuple(g.layout, 4) || g.layout[2] <= 0 || g.layout[3] <= 0)
       )
-        throw Error("자산 영역의 위치와 크기를 확인하세요.");
+        throw Error("Check the asset area's position and size.");
     if (
       v.viewport &&
       (!Number.isFinite(v.viewport.x) ||
@@ -1614,7 +1614,7 @@ async function start() {
         !Number.isFinite(v.viewport.zoom) ||
         v.viewport.zoom <= 0)
     )
-      throw Error("캔버스의 위치와 확대 비율을 확인하세요.");
+      throw Error("Check the canvas position and zoom.");
     for (const n of v.nodes)
       if (
         !meta.has(n.st) ||
@@ -1624,7 +1624,7 @@ async function start() {
         (n.size && (!tuple(n.size, 2) || n.size.some((value) => value <= 0))) ||
         !n.v
       )
-        throw Error("DFD 요소의 소속 또는 유형이 유효하지 않습니다.");
+        throw Error("The DFD element's parent or type is invalid.");
     for (const e of v.edges)
       if (
         !meta.has(e.st) ||
@@ -1639,7 +1639,7 @@ async function start() {
           (!Array.isArray(e.v.commandRoutes) || !e.v.commandRoutes.every(path =>
             Array.isArray(path) && path.length && path.every(id => typeof id === "string"))))
       )
-        throw Error("DFD 흐름의 단말을 확인하세요.");
+        throw Error("Check the DFD flow endpoints.");
     if (!["dfd", "scenario", "actor", "result"].includes(v.page))
       v.page = "dfd";
     if (!ids.has(v.selected)) v.selected = v.nodes[0]?.id || v.groups[0].id;
@@ -1652,10 +1652,10 @@ async function start() {
       const f = inputEl.files?.[0];
       if (!f) return;
       if (f.size > 3_000_000)
-        throw Error("프로젝트 크기는 3 MB 이하여야 합니다.");
+        throw Error("The project must be 3 MB or smaller.");
       const file = JSON.parse(await f.text());
       if (file.format !== "satval-v2")
-        throw Error("v2 프로젝트 파일을 선택하세요.");
+        throw Error("Select a v2 project file.");
       checkModel(file.model);
       history.replaceState({}, "", location.pathname);
       draftKey = "satval.v2.project";
@@ -1693,7 +1693,7 @@ async function start() {
     try {
       localStorage.setItem(savedProjectsKey, JSON.stringify(rows));
     } catch {
-      window.alert("브라우저 저장 공간이 부족합니다. 내보내기에서 프로젝트 JSON을 저장하세요.");
+      window.alert("Browser storage is full. Export the project JSON to save your work.");
       return;
     }
     activeSavedId = identifier;
@@ -1708,11 +1708,11 @@ async function start() {
     if (!rows?.length) return "";
     const dfdOnly = (m.scenario.link_mode || "on") === "off";
     const reasons = {
-      missing_orbit_profile: "궤도 프로필 미입력",
-      missing_station_or_satellite_orbit_profile: "지상국 또는 위성 프로필 미입력",
-      station_mission_role_missing: "지상국 임무 역할 미지정",
-      no_station_operation_window: "지상국 운용 시간 미지정",
-      optical_pointing_model_not_available: "광 지향 계산 미지원",
+      missing_orbit_profile: "Orbit profile missing",
+      missing_station_or_satellite_orbit_profile: "Ground-station or satellite profile missing",
+      station_mission_role_missing: "Ground-station mission role not specified",
+      no_station_operation_window: "Ground-station operation window not specified",
+      optical_pointing_model_not_available: "Optical pointing calculation unavailable",
     };
     const utc = (value) => new Date(value).toISOString().slice(0, 19).replace("T", " ");
     const start = dfdOnly ? 0 : Date.parse(m.scenario.start.replace(/Z$/, "") + "Z");
@@ -1721,8 +1721,8 @@ async function start() {
       const flow = byId(row.flow);
       if (!flow) return "";
       const rfMissing = !dfdOnly && !row.reason && !row.signal_count && !rfInputsReady(flow);
-      const verdict = dfdOnly ? "DFD 선으로 사용" : row.reason ? "미계산" : rfMissing ? "RF 입력 부족 · 미검증" : row.frame_count ? "프레임 접촉 확인" : row.signal_count ? "신호만 확인" : "접촉 샘플 없음";
-      const label = row.frame_count ? "프레임" : "신호";
+      const verdict = dfdOnly ? "Using DFD line" : row.reason ? "Not calculated" : rfMissing ? "RF inputs missing · unverified" : row.frame_count ? "Frame contact confirmed" : row.signal_count ? "Signal only" : "No contact samples";
+      const label = row.frame_count ? "Frame" : "Signal";
       const spans = row.windows.map(([a, b]) => {
         const left = 100 * (Date.parse(a) - start) / (end - start);
         const width = 100 * (Date.parse(b) - Date.parse(a)) / (end - start);
@@ -1735,65 +1735,63 @@ async function start() {
       return '<div class="mission-contact" data-contact-flow="' + esc(row.flow) + '"><header><strong>' +
         esc(flow.name) + '</strong><span>' + esc(verdict) + '</span></header><p>' +
         esc(byId(flow.from)?.name) + " → " + esc(byId(flow.to)?.name) + ' <button type="button" class="ctl" data-view-flow="' +
-        esc(flow.id) + '">DFD에서 보기</button></p>' +
-        (dfdOnly ? quiet("실제 접촉 시각과 프레임 수신은 계산하지 않았습니다.") : row.reason ? quiet(reasons[row.reason] || row.reason) : rfMissing ? quiet("송신·수신기의 필수 RF 값이 빠져 접촉 여부를 판정할 수 없습니다.") :
-          '<div class="contact-track" aria-hidden="true">' + spans + '</div><small>신호 ' +
-          row.signal_count + '개 · 프레임 ' + row.frame_count + '개 샘플</small>') +
-        (periods ? '<details><summary>' + label + ' 접촉 구간 ' + row.windows.length +
-          '개 · UTC</summary><ul>' + periods + '</ul></details>' : "") + '</div>';
+        esc(flow.id) + '">View in DFD</button></p>' +
+        (dfdOnly ? quiet("Actual contact times and frame reception were not calculated.") : row.reason ? quiet(reasons[row.reason] || row.reason) : rfMissing ? quiet("Required transmitter or receiver RF values are missing, so contact cannot be determined.") :
+          '<div class="contact-track" aria-hidden="true">' + spans + '</div><small>Signal ' +
+          row.signal_count + ' signal samples · ' + row.frame_count + ' frame samples</small>') +
+        (periods ? '<details><summary>' + label + ' contact windows ' + row.windows.length +
+          '· UTC</summary><ul>' + periods + '</ul></details>' : "") + '</div>';
     }).join("");
-    return '<section class="mission-contacts"><h3>임무 링크</h3>' +
-      quiet(dfdOnly ? "OFF · DFD의 링크 선만 사용합니다. 공격자 장비의 접촉은 별도입니다." : utc(start) + " ~ " + utc(end) + " UTC · " + m.scenario.step +
-        "초 간격. 각 구간은 접촉이 확인된 첫 샘플과 마지막 샘플 사이입니다.") + items + '</section>';
+    return '<section class="mission-contacts"><h3>Mission links</h3>' +
+      quiet(dfdOnly ? "OFF · only DFD link lines are used. Attacker equipment contact is separate." : utc(start) + " ~ " + utc(end) + " UTC · " + m.scenario.step +
+        "-second interval. Each window spans its first and last confirmed contact samples.") + items + '</section>';
   }
   function resultView() {
     const goal = m.scenario.goal,
-      target = byId(m.scenario.target)?.name || "미지정";
+      target = byId(m.scenario.target)?.name || "Not specified";
     const graph = report?.graph;
     let h =
-      '<div class="analysis-toolbar"><dl class="proof-scope"><div><dt>공격 시작 요소</dt><dd>' +
-      esc(byId(m.scenario.entry)?.name || "미지정") +
-      '</dd></div><div><dt>목표 요소</dt><dd>' + esc(target) +
-      '</dd></div><div><dt>최종 목표</dt><dd>' + esc(goalLabel(goal)) +
+      '<div class="analysis-toolbar"><dl class="proof-scope"><div><dt>Attack entry element</dt><dd>' +
+      esc(byId(m.scenario.entry)?.name || "Not specified") +
+      '</dd></div><div><dt>Target element</dt><dd>' + esc(target) +
+      '</dd></div><div><dt>Final goal</dt><dd>' + esc(goalLabel(goal)) +
       '</dd></div></dl><div class="actions">' +
       '<button type="button" class="ctl" data-do="static" ' +
       (busy ? "disabled" : "") +
-      '>static.P 다운로드</button><button type="button" class="mainbtn" data-do="run" ' +
+      '>Download static.P</button><button type="button" class="mainbtn" data-do="run" ' +
       (busy ? "disabled" : "") +
       ">" +
-      (busy ? "계산 중…" : "그래프 계산") +
+      (busy ? "Calculating…" : "Calculate graph") +
       "</button></div></div>";
     if (runFault) h += '<p class="note" role="alert">' + esc(runFault) + "</p>";
-    if (busy) h += quiet("현재 모델의 입력을 생성하고 있습니다.");
+    if (busy) h += quiet("Generating inputs from the current model.");
     if (graph?.reachable)
       h += '<div class="proof-root"></div>';
     else if (graph)
       h +=
-        '<p class="proof-verdict" data-goal-reached="false"><strong>목표 미도달</strong><span>현재 static.P로 계산한 결과, 선택한 목표를 도출하는 근거가 없습니다.</span></p>';
+        '<p class="proof-verdict" data-goal-reached="false"><strong>Goal not reached</strong><span>No proof of the selected goal was derived from the current static.P.</span></p>';
     else if (!busy && !runFault)
-      h += quiet(!goal ? "미계산 · 계산용 최종 목표가 미지정 상태입니다. 시나리오 탭에서 목표를 선택하세요." :
-        "그래프 계산을 누르면 현재 모델로 MulVAL을 실행합니다.");
+      h += quiet(!goal ? "Not calculated · select a final goal in the Scenario view." :
+        "Select Calculate graph to run MulVAL on the current model.");
     if (report) {
       h += missionContactsPanel(report.mission_contacts);
       h +=
-        '<p class="quiet">시작 사실 ' +
+        '<p class="quiet">Starting facts: ' +
         report.fact_count +
-        "개" +
         (graph
-          ? " · MulVAL 노드 " +
+          ? " · MulVAL nodes: " +
             graph.nodes.length +
-            "개 · 연결 " +
-            graph.edges.length +
-            "개"
+            " · Edges: " +
+            graph.edges.length
           : "") +
         "</p>";
       if (report.notes.length)
         h +=
-          "<details open><summary>계산 범위</summary>" +
+          "<details open><summary>Calculation scope</summary>" +
           report.notes.map((n) => quiet(n)).join("") +
           "</details>";
       h +=
-        "<details><summary>실행 입력 static.P</summary><pre>" +
+        "<details><summary>Generated static.P input</summary><pre>" +
         esc(report.static) +
         "</pre></details>";
     }
@@ -1801,7 +1799,7 @@ async function start() {
       '<div class="analysis-result" aria-live="polite">' +
       h +
       "</div>" +
-      footer("dfd", "DFD로 돌아가기")
+      footer("dfd", "Return to DFD")
     );
   }
   async function evaluateInput(action) {
@@ -1834,7 +1832,7 @@ async function start() {
         throw Error(
           typeof data.detail === "string"
             ? data.detail
-            : "입력 형식을 확인하세요.",
+            : "Check the input format.",
         );
       if (key !== modelKey()) return;
       if (analyze || !report || data.sha256 !== report.sha256) report = data;
@@ -1853,7 +1851,7 @@ async function start() {
     const item = currentResource();
     const issue = item && assumptionIssue(item, m);
     return (
-      '<div class="two actor-layout"><section class="scenario-block"><h3>자원 목록</h3><div class="actions">' +
+      '<div class="two actor-layout"><section class="scenario-block"><h3>Resource list</h3><div class="actions">' +
       ["held", "possible"]
         .map(
           (k) =>
@@ -1862,18 +1860,18 @@ async function start() {
             '" aria-pressed="' + (m.resourceMode === k) + '" class="ctl ' +
             (m.resourceMode === k ? "picked" : "") +
             '">' +
-            (k === "held" ? "초기 보유·통제" : "조달 가능") + " · " +
+            (k === "held" ? "Initially held or controlled" : "Available to acquire") + " · " +
             m.resources.filter((r) => r.mode === k).length +
             "</button>",
         )
         .join("") +
       "</div>" +
       quiet(m.resourceMode === "held"
-        ? "시나리오가 시작될 때 이미 가진 장비, 통제하는 자산, 사용할 수 있는 권한을 등록하세요."
-        : "나중에 확보할 수 있는 자원과 조달처를 등록하세요.") +
+        ? "Register equipment already held, controlled assets, and usable permissions at the start of the scenario."
+        : "Register resources that may be acquired later and where they can be obtained.") +
       '<div class="resource-add">' +
-      resourceTypePicker("추가할 자원 종류", 'id="new-resource-type"', "", true) +
-      '<button type="button" class="ctl" data-do="res-add" disabled>추가</button></div>' +
+      resourceTypePicker("Type of resource to add", 'id="new-resource-type"', "", true) +
+      '<button type="button" class="ctl" data-do="res-add" disabled>Add</button></div>' +
       (rows.length
         ? rows
             .map(
@@ -1889,18 +1887,18 @@ async function start() {
                 "</small></button>",
             )
             .join("")
-        : quiet("등록한 자원 없음")) +
-      '</section><section class="scenario-block"><h3>선택한 자원 속성</h3>' +
+        : quiet("No resources registered")) +
+      '</section><section class="scenario-block"><h3>Selected resource properties</h3>' +
       resourceForm(item) +
       (issue ? '<p class="note" role="status">' + esc(issue) + "</p>" : "") +
-      (item ? button("res-delete", "자원 삭제") : "") +
+      (item ? button("res-delete", "Delete resource") : "") +
       "</section></div>" +
-      footer("result", "공격 그래프 →")
+      footer("result", "Attack graph →")
     );
   }
   function frequencyTable(sc) {
     return (
-      "<h3>공통 주파수표</h3>" +
+      "<h3>Common frequency table</h3>" +
       Object.entries(sc.frequencies || {})
         .map(
           ([name, hz]) =>
@@ -1910,38 +1908,38 @@ async function start() {
             esc(hz) +
             ' Hz</span><button type="button" class="ctl" data-remove-freq="' +
             esc(name) +
-            '">삭제</button></div>',
+            '">Delete</button></div>',
         )
         .join("") +
-      input("주파수 이름", "sc.freq_name", sc.freq_name) +
-      input("주파수 (Hz)", "sc.freq_hz", sc.freq_hz, "number") +
-      button("add-frequency", "주파수 등록")
+      input("Frequency name", "sc.freq_name", sc.freq_name) +
+      input("Frequency (Hz)", "sc.freq_hz", sc.freq_hz, "number") +
+      button("add-frequency", "Add frequency")
     );
   }
   function errors() {
     const sc = m.scenario,
       err = [];
     if ((sc.link_mode || "on") === "on" && (!sc.start || !sc.end || sc.start >= sc.end))
-      err.push("종료 시각을 시작 시각 뒤로 설정하세요.");
+      err.push("Set the end time after the start time.");
     const orbitConfigured = satellites().some(g => sc.profiles[g.id]?.line1 || sc.profiles[g.id]?.line2);
     const stepEntered = sc.step != null && sc.step !== "";
     if ((sc.link_mode || "on") === "on" && (orbitConfigured || stepEntered) && (!Number.isInteger(Number(sc.step)) || Number(sc.step) < 1))
-      err.push("샘플 간격에 1초 이상의 정수를 입력하세요.");
+      err.push("Enter a whole-number sample interval of at least one second.");
     if (!entryUnits().some((n) => n.id === sc.entry) || !goalTargets().some((n) => n.id === sc.target))
-      err.push("DFD에서 시작 요소와 목표 요소를 선택하세요.");
+      err.push("Select an entry and target element in the DFD.");
     if (!Object.hasOwn(goalNames, sc.goal))
-      err.push("DFD의 시나리오 범위에서 계산용 최종 목표를 선택하세요.");
+      err.push("Select a final goal in the DFD scenario scope.");
     if (sc.event && !scopeTargets().some((n) => n.id === sc.event_target))
-      err.push("외부 사건이 발생하는 대상을 선택하세요.");
+      err.push("Select the target of the external event.");
     if ((sc.link_mode || "on") === "off" && sc.event && !sc.event_basis)
-      err.push("OFF에서 사건을 가정하려면 사건 가정 설명을 입력하세요.");
+      err.push("Describe the event assumption in OFF mode.");
     if (sc.goal === "EXF-0003.02" &&
         (!goalFlows().some((e) => e.id === sc.goal_flow) ||
          !["telemetry", "status_event", "payload_science"].includes(sc.goal_data) ||
          !m.edges.find((e) => e.id === sc.goal_flow)?.data.includes(sc.goal_data)))
-      err.push("EXF 목표에는 대상 위성의 하향 흐름과 포착할 데이터 종류를 선택하세요.");
+      err.push("For an EXF goal, select the target satellite's downlink and the data to capture.");
     if ((sc.link_mode || "on") === "on" && sc.public?.length && !m.groups.some((g) => g.id === sc.public_subject))
-      err.push("공개 자료가 설명하는 자산을 선택하세요.");
+      err.push("Select the asset described by the public material.");
     for (const g of m.groups) {
       const p = sc.profiles[g.id] || {};
       if (
@@ -1949,7 +1947,7 @@ async function start() {
         (p.start || p.end) &&
         (!p.start || !p.end || p.end <= p.start)
       )
-        err.push(g.name + " 운용 구간을 확인하세요.");
+        err.push(g.name + " Check the operation window.");
     }
     return err;
   }
@@ -1975,14 +1973,14 @@ async function start() {
       if (!id) return;
       const eligible = scopePick === "entry" ? entryUnits() : goalTargets();
       if (!eligible.some((n) => n.id === id)) {
-        notice = scopePick === "entry" ? "Entry는 프로세스, 저장소, 외부 주체에서 선택하세요." : "목표는 자산 또는 구성요소에서 선택하세요.";
+        notice = scopePick === "entry" ? "Choose an Entry from processes, data stores, or external entities." : "Choose a target asset or component.";
         paint();
         return;
       }
       m.scenario[scopePick] = id;
       notice = scopePick === "entry"
-        ? "시작 요소를 지정했습니다. 이제 목표 요소를 선택하세요."
-        : "목표 요소로 지정했습니다. 최종 목표를 확인하고 시나리오로 진행하세요.";
+        ? "The entry is set. Now select the target element."
+        : "The target is set. Check the final goal and continue to Scenario.";
       scopePick = "target";
       draw();
       store();
@@ -2006,7 +2004,7 @@ async function start() {
         shape(o.st) === "bound" ||
         o.st === "Free Text Annotation")
     ) {
-      notice = "연결할 프로세스·저장소·외부 주체를 선택하세요.";
+      notice = "Select a process, data store, or external entity to connect.";
       paint();
       return;
     }
@@ -2018,12 +2016,12 @@ async function start() {
     ) {
       if (!pending.from) {
         pending.from = id;
-        notice = "도착 요소를 선택하세요.";
+        notice = "Select the destination element.";
         paint();
         return;
       }
       if (pending.from === id) {
-        notice = "다른 도착 요소를 선택하세요.";
+        notice = "Select a different destination element.";
         paint();
         return;
       }
@@ -2119,7 +2117,7 @@ async function start() {
   function pickTemplate(st) {
     if (!meta.has(st)) return;
     if (!m.groups.length) {
-      notice = "먼저 + 위성 또는 + 지상국으로 영역을 추가하세요.";
+      notice = "Add a satellite or ground-station area first.";
       paint();
       return;
     }
@@ -2128,7 +2126,7 @@ async function start() {
     template = st;
     draft = newDraft(st);
     pending = { placing: true };
-    notice = shape(st) === "flow" ? "출발 요소를 선택하세요." : "캔버스에서 배치할 위치를 선택하세요.";
+    notice = shape(st) === "flow" ? "Select the source element." : "Select a placement location on the canvas.";
     for (const button of root.querySelectorAll("#studio-list [data-st]"))
       button.setAttribute("aria-pressed", String(button.dataset.st === st));
     inspector();
@@ -2388,7 +2386,7 @@ async function start() {
         !(hz > 0 && Number.isFinite(hz))
       ) {
         window.alert(
-          "영문으로 시작하는 주파수 이름과 양수 Hz 값을 입력하세요.",
+          "Enter a frequency name beginning with a letter and a positive Hz value.",
         );
         return;
       }
@@ -2420,7 +2418,7 @@ async function start() {
       const current = savedProjects().find(row => row.id === activeSavedId);
       root.querySelector("#project-save-name").value = current?.name ||
         (new URLSearchParams(location.search).has("example") ? example?.title : null) ||
-        root.querySelector(".mast small").textContent || "새 프로젝트";
+        root.querySelector(".mast small").textContent || "New project";
       saveDialog.returnValue = "";
       saveDialog.showModal();
       return;
@@ -2436,7 +2434,7 @@ async function start() {
       const err = errors();
       root.querySelector("#studio-feedback").textContent = err.length
         ? err.join(" ")
-        : "분석 시간과 시나리오 입력을 확인했습니다.";
+        : "Analysis time and scenario inputs reviewed.";
       return;
     }
     if (cmd === "cancel") {
@@ -2470,7 +2468,7 @@ async function start() {
       m.groups.push({
         id: ident,
         name:
-          (kind === "sat" ? "위성 " : "지상국 ") +
+          (kind === "sat" ? "Satellite " : "Ground station ") +
           (m.groups.filter((g) => g.kind === kind).length + 1),
         kind,
       });
@@ -2603,7 +2601,7 @@ async function start() {
     pickTemplate(st);
     if (shape(st) === "flow") {
       pending = { placing: true };
-      notice = "출발 요소를 선택하세요.";
+      notice = "Select the source element.";
       paint();
       return;
     }
@@ -2686,10 +2684,10 @@ async function start() {
 }
 start().catch((error) => {
   document.getElementById("studio-body").textContent =
-    "편집기를 열 수 없습니다. " + error.message;
+    "Could not open the editor. " + error.message;
 });
 async function loadContract() {
   const response = await fetch("/api/v2/schema");
-  if (!response.ok) throw Error("v2 입력 정의를 읽을 수 없습니다.");
+  if (!response.ok) throw Error("Could not read the v2 input definitions.");
   return response.json();
 }

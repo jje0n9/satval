@@ -17,30 +17,30 @@ from satval_project.inventory import atom, store_key
 
 
 CAPABILITIES = {
-    "hasJammer": "재밍 장비", "remoteUpdateCapable": "원격 업데이트", "writableCodeStore": "쓰기 가능한 코드 저장소",
-    "hasRFTransmitter": "RF 송신", "hasRFReceiver": "RF 수신",
-    "islEndpoint": "ISL 인터페이스", "providesTelemetry": "텔레메트리",
-    "modifiableOnBoardValues": "명령값 변경 기능", "hasValidCredential": "유효 자격증명",
-    "hasBootMemory": "부트 메모리", "hasOperatingSystem": "운영체제",
-    "hasAuditLog": "감사 로그", "hasCryptoFunction": "암호 기능",
+    "hasJammer": "Jammer", "remoteUpdateCapable": "Remote update", "writableCodeStore": "Writable code store",
+    "hasRFTransmitter": "RF transmission", "hasRFReceiver": "RF reception",
+    "islEndpoint": "ISL interface", "providesTelemetry": "Telemetry",
+    "modifiableOnBoardValues": "Command-value modification", "hasValidCredential": "Valid credential",
+    "hasBootMemory": "Boot memory", "hasOperatingSystem": "Operating system",
+    "hasAuditLog": "Audit log", "hasCryptoFunction": "Cryptographic function",
 }
 FACT_FORMS = {
-    "networkServiceInfo": ("네트워크 서비스", ["자산", "서비스", "프로토콜", "포트", "실행 권한"]),
-    "vulExists": ("취약점", ["자산", "취약점 ID", "서비스", "공격 범위", "결과"]),
-    "spaceProtocolInfo": ("우주 통신 프로토콜", ["자산", "방향", "서비스", "프로토콜", "모드"]),
-    "protocolAuthService": ("프로토콜 인증", ["자산", "방향", "프로토콜", "상태"]),
-    "protocolConfService": ("프로토콜 암호화", ["자산", "방향", "프로토콜", "상태"]),
-    "protocolAntiReplay": ("재전송 방어", ["자산", "방향", "프로토콜", "상태"]),
-    "rfEndpoint": ("RF 인터페이스", ["자산", "방향"]),
-    "localFileProtection": ("저장소 접근 권한", ["자산", "사용자", "권한", "파일 경로"]),
-    "hasValidCredential": ("보유 자격증명", ["공격자", "대상 자산"]),
-    "reconSourceAvailable": ("정찰 정보", ["위성", "정보 출처", "정보 종류"]),
-    "osintAvailable": ("공개 정보", ["위성"]),
-    "hasPhysicalAccess": ("물리 접근", ["공격자", "대상 자산"]),
+    "networkServiceInfo": ("Network service", ["Asset", "Service", "Protocol", "Port", "Execution permission"]),
+    "vulExists": ("Vulnerability", ["Asset", "Vulnerability ID", "Service", "Attack scope", "Outcome"]),
+    "spaceProtocolInfo": ("Space communications protocol", ["Asset", "Direction", "Service", "Protocol", "Mode"]),
+    "protocolAuthService": ("Protocol authentication", ["Asset", "Direction", "Protocol", "Status"]),
+    "protocolConfService": ("Protocol encryption", ["Asset", "Direction", "Protocol", "Status"]),
+    "protocolAntiReplay": ("Anti-replay protection", ["Asset", "Direction", "Protocol", "Status"]),
+    "rfEndpoint": ("RF interface", ["Asset", "Direction"]),
+    "localFileProtection": ("Storage access permission", ["Asset", "User", "Permission", "File path"]),
+    "hasValidCredential": ("Held credential", ["Attacker", "Target asset"]),
+    "reconSourceAvailable": ("Reconnaissance information", ["Satellite", "Information source", "Information type"]),
+    "osintAvailable": ("Public information", ["Satellite"]),
+    "hasPhysicalAccess": ("Physical access", ["Attacker", "Target asset"]),
 }
 
 
-def new_project(name: str = "새 시스템 모델") -> Project:
+def new_project(name: str = "New system model") -> Project:
     now = datetime.now(timezone.utc).replace(minute=0, second=0, microsecond=0)
     return Project(name=name, scenario={
         "time": {"start_utc": now.isoformat().replace("+00:00", "Z"),
@@ -53,7 +53,7 @@ def finite(value, default=0):
     if value is None:
         return default
     if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
-        raise ValueError("좌표와 크기는 유한한 숫자여야 합니다.")
+        raise ValueError("Coordinates and dimensions must be finite numbers.")
     return value
 
 
@@ -87,35 +87,35 @@ def edit(project: Project, operation: dict) -> Project:
     def node_id():
         value = operation["id"]
         if value not in nodes:
-            raise ValueError("선택한 요소가 없습니다.")
+            raise ValueError("No element is selected.")
         return value
 
     if kind == "storage_host":
         node = nodes[node_id()]
         if "storage" in node and node.get("parent_id") and operation["host"] != node["parent_id"]:
             if "host_accounts" not in nodes.get(operation["host"], {}):
-                raise ValueError("자료를 보관할 호스트를 선택하세요.")
+                raise ValueError("Select a host for the stored data.")
             kind = "update_node"
             operation = {"id": node["id"], "parent_id": operation["host"], "spatial": True}
 
     if kind == "rename_project":
-        p.name = str(operation["name"]).strip() or "새 시스템 모델"
+        p.name = str(operation["name"]).strip() or "New system model"
     elif kind == "add_node":
         asset = operation["id"]
         if not isinstance(asset, str) or not ATOM.fullmatch(asset) or asset in nodes:
-            raise ValueError("ID는 소문자로 시작하는 고유한 영문·숫자·밑줄이어야 합니다.")
+            raise ValueError("The ID must be unique, start with a lowercase letter, and contain letters, digits, or underscores.")
         template = operation["kind"]
         parent = operation.get("parent_id") or None
         label = operation.get("label") or asset
         if template in {"process", "data_store", "external_entity"}:
             if parent and parent not in nodes:
-                raise ValueError("소속 자산을 찾을 수 없습니다.")
+                raise ValueError("Parent asset not found.")
             p.diagram["nodes"][asset] = {"model_node": True, "kind": template, "dfd_type": template, "label": label}
             if parent:
                 p.add_fact(Fact("componentOf", [asset, parent]).render() + ".")
         elif template in dfd.COMPONENTS:
             if parent and parent not in nodes:
-                raise ValueError("추가할 자산 영역을 찾을 수 없습니다.")
+                raise ValueError("Asset area for the new element not found.")
             dfd.add_component(p, asset, template, label, parent)
         else:
             physical = {"id": asset}
@@ -137,7 +137,7 @@ def edit(project: Project, operation: dict) -> Project:
         asset = node_id()
         mode = operation.get("mode")
         if "operating_mode" not in nodes[asset] or mode not in ("", "nominal", "safe", "test"):
-            raise ValueError("위성 또는 구성요소의 운용 모드를 선택하세요.")
+            raise ValueError("Select an operating mode for the satellite or component.")
         existing = [s for s in p.facts if s.fact.signature == "operatingMode/2"
                     and atom(s.fact.arguments[0]) == asset]
         if mode:
@@ -157,20 +157,20 @@ def edit(project: Project, operation: dict) -> Project:
             meta["label"] = str(operation["label"]) or asset
         if "dfd_type" in operation:
             if operation["dfd_type"] not in {"process", "data_store", "external_entity"}:
-                raise ValueError("지원하지 않는 DFD 요소입니다.")
+                raise ValueError("Unsupported DFD element.")
             if operation["dfd_type"] != "data_store" and nodes[asset].get("storage", {}).get("fact_ids"):
-                raise ValueError("보관 자료와 권한을 사용하는 요소는 데이터 저장소로 표시합니다.")
+                raise ValueError("An element with stored data and permissions must be a data store.")
             meta["dfd_type"] = operation["dfd_type"]
         if "trust_boundary" in operation:
             if type(operation["trust_boundary"]) is not bool:
-                raise ValueError("신뢰 경계 설정은 참/거짓이어야 합니다.")
+                raise ValueError("Trust-boundary setting must be true or false.")
             meta["trust_boundary"] = operation["trust_boundary"]
         if "parent_id" in operation and (operation["parent_id"] or None) != nodes[asset].get("parent_id"):
             parent = operation["parent_id"] or None
             if parent and (parent not in nodes or parent in descendants(p, asset)):
-                raise ValueError("소속 관계가 순환하거나 존재하지 않는 자산입니다.")
+                raise ValueError("The parent relationship is cyclic or the asset does not exist.")
             if nodes[asset]["kind"] in {"satellite", "attacker", "ground_station"} and parent:
-                raise ValueError("위성·지상국·공격자는 최상위 자산입니다.")
+                raise ValueError("Satellites, ground stations, and attackers are top-level assets.")
             move_store(p, nodes[asset], parent, nodes)
             for statement in list(p.facts):
                 if statement.fact.signature == "componentOf/2" and statement.fact.arguments[0] == asset:
@@ -192,16 +192,16 @@ def edit(project: Project, operation: dict) -> Project:
     elif kind == "public_source":
         asset = node_id()
         if nodes[asset]["kind"] != "satellite":
-            raise ValueError("공개 자료는 위성의 보안 속성에서 설정해 주세요.")
+            raise ValueError("Set public sources in the satellite security properties.")
         set_public_source(p, asset, operation.get("kind"), operation.get("enabled"))
     elif kind == "mission_links":
         asset = node_id()
         role = nodes[asset]["kind"]
         if role not in {"ground_station", "satellite"}:
-            raise ValueError("운용 관계는 지상국·위성 자산의 속성입니다.")
+            raise ValueError("Operational relationships belong to ground-station and satellite assets.")
         selected = operation.get("related_ids")
         if not isinstance(selected, list) or any(not isinstance(value, str) for value in selected):
-            raise ValueError("운용 대상은 자산 ID 목록이어야 합니다.")
+            raise ValueError("Operational targets must be a list of asset IDs.")
         own_index = 0 if role == "ground_station" else 1
         other_index = 1 - own_index
         opposite = "satellite" if role == "ground_station" else "ground_station"
@@ -210,7 +210,7 @@ def edit(project: Project, operation: dict) -> Project:
         selected = list(dict.fromkeys(selected))
         # Preserve imported relationships of unknown type unless explicitly removed.
         if any(value not in existing and nodes.get(value, {}).get("kind") != opposite for value in selected):
-            raise ValueError("지상국과 위성 사이의 운용 관계만 추가할 수 있습니다.")
+            raise ValueError("Only ground-station to satellite operational relationships can be added.")
         for statement in matches:
             if statement.fact.arguments[other_index] not in selected:
                 p.remove_fact(statement.id)
@@ -240,14 +240,14 @@ def edit(project: Project, operation: dict) -> Project:
             viewport = operation["viewport"]
             zoom = finite(viewport.get("zoom"), 1)
             if not 0.05 <= zoom <= 4:
-                raise ValueError("확대 비율이 범위를 벗어났습니다.")
+                raise ValueError("Zoom ratio is out of range.")
             p.diagram["viewport"] = {"x": finite(viewport.get("x")), "y": finite(viewport.get("y")), "zoom": zoom}
     elif kind == "delete_node":
         asset = node_id()
         removed = descendants(p, asset)
         opaque = [s for s in p.statements if s.opaque and any(re.search(rf"\b{re.escape(a)}\b", s.source) for a in removed)]
         if opaque:
-            raise ValueError("보존된 고급 구문이 이 요소를 참조합니다. 원문을 확인한 후 삭제해 주세요.")
+            raise ValueError("A preserved advanced statement references this element. Review it before deleting the element.")
         removed_scopes = {(nodes[n]["storage"]["host"], nodes[n]["storage"]["path"])
                           for n in removed if "storage" in nodes[n]}
         for statement in list(p.statements):
@@ -283,10 +283,10 @@ def edit(project: Project, operation: dict) -> Project:
             # Computed links have stable identities, but only their presentation
             # is editable. Never turn a drag into a declared connectivity fact.
             if kind != "flow_route" or not isinstance(flow_id, str) or not flow_id.startswith("physical_"):
-                raise ValueError("연결을 찾을 수 없습니다.")
+                raise ValueError("Flow not found.")
             from .physical import calculate
             if flow_id not in {flow["id"] for flow in calculate(p)["flows"]}:
-                raise ValueError("계산된 연결이 변경되었습니다. 현재 표시된 선을 다시 선택해 주세요.")
+                raise ValueError("The calculated flow changed. Select the currently displayed line again.")
         meta = p.diagram.setdefault("flow_metadata", {}).setdefault(flow_id, {})
         if kind == "flow_route":
             offset = operation.get("offset")
@@ -294,12 +294,12 @@ def edit(project: Project, operation: dict) -> Project:
                 meta.pop("route_offset", None)
             else:
                 if not isinstance(offset, dict) or any(offset.get(key) is None for key in ("x", "y")):
-                    raise ValueError("흐름 경로에는 x, y 좌표가 필요합니다.")
+                    raise ValueError("A flow path needs x and y coordinates.")
                 meta["route_offset"] = {key: finite(offset[key]) for key in ("x", "y")}
         else:
             source, target = operation["source"], operation["target"]
             if source not in nodes or target not in nodes:
-                raise ValueError("연결의 양쪽 요소가 존재해야 합니다.")
+                raise ValueError("Both endpoints of a flow must exist.")
             design = next((f for f in p.diagram.get("flows", []) if f["id"] == flow_id), None)
             if design is not None:
                 design.update(source=source, target=target)
@@ -310,21 +310,21 @@ def edit(project: Project, operation: dict) -> Project:
             for key in ("source_handle", "target_handle"):
                 if operation.get(key):
                     if operation[key] not in {"left", "right", "top", "bottom"}:
-                        raise ValueError("지원하지 않는 연결점입니다.")
+                        raise ValueError("Unsupported connection handle.")
                     meta[key] = operation[key]
                 else:
                     meta.pop(key, None)
     elif kind in {"add_flow", "update_flow"}:
         source, target = operation["source"], operation["target"]
         if source not in nodes or target not in nodes:
-            raise ValueError("연결의 양쪽 요소가 존재해야 합니다.")
+            raise ValueError("Both endpoints of a flow must exist.")
         flow_kind = operation["kind"]
         old_id = operation.get("id") if kind == "update_flow" else None
         old_meta = deepcopy(p.diagram.get("flow_metadata", {}).get(old_id, {}))
         keep_id = old_id and flow_kind in {"internal_bus", "network_access"} and any(s.id == old_id for s in p.facts)
         if old_id:
             if old_id not in {flow["id"] for flow in p.graph()["flows"]}:
-                raise ValueError("연결을 찾을 수 없습니다.")
+                raise ValueError("Flow not found.")
             if not keep_id and any(s.id == old_id for s in p.facts):
                 p.remove_fact(old_id)
             p.diagram["flows"] = [flow for flow in p.diagram.get("flows", []) if flow["id"] != old_id]
@@ -348,7 +348,7 @@ def edit(project: Project, operation: dict) -> Project:
     elif kind == "delete_flow":
         flow_id = operation["id"]
         if flow_id not in {flow["id"] for flow in p.graph()["flows"]}:
-            raise ValueError("연결을 찾을 수 없습니다.")
+            raise ValueError("Flow not found.")
         if any(s.id == flow_id for s in p.facts):
             p.remove_fact(flow_id)
         p.diagram["flows"] = [flow for flow in p.diagram.get("flows", []) if flow["id"] != flow_id]
@@ -372,7 +372,7 @@ def edit(project: Project, operation: dict) -> Project:
         asset = node_id()
         predicate = operation["predicate"]
         if predicate not in CAPABILITIES or predicate == "hasValidCredential":
-            raise ValueError("지원하지 않는 단일 자산 속성입니다.")
+            raise ValueError("Unsupported single-asset property.")
         matches = [s for s in p.facts if s.fact.predicate == predicate and s.fact.arguments == [asset]]
         if operation["enabled"] and not matches:
             p.add_fact(Fact(predicate, [asset]).render() + ".")
@@ -384,7 +384,7 @@ def edit(project: Project, operation: dict) -> Project:
         protected = {"attacker", "satellite", "groundStation", "componentOf", "attackerLocated", "attackGoal", "linkCapable", "linkPrecedes", "temporalCrosslinkStep", "gsUplinkOverlapOpportunity"}
         old = next((s for s in p.facts if s.id == operation.get("statement_id")), None)
         if fact.predicate in protected or (old and old.fact.predicate in protected):
-            raise ValueError("이 속성은 요소·소속·Entry·Target 설정에서 수정해 주세요.")
+            raise ValueError("Edit this property through element, parent, Entry, or Target settings.")
         if operation.get("statement_id"):
             p.replace_fact(operation["statement_id"], fact.render() + ".")
         else:
@@ -392,13 +392,13 @@ def edit(project: Project, operation: dict) -> Project:
     elif kind == "delete_fact":
         old = next((s for s in p.statements if s.id == operation["id"]), None)
         if old and old.fact and old.fact.predicate in {"attacker", "satellite", "groundStation", "componentOf", "attackerLocated", "attackGoal"}:
-            raise ValueError("요소·소속·Entry·Target 설정에서 수정해 주세요.")
+            raise ValueError("Edit this through element, parent, Entry, or Target settings.")
         p.remove_fact(operation["id"])
     elif kind == "physical":
         asset = node_id()
         config = deepcopy(operation["config"])
         if not isinstance(config, dict):
-            raise ValueError("물리 설정은 객체여야 합니다.")
+            raise ValueError("Physical settings must be an object.")
         config["id"] = asset
         role = nodes[asset]["kind"]
         entities = p.scenario.setdefault("entities", {})
@@ -406,14 +406,14 @@ def edit(project: Project, operation: dict) -> Project:
             entities["satellite"] = [cfg for k, cfg in entity_configs(p.scenario) if k == "satellite" and cfg["id"] != asset] + [config]
         elif role in {"attacker", "ground_station"}:
             if entities.get(role, {}).get("id", asset) != asset:
-                raise ValueError("이 유형의 물리 자산은 하나만 지원합니다.")
+                raise ValueError("Only one physical asset of this type is supported.")
             entities[role] = config
         else:
-            raise ValueError("물리 설정은 소속 위성·지상국·공격자에서 입력합니다.")
+            raise ValueError("Enter physical settings on the parent satellite, ground station, or attacker.")
     elif kind == "scenario":
         settings = deepcopy(operation["settings"])
         if not isinstance(settings, dict) or "entities" in settings or "include" in settings:
-            raise ValueError("시나리오 설정에는 장비 목록을 포함할 수 없습니다.")
+            raise ValueError("Scenario settings cannot contain an equipment list.")
         p.scenario = {**settings, "entities": p.scenario.get("entities", {})}
     elif kind in {"boundary", "delete_boundary"}:
         boundary_id = operation.get("id") or "b_" + uuid4().hex
@@ -421,15 +421,15 @@ def edit(project: Project, operation: dict) -> Project:
         previous = next((item for item in boundaries if item["id"] == boundary_id), {})
         p.diagram["boundaries"] = [item for item in boundaries if item["id"] != boundary_id]
         if kind == "boundary":
-            boundary = {**previous, "id": boundary_id, "label": operation.get("label", previous.get("label", "신뢰 경계")),
+            boundary = {**previous, "id": boundary_id, "label": operation.get("label", previous.get("label", "Trust boundary")),
                         "members": operation.get("members", previous.get("members", []))}
             for field, default in (("x", 40), ("y", 40), ("width", 600), ("height", 360)):
                 boundary[field] = finite(operation.get(field, previous.get(field, default)))
             if boundary["width"] < 100 or boundary["height"] < 80 or any(member not in nodes for member in boundary["members"]):
-                raise ValueError("경계 크기 또는 포함 요소를 확인해 주세요.")
+                raise ValueError("Check boundary size and contained elements.")
             p.diagram["boundaries"].append(boundary)
             if operation.get("spatial"):
                 dfd.synchronize(p)
     else:
-        raise ValueError(f"지원하지 않는 편집 명령: {kind}")
+        raise ValueError(f"Unsupported edit command: {kind}")
     return p

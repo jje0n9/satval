@@ -105,7 +105,7 @@ def test_unknown_imported_relationship_is_retained_until_explicitly_removed():
 def test_relationship_is_no_longer_editable_as_data_flow():
     p = model()
     before = p.to_dict()
-    with pytest.raises(ValueError, match='영역 속성'):
+    with pytest.raises(ValueError, match='asset-area properties'):
         edit(p, {'type': 'add_flow', 'source': 'gs_a', 'target': 'sat_a', 'kind': 'ground_link'})
     assert p.to_dict() == before
 

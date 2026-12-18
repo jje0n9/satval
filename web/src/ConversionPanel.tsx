@@ -12,20 +12,20 @@ export function ConversionPanel({
   return (
     <div className="conversion-report">
       <p>
-        분석 연결 {report.static_count}개 · Data flow {report.logical_count}개 ·
-        시나리오 계산 {report.scenario_count}개 · 주석 {report.annotation_count}
-        개 · 운용 관계 {report.relationships.length}개
+        {report.static_count} analysis connections · {report.logical_count} data flows ·{" "}
+        {report.scenario_count} scenario calculations · {report.annotation_count} annotations ·{" "}
+        {report.relationships.length} operational relationships
       </p>
       {report.logical_count > 0 && (
         <p className="hint">
-          일반 Data flow는 DFD에 보존되며 분석·내보내기를 막지 않습니다. 이
-          선만으로 통신 접근 권한을 가정하지 않습니다. 통신 세부 조건은 선택
-          사항입니다.
+          Generic data flows remain in the DFD and do not block analysis or export. A
+          line alone does not imply communication access. Communication details are
+          optional.
         </p>
       )}
       <p className="hint">
-        이름·배치·신뢰 경계·주석은 static.P의 DFD 주석에 보관되어 다시 가져올 때
-        복원됩니다. RF·ISL 계산 결과는 실행 시 재생성됩니다.
+        Names, layout, trust boundaries, and annotations are stored in static.P DFD comments
+        and restored on import. Calculated RF/ISL results are regenerated on execution.
       </p>
       {report.flows.map((flow) => (
         <button
@@ -37,10 +37,10 @@ export function ConversionPanel({
             {
               (
                 {
-                  static: "분석 반영",
-                  annotation: "주석",
+                  static: "Included in analysis",
+                  annotation: "Annotation",
                   logical: "Data flow",
-                  scenario: "시나리오 계산",
+                  scenario: "Scenario calculation",
                 } as Record<string, string>
               )[flow.status]
             }
@@ -60,9 +60,9 @@ export function ConversionPanel({
           key={relation.id}
           onClick={() => select(relation.source)}
         >
-          <b>영역 속성</b>
+          <b>Area properties</b>
           <span>
-            지상국–위성 운용 관계
+            Ground-station and satellite operational relationship
             <small>
               {relation.source} · {relation.target}
             </small>
@@ -72,13 +72,12 @@ export function ConversionPanel({
       ))}
       {!!report.diagram_only_nodes.length && (
         <p className="hint">
-          화면 정보만 보관하는 요소: {report.diagram_only_nodes.join(", ")}
+          Diagram-only elements: {report.diagram_only_nodes.join(", ")}
         </p>
       )}
       {!!report.opaque_statements.length && (
         <p className="hint">
-          고급 Prolog 구문 {report.opaque_statements.length}개는 원문으로
-          보존됩니다.
+          {report.opaque_statements.length} advanced Prolog statements are preserved verbatim.
         </p>
       )}
     </div>
@@ -110,7 +109,7 @@ export function StaticEditor({
             )
           }
         >
-          static.P 다운로드
+          Download static.P
         </button>
         {!editing ? (
           <button
@@ -121,7 +120,7 @@ export function StaticEditor({
               setEditing(true);
             }}
           >
-            코드 편집
+            Edit code
           </button>
         ) : (
           <>
@@ -133,30 +132,31 @@ export function StaticEditor({
                   setEditing(false);
               }}
             >
-              DFD에 적용
+              Apply to DFD
             </button>
             <button
               className="small"
               disabled={busy}
               onClick={() => setEditing(false)}
             >
-              취소
+              Cancel
             </button>
           </>
         )}
         <span className="hint">
-          연결·속성·Entry·Target 변경이 DFD에 반영됩니다.
+          Connection, property, Entry, and Target changes are applied to the DFD.
         </span>
       </div>
       {view.conversion.logical_count > 0 && (
         <p className="notice warning">
-          일반 Data flow {view.conversion.logical_count}개는 DFD 복원용 주석으로
-          보관됩니다. 해당 선만으로 분석용 통신 접근 사실을 생성하지 않습니다.
+          {view.conversion.logical_count} generic data flows are stored as annotations
+          for DFD restoration. These lines alone do not create communication access facts
+          for analysis.
         </p>
       )}
       {editing ? (
         <textarea
-          aria-label="static.P 코드"
+          aria-label="static.P code"
           value={text}
           onChange={(e) => setText(e.target.value)}
           spellCheck={false}

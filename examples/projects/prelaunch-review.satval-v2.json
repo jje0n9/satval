@@ -4,44 +4,44 @@
     "page": "dfd",
     "selected": "manifest_db",
     "groups": [
-      { "id": "test_station", "name": "통합시험 지상국", "kind": "ground", "layout": [12, 18, 228, 168] },
-      { "id": "test_supplier", "name": "협력사 시험실", "kind": "supplier", "layout": [278, 18, 175, 168] },
-      { "id": "haesol_sim", "name": "해솔 1호 지상 모사기", "kind": "sat", "layout": [12, 225, 228, 130] }
+      { "id": "test_station", "name": "Integration-test ground station", "kind": "ground", "layout": [12, 18, 228, 168] },
+      { "id": "test_supplier", "name": "Partner test laboratory", "kind": "supplier", "layout": [278, 18, 175, 168] },
+      { "id": "haesol_sim", "name": "Haesol 1 ground simulator", "kind": "sat", "layout": [12, 225, 228, 130] }
     ],
     "nodes": [
       {
-        "id": "test_console", "name": "검증 콘솔", "asset": "test_station",
+        "id": "test_console", "name": "Verification console", "asset": "test_station",
         "st": "Ground Segment Access Terminal Module Process", "x": 156, "y": 92, "v": {}
       },
       {
-        "id": "test_journal", "name": "시험 기록 DB", "asset": "test_station",
+        "id": "test_journal", "name": "Test-record database", "asset": "test_station",
         "st": "Database", "x": 66, "y": 145,
         "v": { "stock": [{ "kind": "status_event", "subject": "haesol_sim" }] }
       },
       {
-        "id": "manifest_db", "name": "패키지 명세 DB", "asset": "test_supplier",
+        "id": "manifest_db", "name": "Package-manifest database", "asset": "test_supplier",
         "st": "Database", "x": 367, "y": 92,
         "v": { "stock": [{ "kind": "software_dependency", "subject": "haesol_sim" }] }
       },
       {
-        "id": "bench_loader", "name": "시험 로더", "asset": "haesol_sim",
+        "id": "bench_loader", "name": "Bench loader", "asset": "haesol_sim",
         "st": "Boot Loader", "x": 156, "y": 300,
         "v": { "functions": ["software_package_load"] }
       }
     ],
     "edges": [
       {
-        "id": "manifest_exchange", "name": "시험 명세 등록", "kind": "ground_to_ground",
+        "id": "manifest_exchange", "name": "Test manifest registration", "kind": "ground_to_ground",
         "st": "Ground to Ground Communication", "from": "test_console", "to": "manifest_db",
         "data": ["software_dependency"], "v": {}
       },
       {
-        "id": "bench_status", "name": "점검 상태", "kind": "generic",
+        "id": "bench_status", "name": "Inspection status", "kind": "generic",
         "st": "Generic Space System Data Flow", "from": "bench_loader", "to": "test_console",
         "data": ["status_event"], "v": {}
       },
       {
-        "id": "journal_append", "name": "시험 기록", "kind": "intra_segment",
+        "id": "journal_append", "name": "Test record", "kind": "intra_segment",
         "st": "Intra Segment Link", "from": "test_console", "to": "test_journal",
         "data": ["status_event"], "v": {}
       }
@@ -53,7 +53,7 @@
     },
     "resources": [
       {
-        "id": "test_credential", "name": "시험 명세 등록 계정", "mode": "held",
+        "id": "test_credential", "name": "Test-manifest registration credential", "mode": "held",
         "type": "credential", "service": "manifest_db", "scope": "write"
       }
     ],

@@ -49,14 +49,14 @@
     "groups": [
       {
         "id": "c2_ground",
-        "name": "시연 지상 명령 구간",
+        "name": "Demo ground command segment",
         "kind": "ground",
         "layout": [35, 35, 360, 310],
         "evidence": {"title": "지상국 명령 구간", "detail": "원문 16쪽은 지상국에서 명령 패킷을 기록·재전송하는 시연을 설명한다. 이는 물리적 배치가 아닌 논리적 명령 구간이다.", "pages": [16]}
       },
       {
         "id": "c2_sat",
-        "name": "시연 대상 위성",
+        "name": "Demo target satellite",
         "kind": "sat",
         "layout": [485, 35, 350, 310],
         "evidence": {"title": "위성", "detail": "원문 16쪽의 재전송 명령을 다시 처리하는 대상 spacecraft를 하나의 위성 자산으로 표시했다.", "pages": [16]}
@@ -65,7 +65,7 @@
     "nodes": [
       {
         "id": "ground_command",
-        "name": "지상 명령 처리",
+        "name": "Ground command processor",
         "asset": "c2_ground",
         "st": "Ground Segment Command Module Process",
         "x": 95,
@@ -75,7 +75,7 @@
       },
       {
         "id": "ground_radio",
-        "name": "지상 송수신 인터페이스",
+        "name": "Ground transceiver interface",
         "asset": "c2_ground",
         "st": "Ground Segment Transmission and Reception Module Process",
         "x": 270,
@@ -85,7 +85,7 @@
       },
       {
         "id": "sat_comms",
-        "name": "위성 통신 인터페이스",
+        "name": "Satellite communications interface",
         "asset": "c2_sat",
         "st": "Space Segment Communication Module Process",
         "x": 550,
@@ -95,7 +95,7 @@
       },
       {
         "id": "sat_cdh",
-        "name": "위성 명령 처리",
+        "name": "Satellite command processor",
         "asset": "c2_sat",
         "st": "Space Segment Command and Data Handling Module Process",
         "x": 720,
@@ -107,7 +107,7 @@
     "edges": [
       {
         "id": "ground_command_path",
-        "name": "지상 명령 전달",
+        "name": "Ground command delivery",
         "from": "ground_command",
         "to": "ground_radio",
         "kind": "intra_segment",
@@ -118,7 +118,7 @@
       },
       {
         "id": "command_uplink",
-        "name": "위성 명령 상향링크",
+        "name": "Satellite command uplink",
         "from": "ground_radio",
         "to": "sat_comms",
         "kind": "uplink",
@@ -129,7 +129,7 @@
       },
       {
         "id": "onboard_command_path",
-        "name": "위성 명령 처리 경로",
+        "name": "Onboard command path",
         "from": "sat_comms",
         "to": "sat_cdh",
         "kind": "intra_segment",
@@ -140,7 +140,7 @@
       },
       {
         "id": "command_counter_path",
-        "name": "명령 카운터 전달",
+        "name": "Command counter delivery",
         "from": "sat_cdh",
         "to": "sat_comms",
         "kind": "intra_segment",
@@ -152,7 +152,7 @@
       },
       {
         "id": "command_counter_downlink",
-        "name": "명령 카운터 하향링크",
+        "name": "Command counter downlink",
         "from": "sat_comms",
         "to": "ground_radio",
         "kind": "downlink",
@@ -177,7 +177,7 @@
     "resources": [
       {
         "id": "c2_receiver",
-        "name": "가정된 RF 명령 수신기",
+        "name": "Assumed RF command receiver",
         "type": "rf_receiver",
         "mode": "held",
         "flow": "command_uplink",
@@ -191,7 +191,7 @@
       },
       {
         "id": "c2_transmitter",
-        "name": "가정된 비인가 RF 송신기",
+        "name": "Assumed unauthorized RF transmitter",
         "type": "rf_transmitter",
         "mode": "held",
         "flow": "command_uplink",

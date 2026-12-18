@@ -13,7 +13,7 @@ def test_disconnected_docker_is_reported_before_xsb(tmp_path, monkeypatch):
     with pytest.raises(HTTPException) as exc:
         v2.evaluate(tmp_path, {}, None)
     assert exc.value.status_code == 503
-    assert "Docker 엔진에 연결할 수 없습니다" in exc.value.detail
+    assert "Cannot connect to the Docker engine" in exc.value.detail
 
 
 def test_completed_no_path_is_distinct_from_engine_failure(tmp_path, monkeypatch):

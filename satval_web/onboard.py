@@ -6,11 +6,11 @@ from satval_project.prolog import Fact
 
 
 FUNCTIONS = {
-    "data_export": "데이터 내보내기",
-    "relay": "통신 중계",
-    "fault_response": "장애 대응",
-    "tasking": "임무 할당",
-    "pointing": "자세 지향",
+    "data_export": "Data export",
+    "relay": "Communications relay",
+    "fault_response": "Fault response",
+    "tasking": "Mission tasking",
+    "pointing": "Attitude pointing",
 }
 TEMPLATE_DEFAULTS = {"adcs": "pointing", "isl_router": "relay"}
 
@@ -43,7 +43,7 @@ def function_rows(project):
 
 def set_function(project, satellite, component, function, enabled):
     if not satellite or not isinstance(function, str) or function not in FUNCTIONS or type(enabled) is not bool:
-        raise ValueError("위성 소속 요소와 탑재 기능을 확인해 주세요.")
+        raise ValueError("Check the satellite component and onboard function.")
     matches = [s for sat, comp, name, s in function_rows(project)
                if (sat, comp, name) == (satellite, component, function)]
     if enabled and not matches:

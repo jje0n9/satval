@@ -5,11 +5,11 @@ from .prolog import ATOM
 
 
 MATERIALS = {
-    "command_details": "명령 운용 자료",
-    "status_data": "상태 텔레메트리",
-    "fsw_dev_environment": "비행 SW 개발 환경 자료",
-    "fsw_security_testing_tools": "비행 SW 보안 시험 도구 자료",
-    "mission_conops": "임무 목적·운용 개념",
+    "command_details": "Command operations material",
+    "status_data": "Status telemetry",
+    "fsw_dev_environment": "Flight-software development material",
+    "fsw_security_testing_tools": "Flight-software security-testing material",
+    "mission_conops": "Mission objectives and concept of operations",
 }
 
 

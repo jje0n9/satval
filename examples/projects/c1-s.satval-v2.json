@@ -69,7 +69,7 @@
     "groups": [
       {
         "id": "customer_segment",
-        "name": "KA-SAT 고객 영역",
+        "name": "KA-SAT customer segment",
         "kind": "user_segment",
         "layout": [20, 30, 310, 260],
         "evidence": {
@@ -81,7 +81,7 @@
       },
       {
         "id": "provider_network",
-        "name": "KA-SAT DHCP 서비스 영역",
+        "name": "KA-SAT DHCP service segment",
         "kind": "ground_service",
         "layout": [370, 30, 340, 270],
         "evidence": {
@@ -93,7 +93,7 @@
       },
       {
         "id": "ka_sat",
-        "name": "KA-SAT 우주 구간",
+        "name": "KA-SAT space segment",
         "kind": "sat",
         "layout": [175, 365, 360, 175],
         "evidence": {
@@ -109,7 +109,7 @@
     "nodes": [
       {
         "id": "customer_device",
-        "name": "고객 연결 장비",
+        "name": "Customer connected device",
         "asset": "customer_segment",
         "st": "Generic Space System Process",
         "x": 58,
@@ -126,7 +126,7 @@
       },
       {
         "id": "subscriber_terminal",
-        "name": "인증된 가입자 단말",
+        "name": "Authenticated subscriber terminal",
         "asset": "customer_segment",
         "st": "User Segment Transmission and Reception Module Process",
         "x": 210,
@@ -156,7 +156,7 @@
       },
       {
         "id": "dhcp_server",
-        "name": "DHCP 서버",
+        "name": "DHCP server",
         "asset": "provider_network",
         "st": "Generic Space System Process",
         "x": 575,
@@ -171,7 +171,7 @@
       },
       {
         "id": "ka_sat_comms",
-        "name": "KA-SAT 통신 인터페이스",
+        "name": "KA-SAT communications interface",
         "asset": "ka_sat",
         "st": "Space Segment Communication Module Process",
         "x": 340,
@@ -190,7 +190,7 @@
     "edges": [
       {
         "id": "device_dhcp_request",
-        "name": "DHCP 요청",
+        "name": "DHCP request",
         "from": "customer_device",
         "to": "subscriber_terminal",
         "kind": "user_io",
@@ -206,7 +206,7 @@
       },
       {
         "id": "terminal_dhcp_forward",
-        "name": "DHCP 요청 중계",
+        "name": "Forwarded DHCP request",
         "from": "subscriber_terminal",
         "to": "dhcp_relay",
         "kind": "user_io",
@@ -222,7 +222,7 @@
       },
       {
         "id": "relay_dhcp_server",
-        "name": "DHCP 서버 요청",
+        "name": "DHCP server request",
         "from": "dhcp_relay",
         "to": "dhcp_server",
         "kind": "generic",
@@ -238,7 +238,7 @@
       },
       {
         "id": "server_dhcp_reply",
-        "name": "DHCP 응답",
+        "name": "DHCP response",
         "from": "dhcp_server",
         "to": "dhcp_relay",
         "kind": "generic",
@@ -254,7 +254,7 @@
       },
       {
         "id": "relay_terminal_reply",
-        "name": "DHCP 응답 전달",
+        "name": "Forwarded DHCP response",
         "from": "dhcp_relay",
         "to": "subscriber_terminal",
         "kind": "user_io",
@@ -270,7 +270,7 @@
       },
       {
         "id": "terminal_ka_sat_uplink",
-        "name": "가입자 서비스 상향 데이터",
+        "name": "Subscriber-service uplink data",
         "from": "subscriber_terminal",
         "to": "ka_sat_comms",
         "kind": "uplink",

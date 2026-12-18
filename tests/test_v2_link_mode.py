@@ -45,7 +45,7 @@ class LinkModeTests(unittest.TestCase):
         self.assertFalse(any(p == "link" and args[0] not in {"ground_radio", "comms_a"}
                              for p, args in facts.facts))
         self.assertEqual({row["reason"] for row in rows}, {"dfd_only_link"})
-        self.assertTrue(any("접촉 계산 없이" in note for note in notes))
+        self.assertTrue(any("without contact calculation" in note for note in notes))
 
     def test_on_without_orbit_does_not_certify_links(self):
         static, facts, _, rows = self.evaluate("on")
@@ -67,7 +67,7 @@ class LinkModeTests(unittest.TestCase):
             static, _, notes, _ = inputs(given, Path(temporary))
         self.assertIn("link(ground_radio,receiver,up,rf_frame).", static)
         self.assertIn("link(transmitter,comms_a,up,rf_frame).", static)
-        self.assertTrue(any("명시적 가정" in note for note in notes))
+        self.assertTrue(any("explicit attacker assumptions" in note for note in notes))
         given.settings["attacker_rf_targets"][0]["assumed_reach"] = False
         with TemporaryDirectory() as temporary:
             static, _, _, _ = inputs(given, Path(temporary))
@@ -81,12 +81,12 @@ class LinkModeTests(unittest.TestCase):
             {"resource": "receiver", "flow": "cross", "assumed_reach": True},
         ]
         with TemporaryDirectory() as temporary:
-            with self.assertRaisesRegex(ValueError, "상향링크"):
+            with self.assertRaisesRegex(ValueError, "uplink"):
                 inputs(given, Path(temporary))
 
     def test_unknown_mode_is_rejected(self):
         with TemporaryDirectory() as temporary:
-            with self.assertRaisesRegex(ValueError, "ON 또는 OFF"):
+            with self.assertRaisesRegex(ValueError, "ON or OFF"):
                 inputs(payload("unknown"), Path(temporary))
 
 

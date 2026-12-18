@@ -88,7 +88,7 @@
     "groups": [
       {
         "id": "turin",
-        "name": "토리노 관제센터",
+        "name": "Turin control center",
         "kind": "ground",
         "layout": [
           12,
@@ -107,7 +107,7 @@
       },
       {
         "id": "subscribers",
-        "name": "KA-SAT 가입자 영역",
+        "name": "KA-SAT subscriber segment",
         "kind": "user_segment",
         "layout": [
           35,
@@ -128,7 +128,7 @@
     "nodes": [
       {
         "id": "turin_vpn",
-        "name": "관제 VPN",
+        "name": "Control VPN",
         "asset": "turin",
         "st": "Generic Space System Process",
         "x": 69,
@@ -146,7 +146,7 @@
       },
       {
         "id": "modem_management",
-        "name": "모뎀 관제",
+        "name": "Modem management",
         "asset": "turin",
         "st": "Generic Space System Process",
         "x": 93,
@@ -161,7 +161,7 @@
       },
       {
         "id": "modem_monitor",
-        "name": "상태 수집 서버",
+        "name": "Status collection server",
         "asset": "turin",
         "st": "Generic Space System Process",
         "x": 207,
@@ -177,7 +177,7 @@
       },
       {
         "id": "file_service",
-        "name": "파일 배포 서버",
+        "name": "File distribution server",
         "asset": "turin",
         "st": "Generic Space System Process",
         "x": 337,
@@ -194,7 +194,7 @@
       },
       {
         "id": "customer_modem",
-        "name": "가입자 모뎀",
+        "name": "Subscriber modem",
         "asset": "subscribers",
         "st": "User Segment Transmission and Reception Module Process",
         "x": 204,
@@ -220,7 +220,7 @@
     "edges": [
       {
         "id": "management_session",
-        "name": "관제망 원격 접속",
+        "name": "Remote control-network session",
         "from": "turin_vpn",
         "to": "modem_management",
         "kind": "generic",
@@ -236,7 +236,7 @@
       },
       {
         "id": "modem_command",
-        "name": "모뎀 관리 명령",
+        "name": "Modem management command",
         "from": "modem_management",
         "to": "customer_modem",
         "kind": "user_io",
@@ -254,7 +254,7 @@
       },
       {
         "id": "modem_status",
-        "name": "모뎀 상태 보고",
+        "name": "Modem status report",
         "from": "customer_modem",
         "to": "modem_monitor",
         "kind": "generic",
@@ -273,7 +273,7 @@
       },
       {
         "id": "modem_file",
-        "name": "업데이트 파일",
+        "name": "Update file",
         "from": "file_service",
         "to": "customer_modem",
         "kind": "generic",
@@ -306,7 +306,7 @@
     "resources": [
       {
         "id": "vpn_login",
-        "name": "관제 VPN 로그인 자격",
+        "name": "Control VPN login credential",
         "mode": "held",
         "type": "credential",
         "service": "turin_vpn",
@@ -326,7 +326,7 @@
       },
       {
         "id": "acidrain_payload",
-        "name": "AcidRain 와이퍼 실행 파일",
+        "name": "AcidRain wiper executable",
         "mode": "held",
         "type": "wiper",
         "evidence": {

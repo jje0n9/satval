@@ -102,7 +102,7 @@ def project_links(project, report):
             identifier = "physical_" + hashlib.sha256(f"{source}|{target}|{src}|{dst}|{direction}".encode()).hexdigest()[:20]
             flows.append({"id": identifier, "source": source, "target": target, "kind": "isl" if direction == "isl" else "rf",
                           "origin": "computed", "arguments": [], "direction": direction,
-                          "label": {"uplink": "RF 업링크", "downlink": "RF 다운링크", "isl": "ISL"}.get(direction, direction),
+                          "label": {"uplink": "RF uplink", "downlink": "RF downlink", "isl": "ISL"}.get(direction, direction),
                           "source_host": src, "target_host": dst, "quality": quality, "component_level": component_level,
                           "evidence": evidence,
                           "derived_fact": f"compLinkCapable({source}, {src}, {target}, {dst}, {direction}, {quality})." if component_level else None})
@@ -116,7 +116,7 @@ def overlay(project, report):
 def calculate(project, cache_root=None):
     errors = [i for i in project.validate() if i.severity == "error"]
     if errors:
-        raise ValueError("물리 연결 계산 전에 입력 오류를 해결해 주세요: " + errors[0].message)
+        raise ValueError("Resolve input errors before calculating physical links: " + errors[0].message)
     key = fingerprint(project)
     directory = (Path(cache_root) if cache_root else ROOT / "workspace_data/physical_cache") / key
     with LOCK:
@@ -131,12 +131,12 @@ def calculate(project, cache_root=None):
             try:
                 result = subprocess.run(command, cwd=ROOT, env={**os.environ, "PYTHONUTF8": "1"}, capture_output=True, text=True, encoding="utf-8", timeout=120)
             except subprocess.TimeoutExpired as exc:
-                raise ValueError("물리 연결 계산 시간이 초과되었습니다. 분석 기간이나 샘플 수를 줄여 주세요.") from exc
+                raise ValueError("Physical-link calculation timed out. Shorten the period or reduce the sample count.") from exc
             (directory / "run.log").write_text(result.stdout + result.stderr, encoding="utf-8")
             if result.returncode:
                 details = next((line for line in reversed(result.stderr.splitlines())
                                 if line.startswith(('ValueError:', 'RuntimeError:'))), '')
-                raise ValueError("물리 연결 계산에 실패했습니다. 분석 시간·TLE·Orekit 데이터 설정을 확인해 주세요. " + details)
+                raise ValueError("Physical-link calculation failed. Check analysis time, TLE, and Orekit data settings. " + details)
             report = json.loads(report_path.read_text(encoding="utf-8"))
             done.write_text(json.dumps({"fingerprint": key}), encoding="utf-8")
         else:
