@@ -1,0 +1,52 @@
+{
+  "format": "satval-v2",
+  "model": {
+    "page": "dfd", "selected": "ops_uplink",
+    "groups": [
+      { "id": "haesol_ops", "name": "해솔 2호 · 모의 위성", "kind": "sat", "layout": [14, 12, 365, 128] },
+      { "id": "sim_ground", "name": "해솔 모의 지상국", "kind": "ground", "layout": [14, 211, 365, 144] }
+    ],
+    "nodes": [
+      { "id": "sat_radio", "name": "위성 통신 모듈", "asset": "haesol_ops", "st": "Space Segment Communication Module Process", "x": 114, "y": 88, "v": {} },
+      { "id": "sat_cdh", "name": "탑재 C&DH", "asset": "haesol_ops", "st": "Space Segment Command and Data Handling Module Process", "x": 303, "y": 88, "v": {} },
+      { "id": "station_radio", "name": "지상 송수신기", "asset": "sim_ground", "st": "Ground Segment Transmission and Reception Module Process", "x": 114, "y": 289, "v": { "role_haesol_ops": "primary" } },
+      { "id": "telemetry_db", "name": "원격측정 DB", "asset": "sim_ground", "st": "Database", "x": 303, "y": 289, "v": { "stock": [{ "kind": "telemetry", "subject": "haesol_ops", "scope": "restricted" }] } }
+    ],
+    "edges": [
+      { "id": "ops_uplink", "name": "상향 · 임무 명령", "st": "Uplink or Downlink Communication", "kind": "uplink", "from": "station_radio", "to": "sat_radio", "bend": -48, "data": ["command"], "v": { "medium": "s", "command_auth": "used" } },
+      { "id": "ops_downlink", "name": "하향 · 원격측정", "st": "Uplink or Downlink Communication", "kind": "downlink", "from": "sat_radio", "to": "station_radio", "bend": -48, "data": ["telemetry"], "v": { "medium": "s" } },
+      { "id": "command_bus", "name": "수신 명령", "st": "Intra Segment Link", "kind": "intra_segment", "from": "sat_radio", "to": "sat_cdh", "bend": -19, "data": ["command"], "v": {} },
+      { "id": "status_bus", "name": "상태 데이터", "st": "Intra Segment Link", "kind": "intra_segment", "from": "sat_cdh", "to": "sat_radio", "bend": -19, "data": ["telemetry"], "v": {} },
+      { "id": "archive_flow", "name": "원격측정 저장", "st": "Intra Segment Link", "kind": "intra_segment", "from": "station_radio", "to": "telemetry_db", "data": ["telemetry"], "v": {} }
+    ],
+    "scenario": {
+      "entry": "telemetry_db", "target": "haesol_ops", "goal": "IMP-0010",
+      "start": "2026-05-14T00:00", "end": "2026-05-14T12:00", "step": 60,
+      "modes": { "haesol_ops": "operational" },
+      "frequencies": { "demo_up": 2050000000, "demo_down": 2220000000 },
+      "profiles": {
+        "haesol_ops": {
+          "line1": "1 99001U 26001A   26134.00000000  .00000000  00000-0  00000-0 0  9994",
+          "line2": "2 99001  50.0000 120.0000 0003000  45.0000 315.0000 15.10000000    18",
+          "up": "demo_up", "down": "demo_down",
+          "rf": {
+            "uplink_rx": { "antenna_gain_dbi": 8, "bandwidth_hz": 100000, "noise_figure_db": 4, "required_snr_db": 5, "modulation": "bpsk", "waveform": "demo_command" },
+            "downlink_tx": { "power_w": 8, "antenna_gain_dbi": 8, "bandwidth_hz": 100000, "modulation": "bpsk", "waveform": "demo_telemetry" }
+          }
+        },
+        "sim_ground": {
+          "lat": 30, "lon": 15, "alt": 50, "mission": "haesol_ops",
+          "start": "2026-05-14T00:00", "end": "2026-05-14T12:00", "up": "demo_up", "down": "demo_down",
+          "rf": {
+            "uplink_tx": { "power_w": 20, "antenna_gain_dbi": 28, "bandwidth_hz": 100000, "modulation": "bpsk", "waveform": "demo_command" },
+            "downlink_rx": { "antenna_gain_dbi": 28, "bandwidth_hz": 100000, "noise_figure_db": 3, "required_snr_db": 5, "modulation": "bpsk", "waveform": "demo_telemetry" }
+          }
+        }
+      }
+    },
+    "resources": [
+      { "id": "telemetry_reader", "name": "원격측정 열람 계정", "mode": "held", "type": "credential", "service": "telemetry_db", "scope": "read" }
+    ],
+    "resourceMode": "held", "resource": "telemetry_reader"
+  }
+}

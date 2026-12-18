@@ -5,7 +5,7 @@ from datetime import datetime, timezone, timedelta
 from typing import Any, Optional, List
 
 import yaml
-from skyfield.api import EarthSatellite
+from .orbit_engine import SatelliteOrbit
 
 from .constants import *
 
@@ -24,12 +24,11 @@ def iter_times(start: datetime, end: datetime, step_s: int) -> List[datetime]:
         t += step
     return out
 
-def elevation_deg(obs, sat: EarthSatellite, t) -> float:
-    alt, _, _ = (sat - obs).at(t).altaz()
-    return float(alt.degrees)
+def elevation_deg(obs, sat: SatelliteOrbit, t) -> float:
+    return sat.look_angles(obs, t).elevation_deg
 
-def slant_range_km(obs, sat: EarthSatellite, t) -> float:
-    return float((sat - obs).at(t).distance().km)
+def slant_range_km(obs, sat: SatelliteOrbit, t) -> float:
+    return sat.look_angles(obs, t).range_km
 
 def safe_atom(x: str, field: str) -> str:
     x = str(x).strip()

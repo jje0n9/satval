@@ -32,7 +32,7 @@ class RuleSummaryBuilder:
         lines: list[str] = []
         for s in summaries:
             body = ", ".join(s.body_predicates)
-            lines.append(f"{s.sparta_id}: {s.head} <- {body}")
+            lines.append(f"{s.sparta_id}: {s.head} <- {body}  [{s.description}]")
         return "\n".join(lines)
 
     def _summarize_rule(self, rule: ExistingRule) -> RuleSummary:
@@ -43,4 +43,5 @@ class RuleSummaryBuilder:
             sparta_id=rule.sparta_id or "",
             head=head,
             body_predicates=list(rule.body_predicates),
+            description=rule.rule_desc_text,
         )

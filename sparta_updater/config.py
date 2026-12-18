@@ -9,16 +9,56 @@ from typing import Optional
 PACKAGE_DIR = Path(__file__).resolve().parent
 BASE_DIR = PACKAGE_DIR.parent
 
-RULES_FILE = Path(os.environ.get(
-    "SATVAL_RULES_FILE",
-    str(BASE_DIR / "SatVAL_rules.P"),
-))
-RULE_INDEX_FILE = Path(os.environ.get(
-    "SATVAL_RULE_INDEX_FILE",
-    str(BASE_DIR / "satval_input_generator" / "rule_index_SatVAL_rules.json"),
-))
+CURRENT_RULES = BASE_DIR / "satval_rules_v2.P"
+LEGACY_RULES = BASE_DIR / "SatVAL_rules.P"
+RULES_FILE = Path(os.environ.get("SATVAL_RULES_FILE", CURRENT_RULES))
+
+
+def _default_chain_path(source: Path) -> Path:
+    source = source.resolve()
+    if source == LEGACY_RULES:
+        return PACKAGE_DIR / "satval_tactic_chain_map.xlsx"
+    directory = PACKAGE_DIR if source == CURRENT_RULES else source.parent
+    return directory / f"{source.stem}.context.xlsx"
+
+
+def _default_index_path(source: Path) -> Path:
+    source = source.resolve()
+    directory = BASE_DIR / "satval_input_generator" if source in (LEGACY_RULES, CURRENT_RULES) else source.parent
+    return directory / f"rule_index_{source.stem}.json"
+
+
+def _select_artifact(source: Path, variable: str, default_path) -> Path:
+    source = source.resolve()
+    default = default_path(source)
+    selected = Path(os.environ.get(variable, default)).resolve()
+    if selected == source or selected.suffix.lower() != default.suffix.lower():
+        raise ValueError(f"{variable} must select a {default.suffix} artifact, separate from the rules file.")
+    for owner in (CURRENT_RULES, LEGACY_RULES, BASE_DIR / "experiments/sparta_v3_0/baseline/satval_rules_v2.P"):
+        if selected == default_path(owner) and owner != source:
+            raise ValueError(f"{variable} points to an artifact owned by another rules file: {owner}")
+    return selected
+
+
+def chain_path_for(source: Path) -> Path:
+    return _select_artifact(source, "SATVAL_CHAIN_MAP_FILE", _default_chain_path)
+
+
+def index_path_for(source: Path) -> Path:
+    return _select_artifact(source, "SATVAL_RULE_INDEX_FILE", _default_index_path)
+
+
+RULE_INDEX_FILE = Path(os.environ.get("SATVAL_RULE_INDEX_FILE", _default_index_path(RULES_FILE)))
 CACHE_DIR = PACKAGE_DIR / "cache"
 VERSION_FILE = PACKAGE_DIR / "sparta_version.json"
+
+
+def version_path_for(source: Path) -> Path:
+    source = source.resolve()
+    if source == LEGACY_RULES:
+        return VERSION_FILE
+    directory = PACKAGE_DIR if source == CURRENT_RULES else source.parent
+    return directory / f"{source.stem}.sparta_version.json"
 
 # ── SPARTA URL ────────────────────────────────────────────────
 
@@ -35,7 +75,7 @@ USER_AGENT = "SatVAL-SPARTA-Updater/1.0"
 EXCLUDED_TECHNIQUES: set[str] = {
     "REC-0005.03",   # Proximity Operations
     "IA-0005",
-    "EX-0015",       # Side-Channel Attack
+    # EX-0015 is implemented with explicit observation/recoverability contracts.
     "EX-0017",       # Kinetic Physical Attack
     "EX-0018",       # Non-Kinetic Physical Attack
     "LM-0004",       # Visiting Vehicle Interface

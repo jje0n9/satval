@@ -1,0 +1,11 @@
+% One ground station archives records for two satellites.
+groundStation(gs_main).
+satellite(sat_a).
+satellite(sat_b).
+componentOf(ops_archive, gs_main).
+
+dataArtifact(gs_main, ops_archive, sat_a, command_details).
+dataArtifact(gs_main, ops_archive, sat_a, status_data).
+dataArtifact(gs_main, ops_archive, sat_b, mission_conops).
+localFileProtection(gs_main, operator, read, ops_archive).
+hostAccount(gs_main, acct_operator).

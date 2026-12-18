@@ -1,0 +1,5 @@
+-r requirements.txt
+-r requirements-web.txt
+pytest>=8.0
+skyfield==1.55  # Reference-only engine for migration numerical comparisons.
+httpx>=0.27,<1

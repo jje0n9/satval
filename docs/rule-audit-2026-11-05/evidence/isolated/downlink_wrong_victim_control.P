@@ -1,0 +1,16 @@
+:- table canUseRFTransmitter/2.
+:- table compLinkCapable/6.
+:- table hasJammer/1.
+:- table jamDownlink/2.
+canUseRFTransmitter(_,_) :- fail.
+compLinkCapable(_,_,_,_,_,_) :- fail.
+hasJammer(_) :- fail.
+jamDownlink(_,_) :- fail.
+% SatVAL_rules.P:2618
+jamDownlink(Att, Comp) :-
+      hasJammer(Att),
+      canUseRFTransmitter(Att, RFNode),
+      compLinkCapable(Comp, _Sat, RFNode, _RFHost, downlink, phys).
+canUseRFTransmitter(a,jam_tx).
+compLinkCapable(sat_radio,jam_sat,jam_tx,att_host,downlink,phys).
+run :- ((jamDownlink(a,sat_radio)) -> writeln('CONTROL_UNEXPECTED:downlink_wrong_victim') ; writeln('CONTROL_NOT_DERIVED:downlink_wrong_victim')), halt.

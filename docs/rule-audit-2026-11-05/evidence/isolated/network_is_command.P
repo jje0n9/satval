@@ -1,0 +1,13 @@
+:- table attacker/1.
+:- table executeCommand/2.
+:- table netAccess/3.
+attacker(_) :- fail.
+executeCommand(_,_) :- fail.
+netAccess(_,_,_) :- fail.
+% SatVAL_rules.P:1614
+executeCommand(Att, Comp) :-
+      netAccess(Comp, ctrl, 0),
+      attacker(Att).
+attacker(a).
+netAccess(command_target,ctrl,0).
+run :- ((executeCommand(a,command_target)) -> writeln('CONFIRMED:network_is_command') ; writeln('NOT_DERIVED:network_is_command')), halt.

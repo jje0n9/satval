@@ -1,0 +1,14 @@
+time:
+  start_utc: "2026-05-14T00:00:00Z"
+  end_utc: "2026-05-14T12:00:00Z"
+  step_seconds: 300
+frequency_map:
+  KU_up: 14.25e9
+  KU_dn: 11.70e9
+include:
+  attacker: "../common/attacker_red_team.yaml"
+  ground_station: "../common/ground_station_mission_gs.yaml"
+  satellites:
+    - "../common/sat_main.yaml"
+additional_ground_stations:
+  - "backup_ground_station.yaml"

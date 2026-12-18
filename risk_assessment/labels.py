@@ -202,42 +202,11 @@ def compute_visibility_factor(
     fact_name = get_fact_name(attack_label)
     src, tgt = get_link_endpoints(attack_label, fact_name or "")
 
-    # Match links in increasingly permissive passes.
-    total_duration = 0.0
-    matched = False
-
-    # Pass 1: exact (src, tgt, dir, qual) match.
-    for lk in time_analysis.links:
-        if lk.dir_ != req_dir or lk.qual != req_qual:
-            continue
-        if src and lk.from_ != src:
-            continue
-        if tgt and lk.to != tgt:
-            continue
-        total_duration += lk.total_duration_sec
-        matched = True
-
-    # Pass 2: match tgt + dir/qual, ignoring src.
-    if not matched and tgt:
-        for lk in time_analysis.links:
-            if lk.dir_ != req_dir or lk.qual != req_qual:
-                continue
-            if lk.to != tgt:
-                continue
-            total_duration += lk.total_duration_sec
-            matched = True
-
-    # Pass 3: match dir/qual only.
-    if not matched:
-        for lk in time_analysis.links:
-            if lk.dir_ != req_dir or lk.qual != req_qual:
-                continue
-            total_duration += lk.total_duration_sec
-
-    if total_duration <= 0:
-        return 0.0
-
-    return min(1.0, total_duration / horizon)
+    eligible = [lk for lk in time_analysis.links if lk.dir_ == req_dir and lk.qual == req_qual]
+    matches = [lk for lk in eligible if (not src or lk.from_ == src) and (not tgt or lk.to == tgt)]
+    if not matches and tgt:
+        matches = [lk for lk in eligible if lk.to == tgt]
+    return time_analysis.link_seconds(matches or eligible) / horizon
 
 
 def collect_linkwindow_labels(nodes: Dict[int, Node]) -> List[str]:

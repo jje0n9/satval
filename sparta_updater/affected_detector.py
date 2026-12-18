@@ -6,7 +6,7 @@ import logging
 from typing import Optional
 
 from .models import AffectedTechnique, ExistingRule, ParsedRulesFile, Technique
-from .predicate_dict import CAPABILITY_FAMILIES
+from .predicate_dict import families_for
 
 logger = logging.getLogger(__name__)
 
@@ -21,7 +21,7 @@ class AffectedDetector:
         all_techniques: Optional[list[Technique]] = None,
     ):
         self.parsed = parsed
-        self.families = capability_families or CAPABILITY_FAMILIES
+        self.families = families_for(parsed) if capability_families is None else capability_families
         self.all_techniques = all_techniques or []
         self._head_to_rules: dict[str, list[ExistingRule]] = {}
         self._body_to_rules: dict[str, list[ExistingRule]] = {}
@@ -50,9 +50,12 @@ class AffectedDetector:
 
     def _find_orphan_anchors(self, generated_heads: set[str]) -> set[str]:
         "SPARTA updater instruction.\n"
-        declared_derived = {d.name for d in self.parsed.derived}
-        has_producer = {r.head_predicate for r in self.parsed.rules}
-        return (generated_heads & declared_derived) - has_producer
+        return generated_heads & self.eligible_heads(self.parsed)
+
+    @staticmethod
+    def eligible_heads(parsed: ParsedRulesFile) -> set[str]:
+        """Pass 2 considers declared predicates without an existing producer."""
+        return {d.name for d in parsed.derived} - {r.head_predicate for r in parsed.rules}
 
     def _find_direct_consumers(
         self, anchors: set[str], source_technique_id: str,

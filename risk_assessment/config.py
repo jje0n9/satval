@@ -117,6 +117,6 @@ REPORTABLE_RECON_SPARTA_PREFIXES: Tuple[str, ...] = (
     "REC-0005",
     "REC-0005.",
 )
-_RE_SPARTA_ID_FROM_RULE = re.compile(r"\(([A-Z]{2,4})\s+(\d{4})\s*(\d{2})?\s")
+_RE_SPARTA_ID_FROM_RULE = re.compile(r"\(\s*([A-Z]{2,4})(?:-|\s+)(\d{4})(?:[.\s]+(\d{2}))?(?=\s|\))")
 
 # ─────────────────────────────────────────────

@@ -1,0 +1,17 @@
+:- table backdoor/2.
+:- table execCode/2.
+:- table runsOn/2.
+:- table writableCodeStore/1.
+backdoor(_,_) :- fail.
+execCode(_,_) :- fail.
+runsOn(_,_) :- fail.
+writableCodeStore(_) :- fail.
+% SatVAL_rules.P:2707
+backdoor(Att, Comp) :-
+      execCode(OS, root),
+      runsOn(Comp, OS),
+      writableCodeStore(Comp).
+execCode(boot_os,root).
+runsOn(boot_app,boot_os).
+writableCodeStore(boot_app).
+run :- ((backdoor(undeclared_attacker,boot_app)) -> writeln('CONFIRMED:unbound_attacker') ; writeln('NOT_DERIVED:unbound_attacker')), halt.

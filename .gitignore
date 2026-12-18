@@ -11,3 +11,23 @@ examples/output/
 *.backup
 *_backup_*.P
 *_backup_*.xlsx
+
+# Local editor dependencies, build output and user projects
+web/node_modules/
+web/dist/
+web/.sites-runtime/
+web/.pnpm-store/
+workspace_data/
+
+# Local verification, research runs, and temporary browser artifacts
+.playwright-mcp/
+tmp/
+outputs/
+experiments/
+gm 포트폴리오/
+paper_artifacts/rq1b_horizon_sensitivity/
+
+# Local notes that contain workstation paths
+docs/SatVAL_REC_UI_전달메모.txt
+docs/dfd-design-review-2026-11-13.json
+docs/rq1a-sparta-attack-graph-final-review.md

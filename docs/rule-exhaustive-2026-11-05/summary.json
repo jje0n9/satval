@@ -1,0 +1,184 @@
+{
+  "rule_count": 489,
+  "rule_witness_status": {
+    "witness": 489
+  },
+  "edge_count": 3391,
+  "edge_status": {
+    "unifiable": 3246,
+    "incompatible_constants": 145
+  },
+  "edge_witness_status": {
+    "witness": 3235,
+    "no_witness_within_depth": 9,
+    "search_budget": 2
+  },
+  "case_count": 18335,
+  "case_kinds": {
+    "local_positive": 489,
+    "local_premise_removal": 1492,
+    "full_positive": 489,
+    "full_support_removal": 1470,
+    "edge_positive": 3246,
+    "edge_argument_mismatch": 7914,
+    "edge_full_positive": 3235
+  },
+  "execution": {
+    "returncode": 0,
+    "result_count": 28245,
+    "failures": [],
+    "missing": [],
+    "errors": []
+  },
+  "local_removal_still_fires": [],
+  "full_removal_outcomes": {
+    "branch_False_head_False_premise_False": 1389,
+    "branch_False_head_True_premise_False": 60,
+    "branch_True_head_True_premise_False": 12,
+    "branch_True_head_True_premise_True": 9
+  },
+  "accepted_mismatch_count": 1115,
+  "rules_sha256": "f9b988660e61b8955c39e616b6963eb09b632816377293ffe86ead4c5511977b",
+  "audit_completed": true,
+  "semantically_clean": false,
+  "unresolved_searches": 0,
+  "conclusion": "Every clause has an executable primitive witness; all candidate pairs were classified. Six semantic/input-contract findings remain; production rules were not changed.",
+  "resolved_edges": {
+    "primitive_supported_pair": 3235,
+    "constant_mismatch": 145,
+    "nonsoftware_catalog_excludes_software_design": 9,
+    "requires_invalid_rf_isl_direction": 2
+  },
+  "bound_argument_mismatches_rejected": 6799,
+  "unconstrained_arguments_accepted": 1115,
+  "unexpected_bound_argument_acceptances": 0,
+  "direct_execution": {
+    "rules_sha256": "f9b988660e61b8955c39e616b6963eb09b632816377293ffe86ead4c5511977b",
+    "assertions": 1001,
+    "passed": 1001,
+    "missing": [],
+    "failures": [],
+    "errors": [],
+    "returncode": 0
+  },
+  "followup_execution": {
+    "returncode": 0,
+    "result_count": 894,
+    "failures": [],
+    "missing": [],
+    "errors": []
+  },
+  "findings": [
+    {
+      "id": "A01",
+      "priority": "높음",
+      "rules": [
+        135,
+        136,
+        214
+      ],
+      "title": "인증정보 보유가 실제 제어 경로 접근으로 바뀜",
+      "probe": "unreachable_scoped_credential_creates_control_path",
+      "cause": "R0135가 hasValidCredential/2만 소비합니다. credentialGrant의 서비스·역할 정보가 앞의 요약 규칙에서 사라졌고, 해당 사용자 노드에 로그인할 수 있는지도 검사하지 않습니다.",
+      "observation": "접근할 수 없는 서비스의 viewer credential만 있어도 trustedUserControlPath와 user_segment 기회가 성립합니다. 동일 입력에서 authenticatedAccess는 거짓입니다.",
+      "fix": "R0135의 출발 조건을 실제 reachable service에 대한 authenticatedRole로 바꾸고 해당 역할의 제어/전달 권한을 결합합니다. 이미 제어 중인 장치를 통한 경로가 필요하면 그것을 별도 분기로 표현합니다.",
+      "sketch": "authenticatedRole(Att, UserNode, LoginService, Role),\noperationGrant(UserNode, Role, send_commands),\n% 기존 componentOf / hacl / networkServiceInfo / controlPlaneService 조건 유지",
+      "expectation": "로그인 불가 또는 제어 권한 없는 계정은 차단. 접근 가능한 서비스의 허용된 역할은 유지. root나 CVE를 일괄 필수로 하지 않음."
+    },
+    {
+      "id": "A02",
+      "priority": "높음",
+      "rules": [
+        160
+      ],
+      "title": "읽을 수 없는 명령 파일로 내부 버스 재전송 가능",
+      "probe": "unreadable_recording_can_be_replayed_on_bus",
+      "cause": "R0160은 replayArtifact(SrcComp, _Path, DstComp, Command)의 파일 존재·내용만 확인합니다. 파일 경로를 버리고 readableArtifact와 연결하지 않습니다.",
+      "observation": "src에 user 실행 권한만 있고 protected_log 읽기 권한은 없는데 replayBus가 참입니다. readableArtifact는 거짓입니다.",
+      "fix": "Path를 보존하고 같은 파일에 대한 readableArtifact(Att, SrcComp, Path)를 요구합니다. RF capturedCommand 분기와 같은 자료 접근 계약을 적용합니다.",
+      "sketch": "replayArtifact(SrcComp, Path, DstComp, Command),\nreadableArtifact(Att, SrcComp, Path),\nreplayContextAllowed(DstComp, Command)",
+      "expectation": "읽기 권한을 제거하면 재전송 불가. 동일 파일의 읽기 권한을 추가하고 버스·수용 조건이 맞으면 가능."
+    },
+    {
+      "id": "A03",
+      "priority": "높음",
+      "rules": [
+        162,
+        182,
+        186,
+        187,
+        188,
+        475,
+        476
+      ],
+      "title": "코드 저장과 trigger 충족을 코드 실행으로 확대",
+      "probe": "staged_inactive_code_reports_triggered_execution",
+      "cause": "R0162와 R0187은 injectMaliciousCode와 trigger 조건으로 PNT/시간 실행을 표시하지만 코드 활성화 계약을 소비하지 않습니다. backdoor 기반 시간 분기도 설치 상태와 실행 가능한 implant를 구분할 필요가 있습니다.",
+      "observation": "악성 코드가 저장됐지만 codeActivationPrivilege는 없는 입력에서 relativeTimeSequenceExec, timeSyncExec, pntGeofence가 참입니다. execCode(store,user/root)는 거짓입니다. 직접 재현 대상은 R0162·R0187이며 나머지는 같은 실행 의미를 쓰는 후속/유사 분기입니다.",
+      "fix": "저장된 코드와 활성화된 악성 코드를 구분하는 중간 상태를 만들고, trigger 실행 규칙은 동일 코드의 활성화 상태를 소비하게 합니다. 인증 우회용 backdoor와 실행형 implant도 구분합니다.",
+      "sketch": "activatedMaliciousCode(Att, Comp, Role) :-\n    injectMaliciousCode(Att, Comp),\n    codeActivationPrivilege(Comp, Role).\n% trigger 규칙은 activatedMaliciousCode와 triggerSatisfied를 함께 소비",
+      "expectation": "저장·trigger만으로 실행 표시 불가. 활성화 경로와 실제 실행 역할이 명시된 경우에는 실행 표시. boot/hardware 경로는 해당 활성화 계약을 따로 연결."
+    },
+    {
+      "id": "A04",
+      "priority": "높음",
+      "rules": [
+        78,
+        149
+      ],
+      "title": "확보한 exploit과 공격할 취약 서비스의 식별자가 끊김",
+      "probe": "wrong_exploit_and_service_create_host_opportunity",
+      "cause": "obtainedExploit/2가 Vuln·Service를 버리고 R0149가 별개의 vulExists와 networkServiceInfo를 결합합니다. 앞에서 확보한 exploit이 뒤의 원격 취약점과 동일하다는 제약이 없습니다.",
+      "observation": "확보한 exploit은 offline_tool의 local_bug용인데, 별개의 other_parser 원격 취약점과 control_api 서비스가 있다는 이유로 hostSpacecraftOpportunity가 참입니다. 이 입력에서 실제 대상 실행 권한 획득까지 입증되는 것은 아닙니다.",
+      "fix": "정보용 obtainedExploit/2는 유지할 수 있지만 실제 공격 분기는 대상·Vuln·Service를 보존하는 별도 술어를 소비해야 합니다. 도달한 RF/control 입력 handler와 취약 서비스도 일치시킵니다.",
+      "sketch": "usableExploit(Att, Comp, Vuln, Service),\nvulExists(Comp, Vuln, Service, remoteExploit, Consequence),\nnetworkServiceInfo(Comp, Service, Proto, Port, Role),\nnetAccess(Comp, Proto, Port)\n% RF 경로는 실제 수신 handler와 이 Service의 매핑도 필요",
+      "expectation": "서로 다른 CVE/서비스 조합은 차단. 확보한 exploit, 도달한 서비스, 대상 취약점이 일치하는 사례는 유지."
+    },
+    {
+      "id": "A05",
+      "priority": "중간 · 경로 귀속",
+      "rules": [
+        361,
+        366,
+        367,
+        368,
+        369,
+        370,
+        371,
+        372,
+        373,
+        375,
+        465
+      ],
+      "title": "다른 경로에서 읽은 데이터가 현재 유출 기법에 귀속됨",
+      "probe": "ground_exfil_path_inherits_other_sites_data",
+      "cause": "compromisedGSExfil/2 등 일부 유출 요약 술어에서 Data·Path·채널이 사라집니다. 후속 theft가 전역 obtainedMissionData와 다시 결합하면서 다른 출처의 데이터를 섞습니다.",
+      "observation": "GS에서 읽은 것은 status_data이고 science_data는 별도 archive에서 읽었는데, GS 유출 분기를 통해 science_data의 theft가 성립합니다. 데이터 취득 자체는 이미 참이므로 주된 문제는 공격 경로·SPARTA 기법 귀속입니다.",
+      "fix": "각 유출 결과에 Data와 출처/채널 식별자를 보존하고 theft가 같은 경로의 Data를 소비하게 합니다. 단순히 이미 데이터를 보유했다는 요약과 특정 기법으로 취득했다는 증거를 구별합니다.",
+      "sketch": "compromisedGSExfilData(Att, GS, Sat, Data) :-\n    compromiseGS(Att, GS), compLink(GS, Sat),\n    readableArtifact(Att, GS, Path),\n    dataArtifact(GS, Path, Sat, Data).\ntheft(Att, Sat, Data) :- compromisedGSExfilData(Att, GS, Sat, Data).",
+      "expectation": "다른 사이트에서 취득한 Data는 GS 경로의 증거가 되지 않음. 각 채널을 통한 실제 Data 취득은 유지. 같은 패턴의 다른 EXF 분기도 함께 점검."
+    },
+    {
+      "id": "A06",
+      "priority": "중간 · 입력 검증",
+      "rules": [
+        392
+      ],
+      "title": "RF 단말의 잘못된 isl 방향 값이 ISL 연결로 수용됨",
+      "probe": "rf_terminal_typo_is_accepted_as_isl",
+      "cause": "RF용 compLinkCapable 분기의 Dir이 제한되지 않고 rfEndpoint의 방향 값도 import/CLI에서 검증하지 않습니다.",
+      "observation": "rfEndpoint(tx,isl), rfEndpoint(rx,isl)를 입력하면 islEndpoint 없이도 ISL compLinkCapable이 참입니다. 기존 e02에 잘못된 rfEndpoint를 추가한 Project.validate 검사에서도 오류가 없었습니다.",
+      "fix": "RF 분기를 uplink/downlink로 제한하고, CLI와 DFD import가 같은 enum 검증을 사용하게 합니다. ISL 단말은 islEndpoint 또는 명시적인 ISL 서비스 계약으로만 분류합니다.",
+      "sketch": "% RF helper: uplink / downlink 두 값만 허용\n% RF 입력 검증: rfEndpoint(Component, Direction), Direction ∈ {uplink, downlink}\n% ISL helper: islEndpoint(Src), islEndpoint(Dst)",
+      "expectation": "잘못된 방향은 입력 오류로 표시. 올바른 RF 경로와 ISL 단말 간 경로는 유지. 실제 ISL 물리 계산 결과를 정적 사실로 고정하지 않음."
+    }
+  ],
+  "python": "3.13.15",
+  "production_rules_modified": false,
+  "scope": [
+    "One synthesized primitive-supported witness per clause, plus every immediate premise and every syntactic producer/consumer candidate.",
+    "Argument probes change one argument at a time. They are not enumeration of every value combination.",
+    "Synthetic physical/permission/trigger facts express model assumptions, not measured spacecraft feasibility.",
+    "A passing structural/operational audit is not independent proof of all SPARTA semantics; confirmed semantic counterexamples are reported separately."
+  ]
+}

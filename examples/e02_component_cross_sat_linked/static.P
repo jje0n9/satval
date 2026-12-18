@@ -37,8 +37,14 @@ vulExists(relay_rf_frontend, relay_frontend_rce, relay_tc_frontend, remoteExploi
 
 flatBusArchitecture(sat_relay).
 internalBusConnection(relay_rf_frontend, relay_isl_router, ttc_internal).
-vulExists(relay_isl_router, relay_router_bus_weakness, relay_router_bus_agent, localExploit, privEscalation).
+% Example-specific vulnerable bus handler: remote means reachable from another
+% component, not necessarily from the Internet. Flat bus access alone is not RCE.
+networkServiceInfo(relay_isl_router, relay_router_bus_agent, bus, 0, router_fw).
+vulExists(relay_isl_router, relay_router_bus_weakness, relay_router_bus_agent, remoteExploit, execCode).
 
 islEndpoint(relay_isl_router).
 islEndpoint(target_payload_gateway).
 networkServiceInfo(target_payload_gateway, target_isl_service, isl, 0, payload_fw).
+% The final pivot requires a target foothold as well as an available ISL window.
+% These named weaknesses are hypothetical example assumptions, not public CVEs.
+vulExists(target_payload_gateway, target_isl_parser_weakness, target_isl_service, remoteExploit, execCode).

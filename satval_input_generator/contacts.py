@@ -7,7 +7,8 @@ from datetime import datetime
 from itertools import combinations
 from typing import Any, Optional, List, Dict, Tuple
 
-from skyfield.api import EarthSatellite, load, wgs84
+from .orbit_engine import SatelliteOrbit
+from .antenna import RFPointing
 
 from .constants import *
 from .models import *
@@ -27,14 +28,15 @@ class GroundAttFlags:
     att_gs: Tuple[bool, bool] = (False, False)
     gs_sat: Tuple[bool, bool] = (False, False)
 
-def eval_ground_flags(sc: Scenario, sat: SatCfg, sky: EarthSatellite,
-                      ts, dt: datetime) -> GroundAttFlags:
+def eval_ground_flags(sc: Scenario, sat: SatCfg, sky: SatelliteOrbit,
+                      ts, dt: datetime, pointing=None) -> GroundAttFlags:
+    pointing = pointing or RFPointing(sc, ts, {sat.id: sky})
     t      = ts.from_datetime(dt)
     if sc.att.lat is None or sc.att.lon is None:
         att_tp = None
     else:
-        att_tp = wgs84.latlon(sc.att.lat, sc.att.lon, elevation_m=sc.att.alt_m)
-    gs_tp  = (wgs84.latlon(sc.gs.lat, sc.gs.lon, elevation_m=sc.gs.alt_m)
+        att_tp = ts.ground_site(sc.att.lat, sc.att.lon, elevation_m=sc.att.alt_m)
+    gs_tp  = (ts.ground_site(sc.gs.lat, sc.gs.lon, elevation_m=sc.gs.alt_m)
               if sc.gs and sc.gs.lat is not None and sc.gs.lon is not None
               else None)
 
@@ -60,6 +62,8 @@ def eval_ground_flags(sc: Scenario, sat: SatCfg, sky: EarthSatellite,
             prx  = rx_power_dbm(sc.att.ul_tx_pw, sc.att.ul_tx_gain,
                                  sat.ul_rx_gain, f, d_att)
             sens = sensitivity_dbm(sat.ul_rx_bw, sat.ul_rx_nf, req)
+            prx = pointing.apply(sc.att.id, sat.id, t, prx, sens, vis_att and
+                                 band_overlap(f, sc.att.ul_tx_bw, fhz(sc, sat.ul_rx_freq), sat.ul_rx_bw), 'uplink')
             phys = (vis_att
                     and (prx - sens) >= REQUIRED_MARGIN_DB
                     and band_overlap(fhz(sc, sc.att.ul_tx_freq), sc.att.ul_tx_bw,
@@ -76,6 +80,8 @@ def eval_ground_flags(sc: Scenario, sat: SatCfg, sky: EarthSatellite,
             prx  = rx_power_dbm(sat.dl_tx_pw, sat.dl_tx_gain,
                                  sc.att.dl_rx_gain, f, d_att)
             sens = sensitivity_dbm(sc.att.dl_rx_bw, sc.att.dl_rx_nf, req)
+            prx = pointing.apply(sat.id, sc.att.id, t, prx, sens, vis_att and
+                                 band_overlap(fhz(sc, sat.dl_tx_freq), sat.dl_tx_bw, f, sc.att.dl_rx_bw), 'downlink')
             phys = (vis_att
                     and (prx - sens) >= REQUIRED_MARGIN_DB
                     and band_overlap(fhz(sc, sat.dl_tx_freq), sat.dl_tx_bw,
@@ -93,6 +99,8 @@ def eval_ground_flags(sc: Scenario, sat: SatCfg, sky: EarthSatellite,
                 prx  = rx_power_dbm(sat.dl_tx_pw, sat.dl_tx_gain,
                                     sc.gs.dl_rx_gain, f, d_gs)
                 sens = sensitivity_dbm(sc.gs.dl_rx_bw, sc.gs.dl_rx_nf, req)
+                prx = pointing.apply(sat.id, sc.gs.id, t, prx, sens, vis_gs and
+                                     band_overlap(f, sat.dl_tx_bw, f, sc.gs.dl_rx_bw), 'downlink')
                 phys = (vis_gs
                         and (prx - sens) >= REQUIRED_MARGIN_DB
                         and band_overlap(fhz(sc, sat.dl_tx_freq), sat.dl_tx_bw,
@@ -103,7 +111,7 @@ def eval_ground_flags(sc: Scenario, sat: SatCfg, sky: EarthSatellite,
 
     if gs_tp and sc.gs and gate_4 and rng_4:
         f = fhz(sc, sc.att.dl_tx_freq)
-        gs_rx_eff = (sc.gs.dl_rx_gain - sc.sidelobe_db
+        gs_rx_eff = (sc.gs.dl_rx_gain - (0.0 if sc.gs.antenna else sc.sidelobe_db)
                      if sc.gs.dl_rx_gain is not None else None)
         if all_present(f, sc.att.dl_tx_pw, sc.att.dl_tx_gain,
                        gs_rx_eff, sc.gs.dl_rx_bw, sc.gs.dl_rx_nf):
@@ -112,6 +120,8 @@ def eval_ground_flags(sc: Scenario, sat: SatCfg, sky: EarthSatellite,
                 prx  = rx_power_dbm(sc.att.dl_tx_pw, sc.att.dl_tx_gain,
                                     gs_rx_eff, f, d_att_gs)
                 sens = sensitivity_dbm(sc.gs.dl_rx_bw, sc.gs.dl_rx_nf, req)
+                prx = pointing.apply(sc.att.id, sc.gs.id, t, prx, sens,
+                                     band_overlap(f, sc.att.dl_tx_bw, fhz(sc, sat.dl_tx_freq), sc.gs.dl_rx_bw), 'downlink')
                 phys = ((prx - sens) >= REQUIRED_MARGIN_DB
                         and band_overlap(fhz(sc, sc.att.dl_tx_freq), sc.att.dl_tx_bw,
                                          fhz(sc, sat.dl_tx_freq),    sc.gs.dl_rx_bw))
@@ -128,6 +138,8 @@ def eval_ground_flags(sc: Scenario, sat: SatCfg, sky: EarthSatellite,
                 prx  = rx_power_dbm(sc.gs.ul_tx_pw, sc.gs.ul_tx_gain,
                                     sat.ul_rx_gain, f, d_gs)
                 sens = sensitivity_dbm(sat.ul_rx_bw, sat.ul_rx_nf, req)
+                prx = pointing.apply(sc.gs.id, sat.id, t, prx, sens, vis_gs and
+                                     band_overlap(f, sc.gs.ul_tx_bw, fhz(sc, sat.ul_rx_freq), sat.ul_rx_bw), 'uplink')
                 phys = (vis_gs
                         and (prx - sens) >= REQUIRED_MARGIN_DB
                         and band_overlap(f, sc.gs.ul_tx_bw,
@@ -145,9 +157,10 @@ class RogueAttFlags:
     rogue_gs: Tuple[bool, bool] = (False, False)
 
 def eval_rogue_flags(sc: Scenario,
-                     rogue: SatCfg, sky_rogue: EarthSatellite,
-                     target: SatCfg, sky_target: EarthSatellite,
-                     ts, dt: datetime) -> RogueAttFlags:
+                     rogue: SatCfg, sky_rogue: SatelliteOrbit,
+                     target: SatCfg, sky_target: SatelliteOrbit,
+                     ts, dt: datetime, pointing=None) -> RogueAttFlags:
+    pointing = pointing or RFPointing(sc, ts, {rogue.id: sky_rogue, target.id: sky_target})
     t = ts.from_datetime(dt)
 
     los_rt  = sat_sat_los_clear(sky_rogue, sky_target, t)
@@ -163,6 +176,8 @@ def eval_rogue_flags(sc: Scenario,
             prx  = rx_power_dbm(rogue.ul_tx_pw, rogue.ul_tx_gain,
                                  target.ul_rx_gain, f, d_rt)
             sens = sensitivity_dbm(target.ul_rx_bw, target.ul_rx_nf, req)
+            prx = pointing.apply(rogue.id, target.id, t, prx, sens, los_rt and
+                                 band_overlap(f, rogue.ul_tx_bw, fhz(sc, target.ul_rx_freq), target.ul_rx_bw), 'uplink')
             phys = (los_rt
                     and (prx - sens) >= REQUIRED_MARGIN_DB
                     and band_overlap(fhz(sc, rogue.ul_tx_freq or rogue.dl_tx_freq),
@@ -181,6 +196,8 @@ def eval_rogue_flags(sc: Scenario,
             prx  = rx_power_dbm(target.dl_tx_pw, target.dl_tx_gain,
                                  rogue.ul_rx_gain, f, d_rt)
             sens = sensitivity_dbm(rogue.ul_rx_bw, rogue.ul_rx_nf, req)
+            prx = pointing.apply(target.id, rogue.id, t, prx, sens, los_rt and
+                                 band_overlap(f, target.dl_tx_bw, fhz(sc, rogue.ul_rx_freq), rogue.ul_rx_bw), 'downlink')
             phys = (los_rt
                     and (prx - sens) >= REQUIRED_MARGIN_DB
                     and band_overlap(fhz(sc, target.dl_tx_freq), target.dl_tx_bw,
@@ -190,7 +207,7 @@ def eval_rogue_flags(sc: Scenario,
             fl.target_dl = _pf(phys, frame)
 
     if sc.gs and sc.gs.lat is not None and sc.gs.lon is not None:
-        gs_tp = wgs84.latlon(sc.gs.lat, sc.gs.lon, elevation_m=sc.gs.alt_m)
+        gs_tp = ts.ground_site(sc.gs.lat, sc.gs.lon, elevation_m=sc.gs.alt_m)
         e_gs  = elevation_deg(gs_tp, sky_rogue, t)
         vis_gs_from_rogue = e_gs >= 0.0
 
@@ -204,6 +221,8 @@ def eval_rogue_flags(sc: Scenario,
                                     sc.gs.dl_rx_gain,
                                     f, d_rogue_gs)
                 sens = sensitivity_dbm(sc.gs.dl_rx_bw, sc.gs.dl_rx_nf, req)
+                prx = pointing.apply(rogue.id, sc.gs.id, t, prx, sens, vis_gs_from_rogue and
+                                     band_overlap(f, rogue.dl_tx_bw, fhz(sc, target.dl_tx_freq), sc.gs.dl_rx_bw), 'downlink')
                 phys = (vis_gs_from_rogue
                         and (prx - sens) >= REQUIRED_MARGIN_DB
                         and band_overlap(fhz(sc, rogue.dl_tx_freq), rogue.dl_tx_bw,
@@ -216,7 +235,7 @@ def eval_rogue_flags(sc: Scenario,
 
 def _source_relay_geometry_intervals(
     sc: Scenario,
-    sky_sats: Dict[str, EarthSatellite],
+    sky_sats: Dict[str, SatelliteOrbit],
     times: List[datetime],
     source_id: str,
     relay_id: str,
@@ -234,16 +253,16 @@ def _source_relay_geometry_intervals(
         t_sf = ts.from_datetimes(times)
 
     if source_id == sc.att_id and sc.att.lat is not None and sc.att.lon is not None:
-        obs = wgs84.latlon(sc.att.lat, sc.att.lon, elevation_m=sc.att.alt_m)
+        obs = ts.ground_site(sc.att.lat, sc.att.lon, elevation_m=sc.att.alt_m)
         min_elev = sc.att.min_elev_att
-        alt, _, _ = (relay_sky - obs).at(t_sf).altaz()
-        intervals = _intervals_from_mask(times, alt.degrees >= min_elev, sc.time.step_s)
+        elevations = relay_sky.elevations_deg(obs, t_sf)
+        intervals = _intervals_from_mask(times, elevations >= min_elev, sc.time.step_s)
         return intervals, "ground_satellite_geometry_contact"
     elif sc.gs and source_id == sc.gs_id and sc.gs.lat is not None and sc.gs.lon is not None:
-        obs = wgs84.latlon(sc.gs.lat, sc.gs.lon, elevation_m=sc.gs.alt_m)
+        obs = ts.ground_site(sc.gs.lat, sc.gs.lon, elevation_m=sc.gs.alt_m)
         min_elev = sc.att.min_elev_gs
-        alt, _, _ = (relay_sky - obs).at(t_sf).altaz()
-        intervals = _intervals_from_mask(times, alt.degrees >= min_elev, sc.time.step_s)
+        elevations = relay_sky.elevations_deg(obs, t_sf)
+        intervals = _intervals_from_mask(times, elevations >= min_elev, sc.time.step_s)
         return intervals, "ground_satellite_geometry_contact"
     elif source_id in sky_sats:
         source_sky = sky_sats[source_id]
@@ -408,7 +427,7 @@ def _source_uplink_satellite_ids(
 
 def materialize_isl_contacts(
     sc: Scenario,
-    sky_sats: Dict[str, EarthSatellite],
+    sky_sats: Dict[str, SatelliteOrbit],
     times: List[datetime],
     ts,
     asset_scope_records: Dict[str, AssetScopeRecord],

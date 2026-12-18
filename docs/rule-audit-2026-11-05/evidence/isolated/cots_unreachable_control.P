@@ -1,0 +1,16 @@
+:- table attacker/1.
+:- table componentRole/2.
+:- table execCode/2.
+:- table vulExists/5.
+attacker(_) :- fail.
+componentRole(_,_) :- fail.
+execCode(_,_) :- fail.
+vulExists(_,_,_,_,_) :- fail.
+% SatVAL_rules.P:2238
+execCode(Comp, user) :-
+      attacker(Att),
+      vulExists(Comp, _, _, remoteExploit, execCode),
+      componentRole(Comp, cots_foss).
+vulExists(cots_target,cve,service,remoteExploit,execCode).
+componentRole(cots_target,cots_foss).
+run :- ((execCode(cots_target,user)) -> writeln('CONTROL_UNEXPECTED:cots_unreachable') ; writeln('CONTROL_NOT_DERIVED:cots_unreachable')), halt.

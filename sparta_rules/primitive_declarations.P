@@ -1,0 +1,59 @@
+% SPARTA attack-graph input declarations.
+% Ground facts are exported from the DFD, scenario, attacker assumptions,
+% and verified pre-analysis computations into static.P.
+% Attack results must be declared as derived predicates in the rule file.
+
+% System structure and properties. componentOf/2 also records instrument mounts
+% selected in attacker assumptions; attacker assets are never drawn in the DFD.
+primitive(asset(_asset, _kind)).
+primitive(componentOf(_unit, _asset)).
+primitive(role(_unit, _role)).
+primitive(func(_unit, _action)).
+primitive(flow(_flow, _from, _to)).
+primitive(flowKind(_flow, _kind)).
+% The reference is a drawn Flow ID or a computed ground Route ID.
+primitive(carries(_reference, _dataKind)).
+primitive(flowProtection(_flow, _feature, _state)).
+primitive(stores(_store, _dataKind, _subject)).
+primitive(publiclyAvailable(_subject, _dataKind)).
+primitive(records(_store, _flow, _dataKind)).
+primitive(hasInterface(_unit, _kind)).
+primitive(authProcessorFor(_processor, _flow)).
+primitive(groundRole(_station, _sat, _role)).
+primitive(operatedBy(_unit, _operator)).
+
+% Attacker resources and initial assumptions.
+primitive(toolTargetRole(_resource, _role)).
+primitive(credentialScope(_resource, _service, _use)).
+% Optional management segment admitted by this login at its ground gateway.
+primitive(groundSessionScope(_credential, _gateway, _segment)).
+% Older exported static.P files used the VPN-specific spelling.
+primitive(vpnSessionScope(_credential, _gateway, _segment)).
+primitive(serviceRightScope(_resource, _provider, _use)).
+% A supplier-side insider can modify a specified onboard software module before integration.
+primitive(supplierAccess(_resource, _supplier, _module)).
+% Generated from distinct DFD software-module IDs on a shared communication path.
+primitive(distinctUnit(_first, _second)).
+% Type is part of the selected starting assumption, not a second resource fact.
+primitive(initialControl(_resource, _type)).
+primitive(procurementOption(_resource, _provider, _type)).
+
+% Scenario selections.
+primitive(entryPoint(_entry)).
+primitive(initialMode(_sat, _mode)).
+primitive(safeCallable(_unit, _action)).
+primitive(safeModeFeature(_subject, _feature)).
+primitive(scenarioEvent(_target, _event)).
+
+% Verified pre-analysis facts. RF/optical contact uses a drawn Flow ID.
+% A ground path is derived from directed DFD flows and retains a deterministic
+% Route ID so carries/2 can identify the data crossing every hop.
+% Neither fact grants service access, command acceptance, or compromise.
+primitive(link(_from, _to, _reference, _capability)).
+primitive(groundPath(_from, _to, _reference)).
+% Verified, directed command route within a single spacecraft.
+primitive(onboardCommandRoute(_sat, _from, _to, _reference)).
+primitive(physicalOpportunity(_resource, _target, _kind)).
+
+% The IMP target is a query, not a primitive or an achieved result.
+meta(attackGoal(_goal)).

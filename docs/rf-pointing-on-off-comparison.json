@@ -1,0 +1,189 @@
+{
+  "scenario": "space_dfd",
+  "source": "Fresh full Orekit, MulVAL and risk-report runs using the original pointing-off/on inputs",
+  "engine": "Orekit",
+  "orekit_version": "13.1.9",
+  "inputs": {
+    "off": "examples/output/orekit_migration/orekit/space_dfd/inputs",
+    "on": "examples/output/rf_pointing/20261112T090057594681Z/pointed/inputs"
+  },
+  "runs": [
+    "examples/output/rf_pointing/single_sample_20261118T135016620Z/off",
+    "examples/output/rf_pointing/single_sample_20261118T135016620Z/on"
+  ],
+  "static_facts_equal": true,
+  "scenario_equal_after_removing_rf_antenna": true,
+  "on_antenna_profiles": {
+    "red_team": {
+      "mode": "target",
+      "target_id": "sat_main",
+      "beamwidth_deg": 30,
+      "max_loss_db": 30
+    },
+    "mission_gs": {
+      "mode": "target",
+      "target_id": "sat_main",
+      "beamwidth_deg": 30,
+      "max_loss_db": 30
+    },
+    "sat_main": {
+      "mode": "target",
+      "target_id": "mission_gs",
+      "beamwidth_deg": 30,
+      "max_loss_db": 30
+    }
+  },
+  "step_seconds": 300,
+  "horizon_seconds": 43200.0,
+  "quality": "frame",
+  "rf": [
+    {
+      "source": "mission_gs",
+      "destination": "sat_main",
+      "direction": "uplink",
+      "off": {
+        "positive_samples": 9,
+        "windows": 5
+      },
+      "on": {
+        "positive_samples": 9,
+        "windows": 5
+      }
+    },
+    {
+      "source": "red_team",
+      "destination": "mission_gs",
+      "direction": "downlink",
+      "off": {
+        "positive_samples": 145,
+        "windows": 1
+      },
+      "on": {
+        "positive_samples": 56,
+        "windows": 7
+      }
+    },
+    {
+      "source": "red_team",
+      "destination": "sat_main",
+      "direction": "uplink",
+      "off": {
+        "positive_samples": 3,
+        "windows": 2
+      },
+      "on": {
+        "positive_samples": 3,
+        "windows": 2
+      }
+    },
+    {
+      "source": "sat_main",
+      "destination": "mission_gs",
+      "direction": "downlink",
+      "off": {
+        "positive_samples": 9,
+        "windows": 5
+      },
+      "on": {
+        "positive_samples": 9,
+        "windows": 5
+      }
+    },
+    {
+      "source": "sat_main",
+      "destination": "red_team",
+      "direction": "downlink",
+      "off": {
+        "positive_samples": 3,
+        "windows": 2
+      },
+      "on": {
+        "positive_samples": 1,
+        "windows": 1
+      }
+    }
+  ],
+  "rf_windows_each_equal_to_corresponding_pre_fix_run": true,
+  "analyzed_facts_equal": true,
+  "labeled_graph_equal": true,
+  "graph_nodes": 82,
+  "graph_edges": 134,
+  "representative_path_keys_and_proofs_equal": true,
+  "goal_nodes": [
+    1,
+    1
+  ],
+  "raw_proofs": [
+    8,
+    8
+  ],
+  "representative_paths": [
+    6,
+    6
+  ],
+  "risk": {
+    "method": "Each positive sampled epoch represents up to half a step on either side, clipped to the horizon; coverage is the union of these intervals. These are estimated scoring weights.",
+    "satellite_to_external_downlink_availability": {
+      "off": 0.020833333333333332,
+      "on": 0.006944444444444444
+    },
+    "unchanged": 2,
+    "decreased_to_one_third": 4,
+    "increased": 0,
+    "by_path": [
+      {
+        "rank_off": 1,
+        "rank_on": 1,
+        "risk_off": 0.05104166666666666,
+        "risk_on": 0.05104166666666666,
+        "ratio_on_to_off": 1.0
+      },
+      {
+        "rank_off": 2,
+        "rank_on": 2,
+        "risk_off": 0.017499999999999998,
+        "risk_on": 0.017499999999999998,
+        "ratio_on_to_off": 1.0
+      },
+      {
+        "rank_off": 3,
+        "rank_on": 3,
+        "risk_off": 0.0007443576388888886,
+        "risk_on": 0.0002481192129629629,
+        "ratio_on_to_off": 0.33333333333333337
+      },
+      {
+        "rank_off": 4,
+        "rank_on": 4,
+        "risk_off": 0.0002552083333333333,
+        "risk_on": 8.506944444444443e-05,
+        "ratio_on_to_off": 0.3333333333333333
+      },
+      {
+        "rank_off": 5,
+        "rank_on": 5,
+        "risk_off": 2.2153501157407405e-06,
+        "risk_on": 7.384500385802468e-07,
+        "ratio_on_to_off": 0.3333333333333333
+      },
+      {
+        "rank_off": 6,
+        "rank_on": 6,
+        "risk_off": 7.59548611111111e-07,
+        "risk_on": 2.531828703703703e-07,
+        "ratio_on_to_off": 0.3333333333333333
+      }
+    ]
+  },
+  "pre_fix_comparison": {
+    "runs": [
+      "examples/output/rf_pointing/20261112T090057594681Z/space_dfd/run",
+      "examples/output/rf_pointing/20261112T090057594681Z/pointed/run"
+    ],
+    "risk": {
+      "unchanged": 2,
+      "increased_144x": 4,
+      "interpretation": "Single positive sample reports zero elapsed window duration. In the exact-link scoring function this yields visibility factor 1 instead of the baseline 300/43200, inflating the four scores."
+    }
+  }
+}

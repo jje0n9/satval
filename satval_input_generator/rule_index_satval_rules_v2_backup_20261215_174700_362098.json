@@ -1,0 +1,6875 @@
+{
+  "metadata": {
+    "purpose": "Dependency index generated from actual SatVAL rules",
+    "source_file": "SatVAL_rules.P",
+    "source_sha256": "9f03cf1483dcafd545e6ff2673244cf3ac0ec533a683103aa1c79b1fb5b499a4",
+    "rule_count": 580,
+    "primitive_declaration_count": 31,
+    "derived_declaration_count": 89,
+    "link_demand_predicates": [
+      "gsUplinkOverlapOpportunity",
+      "linkCapable",
+      "linkPrecedes",
+      "orbitalContact",
+      "temporalCrosslinkStep"
+    ]
+  },
+  "rules": [
+    {
+      "id": "rule_0001",
+      "head": "attackerControls/2",
+      "body": [
+        "initialControl/2"
+      ],
+      "link_demands": [],
+      "source_line": 240,
+      "technique": null
+    },
+    {
+      "id": "rule_0002",
+      "head": "groundRoute/2",
+      "body": [
+        "entryPoint/1",
+        "groundPath/3"
+      ],
+      "link_demands": [],
+      "source_line": 246,
+      "technique": null
+    },
+    {
+      "id": "rule_0003",
+      "head": "groundReadAccess/2",
+      "body": [
+        "groundRoute/2",
+        "attackerControls/2",
+        "credentialScope/3",
+        "stores/3"
+      ],
+      "link_demands": [],
+      "source_line": 253,
+      "technique": null
+    },
+    {
+      "id": "rule_0004",
+      "head": "groundCommandAccess/2",
+      "body": [
+        "groundRoute/2",
+        "attackerControls/2",
+        "credentialScope/3",
+        "componentOf/2",
+        "groundRole/3"
+      ],
+      "link_demands": [],
+      "source_line": 262,
+      "technique": null
+    },
+    {
+      "id": "rule_0005",
+      "head": "attackerControls/2",
+      "body": [
+        "procurementOption/3"
+      ],
+      "link_demands": [],
+      "source_line": 272,
+      "technique": "RD-0001.01"
+    },
+    {
+      "id": "rule_0006",
+      "head": "attackerControls/2",
+      "body": [
+        "procurementOption/3"
+      ],
+      "link_demands": [],
+      "source_line": 278,
+      "technique": "RD-0001.01"
+    },
+    {
+      "id": "rule_0007",
+      "head": "attackerControls/2",
+      "body": [
+        "procurementOption/3",
+        "serviceRightScope/3"
+      ],
+      "link_demands": [],
+      "source_line": 284,
+      "technique": "RD-0001.02"
+    },
+    {
+      "id": "rule_0008",
+      "head": "attackerControls/2",
+      "body": [
+        "procurementOption/3"
+      ],
+      "link_demands": [],
+      "source_line": 291,
+      "technique": "RD-0005.04"
+    },
+    {
+      "id": "rule_0009",
+      "head": "designKnowledge/1",
+      "body": [
+        "publiclyAvailable/2"
+      ],
+      "link_demands": [],
+      "source_line": 297,
+      "technique": "REC-0001"
+    },
+    {
+      "id": "rule_0010",
+      "head": "designKnowledge/1",
+      "body": [
+        "attackerDataCopy/3"
+      ],
+      "link_demands": [],
+      "source_line": 303,
+      "technique": "REC-0001"
+    },
+    {
+      "id": "rule_0011",
+      "head": "observedUplink/2",
+      "body": [
+        "infrastructureReady/2",
+        "flow/3",
+        "flowKind/2",
+        "carries/2",
+        "componentOf/2",
+        "link/4"
+      ],
+      "link_demands": [],
+      "source_line": 309,
+      "technique": "REC-0005.01"
+    },
+    {
+      "id": "rule_0012",
+      "head": "observedDownlink/2",
+      "body": [
+        "infrastructureReady/2",
+        "flow/3",
+        "flowKind/2",
+        "componentOf/2",
+        "link/4"
+      ],
+      "link_demands": [],
+      "source_line": 320,
+      "technique": "REC-0005.02"
+    },
+    {
+      "id": "rule_0013",
+      "head": "groundFoothold/2",
+      "body": [
+        "groundReadAccess/2",
+        "componentOf/2",
+        "groundRole/3"
+      ],
+      "link_demands": [],
+      "source_line": 330,
+      "technique": "IA-0007"
+    },
+    {
+      "id": "rule_0014",
+      "head": "groundFoothold/2",
+      "body": [
+        "groundCommandAccess/2"
+      ],
+      "link_demands": [],
+      "source_line": 338,
+      "technique": "IA-0007"
+    },
+    {
+      "id": "rule_0015",
+      "head": "missionCommandSubmission/2",
+      "body": [
+        "groundCommandAccess/2",
+        "componentOf/2",
+        "groundRole/3",
+        "flow/3",
+        "flowKind/2",
+        "carries/2",
+        "link/4"
+      ],
+      "link_demands": [],
+      "source_line": 344,
+      "technique": "IA-0007.02"
+    },
+    {
+      "id": "rule_0016",
+      "head": "missionCommandSubmission/2",
+      "body": [
+        "groundCommandAccess/2",
+        "groundPath/3",
+        "carries/2",
+        "componentOf/2",
+        "groundRole/3",
+        "flow/3",
+        "flowKind/2",
+        "link/4"
+      ],
+      "link_demands": [],
+      "source_line": 357,
+      "technique": "IA-0007.02"
+    },
+    {
+      "id": "rule_0017",
+      "head": "attackerDataCopy/3",
+      "body": [
+        "groundFoothold/2",
+        "groundReadAccess/2",
+        "stores/3"
+      ],
+      "link_demands": [],
+      "source_line": 372,
+      "technique": "EXF-0007"
+    },
+    {
+      "id": "rule_0018",
+      "head": "acceptedExportCommand/2",
+      "body": [
+        "attackerDataCopy/3",
+        "records/3",
+        "flowKind/2"
+      ],
+      "link_demands": [],
+      "source_line": 380,
+      "technique": null
+    },
+    {
+      "id": "rule_0019",
+      "head": "replaySubmitted/2",
+      "body": [
+        "acceptedExportCommand/2",
+        "attackerControls/2",
+        "flow/3",
+        "componentOf/2",
+        "link/4"
+      ],
+      "link_demands": [],
+      "source_line": 388,
+      "technique": "EX-0001.01"
+    },
+    {
+      "id": "rule_0020",
+      "head": "replayExportSubmitted/2",
+      "body": [
+        "acceptedExportCommand/2",
+        "attackerControls/2",
+        "flow/3",
+        "componentOf/2",
+        "link/4"
+      ],
+      "link_demands": [],
+      "source_line": 398,
+      "technique": "EX-0001.01"
+    },
+    {
+      "id": "rule_0021",
+      "head": "replayExportCaptured/2",
+      "body": [
+        "replayExportSubmitted/2",
+        "observedDownlink/2",
+        "flow/3",
+        "componentOf/2",
+        "carries/2",
+        "func/2",
+        "dataPath/3"
+      ],
+      "link_demands": [],
+      "source_line": 408,
+      "technique": "EXF-0001"
+    },
+    {
+      "id": "rule_0022",
+      "head": "impact/2",
+      "body": [
+        "replayExportCaptured/2"
+      ],
+      "link_demands": [],
+      "source_line": 421,
+      "technique": "IMP-0007"
+    },
+    {
+      "id": "rule_0023",
+      "head": "uplinkJammed/2",
+      "body": [
+        "counterspaceCapability/2",
+        "flow/3",
+        "flowKind/2",
+        "componentOf/2",
+        "link/4"
+      ],
+      "link_demands": [],
+      "source_line": 427,
+      "technique": "EX-0016.01"
+    },
+    {
+      "id": "rule_0024",
+      "head": "downlinkJammed/2",
+      "body": [
+        "counterspaceCapability/2",
+        "flow/3",
+        "flowKind/2",
+        "componentOf/2",
+        "link/4"
+      ],
+      "link_demands": [],
+      "source_line": 437,
+      "technique": "EX-0016.02"
+    },
+    {
+      "id": "rule_0025",
+      "head": "invalidInputLoad/2",
+      "body": [
+        "uplinkJammed/2",
+        "flow/3"
+      ],
+      "link_demands": [],
+      "source_line": 447,
+      "technique": "EX-0013.02"
+    },
+    {
+      "id": "rule_0026",
+      "head": "flooding/2",
+      "body": [
+        "invalidInputLoad/2"
+      ],
+      "link_demands": [],
+      "source_line": 454,
+      "technique": "EX-0013"
+    },
+    {
+      "id": "rule_0027",
+      "head": "impact/2",
+      "body": [
+        "uplinkJammed/2"
+      ],
+      "link_demands": [],
+      "source_line": 460,
+      "technique": "IMP-0011"
+    },
+    {
+      "id": "rule_0028",
+      "head": "impact/2",
+      "body": [
+        "downlinkJammed/2"
+      ],
+      "link_demands": [],
+      "source_line": 466,
+      "technique": "IMP-0011"
+    },
+    {
+      "id": "rule_0029",
+      "head": "impact/2",
+      "body": [
+        "flooding/2",
+        "role/2"
+      ],
+      "link_demands": [],
+      "source_line": 472,
+      "technique": "IMP-0013"
+    },
+    {
+      "id": "rule_0030",
+      "head": "safeModeInduced/1",
+      "body": [
+        "flooding/2",
+        "initialMode/2",
+        "componentOf/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 479,
+      "technique": "EX-0013"
+    },
+    {
+      "id": "rule_0031",
+      "head": "impact/2",
+      "body": [
+        "safeModeInduced/1"
+      ],
+      "link_demands": [],
+      "source_line": 488,
+      "technique": "IMP-0008"
+    },
+    {
+      "id": "rule_0032",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ],
+      "link_demands": [],
+      "source_line": 494,
+      "technique": "REC-0001.01"
+    },
+    {
+      "id": "rule_0033",
+      "head": "knowledge/2",
+      "body": [
+        "publiclyAvailable/2"
+      ],
+      "link_demands": [],
+      "source_line": 500,
+      "technique": "REC-0001.01"
+    },
+    {
+      "id": "rule_0034",
+      "head": "designKnowledge/1",
+      "body": [
+        "knowledge/2"
+      ],
+      "link_demands": [],
+      "source_line": 506,
+      "technique": "REC-0001"
+    },
+    {
+      "id": "rule_0035",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ],
+      "link_demands": [],
+      "source_line": 512,
+      "technique": "REC-0001.02"
+    },
+    {
+      "id": "rule_0036",
+      "head": "knowledge/2",
+      "body": [
+        "publiclyAvailable/2"
+      ],
+      "link_demands": [],
+      "source_line": 518,
+      "technique": "REC-0001.02"
+    },
+    {
+      "id": "rule_0037",
+      "head": "designKnowledge/1",
+      "body": [
+        "knowledge/2"
+      ],
+      "link_demands": [],
+      "source_line": 524,
+      "technique": "REC-0001"
+    },
+    {
+      "id": "rule_0038",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ],
+      "link_demands": [],
+      "source_line": 530,
+      "technique": "REC-0001.03"
+    },
+    {
+      "id": "rule_0039",
+      "head": "designKnowledge/1",
+      "body": [
+        "knowledge/2"
+      ],
+      "link_demands": [],
+      "source_line": 536,
+      "technique": "REC-0001"
+    },
+    {
+      "id": "rule_0040",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ],
+      "link_demands": [],
+      "source_line": 542,
+      "technique": "REC-0001.04"
+    },
+    {
+      "id": "rule_0041",
+      "head": "knowledge/2",
+      "body": [
+        "publiclyAvailable/2"
+      ],
+      "link_demands": [],
+      "source_line": 548,
+      "technique": "REC-0001.04"
+    },
+    {
+      "id": "rule_0042",
+      "head": "designKnowledge/1",
+      "body": [
+        "knowledge/2"
+      ],
+      "link_demands": [],
+      "source_line": 554,
+      "technique": "REC-0001"
+    },
+    {
+      "id": "rule_0043",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ],
+      "link_demands": [],
+      "source_line": 560,
+      "technique": "REC-0001.05"
+    },
+    {
+      "id": "rule_0044",
+      "head": "designKnowledge/1",
+      "body": [
+        "knowledge/2"
+      ],
+      "link_demands": [],
+      "source_line": 566,
+      "technique": "REC-0001"
+    },
+    {
+      "id": "rule_0045",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ],
+      "link_demands": [],
+      "source_line": 572,
+      "technique": "REC-0001.06"
+    },
+    {
+      "id": "rule_0046",
+      "head": "designKnowledge/1",
+      "body": [
+        "knowledge/2"
+      ],
+      "link_demands": [],
+      "source_line": 578,
+      "technique": "REC-0001"
+    },
+    {
+      "id": "rule_0047",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ],
+      "link_demands": [],
+      "source_line": 584,
+      "technique": "REC-0001.07"
+    },
+    {
+      "id": "rule_0048",
+      "head": "designKnowledge/1",
+      "body": [
+        "knowledge/2"
+      ],
+      "link_demands": [],
+      "source_line": 590,
+      "technique": "REC-0001"
+    },
+    {
+      "id": "rule_0049",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ],
+      "link_demands": [],
+      "source_line": 596,
+      "technique": "REC-0001.08"
+    },
+    {
+      "id": "rule_0050",
+      "head": "designKnowledge/1",
+      "body": [
+        "knowledge/2"
+      ],
+      "link_demands": [],
+      "source_line": 602,
+      "technique": "REC-0001"
+    },
+    {
+      "id": "rule_0051",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ],
+      "link_demands": [],
+      "source_line": 608,
+      "technique": "REC-0001.09"
+    },
+    {
+      "id": "rule_0052",
+      "head": "designKnowledge/1",
+      "body": [
+        "knowledge/2"
+      ],
+      "link_demands": [],
+      "source_line": 614,
+      "technique": "REC-0001"
+    },
+    {
+      "id": "rule_0053",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ],
+      "link_demands": [],
+      "source_line": 620,
+      "technique": "REC-0002.01"
+    },
+    {
+      "id": "rule_0054",
+      "head": "knowledge/2",
+      "body": [
+        "publiclyAvailable/2"
+      ],
+      "link_demands": [],
+      "source_line": 626,
+      "technique": "REC-0002.01"
+    },
+    {
+      "id": "rule_0055",
+      "head": "knowledge/2",
+      "body": [
+        "knowledge/2"
+      ],
+      "link_demands": [],
+      "source_line": 632,
+      "technique": "REC-0002"
+    },
+    {
+      "id": "rule_0056",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ],
+      "link_demands": [],
+      "source_line": 638,
+      "technique": "REC-0002.02"
+    },
+    {
+      "id": "rule_0057",
+      "head": "knowledge/2",
+      "body": [
+        "knowledge/2"
+      ],
+      "link_demands": [],
+      "source_line": 644,
+      "technique": "REC-0002"
+    },
+    {
+      "id": "rule_0058",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ],
+      "link_demands": [],
+      "source_line": 650,
+      "technique": "REC-0002.03"
+    },
+    {
+      "id": "rule_0059",
+      "head": "knowledge/2",
+      "body": [
+        "knowledge/2"
+      ],
+      "link_demands": [],
+      "source_line": 656,
+      "technique": "REC-0002"
+    },
+    {
+      "id": "rule_0060",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ],
+      "link_demands": [],
+      "source_line": 662,
+      "technique": "REC-0003.01"
+    },
+    {
+      "id": "rule_0061",
+      "head": "knowledge/2",
+      "body": [
+        "knowledge/2"
+      ],
+      "link_demands": [],
+      "source_line": 668,
+      "technique": "REC-0003"
+    },
+    {
+      "id": "rule_0062",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ],
+      "link_demands": [],
+      "source_line": 674,
+      "technique": "REC-0003.02"
+    },
+    {
+      "id": "rule_0063",
+      "head": "knowledge/2",
+      "body": [
+        "knowledge/2"
+      ],
+      "link_demands": [],
+      "source_line": 680,
+      "technique": "REC-0003"
+    },
+    {
+      "id": "rule_0064",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ],
+      "link_demands": [],
+      "source_line": 686,
+      "technique": "REC-0003.03"
+    },
+    {
+      "id": "rule_0065",
+      "head": "knowledge/2",
+      "body": [
+        "publiclyAvailable/2"
+      ],
+      "link_demands": [],
+      "source_line": 692,
+      "technique": "REC-0003.03"
+    },
+    {
+      "id": "rule_0066",
+      "head": "knowledge/2",
+      "body": [
+        "knowledge/2"
+      ],
+      "link_demands": [],
+      "source_line": 698,
+      "technique": "REC-0003"
+    },
+    {
+      "id": "rule_0067",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ],
+      "link_demands": [],
+      "source_line": 704,
+      "technique": "REC-0003.04"
+    },
+    {
+      "id": "rule_0068",
+      "head": "knowledge/2",
+      "body": [
+        "knowledge/2"
+      ],
+      "link_demands": [],
+      "source_line": 710,
+      "technique": "REC-0003"
+    },
+    {
+      "id": "rule_0069",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ],
+      "link_demands": [],
+      "source_line": 716,
+      "technique": "REC-0004.01"
+    },
+    {
+      "id": "rule_0070",
+      "head": "knowledge/2",
+      "body": [
+        "knowledge/2"
+      ],
+      "link_demands": [],
+      "source_line": 722,
+      "technique": "REC-0004"
+    },
+    {
+      "id": "rule_0071",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ],
+      "link_demands": [],
+      "source_line": 728,
+      "technique": "REC-0006.01"
+    },
+    {
+      "id": "rule_0072",
+      "head": "knowledge/2",
+      "body": [
+        "knowledge/2"
+      ],
+      "link_demands": [],
+      "source_line": 734,
+      "technique": "REC-0006"
+    },
+    {
+      "id": "rule_0073",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ],
+      "link_demands": [],
+      "source_line": 740,
+      "technique": "REC-0006.02"
+    },
+    {
+      "id": "rule_0074",
+      "head": "knowledge/2",
+      "body": [
+        "knowledge/2"
+      ],
+      "link_demands": [],
+      "source_line": 746,
+      "technique": "REC-0006"
+    },
+    {
+      "id": "rule_0075",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ],
+      "link_demands": [],
+      "source_line": 752,
+      "technique": "REC-0008.01"
+    },
+    {
+      "id": "rule_0076",
+      "head": "knowledge/2",
+      "body": [
+        "knowledge/2"
+      ],
+      "link_demands": [],
+      "source_line": 758,
+      "technique": "REC-0008"
+    },
+    {
+      "id": "rule_0077",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ],
+      "link_demands": [],
+      "source_line": 764,
+      "technique": "REC-0008.02"
+    },
+    {
+      "id": "rule_0078",
+      "head": "knowledge/2",
+      "body": [
+        "knowledge/2"
+      ],
+      "link_demands": [],
+      "source_line": 770,
+      "technique": "REC-0008"
+    },
+    {
+      "id": "rule_0079",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ],
+      "link_demands": [],
+      "source_line": 776,
+      "technique": "REC-0008.03"
+    },
+    {
+      "id": "rule_0080",
+      "head": "knowledge/2",
+      "body": [
+        "publiclyAvailable/2"
+      ],
+      "link_demands": [],
+      "source_line": 782,
+      "technique": "REC-0008.03"
+    },
+    {
+      "id": "rule_0081",
+      "head": "knowledge/2",
+      "body": [
+        "knowledge/2"
+      ],
+      "link_demands": [],
+      "source_line": 788,
+      "technique": "REC-0008"
+    },
+    {
+      "id": "rule_0082",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ],
+      "link_demands": [],
+      "source_line": 794,
+      "technique": "REC-0008.04"
+    },
+    {
+      "id": "rule_0083",
+      "head": "knowledge/2",
+      "body": [
+        "publiclyAvailable/2"
+      ],
+      "link_demands": [],
+      "source_line": 800,
+      "technique": "REC-0008.04"
+    },
+    {
+      "id": "rule_0084",
+      "head": "knowledge/2",
+      "body": [
+        "knowledge/2"
+      ],
+      "link_demands": [],
+      "source_line": 806,
+      "technique": "REC-0008"
+    },
+    {
+      "id": "rule_0085",
+      "head": "reconCommandKey/1",
+      "body": [
+        "attackerDataCopy/3"
+      ],
+      "link_demands": [],
+      "source_line": 812,
+      "technique": "REC-0003.04"
+    },
+    {
+      "id": "rule_0086",
+      "head": "attackerKeyMaterial/1",
+      "body": [
+        "reconCommandKey/1"
+      ],
+      "link_demands": [],
+      "source_line": 818,
+      "technique": null
+    },
+    {
+      "id": "rule_0087",
+      "head": "knowledge/2",
+      "body": [
+        "publiclyAvailable/2"
+      ],
+      "link_demands": [],
+      "source_line": 824,
+      "technique": "REC-0002"
+    },
+    {
+      "id": "rule_0088",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ],
+      "link_demands": [],
+      "source_line": 830,
+      "technique": "REC-0002"
+    },
+    {
+      "id": "rule_0089",
+      "head": "knowledge/2",
+      "body": [
+        "publiclyAvailable/2"
+      ],
+      "link_demands": [],
+      "source_line": 836,
+      "technique": "REC-0003"
+    },
+    {
+      "id": "rule_0090",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ],
+      "link_demands": [],
+      "source_line": 842,
+      "technique": "REC-0003"
+    },
+    {
+      "id": "rule_0091",
+      "head": "knowledge/2",
+      "body": [
+        "publiclyAvailable/2"
+      ],
+      "link_demands": [],
+      "source_line": 848,
+      "technique": "REC-0004"
+    },
+    {
+      "id": "rule_0092",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ],
+      "link_demands": [],
+      "source_line": 854,
+      "technique": "REC-0004"
+    },
+    {
+      "id": "rule_0093",
+      "head": "knowledge/2",
+      "body": [
+        "publiclyAvailable/2"
+      ],
+      "link_demands": [],
+      "source_line": 860,
+      "technique": "REC-0006"
+    },
+    {
+      "id": "rule_0094",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ],
+      "link_demands": [],
+      "source_line": 866,
+      "technique": "REC-0006"
+    },
+    {
+      "id": "rule_0095",
+      "head": "knowledge/2",
+      "body": [
+        "publiclyAvailable/2"
+      ],
+      "link_demands": [],
+      "source_line": 872,
+      "technique": "REC-0008"
+    },
+    {
+      "id": "rule_0096",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ],
+      "link_demands": [],
+      "source_line": 878,
+      "technique": "REC-0008"
+    },
+    {
+      "id": "rule_0097",
+      "head": "knowledge/2",
+      "body": [
+        "publiclyAvailable/2"
+      ],
+      "link_demands": [],
+      "source_line": 884,
+      "technique": "REC-0009"
+    },
+    {
+      "id": "rule_0098",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ],
+      "link_demands": [],
+      "source_line": 890,
+      "technique": "REC-0009"
+    },
+    {
+      "id": "rule_0099",
+      "head": "knowledge/2",
+      "body": [
+        "observedUplink/2"
+      ],
+      "link_demands": [],
+      "source_line": 896,
+      "technique": "REC-0005"
+    },
+    {
+      "id": "rule_0100",
+      "head": "knowledge/2",
+      "body": [
+        "observedDownlink/2"
+      ],
+      "link_demands": [],
+      "source_line": 902,
+      "technique": "REC-0005"
+    },
+    {
+      "id": "rule_0101",
+      "head": "knowledge/2",
+      "body": [
+        "initialMode/2",
+        "observedDownlink/2",
+        "carries/2"
+      ],
+      "link_demands": [],
+      "source_line": 908,
+      "technique": "REC-0007"
+    },
+    {
+      "id": "rule_0102",
+      "head": "knowledge/2",
+      "body": [
+        "attackerControls/2",
+        "flow/3",
+        "flowKind/2",
+        "componentOf/2",
+        "link/4",
+        "observedDownlink/2"
+      ],
+      "link_demands": [],
+      "source_line": 916,
+      "technique": "REC-0005.04"
+    },
+    {
+      "id": "rule_0103",
+      "head": "knowledge/2",
+      "body": [
+        "attackerControls/2",
+        "physicalOpportunity/3",
+        "componentOf/2",
+        "hasInterface/2"
+      ],
+      "link_demands": [],
+      "source_line": 927,
+      "technique": "REC-0005.03"
+    },
+    {
+      "id": "rule_0104",
+      "head": "attackerControls/2",
+      "body": [
+        "procurementOption/3"
+      ],
+      "link_demands": [],
+      "source_line": 938,
+      "technique": "RD-0001.03"
+    },
+    {
+      "id": "rule_0105",
+      "head": "attackerControls/2",
+      "body": [
+        "procurementOption/3"
+      ],
+      "link_demands": [],
+      "source_line": 944,
+      "technique": "RD-0005.02"
+    },
+    {
+      "id": "rule_0106",
+      "head": "attackerControls/2",
+      "body": [
+        "procurementOption/3"
+      ],
+      "link_demands": [],
+      "source_line": 950,
+      "technique": "RD-0005.03"
+    },
+    {
+      "id": "rule_0107",
+      "head": "attackerControls/2",
+      "body": [
+        "procurementOption/3"
+      ],
+      "link_demands": [],
+      "source_line": 956,
+      "technique": "RD-0003.01"
+    },
+    {
+      "id": "rule_0108",
+      "head": "attackerControls/2",
+      "body": [
+        "procurementOption/3",
+        "serviceRightScope/3"
+      ],
+      "link_demands": [],
+      "source_line": 962,
+      "technique": "RD-0001.04"
+    },
+    {
+      "id": "rule_0109",
+      "head": "launchServiceAvailable/1",
+      "body": [
+        "attackerControls/2",
+        "serviceRightScope/3"
+      ],
+      "link_demands": [],
+      "source_line": 969,
+      "technique": "RD-0005.01"
+    },
+    {
+      "id": "rule_0110",
+      "head": "infrastructureReady/2",
+      "body": [
+        "attackerControls/2"
+      ],
+      "link_demands": [],
+      "source_line": 976,
+      "technique": "RD-0001"
+    },
+    {
+      "id": "rule_0111",
+      "head": "infrastructureReady/2",
+      "body": [
+        "attackerControls/2"
+      ],
+      "link_demands": [],
+      "source_line": 982,
+      "technique": "RD-0001"
+    },
+    {
+      "id": "rule_0112",
+      "head": "infrastructureReady/2",
+      "body": [
+        "attackerControls/2"
+      ],
+      "link_demands": [],
+      "source_line": 988,
+      "technique": "RD-0001"
+    },
+    {
+      "id": "rule_0113",
+      "head": "infrastructureReady/2",
+      "body": [
+        "attackerControls/2"
+      ],
+      "link_demands": [],
+      "source_line": 994,
+      "technique": "RD-0001"
+    },
+    {
+      "id": "rule_0114",
+      "head": "counterspaceCapability/2",
+      "body": [
+        "attackerControls/2"
+      ],
+      "link_demands": [],
+      "source_line": 1000,
+      "technique": "RD-0005"
+    },
+    {
+      "id": "rule_0115",
+      "head": "counterspaceCapability/2",
+      "body": [
+        "attackerControls/2"
+      ],
+      "link_demands": [],
+      "source_line": 1006,
+      "technique": "RD-0005"
+    },
+    {
+      "id": "rule_0116",
+      "head": "counterspaceCapability/2",
+      "body": [
+        "attackerControls/2"
+      ],
+      "link_demands": [],
+      "source_line": 1012,
+      "technique": "RD-0005"
+    },
+    {
+      "id": "rule_0117",
+      "head": "attackerKeyMaterial/1",
+      "body": [
+        "attackerDataCopy/3"
+      ],
+      "link_demands": [],
+      "source_line": 1018,
+      "technique": "RD-0003.02"
+    },
+    {
+      "id": "rule_0118",
+      "head": "cyberCapability/2",
+      "body": [
+        "attackerControls/2"
+      ],
+      "link_demands": [],
+      "source_line": 1024,
+      "technique": "RD-0003"
+    },
+    {
+      "id": "rule_0119",
+      "head": "keyCapability/1",
+      "body": [
+        "attackerKeyMaterial/1"
+      ],
+      "link_demands": [],
+      "source_line": 1030,
+      "technique": "RD-0003"
+    },
+    {
+      "id": "rule_0120",
+      "head": "groundWriteAccess/2",
+      "body": [
+        "groundRoute/2",
+        "attackerControls/2",
+        "credentialScope/3",
+        "componentOf/2",
+        "groundRole/3"
+      ],
+      "link_demands": [],
+      "source_line": 1036,
+      "technique": null
+    },
+    {
+      "id": "rule_0121",
+      "head": "selectedDelivery/2",
+      "body": [
+        "attackerControls/2",
+        "flow/3",
+        "flowKind/2",
+        "componentOf/2",
+        "link/4"
+      ],
+      "link_demands": [],
+      "source_line": 1046,
+      "technique": "RD-0004.01"
+    },
+    {
+      "id": "rule_0122",
+      "head": "payloadStaged/2",
+      "body": [
+        "groundWriteAccess/2",
+        "attackerControls/2"
+      ],
+      "link_demands": [],
+      "source_line": 1056,
+      "technique": "RD-0004.02"
+    },
+    {
+      "id": "rule_0123",
+      "head": "stagedOperation/1",
+      "body": [
+        "payloadStaged/2"
+      ],
+      "link_demands": [],
+      "source_line": 1063,
+      "technique": "RD-0004"
+    },
+    {
+      "id": "rule_0124",
+      "head": "stagedOperation/1",
+      "body": [
+        "selectedDelivery/2"
+      ],
+      "link_demands": [],
+      "source_line": 1069,
+      "technique": "RD-0004"
+    },
+    {
+      "id": "rule_0125",
+      "head": "compromisedInfrastructure/1",
+      "body": [
+        "groundFoothold/2",
+        "componentOf/2",
+        "groundRole/3"
+      ],
+      "link_demands": [],
+      "source_line": 1075,
+      "technique": "RD-0002.01"
+    },
+    {
+      "id": "rule_0126",
+      "head": "compromisedInfrastructure/1",
+      "body": [
+        "groundFoothold/2",
+        "componentOf/2",
+        "groundRole/3"
+      ],
+      "link_demands": [],
+      "source_line": 1083,
+      "technique": "RD-0002.02"
+    },
+    {
+      "id": "rule_0127",
+      "head": "compromisedInfrastructureAvailable/1",
+      "body": [
+        "compromisedInfrastructure/1"
+      ],
+      "link_demands": [],
+      "source_line": 1091,
+      "technique": "RD-0002"
+    },
+    {
+      "id": "rule_0128",
+      "head": "serviceWriteAccess/2",
+      "body": [
+        "groundRoute/2",
+        "attackerControls/2",
+        "credentialScope/3",
+        "stores/3"
+      ],
+      "link_demands": [],
+      "source_line": 1097,
+      "technique": null
+    },
+    {
+      "id": "rule_0129",
+      "head": "supplyChainPoisoned/2",
+      "body": [
+        "initialMode/2",
+        "serviceWriteAccess/2",
+        "stores/3",
+        "componentOf/2",
+        "asset/2"
+      ],
+      "link_demands": [],
+      "source_line": 1106,
+      "technique": "IA-0001.01"
+    },
+    {
+      "id": "rule_0130",
+      "head": "supplyChainPoisoned/2",
+      "body": [
+        "initialMode/2",
+        "serviceWriteAccess/2",
+        "stores/3"
+      ],
+      "link_demands": [],
+      "source_line": 1116,
+      "technique": "IA-0001.02"
+    },
+    {
+      "id": "rule_0131",
+      "head": "supplyChainPoisoned/2",
+      "body": [
+        "initialMode/2",
+        "componentOf/2",
+        "hasInterface/2",
+        "attackerControls/2",
+        "physicalOpportunity/3"
+      ],
+      "link_demands": [],
+      "source_line": 1124,
+      "technique": "IA-0001.03"
+    },
+    {
+      "id": "rule_0132",
+      "head": "initialAccess/2",
+      "body": [
+        "supplyChainPoisoned/2"
+      ],
+      "link_demands": [],
+      "source_line": 1134,
+      "technique": "IA-0001"
+    },
+    {
+      "id": "rule_0133",
+      "head": "initialAccess/2",
+      "body": [
+        "supplyChainPoisoned/2"
+      ],
+      "link_demands": [],
+      "source_line": 1140,
+      "technique": "IA-0001"
+    },
+    {
+      "id": "rule_0134",
+      "head": "initialAccess/2",
+      "body": [
+        "supplyChainPoisoned/2"
+      ],
+      "link_demands": [],
+      "source_line": 1146,
+      "technique": "IA-0001"
+    },
+    {
+      "id": "rule_0135",
+      "head": "initialAccess/2",
+      "body": [
+        "attackerControls/2",
+        "toolTargetRole/2",
+        "componentOf/2",
+        "role/2",
+        "func/2",
+        "hasInterface/2",
+        "physicalOpportunity/3"
+      ],
+      "link_demands": [],
+      "source_line": 1152,
+      "technique": "IA-0002"
+    },
+    {
+      "id": "rule_0136",
+      "head": "initialAccess/2",
+      "body": [
+        "attackerControls/2",
+        "componentOf/2",
+        "flow/3",
+        "flowKind/2",
+        "link/4"
+      ],
+      "link_demands": [],
+      "source_line": 1165,
+      "technique": "IA-0003"
+    },
+    {
+      "id": "rule_0137",
+      "head": "initialAccess/2",
+      "body": [
+        "groundCommandAccess/2",
+        "componentOf/2",
+        "groundRole/3",
+        "flow/3",
+        "flowKind/2",
+        "link/4"
+      ],
+      "link_demands": [],
+      "source_line": 1176,
+      "technique": "IA-0004.01"
+    },
+    {
+      "id": "rule_0138",
+      "head": "initialAccess/2",
+      "body": [
+        "attackerControls/2",
+        "flow/3",
+        "flowKind/2",
+        "componentOf/2",
+        "func/2",
+        "link/4"
+      ],
+      "link_demands": [],
+      "source_line": 1189,
+      "technique": "IA-0004.02"
+    },
+    {
+      "id": "rule_0139",
+      "head": "initialAccess/2",
+      "body": [
+        "initialAccess/2"
+      ],
+      "link_demands": [],
+      "source_line": 1200,
+      "technique": "IA-0004"
+    },
+    {
+      "id": "rule_0140",
+      "head": "initialAccess/2",
+      "body": [
+        "initialAccess/2"
+      ],
+      "link_demands": [],
+      "source_line": 1206,
+      "technique": "IA-0004"
+    },
+    {
+      "id": "rule_0141",
+      "head": "initialAccess/2",
+      "body": [
+        "knowledge/2"
+      ],
+      "link_demands": [],
+      "source_line": 1212,
+      "technique": "IA-0005.01"
+    },
+    {
+      "id": "rule_0142",
+      "head": "initialAccess/2",
+      "body": [
+        "attackerControls/2",
+        "componentOf/2",
+        "hasInterface/2",
+        "physicalOpportunity/3"
+      ],
+      "link_demands": [],
+      "source_line": 1218,
+      "technique": "IA-0005.02"
+    },
+    {
+      "id": "rule_0143",
+      "head": "initialAccess/2",
+      "body": [
+        "attackerControls/2",
+        "componentOf/2",
+        "hasInterface/2",
+        "physicalOpportunity/3"
+      ],
+      "link_demands": [],
+      "source_line": 1227,
+      "technique": "IA-0005.03"
+    },
+    {
+      "id": "rule_0144",
+      "head": "initialAccess/2",
+      "body": [
+        "initialAccess/2"
+      ],
+      "link_demands": [],
+      "source_line": 1236,
+      "technique": "IA-0005"
+    },
+    {
+      "id": "rule_0145",
+      "head": "initialAccess/2",
+      "body": [
+        "initialAccess/2"
+      ],
+      "link_demands": [],
+      "source_line": 1242,
+      "technique": "IA-0005"
+    },
+    {
+      "id": "rule_0146",
+      "head": "initialAccess/2",
+      "body": [
+        "initialAccess/2"
+      ],
+      "link_demands": [],
+      "source_line": 1248,
+      "technique": "IA-0005"
+    },
+    {
+      "id": "rule_0147",
+      "head": "initialAccess/2",
+      "body": [
+        "missionCommandSubmission/2",
+        "componentOf/2",
+        "role/2",
+        "flow/3",
+        "carries/2"
+      ],
+      "link_demands": [],
+      "source_line": 1254,
+      "technique": "IA-0006"
+    },
+    {
+      "id": "rule_0148",
+      "head": "initialAccess/2",
+      "body": [
+        "attackerControls/2",
+        "flow/3",
+        "flowKind/2",
+        "componentOf/2",
+        "link/4"
+      ],
+      "link_demands": [],
+      "source_line": 1265,
+      "technique": "IA-0008.01"
+    },
+    {
+      "id": "rule_0149",
+      "head": "initialAccess/2",
+      "body": [
+        "attackerControls/2",
+        "componentOf/2",
+        "flow/3",
+        "flowKind/2",
+        "link/4"
+      ],
+      "link_demands": [],
+      "source_line": 1275,
+      "technique": "IA-0008.02"
+    },
+    {
+      "id": "rule_0150",
+      "head": "initialAccess/2",
+      "body": [
+        "uplinkJammed/2"
+      ],
+      "link_demands": [],
+      "source_line": 1286,
+      "technique": "IA-0008.03"
+    },
+    {
+      "id": "rule_0151",
+      "head": "initialAccess/2",
+      "body": [
+        "initialAccess/2"
+      ],
+      "link_demands": [],
+      "source_line": 1292,
+      "technique": "IA-0008"
+    },
+    {
+      "id": "rule_0152",
+      "head": "initialAccess/2",
+      "body": [
+        "initialAccess/2"
+      ],
+      "link_demands": [],
+      "source_line": 1298,
+      "technique": "IA-0008"
+    },
+    {
+      "id": "rule_0153",
+      "head": "initialAccess/2",
+      "body": [
+        "initialAccess/2"
+      ],
+      "link_demands": [],
+      "source_line": 1304,
+      "technique": "IA-0008"
+    },
+    {
+      "id": "rule_0154",
+      "head": "initialAccess/2",
+      "body": [
+        "asset/2",
+        "componentOf/2",
+        "groundRoute/2",
+        "attackerControls/2",
+        "credentialScope/3",
+        "groundPath/3",
+        "groundRole/3"
+      ],
+      "link_demands": [],
+      "source_line": 1310,
+      "technique": "IA-0009.01"
+    },
+    {
+      "id": "rule_0155",
+      "head": "initialAccess/2",
+      "body": [
+        "asset/2",
+        "componentOf/2",
+        "groundRoute/2",
+        "attackerControls/2",
+        "credentialScope/3",
+        "groundPath/3",
+        "groundRole/3"
+      ],
+      "link_demands": [],
+      "source_line": 1323,
+      "technique": "IA-0009.02"
+    },
+    {
+      "id": "rule_0156",
+      "head": "initialAccess/2",
+      "body": [
+        "asset/2",
+        "componentOf/2",
+        "entryPoint/1",
+        "groundPath/3",
+        "carries/2",
+        "groundRole/3"
+      ],
+      "link_demands": [],
+      "source_line": 1336,
+      "technique": "IA-0009.03"
+    },
+    {
+      "id": "rule_0157",
+      "head": "initialAccess/2",
+      "body": [
+        "initialAccess/2"
+      ],
+      "link_demands": [],
+      "source_line": 1348,
+      "technique": "IA-0009"
+    },
+    {
+      "id": "rule_0158",
+      "head": "initialAccess/2",
+      "body": [
+        "initialAccess/2"
+      ],
+      "link_demands": [],
+      "source_line": 1354,
+      "technique": "IA-0009"
+    },
+    {
+      "id": "rule_0159",
+      "head": "initialAccess/2",
+      "body": [
+        "initialAccess/2"
+      ],
+      "link_demands": [],
+      "source_line": 1360,
+      "technique": "IA-0009"
+    },
+    {
+      "id": "rule_0160",
+      "head": "initialAccess/2",
+      "body": [
+        "initialMode/2",
+        "missionCommandSubmission/2",
+        "componentOf/2",
+        "safeCallable/2"
+      ],
+      "link_demands": [],
+      "source_line": 1366,
+      "technique": "IA-0010"
+    },
+    {
+      "id": "rule_0161",
+      "head": "initialAccess/2",
+      "body": [
+        "componentOf/2",
+        "hasInterface/2",
+        "attackerControls/2",
+        "physicalOpportunity/3"
+      ],
+      "link_demands": [],
+      "source_line": 1375,
+      "technique": "IA-0011"
+    },
+    {
+      "id": "rule_0162",
+      "head": "initialAccess/2",
+      "body": [
+        "initialMode/2",
+        "componentOf/2",
+        "hasInterface/2",
+        "attackerControls/2",
+        "physicalOpportunity/3"
+      ],
+      "link_demands": [],
+      "source_line": 1384,
+      "technique": "IA-0012"
+    },
+    {
+      "id": "rule_0163",
+      "head": "initialAccess/2",
+      "body": [
+        "missionCommandSubmission/2",
+        "componentOf/2",
+        "role/2",
+        "flow/3",
+        "carries/2"
+      ],
+      "link_demands": [],
+      "source_line": 1394,
+      "technique": "IA-0013"
+    },
+    {
+      "id": "rule_0164",
+      "head": "initialAccess/2",
+      "body": [
+        "groundWriteAccess/2",
+        "stores/3",
+        "groundPath/3",
+        "carries/2",
+        "flow/3",
+        "componentOf/2",
+        "link/4",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 1405,
+      "technique": "IA-0007.01"
+    },
+    {
+      "id": "rule_0165",
+      "head": "serviceReadAccess/2",
+      "body": [
+        "groundRoute/2",
+        "attackerControls/2",
+        "credentialScope/3",
+        "stores/3"
+      ],
+      "link_demands": [],
+      "source_line": 1422,
+      "technique": null
+    },
+    {
+      "id": "rule_0166",
+      "head": "sideChannelObservable/3",
+      "body": [
+        "attackerControls/2",
+        "physicalOpportunity/3",
+        "hasInterface/2"
+      ],
+      "link_demands": [],
+      "source_line": 1431,
+      "technique": null
+    },
+    {
+      "id": "rule_0167",
+      "head": "sideChannelObservable/3",
+      "body": [
+        "attackerControls/2",
+        "componentOf/2",
+        "physicalOpportunity/3",
+        "hasInterface/2"
+      ],
+      "link_demands": [],
+      "source_line": 1439,
+      "technique": null
+    },
+    {
+      "id": "rule_0168",
+      "head": "sideChannelObservable/3",
+      "body": [
+        "attackerControls/2",
+        "physicalOpportunity/3",
+        "hasInterface/2"
+      ],
+      "link_demands": [],
+      "source_line": 1449,
+      "technique": null
+    },
+    {
+      "id": "rule_0169",
+      "head": "sideChannelObservable/3",
+      "body": [
+        "attackerControls/2",
+        "componentOf/2",
+        "physicalOpportunity/3",
+        "hasInterface/2"
+      ],
+      "link_demands": [],
+      "source_line": 1457,
+      "technique": null
+    },
+    {
+      "id": "rule_0170",
+      "head": "sideChannelObservable/3",
+      "body": [
+        "attackerControls/2",
+        "physicalOpportunity/3",
+        "hasInterface/2"
+      ],
+      "link_demands": [],
+      "source_line": 1467,
+      "technique": null
+    },
+    {
+      "id": "rule_0171",
+      "head": "sideChannelObservable/3",
+      "body": [
+        "attackerControls/2",
+        "componentOf/2",
+        "physicalOpportunity/3",
+        "hasInterface/2"
+      ],
+      "link_demands": [],
+      "source_line": 1475,
+      "technique": null
+    },
+    {
+      "id": "rule_0172",
+      "head": "sideChannelData/2",
+      "body": [
+        "sideChannelObservable/3",
+        "componentOf/2",
+        "authProcessorFor/2"
+      ],
+      "link_demands": [],
+      "source_line": 1485,
+      "technique": "EXF-0002.01"
+    },
+    {
+      "id": "rule_0173",
+      "head": "sideChannelData/2",
+      "body": [
+        "sideChannelObservable/3",
+        "componentOf/2",
+        "authProcessorFor/2"
+      ],
+      "link_demands": [],
+      "source_line": 1493,
+      "technique": "EXF-0002.02"
+    },
+    {
+      "id": "rule_0174",
+      "head": "sideChannelData/2",
+      "body": [
+        "sideChannelObservable/3",
+        "componentOf/2",
+        "authProcessorFor/2"
+      ],
+      "link_demands": [],
+      "source_line": 1501,
+      "technique": "EXF-0002.05"
+    },
+    {
+      "id": "rule_0175",
+      "head": "sideChannelData/2",
+      "body": [
+        "observedUplink/2"
+      ],
+      "link_demands": [],
+      "source_line": 1509,
+      "technique": "EXF-0002.03"
+    },
+    {
+      "id": "rule_0176",
+      "head": "sideChannelData/2",
+      "body": [
+        "observedDownlink/2"
+      ],
+      "link_demands": [],
+      "source_line": 1515,
+      "technique": "EXF-0002.03"
+    },
+    {
+      "id": "rule_0177",
+      "head": "sideChannelData/2",
+      "body": [
+        "observedUplink/2",
+        "observedDownlink/2"
+      ],
+      "link_demands": [],
+      "source_line": 1521,
+      "technique": "EXF-0002.04"
+    },
+    {
+      "id": "rule_0178",
+      "head": "knowledge/2",
+      "body": [
+        "sideChannelData/2"
+      ],
+      "link_demands": [],
+      "source_line": 1528,
+      "technique": "EXF-0002"
+    },
+    {
+      "id": "rule_0179",
+      "head": "knowledge/2",
+      "body": [
+        "sideChannelData/2"
+      ],
+      "link_demands": [],
+      "source_line": 1534,
+      "technique": "EXF-0002"
+    },
+    {
+      "id": "rule_0180",
+      "head": "knowledge/2",
+      "body": [
+        "sideChannelData/2"
+      ],
+      "link_demands": [],
+      "source_line": 1540,
+      "technique": "EXF-0002"
+    },
+    {
+      "id": "rule_0181",
+      "head": "knowledge/2",
+      "body": [
+        "sideChannelData/2"
+      ],
+      "link_demands": [],
+      "source_line": 1546,
+      "technique": "EXF-0002"
+    },
+    {
+      "id": "rule_0182",
+      "head": "knowledge/2",
+      "body": [
+        "sideChannelData/2"
+      ],
+      "link_demands": [],
+      "source_line": 1552,
+      "technique": "EXF-0002"
+    },
+    {
+      "id": "rule_0183",
+      "head": "capturedTraffic/3",
+      "body": [
+        "observedUplink/2"
+      ],
+      "link_demands": [],
+      "source_line": 1558,
+      "technique": "EXF-0003.01"
+    },
+    {
+      "id": "rule_0184",
+      "head": "capturedTraffic/3",
+      "body": [
+        "observedDownlink/2",
+        "carries/2"
+      ],
+      "link_demands": [],
+      "source_line": 1564,
+      "technique": "EXF-0003.02"
+    },
+    {
+      "id": "rule_0185",
+      "head": "capturedTraffic/3",
+      "body": [
+        "observedDownlink/2",
+        "carries/2"
+      ],
+      "link_demands": [],
+      "source_line": 1571,
+      "technique": "EXF-0003.02"
+    },
+    {
+      "id": "rule_0186",
+      "head": "capturedTraffic/3",
+      "body": [
+        "observedDownlink/2",
+        "carries/2"
+      ],
+      "link_demands": [],
+      "source_line": 1578,
+      "technique": "EXF-0003.02"
+    },
+    {
+      "id": "rule_0187",
+      "head": "knowledge/2",
+      "body": [
+        "capturedTraffic/3"
+      ],
+      "link_demands": [],
+      "source_line": 1585,
+      "technique": "EXF-0003"
+    },
+    {
+      "id": "rule_0188",
+      "head": "knowledge/2",
+      "body": [
+        "capturedTraffic/3"
+      ],
+      "link_demands": [],
+      "source_line": 1591,
+      "technique": "EXF-0003"
+    },
+    {
+      "id": "rule_0189",
+      "head": "knowledge/2",
+      "body": [
+        "capturedTraffic/3"
+      ],
+      "link_demands": [],
+      "source_line": 1597,
+      "technique": "EXF-0003"
+    },
+    {
+      "id": "rule_0190",
+      "head": "knowledge/2",
+      "body": [
+        "capturedTraffic/3"
+      ],
+      "link_demands": [],
+      "source_line": 1603,
+      "technique": "EXF-0003"
+    },
+    {
+      "id": "rule_0191",
+      "head": "exfilPath/2",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "func/2",
+        "flow/3",
+        "flowKind/2",
+        "attackerControls/2",
+        "link/4"
+      ],
+      "link_demands": [],
+      "source_line": 1609,
+      "technique": "EXF-0004"
+    },
+    {
+      "id": "rule_0192",
+      "head": "sideChannelData/2",
+      "body": [
+        "knowledge/2"
+      ],
+      "link_demands": [],
+      "source_line": 1621,
+      "technique": "EXF-0005"
+    },
+    {
+      "id": "rule_0193",
+      "head": "exfilPath/2",
+      "body": [
+        "missionCommandSubmission/2",
+        "componentOf/2",
+        "func/2",
+        "flow/3",
+        "flowKind/2",
+        "observedDownlink/2"
+      ],
+      "link_demands": [],
+      "source_line": 1627,
+      "technique": "EXF-0006.01"
+    },
+    {
+      "id": "rule_0194",
+      "head": "exfilPath/2",
+      "body": [
+        "exfilPath/2"
+      ],
+      "link_demands": [],
+      "source_line": 1639,
+      "technique": "EXF-0006"
+    },
+    {
+      "id": "rule_0195",
+      "head": "exfilPath/2",
+      "body": [
+        "missionCommandSubmission/2",
+        "componentOf/2",
+        "func/2",
+        "flow/3",
+        "flowKind/2",
+        "observedDownlink/2"
+      ],
+      "link_demands": [],
+      "source_line": 1645,
+      "technique": "EXF-0006.02"
+    },
+    {
+      "id": "rule_0196",
+      "head": "exfilPath/2",
+      "body": [
+        "exfilPath/2"
+      ],
+      "link_demands": [],
+      "source_line": 1657,
+      "technique": "EXF-0006"
+    },
+    {
+      "id": "rule_0197",
+      "head": "attackerDataCopy/3",
+      "body": [
+        "serviceReadAccess/2",
+        "componentOf/2",
+        "asset/2",
+        "stores/3"
+      ],
+      "link_demands": [],
+      "source_line": 1663,
+      "technique": "EXF-0008"
+    },
+    {
+      "id": "rule_0198",
+      "head": "attackerDataCopy/3",
+      "body": [
+        "serviceReadAccess/2",
+        "componentOf/2",
+        "asset/2",
+        "stores/3"
+      ],
+      "link_demands": [],
+      "source_line": 1672,
+      "technique": "EXF-0009"
+    },
+    {
+      "id": "rule_0199",
+      "head": "capturedTraffic/3",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "role/2",
+        "flow/3",
+        "flowKind/2",
+        "carries/2",
+        "attackerControls/2",
+        "link/4"
+      ],
+      "link_demands": [],
+      "source_line": 1681,
+      "technique": "EXF-0010"
+    },
+    {
+      "id": "rule_0200",
+      "head": "lateralReach/2",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "role/2",
+        "flow/3",
+        "carries/2"
+      ],
+      "link_demands": [],
+      "source_line": 1694,
+      "technique": "LM-0001"
+    },
+    {
+      "id": "rule_0201",
+      "head": "lateralReach/2",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "role/2",
+        "flow/3",
+        "carries/2",
+        "flowProtection/3"
+      ],
+      "link_demands": [],
+      "source_line": 1705,
+      "technique": "LM-0002"
+    },
+    {
+      "id": "rule_0202",
+      "head": "lateralReach/2",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "flow/3",
+        "flowKind/2"
+      ],
+      "link_demands": [],
+      "source_line": 1717,
+      "technique": "LM-0003"
+    },
+    {
+      "id": "rule_0203",
+      "head": "lateralReach/2",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "hasInterface/2",
+        "flow/3"
+      ],
+      "link_demands": [],
+      "source_line": 1726,
+      "technique": "LM-0004"
+    },
+    {
+      "id": "rule_0204",
+      "head": "lateralReach/2",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "role/2",
+        "flow/3",
+        "flowProtection/3"
+      ],
+      "link_demands": [],
+      "source_line": 1736,
+      "technique": "LM-0005"
+    },
+    {
+      "id": "rule_0205",
+      "head": "lateralReach/2",
+      "body": [
+        "initialMode/2",
+        "initialAccess/2",
+        "componentOf/2",
+        "role/2",
+        "flow/3"
+      ],
+      "link_demands": [],
+      "source_line": 1748,
+      "technique": "LM-0006.01"
+    },
+    {
+      "id": "rule_0206",
+      "head": "lateralReach/2",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "hasInterface/2",
+        "flow/3"
+      ],
+      "link_demands": [],
+      "source_line": 1759,
+      "technique": "LM-0006"
+    },
+    {
+      "id": "rule_0207",
+      "head": "lateralReach/2",
+      "body": [
+        "groundCredentialMove/2",
+        "componentOf/2",
+        "groundRole/3"
+      ],
+      "link_demands": [],
+      "source_line": 1769,
+      "technique": "LM-0007"
+    },
+    {
+      "id": "rule_0208",
+      "head": "persistentAccess/2",
+      "body": [
+        "initialAccess/2",
+        "groundWriteAccess/2",
+        "stores/3",
+        "componentOf/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 1777,
+      "technique": "PER-0001"
+    },
+    {
+      "id": "rule_0209",
+      "head": "persistentAccess/2",
+      "body": [
+        "supplyChainPoisoned/2",
+        "componentOf/2",
+        "hasInterface/2"
+      ],
+      "link_demands": [],
+      "source_line": 1787,
+      "technique": "PER-0002.01"
+    },
+    {
+      "id": "rule_0210",
+      "head": "persistentAccess/2",
+      "body": [
+        "supplyChainPoisoned/2",
+        "componentOf/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 1795,
+      "technique": "PER-0002.02"
+    },
+    {
+      "id": "rule_0211",
+      "head": "persistentAccess/2",
+      "body": [
+        "supplyChainPoisoned/2",
+        "componentOf/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 1803,
+      "technique": "PER-0002.02"
+    },
+    {
+      "id": "rule_0212",
+      "head": "persistentAccess/2",
+      "body": [
+        "persistentAccess/2"
+      ],
+      "link_demands": [],
+      "source_line": 1811,
+      "technique": "PER-0002"
+    },
+    {
+      "id": "rule_0213",
+      "head": "persistentAccess/2",
+      "body": [
+        "persistentAccess/2"
+      ],
+      "link_demands": [],
+      "source_line": 1817,
+      "technique": "PER-0002"
+    },
+    {
+      "id": "rule_0214",
+      "head": "persistentGroundAccess/2",
+      "body": [
+        "groundFoothold/2",
+        "entryPoint/1",
+        "groundPath/3"
+      ],
+      "link_demands": [],
+      "source_line": 1823,
+      "technique": "PER-0003"
+    },
+    {
+      "id": "rule_0215",
+      "head": "persistentAccess/2",
+      "body": [
+        "missionCommandSubmission/2",
+        "componentOf/2",
+        "func/2",
+        "attackerKeyMaterial/1"
+      ],
+      "link_demands": [],
+      "source_line": 1831,
+      "technique": "PER-0004"
+    },
+    {
+      "id": "rule_0216",
+      "head": "persistentGroundAccess/2",
+      "body": [
+        "attackerControls/2",
+        "credentialScope/3",
+        "groundRoute/2",
+        "componentOf/2",
+        "groundRole/3"
+      ],
+      "link_demands": [],
+      "source_line": 1840,
+      "technique": "PER-0005"
+    },
+    {
+      "id": "rule_0217",
+      "head": "writableUnit/2",
+      "body": [
+        "missionCommandSubmission/2",
+        "flow/3",
+        "componentOf/2",
+        "carries/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 1850,
+      "technique": null
+    },
+    {
+      "id": "rule_0218",
+      "head": "writableUnit/2",
+      "body": [
+        "lateralReach/2",
+        "componentOf/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 1862,
+      "technique": null
+    },
+    {
+      "id": "rule_0219",
+      "head": "softwareLoadReach/2",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 1870,
+      "technique": null
+    },
+    {
+      "id": "rule_0220",
+      "head": "attackerControls/2",
+      "body": [
+        "asset/2",
+        "componentOf/2",
+        "operatedBy/2",
+        "codeExecution/2"
+      ],
+      "link_demands": [],
+      "source_line": 1878,
+      "technique": "RD-0002.03"
+    },
+    {
+      "id": "rule_0221",
+      "head": "attackerControls/2",
+      "body": [
+        "procurementOption/3",
+        "launchServiceAvailable/1"
+      ],
+      "link_demands": [],
+      "source_line": 1888,
+      "technique": "RD-0001.03"
+    },
+    {
+      "id": "rule_0222",
+      "head": "busReplay/2",
+      "body": [
+        "attackerDataCopy/3",
+        "records/3",
+        "flow/3",
+        "componentOf/2",
+        "lateralReach/2"
+      ],
+      "link_demands": [],
+      "source_line": 1895,
+      "technique": "EX-0001.02"
+    },
+    {
+      "id": "rule_0223",
+      "head": "replayEffect/2",
+      "body": [
+        "replaySubmitted/2"
+      ],
+      "link_demands": [],
+      "source_line": 1906,
+      "technique": "EX-0001"
+    },
+    {
+      "id": "rule_0224",
+      "head": "replayEffect/2",
+      "body": [
+        "busReplay/2"
+      ],
+      "link_demands": [],
+      "source_line": 1912,
+      "technique": "EX-0001"
+    },
+    {
+      "id": "rule_0225",
+      "head": "timedExecution/2",
+      "body": [
+        "malwareInstalled/1",
+        "scenarioEvent/2",
+        "componentOf/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 1918,
+      "technique": "EX-0002"
+    },
+    {
+      "id": "rule_0226",
+      "head": "securityControlChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 1927,
+      "technique": "EX-0003"
+    },
+    {
+      "id": "rule_0227",
+      "head": "securityControlChanged/2",
+      "body": [
+        "codeAltered/2",
+        "componentOf/2",
+        "role/2"
+      ],
+      "link_demands": [],
+      "source_line": 1935,
+      "technique": "EX-0003"
+    },
+    {
+      "id": "rule_0228",
+      "head": "codeAltered/2",
+      "body": [
+        "initialAccess/2",
+        "groundWriteAccess/2",
+        "stores/3",
+        "componentOf/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 1943,
+      "technique": "EX-0004"
+    },
+    {
+      "id": "rule_0229",
+      "head": "codeAltered/2",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "hasInterface/2",
+        "attackerControls/2",
+        "physicalOpportunity/3"
+      ],
+      "link_demands": [],
+      "source_line": 1953,
+      "technique": "EX-0004"
+    },
+    {
+      "id": "rule_0230",
+      "head": "hardwareFlawAttempt/2",
+      "body": [
+        "attackerControls/2",
+        "toolTargetRole/2",
+        "componentOf/2",
+        "hasInterface/2",
+        "physicalOpportunity/3"
+      ],
+      "link_demands": [],
+      "source_line": 1963,
+      "technique": "EX-0005.01"
+    },
+    {
+      "id": "rule_0231",
+      "head": "hardwareEffect/2",
+      "body": [
+        "writableUnit/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 1974,
+      "technique": "EX-0005.02"
+    },
+    {
+      "id": "rule_0232",
+      "head": "codeAltered/2",
+      "body": [
+        "writableUnit/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 1981,
+      "technique": "EX-0005.02"
+    },
+    {
+      "id": "rule_0233",
+      "head": "hardwareLayerAffected/1",
+      "body": [
+        "hardwareEffect/2"
+      ],
+      "link_demands": [],
+      "source_line": 1988,
+      "technique": "EX-0005"
+    },
+    {
+      "id": "rule_0234",
+      "head": "securityControlChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 1994,
+      "technique": "EX-0006"
+    },
+    {
+      "id": "rule_0235",
+      "head": "hardwareEffect/2",
+      "body": [
+        "attackerControls/2",
+        "componentOf/2",
+        "physicalOpportunity/3"
+      ],
+      "link_demands": [],
+      "source_line": 2002,
+      "technique": "EX-0007"
+    },
+    {
+      "id": "rule_0236",
+      "head": "timedExecution/2",
+      "body": [
+        "malwareInstalled/1",
+        "scenarioEvent/2",
+        "componentOf/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 2010,
+      "technique": "EX-0008.01"
+    },
+    {
+      "id": "rule_0237",
+      "head": "timedExecution/2",
+      "body": [
+        "malwareInstalled/1",
+        "scenarioEvent/2",
+        "componentOf/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 2019,
+      "technique": "EX-0008.02"
+    },
+    {
+      "id": "rule_0238",
+      "head": "timedExecution/2",
+      "body": [
+        "timedExecution/2"
+      ],
+      "link_demands": [],
+      "source_line": 2028,
+      "technique": "EX-0008"
+    },
+    {
+      "id": "rule_0239",
+      "head": "timedExecution/2",
+      "body": [
+        "timedExecution/2"
+      ],
+      "link_demands": [],
+      "source_line": 2034,
+      "technique": "EX-0008"
+    },
+    {
+      "id": "rule_0240",
+      "head": "codeExecution/2",
+      "body": [
+        "cyberCapability/2",
+        "toolTargetRole/2",
+        "componentOf/2",
+        "role/2",
+        "flow/3",
+        "carries/2",
+        "initialAccess/2"
+      ],
+      "link_demands": [],
+      "source_line": 2040,
+      "technique": "EX-0009.01"
+    },
+    {
+      "id": "rule_0241",
+      "head": "codeExecution/2",
+      "body": [
+        "codeExecution/2"
+      ],
+      "link_demands": [],
+      "source_line": 2052,
+      "technique": "EX-0009"
+    },
+    {
+      "id": "rule_0242",
+      "head": "codeExecution/2",
+      "body": [
+        "cyberCapability/2",
+        "toolTargetRole/2",
+        "componentOf/2",
+        "role/2",
+        "flow/3",
+        "carries/2",
+        "initialAccess/2"
+      ],
+      "link_demands": [],
+      "source_line": 2058,
+      "technique": "EX-0009.02"
+    },
+    {
+      "id": "rule_0243",
+      "head": "codeExecution/2",
+      "body": [
+        "codeExecution/2"
+      ],
+      "link_demands": [],
+      "source_line": 2070,
+      "technique": "EX-0009"
+    },
+    {
+      "id": "rule_0244",
+      "head": "codeExecution/2",
+      "body": [
+        "cyberCapability/2",
+        "toolTargetRole/2",
+        "componentOf/2",
+        "role/2",
+        "flow/3",
+        "carries/2",
+        "initialAccess/2",
+        "designKnowledge/1",
+        "knowledge/2"
+      ],
+      "link_demands": [],
+      "source_line": 2076,
+      "technique": "EX-0009.03"
+    },
+    {
+      "id": "rule_0245",
+      "head": "codeExecution/2",
+      "body": [
+        "codeExecution/2"
+      ],
+      "link_demands": [],
+      "source_line": 2090,
+      "technique": "EX-0009"
+    },
+    {
+      "id": "rule_0246",
+      "head": "malwareInstalled/1",
+      "body": [
+        "supplyChainPoisoned/2",
+        "componentOf/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 2096,
+      "technique": "EX-0010"
+    },
+    {
+      "id": "rule_0247",
+      "head": "malwareInstalled/1",
+      "body": [
+        "supplyChainPoisoned/2",
+        "softwareLoadReach/2"
+      ],
+      "link_demands": [],
+      "source_line": 2104,
+      "technique": "EX-0010"
+    },
+    {
+      "id": "rule_0248",
+      "head": "malwareInstalled/1",
+      "body": [
+        "softwareLoadReach/2",
+        "attackerControls/2",
+        "toolTargetRole/2"
+      ],
+      "link_demands": [],
+      "source_line": 2111,
+      "technique": "EX-0010"
+    },
+    {
+      "id": "rule_0249",
+      "head": "maliciousCodeEffect/2",
+      "body": [
+        "malwareInstalled/1",
+        "stores/3"
+      ],
+      "link_demands": [],
+      "source_line": 2119,
+      "technique": "EX-0010.01"
+    },
+    {
+      "id": "rule_0250",
+      "head": "maliciousCodeEffect/2",
+      "body": [
+        "malwareInstalled/1",
+        "stores/3"
+      ],
+      "link_demands": [],
+      "source_line": 2126,
+      "technique": "EX-0010.02"
+    },
+    {
+      "id": "rule_0251",
+      "head": "maliciousCodeEffect/2",
+      "body": [
+        "malwareInstalled/1",
+        "componentOf/2",
+        "role/2"
+      ],
+      "link_demands": [],
+      "source_line": 2133,
+      "technique": "EX-0010.03"
+    },
+    {
+      "id": "rule_0252",
+      "head": "maliciousCodeEffect/2",
+      "body": [
+        "malwareInstalled/1",
+        "codeAltered/2"
+      ],
+      "link_demands": [],
+      "source_line": 2141,
+      "technique": "EX-0010.04"
+    },
+    {
+      "id": "rule_0253",
+      "head": "maliciousCodeEffect/2",
+      "body": [
+        "malwareInstalled/1",
+        "componentOf/2",
+        "role/2"
+      ],
+      "link_demands": [],
+      "source_line": 2148,
+      "technique": "EX-0010.05"
+    },
+    {
+      "id": "rule_0254",
+      "head": "safeModeAbused/1",
+      "body": [
+        "initialMode/2",
+        "missionCommandSubmission/2",
+        "safeModeFeature/2"
+      ],
+      "link_demands": [],
+      "source_line": 2156,
+      "technique": "EX-0011"
+    },
+    {
+      "id": "rule_0255",
+      "head": "safeModeAbused/1",
+      "body": [
+        "initialMode/2",
+        "missionCommandSubmission/2",
+        "componentOf/2",
+        "safeCallable/2"
+      ],
+      "link_demands": [],
+      "source_line": 2164,
+      "technique": "EX-0011"
+    },
+    {
+      "id": "rule_0256",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2"
+      ],
+      "link_demands": [],
+      "source_line": 2173,
+      "technique": "EX-0012.01"
+    },
+    {
+      "id": "rule_0257",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "onboardValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 2180,
+      "technique": "EX-0012"
+    },
+    {
+      "id": "rule_0258",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2"
+      ],
+      "link_demands": [],
+      "source_line": 2186,
+      "technique": "EX-0012.02"
+    },
+    {
+      "id": "rule_0259",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "onboardValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 2193,
+      "technique": "EX-0012"
+    },
+    {
+      "id": "rule_0260",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2"
+      ],
+      "link_demands": [],
+      "source_line": 2199,
+      "technique": "EX-0012.03"
+    },
+    {
+      "id": "rule_0261",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "onboardValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 2206,
+      "technique": "EX-0012"
+    },
+    {
+      "id": "rule_0262",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2"
+      ],
+      "link_demands": [],
+      "source_line": 2212,
+      "technique": "EX-0012.04"
+    },
+    {
+      "id": "rule_0263",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "onboardValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 2219,
+      "technique": "EX-0012"
+    },
+    {
+      "id": "rule_0264",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2"
+      ],
+      "link_demands": [],
+      "source_line": 2225,
+      "technique": "EX-0012.05"
+    },
+    {
+      "id": "rule_0265",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "onboardValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 2232,
+      "technique": "EX-0012"
+    },
+    {
+      "id": "rule_0266",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2"
+      ],
+      "link_demands": [],
+      "source_line": 2238,
+      "technique": "EX-0012.06"
+    },
+    {
+      "id": "rule_0267",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "onboardValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 2245,
+      "technique": "EX-0012"
+    },
+    {
+      "id": "rule_0268",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2"
+      ],
+      "link_demands": [],
+      "source_line": 2251,
+      "technique": "EX-0012.07"
+    },
+    {
+      "id": "rule_0269",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "onboardValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 2258,
+      "technique": "EX-0012"
+    },
+    {
+      "id": "rule_0270",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2"
+      ],
+      "link_demands": [],
+      "source_line": 2264,
+      "technique": "EX-0012.08"
+    },
+    {
+      "id": "rule_0271",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "onboardValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 2271,
+      "technique": "EX-0012"
+    },
+    {
+      "id": "rule_0272",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2"
+      ],
+      "link_demands": [],
+      "source_line": 2277,
+      "technique": "EX-0012.09"
+    },
+    {
+      "id": "rule_0273",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "onboardValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 2284,
+      "technique": "EX-0012"
+    },
+    {
+      "id": "rule_0274",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2"
+      ],
+      "link_demands": [],
+      "source_line": 2290,
+      "technique": "EX-0012.10"
+    },
+    {
+      "id": "rule_0275",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "onboardValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 2297,
+      "technique": "EX-0012"
+    },
+    {
+      "id": "rule_0276",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2"
+      ],
+      "link_demands": [],
+      "source_line": 2303,
+      "technique": "EX-0012.11"
+    },
+    {
+      "id": "rule_0277",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "onboardValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 2310,
+      "technique": "EX-0012"
+    },
+    {
+      "id": "rule_0278",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2"
+      ],
+      "link_demands": [],
+      "source_line": 2316,
+      "technique": "EX-0012.12"
+    },
+    {
+      "id": "rule_0279",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "onboardValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 2323,
+      "technique": "EX-0012"
+    },
+    {
+      "id": "rule_0280",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2"
+      ],
+      "link_demands": [],
+      "source_line": 2329,
+      "technique": "EX-0012.13"
+    },
+    {
+      "id": "rule_0281",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "onboardValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 2336,
+      "technique": "EX-0012"
+    },
+    {
+      "id": "rule_0282",
+      "head": "flooding/2",
+      "body": [
+        "missionCommandSubmission/2",
+        "flow/3",
+        "componentOf/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 2342,
+      "technique": "EX-0013.01"
+    },
+    {
+      "id": "rule_0283",
+      "head": "spoofedInput/2",
+      "body": [
+        "writableUnit/2",
+        "role/2"
+      ],
+      "link_demands": [],
+      "source_line": 2351,
+      "technique": "EX-0014.01"
+    },
+    {
+      "id": "rule_0284",
+      "head": "spoofedInput/2",
+      "body": [
+        "lateralReach/2",
+        "flow/3",
+        "carries/2",
+        "componentOf/2"
+      ],
+      "link_demands": [],
+      "source_line": 2358,
+      "technique": "EX-0014.02"
+    },
+    {
+      "id": "rule_0285",
+      "head": "spoofedInput/2",
+      "body": [
+        "lateralReach/2",
+        "flow/3",
+        "carries/2",
+        "componentOf/2",
+        "role/2"
+      ],
+      "link_demands": [],
+      "source_line": 2368,
+      "technique": "EX-0014.03"
+    },
+    {
+      "id": "rule_0286",
+      "head": "spoofedInput/2",
+      "body": [
+        "attackerControls/2",
+        "flow/3",
+        "flowKind/2",
+        "carries/2",
+        "componentOf/2",
+        "role/2",
+        "link/4"
+      ],
+      "link_demands": [],
+      "source_line": 2379,
+      "technique": "EX-0014.04"
+    },
+    {
+      "id": "rule_0287",
+      "head": "spoofedInput/2",
+      "body": [
+        "attackerControls/2",
+        "componentOf/2",
+        "role/2",
+        "physicalOpportunity/3"
+      ],
+      "link_demands": [],
+      "source_line": 2391,
+      "technique": "EX-0014.05"
+    },
+    {
+      "id": "rule_0288",
+      "head": "spoofedInput/2",
+      "body": [
+        "spoofedInput/2"
+      ],
+      "link_demands": [],
+      "source_line": 2400,
+      "technique": "EX-0014"
+    },
+    {
+      "id": "rule_0289",
+      "head": "spoofedInput/2",
+      "body": [
+        "spoofedInput/2"
+      ],
+      "link_demands": [],
+      "source_line": 2406,
+      "technique": "EX-0014"
+    },
+    {
+      "id": "rule_0290",
+      "head": "spoofedInput/2",
+      "body": [
+        "spoofedInput/2"
+      ],
+      "link_demands": [],
+      "source_line": 2412,
+      "technique": "EX-0014"
+    },
+    {
+      "id": "rule_0291",
+      "head": "spoofedInput/2",
+      "body": [
+        "spoofedInput/2"
+      ],
+      "link_demands": [],
+      "source_line": 2418,
+      "technique": "EX-0014"
+    },
+    {
+      "id": "rule_0292",
+      "head": "spoofedInput/2",
+      "body": [
+        "spoofedInput/2"
+      ],
+      "link_demands": [],
+      "source_line": 2424,
+      "technique": "EX-0014"
+    },
+    {
+      "id": "rule_0293",
+      "head": "knowledge/2",
+      "body": [
+        "sideChannelData/2"
+      ],
+      "link_demands": [],
+      "source_line": 2430,
+      "technique": "EX-0015"
+    },
+    {
+      "id": "rule_0294",
+      "head": "knowledge/2",
+      "body": [
+        "sideChannelData/2"
+      ],
+      "link_demands": [],
+      "source_line": 2436,
+      "technique": "EX-0015"
+    },
+    {
+      "id": "rule_0295",
+      "head": "knowledge/2",
+      "body": [
+        "sideChannelData/2"
+      ],
+      "link_demands": [],
+      "source_line": 2442,
+      "technique": "EX-0015"
+    },
+    {
+      "id": "rule_0296",
+      "head": "knowledge/2",
+      "body": [
+        "sideChannelData/2"
+      ],
+      "link_demands": [],
+      "source_line": 2448,
+      "technique": "EX-0015"
+    },
+    {
+      "id": "rule_0297",
+      "head": "pntJammed/2",
+      "body": [
+        "counterspaceCapability/2",
+        "flow/3",
+        "flowKind/2",
+        "carries/2",
+        "componentOf/2",
+        "role/2",
+        "link/4"
+      ],
+      "link_demands": [],
+      "source_line": 2454,
+      "technique": "EX-0016.03"
+    },
+    {
+      "id": "rule_0298",
+      "head": "signalDenied/1",
+      "body": [
+        "uplinkJammed/2"
+      ],
+      "link_demands": [],
+      "source_line": 2466,
+      "technique": "EX-0016"
+    },
+    {
+      "id": "rule_0299",
+      "head": "signalDenied/1",
+      "body": [
+        "downlinkJammed/2"
+      ],
+      "link_demands": [],
+      "source_line": 2472,
+      "technique": "EX-0016"
+    },
+    {
+      "id": "rule_0300",
+      "head": "signalDenied/1",
+      "body": [
+        "pntJammed/2"
+      ],
+      "link_demands": [],
+      "source_line": 2478,
+      "technique": "EX-0016"
+    },
+    {
+      "id": "rule_0301",
+      "head": "physicalDamage/3",
+      "body": [
+        "attackerControls/2",
+        "toolTargetRole/2",
+        "componentOf/2",
+        "physicalOpportunity/3"
+      ],
+      "link_demands": [],
+      "source_line": 2484,
+      "technique": "EX-0017.01"
+    },
+    {
+      "id": "rule_0302",
+      "head": "physicalDamage/3",
+      "body": [
+        "attackerControls/2",
+        "componentOf/2",
+        "physicalOpportunity/3"
+      ],
+      "link_demands": [],
+      "source_line": 2493,
+      "technique": "EX-0017.02"
+    },
+    {
+      "id": "rule_0303",
+      "head": "physicalEffectOn/3",
+      "body": [
+        "physicalDamage/3"
+      ],
+      "link_demands": [],
+      "source_line": 2501,
+      "technique": "EX-0017"
+    },
+    {
+      "id": "rule_0304",
+      "head": "physicalEffectOn/3",
+      "body": [
+        "attackerControls/2",
+        "componentOf/2",
+        "physicalOpportunity/3"
+      ],
+      "link_demands": [],
+      "source_line": 2507,
+      "technique": "EX-0018.01"
+    },
+    {
+      "id": "rule_0305",
+      "head": "physicalEffectOn/3",
+      "body": [
+        "physicalEffectOn/3"
+      ],
+      "link_demands": [],
+      "source_line": 2515,
+      "technique": "EX-0018"
+    },
+    {
+      "id": "rule_0306",
+      "head": "physicalEffectOn/3",
+      "body": [
+        "attackerControls/2",
+        "componentOf/2",
+        "physicalOpportunity/3"
+      ],
+      "link_demands": [],
+      "source_line": 2521,
+      "technique": "EX-0018.02"
+    },
+    {
+      "id": "rule_0307",
+      "head": "physicalEffectOn/3",
+      "body": [
+        "physicalEffectOn/3"
+      ],
+      "link_demands": [],
+      "source_line": 2529,
+      "technique": "EX-0018"
+    },
+    {
+      "id": "rule_0308",
+      "head": "physicalEffectOn/3",
+      "body": [
+        "attackerControls/2",
+        "componentOf/2",
+        "physicalOpportunity/3"
+      ],
+      "link_demands": [],
+      "source_line": 2535,
+      "technique": "EX-0018.03"
+    },
+    {
+      "id": "rule_0309",
+      "head": "physicalEffectOn/3",
+      "body": [
+        "physicalEffectOn/3"
+      ],
+      "link_demands": [],
+      "source_line": 2543,
+      "technique": "EX-0018"
+    },
+    {
+      "id": "rule_0310",
+      "head": "evasionEffect/2",
+      "body": [
+        "onboardValueChanged/2",
+        "componentOf/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 2549,
+      "technique": "DE-0001"
+    },
+    {
+      "id": "rule_0311",
+      "head": "evasionEffect/2",
+      "body": [
+        "codeAltered/2",
+        "componentOf/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 2557,
+      "technique": "DE-0001"
+    },
+    {
+      "id": "rule_0312",
+      "head": "telemetryHidden/2",
+      "body": [
+        "groundWriteAccess/2",
+        "role/2",
+        "componentOf/2",
+        "groundRole/3"
+      ],
+      "link_demands": [],
+      "source_line": 2565,
+      "technique": "DE-0002.01"
+    },
+    {
+      "id": "rule_0313",
+      "head": "telemetryHidden/2",
+      "body": [
+        "downlinkJammed/2",
+        "carries/2"
+      ],
+      "link_demands": [],
+      "source_line": 2574,
+      "technique": "DE-0002.02"
+    },
+    {
+      "id": "rule_0314",
+      "head": "telemetryHidden/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 2581,
+      "technique": "DE-0002.03"
+    },
+    {
+      "id": "rule_0315",
+      "head": "telemetryHidden/2",
+      "body": [
+        "telemetryHidden/2"
+      ],
+      "link_demands": [],
+      "source_line": 2589,
+      "technique": "DE-0002"
+    },
+    {
+      "id": "rule_0316",
+      "head": "telemetryHidden/2",
+      "body": [
+        "telemetryHidden/2"
+      ],
+      "link_demands": [],
+      "source_line": 2595,
+      "technique": "DE-0002"
+    },
+    {
+      "id": "rule_0317",
+      "head": "telemetryHidden/2",
+      "body": [
+        "telemetryHidden/2"
+      ],
+      "link_demands": [],
+      "source_line": 2601,
+      "technique": "DE-0002"
+    },
+    {
+      "id": "rule_0318",
+      "head": "evasionValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "stores/3"
+      ],
+      "link_demands": [],
+      "source_line": 2607,
+      "technique": "DE-0003.01"
+    },
+    {
+      "id": "rule_0319",
+      "head": "evasionValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "stores/3"
+      ],
+      "link_demands": [],
+      "source_line": 2614,
+      "technique": "DE-0003.02"
+    },
+    {
+      "id": "rule_0320",
+      "head": "evasionValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "stores/3"
+      ],
+      "link_demands": [],
+      "source_line": 2621,
+      "technique": "DE-0003.08"
+    },
+    {
+      "id": "rule_0321",
+      "head": "evasionValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 2628,
+      "technique": "DE-0003.03"
+    },
+    {
+      "id": "rule_0322",
+      "head": "evasionValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 2636,
+      "technique": "DE-0003.04"
+    },
+    {
+      "id": "rule_0323",
+      "head": "evasionValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 2644,
+      "technique": "DE-0003.05"
+    },
+    {
+      "id": "rule_0324",
+      "head": "evasionValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 2652,
+      "technique": "DE-0003.06"
+    },
+    {
+      "id": "rule_0325",
+      "head": "evasionValueChanged/2",
+      "body": [
+        "securityControlChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 2660,
+      "technique": "DE-0003.07"
+    },
+    {
+      "id": "rule_0326",
+      "head": "evasionValueChanged/2",
+      "body": [
+        "onboardValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 2666,
+      "technique": "DE-0003.09"
+    },
+    {
+      "id": "rule_0327",
+      "head": "evasionValueChanged/2",
+      "body": [
+        "spoofedInput/2",
+        "componentOf/2",
+        "role/2"
+      ],
+      "link_demands": [],
+      "source_line": 2672,
+      "technique": "DE-0003.10"
+    },
+    {
+      "id": "rule_0328",
+      "head": "evasionValueChanged/2",
+      "body": [
+        "onboardValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 2680,
+      "technique": "DE-0003.11"
+    },
+    {
+      "id": "rule_0329",
+      "head": "evasionValueChanged/2",
+      "body": [
+        "onboardValueChanged/2",
+        "componentOf/2",
+        "role/2"
+      ],
+      "link_demands": [],
+      "source_line": 2686,
+      "technique": "DE-0003.12"
+    },
+    {
+      "id": "rule_0330",
+      "head": "evasionValueChanged/2",
+      "body": [
+        "maliciousCodeEffect/2",
+        "componentOf/2",
+        "role/2"
+      ],
+      "link_demands": [],
+      "source_line": 2694,
+      "technique": "DE-0003.13"
+    },
+    {
+      "id": "rule_0331",
+      "head": "evasionEffect/2",
+      "body": [
+        "evasionValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 2702,
+      "technique": "DE-0003"
+    },
+    {
+      "id": "rule_0332",
+      "head": "evasionEffect/2",
+      "body": [
+        "evasionValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 2708,
+      "technique": "DE-0003"
+    },
+    {
+      "id": "rule_0333",
+      "head": "evasionEffect/2",
+      "body": [
+        "evasionValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 2714,
+      "technique": "DE-0003"
+    },
+    {
+      "id": "rule_0334",
+      "head": "evasionEffect/2",
+      "body": [
+        "evasionValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 2720,
+      "technique": "DE-0003"
+    },
+    {
+      "id": "rule_0335",
+      "head": "evasionEffect/2",
+      "body": [
+        "evasionValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 2726,
+      "technique": "DE-0003"
+    },
+    {
+      "id": "rule_0336",
+      "head": "evasionEffect/2",
+      "body": [
+        "evasionValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 2732,
+      "technique": "DE-0003"
+    },
+    {
+      "id": "rule_0337",
+      "head": "evasionEffect/2",
+      "body": [
+        "evasionValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 2738,
+      "technique": "DE-0003"
+    },
+    {
+      "id": "rule_0338",
+      "head": "evasionEffect/2",
+      "body": [
+        "evasionValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 2744,
+      "technique": "DE-0003"
+    },
+    {
+      "id": "rule_0339",
+      "head": "evasionEffect/2",
+      "body": [
+        "evasionValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 2750,
+      "technique": "DE-0003"
+    },
+    {
+      "id": "rule_0340",
+      "head": "evasionEffect/2",
+      "body": [
+        "evasionValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 2756,
+      "technique": "DE-0003"
+    },
+    {
+      "id": "rule_0341",
+      "head": "evasionEffect/2",
+      "body": [
+        "evasionValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 2762,
+      "technique": "DE-0003"
+    },
+    {
+      "id": "rule_0342",
+      "head": "evasionEffect/2",
+      "body": [
+        "evasionValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 2768,
+      "technique": "DE-0003"
+    },
+    {
+      "id": "rule_0343",
+      "head": "evasionEffect/2",
+      "body": [
+        "evasionValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 2774,
+      "technique": "DE-0003"
+    },
+    {
+      "id": "rule_0344",
+      "head": "evasionEffect/2",
+      "body": [
+        "groundCommandAccess/2",
+        "persistentGroundAccess/2"
+      ],
+      "link_demands": [],
+      "source_line": 2780,
+      "technique": "DE-0004"
+    },
+    {
+      "id": "rule_0345",
+      "head": "evasionEffect/2",
+      "body": [
+        "spoofedInput/2"
+      ],
+      "link_demands": [],
+      "source_line": 2787,
+      "technique": "DE-0004"
+    },
+    {
+      "id": "rule_0346",
+      "head": "evasionEffect/2",
+      "body": [
+        "sideChannelData/2",
+        "capturedTraffic/3",
+        "flow/3",
+        "componentOf/2",
+        "attackerControls/2",
+        "link/4",
+        "attackerKeyMaterial/1"
+      ],
+      "link_demands": [],
+      "source_line": 2793,
+      "technique": "DE-0004"
+    },
+    {
+      "id": "rule_0347",
+      "head": "evasionEffect/2",
+      "body": [
+        "safeModeAbused/1",
+        "flow/3",
+        "componentOf/2",
+        "flowKind/2",
+        "safeModeFeature/2"
+      ],
+      "link_demands": [],
+      "source_line": 2805,
+      "technique": "DE-0005"
+    },
+    {
+      "id": "rule_0348",
+      "head": "evasionEffect/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 2815,
+      "technique": "DE-0006"
+    },
+    {
+      "id": "rule_0349",
+      "head": "evasionEffect/2",
+      "body": [
+        "maliciousCodeEffect/2"
+      ],
+      "link_demands": [],
+      "source_line": 2823,
+      "technique": "DE-0007"
+    },
+    {
+      "id": "rule_0350",
+      "head": "evasionEffect/2",
+      "body": [
+        "maliciousCodeEffect/2"
+      ],
+      "link_demands": [],
+      "source_line": 2829,
+      "technique": "DE-0008"
+    },
+    {
+      "id": "rule_0351",
+      "head": "physicalConcealment/2",
+      "body": [
+        "attackerControls/2",
+        "scenarioEvent/2",
+        "componentOf/2",
+        "physicalOpportunity/3"
+      ],
+      "link_demands": [],
+      "source_line": 2835,
+      "technique": "DE-0009.01"
+    },
+    {
+      "id": "rule_0352",
+      "head": "physicalConcealment/2",
+      "body": [
+        "scenarioEvent/2",
+        "signalDenied/1"
+      ],
+      "link_demands": [],
+      "source_line": 2844,
+      "technique": "DE-0009.02"
+    },
+    {
+      "id": "rule_0353",
+      "head": "physicalConcealment/2",
+      "body": [
+        "spoofedInput/2",
+        "scenarioEvent/2"
+      ],
+      "link_demands": [],
+      "source_line": 2851,
+      "technique": "DE-0009.03"
+    },
+    {
+      "id": "rule_0354",
+      "head": "physicalConcealment/2",
+      "body": [
+        "spoofedInput/2",
+        "componentOf/2",
+        "role/2"
+      ],
+      "link_demands": [],
+      "source_line": 2858,
+      "technique": "DE-0009.04"
+    },
+    {
+      "id": "rule_0355",
+      "head": "physicalConcealment/2",
+      "body": [
+        "groundWriteAccess/2",
+        "role/2"
+      ],
+      "link_demands": [],
+      "source_line": 2866,
+      "technique": "DE-0009.05"
+    },
+    {
+      "id": "rule_0356",
+      "head": "evasionEffect/2",
+      "body": [
+        "physicalConcealment/2"
+      ],
+      "link_demands": [],
+      "source_line": 2873,
+      "technique": "DE-0009"
+    },
+    {
+      "id": "rule_0357",
+      "head": "evasionEffect/2",
+      "body": [
+        "physicalConcealment/2"
+      ],
+      "link_demands": [],
+      "source_line": 2879,
+      "technique": "DE-0009"
+    },
+    {
+      "id": "rule_0358",
+      "head": "evasionEffect/2",
+      "body": [
+        "physicalConcealment/2"
+      ],
+      "link_demands": [],
+      "source_line": 2885,
+      "technique": "DE-0009"
+    },
+    {
+      "id": "rule_0359",
+      "head": "evasionEffect/2",
+      "body": [
+        "physicalConcealment/2"
+      ],
+      "link_demands": [],
+      "source_line": 2891,
+      "technique": "DE-0009"
+    },
+    {
+      "id": "rule_0360",
+      "head": "evasionEffect/2",
+      "body": [
+        "physicalConcealment/2"
+      ],
+      "link_demands": [],
+      "source_line": 2897,
+      "technique": "DE-0009"
+    },
+    {
+      "id": "rule_0361",
+      "head": "evasionEffect/2",
+      "body": [
+        "flooding/2",
+        "componentOf/2",
+        "stores/3"
+      ],
+      "link_demands": [],
+      "source_line": 2903,
+      "technique": "DE-0010"
+    },
+    {
+      "id": "rule_0362",
+      "head": "evasionEffect/2",
+      "body": [
+        "groundCommandAccess/2",
+        "attackerControls/2",
+        "credentialScope/3"
+      ],
+      "link_demands": [],
+      "source_line": 2911,
+      "technique": "DE-0011"
+    },
+    {
+      "id": "rule_0363",
+      "head": "impact/2",
+      "body": [
+        "onboardValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 2919,
+      "technique": "IMP-0009"
+    },
+    {
+      "id": "rule_0364",
+      "head": "impact/2",
+      "body": [
+        "onboardValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 2925,
+      "technique": "IMP-0009"
+    },
+    {
+      "id": "rule_0365",
+      "head": "impact/2",
+      "body": [
+        "onboardValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 2931,
+      "technique": "IMP-0009"
+    },
+    {
+      "id": "rule_0366",
+      "head": "impact/2",
+      "body": [
+        "onboardValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 2937,
+      "technique": "IMP-0009"
+    },
+    {
+      "id": "rule_0367",
+      "head": "impact/2",
+      "body": [
+        "onboardValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 2943,
+      "technique": "IMP-0009"
+    },
+    {
+      "id": "rule_0368",
+      "head": "impact/2",
+      "body": [
+        "onboardValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 2949,
+      "technique": "IMP-0009"
+    },
+    {
+      "id": "rule_0369",
+      "head": "impact/2",
+      "body": [
+        "onboardValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 2955,
+      "technique": "IMP-0009"
+    },
+    {
+      "id": "rule_0370",
+      "head": "impact/2",
+      "body": [
+        "onboardValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 2961,
+      "technique": "IMP-0009"
+    },
+    {
+      "id": "rule_0371",
+      "head": "impact/2",
+      "body": [
+        "securityControlChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 2967,
+      "technique": "IMP-0009"
+    },
+    {
+      "id": "rule_0372",
+      "head": "impact/2",
+      "body": [
+        "evasionValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 2973,
+      "technique": "IMP-0009"
+    },
+    {
+      "id": "rule_0373",
+      "head": "impact/2",
+      "body": [
+        "onboardValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 2979,
+      "technique": "IMP-0010"
+    },
+    {
+      "id": "rule_0374",
+      "head": "impact/2",
+      "body": [
+        "spoofedInput/2"
+      ],
+      "link_demands": [],
+      "source_line": 2985,
+      "technique": "IMP-0010"
+    },
+    {
+      "id": "rule_0375",
+      "head": "impact/2",
+      "body": [
+        "spoofedInput/2"
+      ],
+      "link_demands": [],
+      "source_line": 2991,
+      "technique": "IMP-0010"
+    },
+    {
+      "id": "rule_0376",
+      "head": "impact/2",
+      "body": [
+        "evasionValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 2997,
+      "technique": "IMP-0010"
+    },
+    {
+      "id": "rule_0377",
+      "head": "impact/2",
+      "body": [
+        "codeAltered/2"
+      ],
+      "link_demands": [],
+      "source_line": 3003,
+      "technique": "IMP-0012"
+    },
+    {
+      "id": "rule_0378",
+      "head": "impact/2",
+      "body": [
+        "codeAltered/2"
+      ],
+      "link_demands": [],
+      "source_line": 3009,
+      "technique": "IMP-0012"
+    },
+    {
+      "id": "rule_0379",
+      "head": "impact/2",
+      "body": [
+        "malwareInstalled/1"
+      ],
+      "link_demands": [],
+      "source_line": 3015,
+      "technique": "IMP-0012"
+    },
+    {
+      "id": "rule_0380",
+      "head": "impact/2",
+      "body": [
+        "codeAltered/2"
+      ],
+      "link_demands": [],
+      "source_line": 3021,
+      "technique": "IMP-0012"
+    },
+    {
+      "id": "rule_0381",
+      "head": "impact/2",
+      "body": [
+        "onboardValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 3027,
+      "technique": "IMP-0014"
+    },
+    {
+      "id": "rule_0382",
+      "head": "impact/2",
+      "body": [
+        "spoofedInput/2"
+      ],
+      "link_demands": [],
+      "source_line": 3033,
+      "technique": "IMP-0014"
+    },
+    {
+      "id": "rule_0383",
+      "head": "impact/2",
+      "body": [
+        "spoofedInput/2"
+      ],
+      "link_demands": [],
+      "source_line": 3039,
+      "technique": "IMP-0014"
+    },
+    {
+      "id": "rule_0384",
+      "head": "impact/2",
+      "body": [
+        "replayEffect/2"
+      ],
+      "link_demands": [],
+      "source_line": 3045,
+      "technique": "IMP-0011"
+    },
+    {
+      "id": "rule_0385",
+      "head": "impact/2",
+      "body": [
+        "replayEffect/2"
+      ],
+      "link_demands": [],
+      "source_line": 3051,
+      "technique": "IMP-0011"
+    },
+    {
+      "id": "rule_0386",
+      "head": "impact/2",
+      "body": [
+        "signalDenied/1"
+      ],
+      "link_demands": [],
+      "source_line": 3057,
+      "technique": "IMP-0011"
+    },
+    {
+      "id": "rule_0387",
+      "head": "impact/2",
+      "body": [
+        "telemetryHidden/2"
+      ],
+      "link_demands": [],
+      "source_line": 3063,
+      "technique": "IMP-0011"
+    },
+    {
+      "id": "rule_0388",
+      "head": "impact/2",
+      "body": [
+        "exfilPath/2",
+        "observedDownlink/2",
+        "carries/2"
+      ],
+      "link_demands": [],
+      "source_line": 3069,
+      "technique": "IMP-0011"
+    },
+    {
+      "id": "rule_0389",
+      "head": "impact/2",
+      "body": [
+        "exfilPath/2",
+        "observedDownlink/2",
+        "carries/2"
+      ],
+      "link_demands": [],
+      "source_line": 3077,
+      "technique": "IMP-0011"
+    },
+    {
+      "id": "rule_0390",
+      "head": "impact/2",
+      "body": [
+        "evasionEffect/2"
+      ],
+      "link_demands": [],
+      "source_line": 3085,
+      "technique": "IMP-0010"
+    },
+    {
+      "id": "rule_0391",
+      "head": "impact/2",
+      "body": [
+        "maliciousCodeEffect/2"
+      ],
+      "link_demands": [],
+      "source_line": 3091,
+      "technique": "IMP-0010"
+    },
+    {
+      "id": "rule_0392",
+      "head": "impact/2",
+      "body": [
+        "maliciousCodeEffect/2"
+      ],
+      "link_demands": [],
+      "source_line": 3097,
+      "technique": "IMP-0010"
+    },
+    {
+      "id": "rule_0393",
+      "head": "impact/2",
+      "body": [
+        "evasionEffect/2"
+      ],
+      "link_demands": [],
+      "source_line": 3103,
+      "technique": "IMP-0009"
+    },
+    {
+      "id": "rule_0394",
+      "head": "impact/2",
+      "body": [
+        "securityControlChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 3109,
+      "technique": "IMP-0009"
+    },
+    {
+      "id": "rule_0395",
+      "head": "impact/2",
+      "body": [
+        "evasionEffect/2"
+      ],
+      "link_demands": [],
+      "source_line": 3115,
+      "technique": "IMP-0012"
+    },
+    {
+      "id": "rule_0396",
+      "head": "impact/2",
+      "body": [
+        "evasionEffect/2"
+      ],
+      "link_demands": [],
+      "source_line": 3121,
+      "technique": "IMP-0012"
+    },
+    {
+      "id": "rule_0397",
+      "head": "impact/2",
+      "body": [
+        "evasionEffect/2"
+      ],
+      "link_demands": [],
+      "source_line": 3127,
+      "technique": "IMP-0013"
+    },
+    {
+      "id": "rule_0398",
+      "head": "impact/2",
+      "body": [
+        "replayEffect/2",
+        "replayExportCaptured/2"
+      ],
+      "link_demands": [],
+      "source_line": 3133,
+      "technique": "IMP-0007"
+    },
+    {
+      "id": "rule_0399",
+      "head": "malwareInstalled/1",
+      "body": [
+        "codeExecution/2",
+        "attackerControls/2",
+        "toolTargetRole/2"
+      ],
+      "link_demands": [],
+      "source_line": 3140,
+      "technique": "EX-0010"
+    },
+    {
+      "id": "rule_0400",
+      "head": "malwareInstalled/1",
+      "body": [
+        "stagedOperation/1",
+        "softwareLoadReach/2",
+        "attackerControls/2",
+        "toolTargetRole/2"
+      ],
+      "link_demands": [],
+      "source_line": 3148,
+      "technique": "EX-0010"
+    },
+    {
+      "id": "rule_0401",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "persistentAccess/2",
+        "componentOf/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 3157,
+      "technique": "EX-0012.03"
+    },
+    {
+      "id": "rule_0402",
+      "head": "securityControlChanged/2",
+      "body": [
+        "persistentAccess/2"
+      ],
+      "link_demands": [],
+      "source_line": 3165,
+      "technique": "EX-0003"
+    },
+    {
+      "id": "rule_0403",
+      "head": "impact/2",
+      "body": [
+        "evasionEffect/2",
+        "missionCommandSubmission/2"
+      ],
+      "link_demands": [],
+      "source_line": 3171,
+      "technique": "IMP-0011"
+    },
+    {
+      "id": "rule_0404",
+      "head": "impact/2",
+      "body": [
+        "evasionEffect/2",
+        "missionCommandSubmission/2"
+      ],
+      "link_demands": [],
+      "source_line": 3178,
+      "technique": "IMP-0011"
+    },
+    {
+      "id": "rule_0405",
+      "head": "impact/2",
+      "body": [
+        "safeModeAbused/1",
+        "missionCommandSubmission/2",
+        "componentOf/2",
+        "safeCallable/2"
+      ],
+      "link_demands": [],
+      "source_line": 3185,
+      "technique": "IMP-0007"
+    },
+    {
+      "id": "rule_0406",
+      "head": "impact/2",
+      "body": [
+        "safeModeInduced/1",
+        "componentOf/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 3194,
+      "technique": "IMP-0007"
+    },
+    {
+      "id": "rule_0407",
+      "head": "evasionEffect/2",
+      "body": [
+        "persistentGroundAccess/2",
+        "groundCommandAccess/2"
+      ],
+      "link_demands": [],
+      "source_line": 3202,
+      "technique": "DE-0011"
+    },
+    {
+      "id": "rule_0408",
+      "head": "attackerDataCopy/3",
+      "body": [
+        "compromisedInfrastructureAvailable/1",
+        "groundReadAccess/2",
+        "componentOf/2",
+        "groundRole/3",
+        "stores/3"
+      ],
+      "link_demands": [],
+      "source_line": 3209,
+      "technique": "EXF-0007"
+    },
+    {
+      "id": "rule_0409",
+      "head": "impact/2",
+      "body": [
+        "persistentAccess/2"
+      ],
+      "link_demands": [],
+      "source_line": 3219,
+      "technique": "IMP-0012"
+    },
+    {
+      "id": "rule_0410",
+      "head": "impact/2",
+      "body": [
+        "evasionEffect/2",
+        "malwareInstalled/1"
+      ],
+      "link_demands": [],
+      "source_line": 3225,
+      "technique": "IMP-0012"
+    },
+    {
+      "id": "rule_0411",
+      "head": "impact/2",
+      "body": [
+        "timedExecution/2",
+        "componentOf/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 3232,
+      "technique": "IMP-0007"
+    },
+    {
+      "id": "rule_0412",
+      "head": "impact/2",
+      "body": [
+        "timedExecution/2",
+        "componentOf/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 3240,
+      "technique": "IMP-0007"
+    },
+    {
+      "id": "rule_0413",
+      "head": "impact/2",
+      "body": [
+        "hardwareLayerAffected/1",
+        "componentOf/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 3248,
+      "technique": "IMP-0007"
+    },
+    {
+      "id": "rule_0414",
+      "head": "impact/2",
+      "body": [
+        "hardwareEffect/2",
+        "initialMode/2",
+        "componentOf/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 3256,
+      "technique": "IMP-0008"
+    },
+    {
+      "id": "rule_0415",
+      "head": "impact/2",
+      "body": [
+        "physicalEffectOn/3",
+        "role/2",
+        "flow/3",
+        "flowKind/2"
+      ],
+      "link_demands": [],
+      "source_line": 3265,
+      "technique": "IMP-0011"
+    },
+    {
+      "id": "rule_0416",
+      "head": "impact/2",
+      "body": [
+        "physicalEffectOn/3",
+        "role/2",
+        "flow/3",
+        "flowKind/2"
+      ],
+      "link_demands": [],
+      "source_line": 3274,
+      "technique": "IMP-0011"
+    },
+    {
+      "id": "rule_0417",
+      "head": "impact/2",
+      "body": [
+        "physicalEffectOn/3",
+        "role/2",
+        "flow/3",
+        "carries/2"
+      ],
+      "link_demands": [],
+      "source_line": 3283,
+      "technique": "IMP-0010"
+    },
+    {
+      "id": "rule_0418",
+      "head": "impact/2",
+      "body": [
+        "spoofedInput/2"
+      ],
+      "link_demands": [],
+      "source_line": 3292,
+      "technique": "IMP-0010"
+    },
+    {
+      "id": "rule_0419",
+      "head": "impact/2",
+      "body": [
+        "onboardValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 3298,
+      "technique": "IMP-0009"
+    },
+    {
+      "id": "rule_0420",
+      "head": "impact/2",
+      "body": [
+        "exfilPath/2"
+      ],
+      "link_demands": [],
+      "source_line": 3304,
+      "technique": "IMP-0009"
+    },
+    {
+      "id": "rule_0421",
+      "head": "impact/2",
+      "body": [
+        "evasionValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 3310,
+      "technique": "IMP-0009"
+    },
+    {
+      "id": "rule_0422",
+      "head": "impact/2",
+      "body": [
+        "flooding/2",
+        "componentOf/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 3316,
+      "technique": "IMP-0011"
+    },
+    {
+      "id": "rule_0423",
+      "head": "impact/2",
+      "body": [
+        "onboardValueChanged/2",
+        "componentOf/2",
+        "role/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 3324,
+      "technique": "IMP-0013"
+    },
+    {
+      "id": "rule_0424",
+      "head": "impact/2",
+      "body": [
+        "pntJammed/2",
+        "componentOf/2",
+        "func/2",
+        "scenarioEvent/2"
+      ],
+      "link_demands": [],
+      "source_line": 3333,
+      "technique": "IMP-0014"
+    },
+    {
+      "id": "rule_0425",
+      "head": "propulsionSafetyLimitChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 3342,
+      "technique": "EX-0012.07"
+    },
+    {
+      "id": "rule_0426",
+      "head": "safeModeInduced/1",
+      "body": [
+        "propulsionSafetyLimitChanged/2",
+        "initialMode/2",
+        "flow/3",
+        "carries/2",
+        "componentOf/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 3350,
+      "technique": null
+    },
+    {
+      "id": "rule_0427",
+      "head": "groundFoothold/2",
+      "body": [
+        "lateralReach/2",
+        "componentOf/2",
+        "groundRole/3"
+      ],
+      "link_demands": [],
+      "source_line": 3361,
+      "technique": "IA-0007"
+    },
+    {
+      "id": "rule_0428",
+      "head": "payloadStaged/2",
+      "body": [
+        "groundFoothold/2",
+        "groundWriteAccess/2",
+        "cyberCapability/2"
+      ],
+      "link_demands": [],
+      "source_line": 3369,
+      "technique": "RD-0004.02"
+    },
+    {
+      "id": "rule_0429",
+      "head": "capturedTraffic/3",
+      "body": [
+        "initialAccess/2",
+        "observedUplink/2",
+        "flow/3",
+        "componentOf/2"
+      ],
+      "link_demands": [],
+      "source_line": 3377,
+      "technique": "EXF-0003.01"
+    },
+    {
+      "id": "rule_0430",
+      "head": "replaySubmitted/2",
+      "body": [
+        "capturedTraffic/3",
+        "attackerControls/2",
+        "flow/3",
+        "componentOf/2",
+        "link/4"
+      ],
+      "link_demands": [],
+      "source_line": 3386,
+      "technique": "EX-0001.01"
+    },
+    {
+      "id": "rule_0431",
+      "head": "impact/2",
+      "body": [
+        "evasionValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 3396,
+      "technique": "IMP-0008"
+    },
+    {
+      "id": "rule_0432",
+      "head": "impact/2",
+      "body": [
+        "evasionValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 3402,
+      "technique": "IMP-0008"
+    },
+    {
+      "id": "rule_0433",
+      "head": "impact/2",
+      "body": [
+        "evasionValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 3408,
+      "technique": "IMP-0009"
+    },
+    {
+      "id": "rule_0434",
+      "head": "impact/2",
+      "body": [
+        "evasionValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 3414,
+      "technique": "IMP-0009"
+    },
+    {
+      "id": "rule_0435",
+      "head": "impact/2",
+      "body": [
+        "evasionValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 3420,
+      "technique": "IMP-0009"
+    },
+    {
+      "id": "rule_0436",
+      "head": "impact/2",
+      "body": [
+        "evasionValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 3426,
+      "technique": "IMP-0009"
+    },
+    {
+      "id": "rule_0437",
+      "head": "impact/2",
+      "body": [
+        "evasionValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 3432,
+      "technique": "IMP-0014"
+    },
+    {
+      "id": "rule_0438",
+      "head": "impact/2",
+      "body": [
+        "maliciousCodeEffect/2"
+      ],
+      "link_demands": [],
+      "source_line": 3438,
+      "technique": "IMP-0012"
+    },
+    {
+      "id": "rule_0439",
+      "head": "spoofedInput/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 3444,
+      "technique": "EX-0012.07"
+    },
+    {
+      "id": "rule_0440",
+      "head": "spoofedInput/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 3452,
+      "technique": "EX-0012.09"
+    },
+    {
+      "id": "rule_0441",
+      "head": "safeModeInduced/1",
+      "body": [
+        "lateralReach/2",
+        "flow/3",
+        "carries/2",
+        "componentOf/2",
+        "func/2",
+        "initialMode/2"
+      ],
+      "link_demands": [],
+      "source_line": 3460,
+      "technique": "EX-0014.02"
+    },
+    {
+      "id": "rule_0442",
+      "head": "safeModeInduced/1",
+      "body": [
+        "lateralReach/2",
+        "flow/3",
+        "carries/2",
+        "componentOf/2",
+        "func/2",
+        "initialMode/2"
+      ],
+      "link_demands": [],
+      "source_line": 3472,
+      "technique": "EX-0014.03"
+    },
+    {
+      "id": "rule_0443",
+      "head": "safeModeInduced/1",
+      "body": [
+        "maliciousCodeEffect/2",
+        "stores/3",
+        "flow/3",
+        "carries/2",
+        "componentOf/2",
+        "func/2",
+        "initialMode/2"
+      ],
+      "link_demands": [],
+      "source_line": 3484,
+      "technique": "EX-0010.02"
+    },
+    {
+      "id": "rule_0444",
+      "head": "powerSafetyLimitChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 3496,
+      "technique": "EX-0012.09"
+    },
+    {
+      "id": "rule_0445",
+      "head": "safeModeInduced/1",
+      "body": [
+        "powerSafetyLimitChanged/2",
+        "initialMode/2",
+        "flow/3",
+        "carries/2",
+        "componentOf/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 3504,
+      "technique": null
+    },
+    {
+      "id": "rule_0446",
+      "head": "knowledge/2",
+      "body": [
+        "safeModeInduced/1",
+        "observedDownlink/2",
+        "carries/2"
+      ],
+      "link_demands": [],
+      "source_line": 3515,
+      "technique": "REC-0007"
+    },
+    {
+      "id": "rule_0447",
+      "head": "initialAccess/2",
+      "body": [
+        "safeModeInduced/1",
+        "missionCommandSubmission/2",
+        "componentOf/2",
+        "safeCallable/2"
+      ],
+      "link_demands": [],
+      "source_line": 3523,
+      "technique": "IA-0010"
+    },
+    {
+      "id": "rule_0448",
+      "head": "safeModeAbused/1",
+      "body": [
+        "safeModeInduced/1",
+        "missionCommandSubmission/2",
+        "componentOf/2",
+        "safeCallable/2"
+      ],
+      "link_demands": [],
+      "source_line": 3532,
+      "technique": "EX-0011"
+    },
+    {
+      "id": "rule_0449",
+      "head": "flooding/2",
+      "body": [
+        "initialAccess/2",
+        "asset/2",
+        "componentOf/2",
+        "groundPath/3",
+        "carries/2",
+        "groundRole/3",
+        "func/2",
+        "flow/3",
+        "flowKind/2",
+        "link/4"
+      ],
+      "link_demands": [],
+      "source_line": 3541,
+      "technique": "EX-0013.01"
+    },
+    {
+      "id": "rule_0450",
+      "head": "attackerDataCopy/3",
+      "body": [
+        "compromisedInfrastructureAvailable/1",
+        "groundRole/3",
+        "componentOf/2",
+        "groundFoothold/2",
+        "groundPath/3",
+        "asset/2",
+        "serviceReadAccess/2",
+        "stores/3"
+      ],
+      "link_demands": [],
+      "source_line": 3560,
+      "technique": "EXF-0009"
+    },
+    {
+      "id": "rule_0451",
+      "head": "attackerDataCopy/3",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "asset/2",
+        "serviceReadAccess/2",
+        "stores/3"
+      ],
+      "link_demands": [],
+      "source_line": 3574,
+      "technique": "EXF-0008"
+    },
+    {
+      "id": "rule_0452",
+      "head": "supplyChainPoisoned/2",
+      "body": [
+        "initialAccess/2",
+        "initialMode/2",
+        "serviceWriteAccess/2",
+        "stores/3"
+      ],
+      "link_demands": [],
+      "source_line": 3584,
+      "technique": "IA-0001.02"
+    },
+    {
+      "id": "rule_0453",
+      "head": "supplyChainPoisoned/2",
+      "body": [
+        "initialAccess/2",
+        "initialMode/2",
+        "serviceWriteAccess/2",
+        "stores/3",
+        "componentOf/2",
+        "asset/2"
+      ],
+      "link_demands": [],
+      "source_line": 3593,
+      "technique": "IA-0001.01"
+    },
+    {
+      "id": "rule_0454",
+      "head": "initialAccess/2",
+      "body": [
+        "compromisedInfrastructureAvailable/1",
+        "groundRole/3",
+        "componentOf/2",
+        "groundCommandAccess/2",
+        "flow/3",
+        "flowKind/2",
+        "link/4"
+      ],
+      "link_demands": [],
+      "source_line": 3604,
+      "technique": "IA-0004.01"
+    },
+    {
+      "id": "rule_0455",
+      "head": "initialAccess/2",
+      "body": [
+        "compromisedInfrastructureAvailable/1",
+        "groundRole/3",
+        "componentOf/2",
+        "groundCommandAccess/2",
+        "flow/3",
+        "flowKind/2",
+        "link/4"
+      ],
+      "link_demands": [],
+      "source_line": 3618,
+      "technique": "IA-0004.01"
+    },
+    {
+      "id": "rule_0456",
+      "head": "initialAccess/2",
+      "body": [
+        "attackerControls/2",
+        "serviceRightScope/3",
+        "groundRole/3",
+        "componentOf/2",
+        "flow/3",
+        "flowKind/2",
+        "link/4"
+      ],
+      "link_demands": [],
+      "source_line": 3632,
+      "technique": "IA-0004.01"
+    },
+    {
+      "id": "rule_0457",
+      "head": "capturedTraffic/3",
+      "body": [
+        "attackerControls/2",
+        "serviceRightScope/3",
+        "componentOf/2",
+        "groundRole/3",
+        "flow/3",
+        "flowKind/2",
+        "carries/2"
+      ],
+      "link_demands": [],
+      "source_line": 3645,
+      "technique": "EXF-0003.01"
+    },
+    {
+      "id": "rule_0458",
+      "head": "capturedTraffic/3",
+      "body": [
+        "attackerControls/2",
+        "serviceRightScope/3",
+        "componentOf/2",
+        "groundRole/3",
+        "flow/3",
+        "flowKind/2",
+        "carries/2"
+      ],
+      "link_demands": [],
+      "source_line": 3658,
+      "technique": "EXF-0003.02"
+    },
+    {
+      "id": "rule_0459",
+      "head": "spoofedInput/2",
+      "body": [
+        "knowledge/2",
+        "cyberCapability/2",
+        "toolTargetRole/2",
+        "attackerControls/2",
+        "flow/3",
+        "flowKind/2",
+        "carries/2",
+        "flowProtection/3",
+        "componentOf/2",
+        "link/4"
+      ],
+      "link_demands": [],
+      "source_line": 3671,
+      "technique": "EX-0014"
+    },
+    {
+      "id": "rule_0460",
+      "head": "supplyChainPoisoned/2",
+      "body": [
+        "knowledge/2",
+        "initialAccess/2",
+        "initialMode/2",
+        "serviceWriteAccess/2",
+        "stores/3"
+      ],
+      "link_demands": [],
+      "source_line": 3686,
+      "technique": "IA-0001.02"
+    },
+    {
+      "id": "rule_0461",
+      "head": "persistentAccess/2",
+      "body": [
+        "supplyChainPoisoned/2",
+        "stores/3",
+        "groundPath/3",
+        "carries/2",
+        "componentOf/2",
+        "func/2",
+        "flow/3",
+        "link/4"
+      ],
+      "link_demands": [],
+      "source_line": 3697,
+      "technique": "PER-0002.01"
+    },
+    {
+      "id": "rule_0462",
+      "head": "hardwareBackdoorAt/2",
+      "body": [
+        "supplyChainPoisoned/2",
+        "stores/3",
+        "groundPath/3",
+        "carries/2",
+        "componentOf/2",
+        "func/2",
+        "flow/3",
+        "link/4"
+      ],
+      "link_demands": [],
+      "source_line": 3715,
+      "technique": "PER-0002.01"
+    },
+    {
+      "id": "rule_0463",
+      "head": "malwareInstalled/1",
+      "body": [
+        "hardwareBackdoorAt/2",
+        "componentOf/2",
+        "flow/3",
+        "carries/2",
+        "func/2",
+        "attackerControls/2",
+        "toolTargetRole/2"
+      ],
+      "link_demands": [],
+      "source_line": 3733,
+      "technique": "EX-0010"
+    },
+    {
+      "id": "rule_0464",
+      "head": "codeExecution/2",
+      "body": [
+        "initialAccess/2",
+        "supplyChainPoisoned/2",
+        "cyberCapability/2",
+        "toolTargetRole/2",
+        "componentOf/2",
+        "role/2",
+        "flow/3",
+        "carries/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 3745,
+      "technique": "EX-0009.01"
+    },
+    {
+      "id": "rule_0465",
+      "head": "codeExecution/2",
+      "body": [
+        "codeExecution/2",
+        "cyberCapability/2",
+        "toolTargetRole/2",
+        "componentOf/2",
+        "role/2",
+        "flow/3",
+        "carries/2"
+      ],
+      "link_demands": [],
+      "source_line": 3761,
+      "technique": "EX-0009.02"
+    },
+    {
+      "id": "rule_0466",
+      "head": "lateralReach/2",
+      "body": [
+        "codeExecution/2",
+        "componentOf/2",
+        "role/2",
+        "flow/3",
+        "carries/2",
+        "flowProtection/3"
+      ],
+      "link_demands": [],
+      "source_line": 3775,
+      "technique": "LM-0002"
+    },
+    {
+      "id": "rule_0467",
+      "head": "impact/2",
+      "body": [
+        "physicalConcealment/2",
+        "componentOf/2",
+        "role/2",
+        "flow/3",
+        "carries/2"
+      ],
+      "link_demands": [],
+      "source_line": 3787,
+      "technique": "IMP-0010"
+    },
+    {
+      "id": "rule_0468",
+      "head": "exfilPath/2",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "role/2",
+        "flow/3",
+        "carries/2",
+        "func/2",
+        "flowKind/2",
+        "attackerControls/2",
+        "link/4"
+      ],
+      "link_demands": [],
+      "source_line": 3797,
+      "technique": "EXF-0010"
+    },
+    {
+      "id": "rule_0469",
+      "head": "impact/2",
+      "body": [
+        "exfilPath/2"
+      ],
+      "link_demands": [],
+      "source_line": 3815,
+      "technique": "IMP-0011"
+    },
+    {
+      "id": "rule_0470",
+      "head": "attackerDataCopy/3",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "asset/2",
+        "groundPath/3",
+        "serviceReadAccess/2",
+        "stores/3"
+      ],
+      "link_demands": [],
+      "source_line": 3821,
+      "technique": "EXF-0009"
+    },
+    {
+      "id": "rule_0471",
+      "head": "missionCommandSubmission/2",
+      "body": [
+        "initialAccess/2",
+        "groundCommandAccess/2",
+        "componentOf/2",
+        "groundRole/3",
+        "groundPath/3",
+        "carries/2",
+        "flow/3",
+        "flowKind/2",
+        "link/4"
+      ],
+      "link_demands": [],
+      "source_line": 3833,
+      "technique": "IA-0007.02"
+    },
+    {
+      "id": "rule_0472",
+      "head": "initialAccess/2",
+      "body": [
+        "initialAccess/2",
+        "attackerControls/2",
+        "flow/3",
+        "flowKind/2",
+        "componentOf/2",
+        "func/2",
+        "link/4"
+      ],
+      "link_demands": [],
+      "source_line": 3850,
+      "technique": "IA-0004.02"
+    },
+    {
+      "id": "rule_0473",
+      "head": "capturedTraffic/3",
+      "body": [
+        "compromisedInfrastructureAvailable/1",
+        "groundRole/3",
+        "componentOf/2",
+        "groundFoothold/2",
+        "func/2",
+        "flow/3",
+        "flowKind/2",
+        "carries/2"
+      ],
+      "link_demands": [],
+      "source_line": 3862,
+      "technique": "EXF-0003.01"
+    },
+    {
+      "id": "rule_0474",
+      "head": "capturedTraffic/3",
+      "body": [
+        "compromisedInfrastructureAvailable/1",
+        "groundRole/3",
+        "componentOf/2",
+        "groundFoothold/2",
+        "func/2",
+        "flow/3",
+        "flowKind/2",
+        "carries/2"
+      ],
+      "link_demands": [],
+      "source_line": 3877,
+      "technique": "EXF-0003.01"
+    },
+    {
+      "id": "rule_0475",
+      "head": "capturedTraffic/3",
+      "body": [
+        "compromisedInfrastructureAvailable/1",
+        "groundRole/3",
+        "componentOf/2",
+        "groundFoothold/2",
+        "func/2",
+        "flow/3",
+        "flowKind/2",
+        "carries/2"
+      ],
+      "link_demands": [],
+      "source_line": 3892,
+      "technique": "EXF-0003.02"
+    },
+    {
+      "id": "rule_0476",
+      "head": "capturedTraffic/3",
+      "body": [
+        "compromisedInfrastructureAvailable/1",
+        "groundRole/3",
+        "componentOf/2",
+        "groundFoothold/2",
+        "func/2",
+        "flow/3",
+        "flowKind/2",
+        "carries/2"
+      ],
+      "link_demands": [],
+      "source_line": 3907,
+      "technique": "EXF-0003.02"
+    },
+    {
+      "id": "rule_0477",
+      "head": "initialAccess/2",
+      "body": [
+        "groundFoothold/2",
+        "groundWriteAccess/2",
+        "stores/3",
+        "groundPath/3",
+        "carries/2",
+        "flow/3",
+        "componentOf/2",
+        "link/4",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 3922,
+      "technique": "IA-0007.01"
+    },
+    {
+      "id": "rule_0478",
+      "head": "missionCommandSubmission/2",
+      "body": [
+        "groundFoothold/2",
+        "groundCommandAccess/2",
+        "componentOf/2",
+        "groundRole/3",
+        "groundPath/3",
+        "carries/2",
+        "flow/3",
+        "flowKind/2",
+        "link/4"
+      ],
+      "link_demands": [],
+      "source_line": 3940,
+      "technique": "IA-0007.02"
+    },
+    {
+      "id": "rule_0479",
+      "head": "initialAccess/2",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "role/2",
+        "func/2",
+        "flow/3",
+        "carries/2"
+      ],
+      "link_demands": [],
+      "source_line": 3957,
+      "technique": "IA-0002"
+    },
+    {
+      "id": "rule_0480",
+      "head": "exfilPath/2",
+      "body": [
+        "initialAccess/2",
+        "missionCommandSubmission/2",
+        "componentOf/2",
+        "func/2",
+        "flow/3",
+        "flowKind/2",
+        "observedDownlink/2"
+      ],
+      "link_demands": [],
+      "source_line": 3970,
+      "technique": "EXF-0006.01"
+    },
+    {
+      "id": "rule_0481",
+      "head": "persistentAccess/2",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "func/2",
+        "softwareLoadReach/2",
+        "attackerControls/2",
+        "toolTargetRole/2"
+      ],
+      "link_demands": [],
+      "source_line": 3983,
+      "technique": "PER-0002"
+    },
+    {
+      "id": "rule_0482",
+      "head": "securityControlChanged/2",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "role/2",
+        "func/2",
+        "softwareLoadReach/2"
+      ],
+      "link_demands": [],
+      "source_line": 3995,
+      "technique": "EX-0003"
+    },
+    {
+      "id": "rule_0483",
+      "head": "invalidInputLoad/2",
+      "body": [
+        "initialAccess/2",
+        "attackerControls/2",
+        "flow/3",
+        "flowKind/2",
+        "componentOf/2",
+        "link/4"
+      ],
+      "link_demands": [],
+      "source_line": 4005,
+      "technique": "EX-0013"
+    },
+    {
+      "id": "rule_0484",
+      "head": "codeExecution/2",
+      "body": [
+        "knowledge/2",
+        "cyberCapability/2",
+        "toolTargetRole/2",
+        "componentOf/2",
+        "role/2",
+        "flow/3",
+        "carries/2",
+        "initialAccess/2"
+      ],
+      "link_demands": [],
+      "source_line": 4016,
+      "technique": "EX-0009.03"
+    },
+    {
+      "id": "rule_0485",
+      "head": "initialAccess/2",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "hasInterface/2",
+        "attackerControls/2",
+        "physicalOpportunity/3"
+      ],
+      "link_demands": [],
+      "source_line": 4029,
+      "technique": "IA-0011"
+    },
+    {
+      "id": "rule_0486",
+      "head": "maliciousCodeEffect/2",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "hasInterface/2",
+        "flow/3",
+        "carries/2",
+        "role/2",
+        "attackerControls/2",
+        "toolTargetRole/2"
+      ],
+      "link_demands": [],
+      "source_line": 4039,
+      "technique": "EX-0010.05"
+    },
+    {
+      "id": "rule_0487",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "flow/3",
+        "carries/2",
+        "role/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 4053,
+      "technique": "EX-0012.06"
+    },
+    {
+      "id": "rule_0488",
+      "head": "codeAltered/2",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "hasInterface/2",
+        "attackerControls/2",
+        "physicalOpportunity/3",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 4065,
+      "technique": "EX-0004"
+    },
+    {
+      "id": "rule_0489",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "role/2",
+        "flow/3",
+        "carries/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 4076,
+      "technique": "EX-0012.06"
+    },
+    {
+      "id": "rule_0490",
+      "head": "groundFoothold/2",
+      "body": [
+        "initialAccess/2",
+        "asset/2",
+        "componentOf/2",
+        "entryPoint/1",
+        "groundPath/3",
+        "attackerControls/2",
+        "credentialScope/3",
+        "groundRole/3"
+      ],
+      "link_demands": [],
+      "source_line": 4089,
+      "technique": "IA-0007"
+    },
+    {
+      "id": "rule_0491",
+      "head": "sideChannelData/2",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "role/2",
+        "flow/3",
+        "carries/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 4103,
+      "technique": "EXF-0002.01"
+    },
+    {
+      "id": "rule_0492",
+      "head": "initialAccess/2",
+      "body": [
+        "safeModeInduced/1",
+        "knowledge/2",
+        "missionCommandSubmission/2",
+        "componentOf/2",
+        "safeCallable/2"
+      ],
+      "link_demands": [],
+      "source_line": 4115,
+      "technique": "IA-0010"
+    },
+    {
+      "id": "rule_0493",
+      "head": "safeModeAbused/1",
+      "body": [
+        "initialAccess/2",
+        "missionCommandSubmission/2",
+        "componentOf/2",
+        "safeCallable/2"
+      ],
+      "link_demands": [],
+      "source_line": 4125,
+      "technique": "EX-0011"
+    },
+    {
+      "id": "rule_0494",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "safeModeAbused/1",
+        "missionCommandSubmission/2",
+        "writableUnit/2",
+        "role/2",
+        "safeCallable/2"
+      ],
+      "link_demands": [],
+      "source_line": 4134,
+      "technique": "EX-0012.07"
+    },
+    {
+      "id": "rule_0495",
+      "head": "malwareInstalled/1",
+      "body": [
+        "safeModeAbused/1",
+        "missionCommandSubmission/2",
+        "componentOf/2",
+        "safeCallable/2",
+        "softwareLoadReach/2",
+        "attackerControls/2",
+        "toolTargetRole/2"
+      ],
+      "link_demands": [],
+      "source_line": 4144,
+      "technique": "EX-0010"
+    },
+    {
+      "id": "rule_0496",
+      "head": "initialAccess/2",
+      "body": [
+        "initialAccess/2",
+        "groundCommandAccess/2",
+        "groundPath/3",
+        "carries/2",
+        "componentOf/2",
+        "role/2",
+        "flow/3",
+        "link/4"
+      ],
+      "link_demands": [],
+      "source_line": 4156,
+      "technique": "IA-0006"
+    },
+    {
+      "id": "rule_0497",
+      "head": "lateralReach/2",
+      "body": [
+        "initialAccess/2",
+        "flow/3",
+        "flowKind/2",
+        "componentOf/2",
+        "flowProtection/3"
+      ],
+      "link_demands": [],
+      "source_line": 4173,
+      "technique": "LM-0003"
+    },
+    {
+      "id": "rule_0498",
+      "head": "supplyChainPoisoned/2",
+      "body": [
+        "initialAccess/2",
+        "initialMode/2",
+        "componentOf/2",
+        "hasInterface/2",
+        "attackerControls/2",
+        "physicalOpportunity/3"
+      ],
+      "link_demands": [],
+      "source_line": 4183,
+      "technique": "IA-0001.03"
+    },
+    {
+      "id": "rule_0499",
+      "head": "evasionEffect/2",
+      "body": [
+        "maliciousCodeEffect/2",
+        "componentOf/2",
+        "role/2",
+        "flow/3",
+        "carries/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 4194,
+      "technique": "DE-0001"
+    },
+    {
+      "id": "rule_0500",
+      "head": "impact/2",
+      "body": [
+        "busReplay/2",
+        "componentOf/2",
+        "func/2",
+        "flow/3",
+        "carries/2",
+        "flowProtection/3"
+      ],
+      "link_demands": [],
+      "source_line": 4206,
+      "technique": "IMP-0007"
+    },
+    {
+      "id": "rule_0501",
+      "head": "safeModeInduced/1",
+      "body": [
+        "replaySubmitted/2",
+        "carries/2",
+        "flow/3",
+        "componentOf/2",
+        "func/2",
+        "initialMode/2"
+      ],
+      "link_demands": [],
+      "source_line": 4217,
+      "technique": "EX-0001.01"
+    },
+    {
+      "id": "rule_0502",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "stores/3"
+      ],
+      "link_demands": [],
+      "source_line": 4231,
+      "technique": "EX-0012.03"
+    },
+    {
+      "id": "rule_0503",
+      "head": "impact/2",
+      "body": [
+        "onboardValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 4239,
+      "technique": "IMP-0009"
+    },
+    {
+      "id": "rule_0504",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "stores/3"
+      ],
+      "link_demands": [],
+      "source_line": 4245,
+      "technique": "EX-0012.03"
+    },
+    {
+      "id": "rule_0505",
+      "head": "codeAltered/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "stores/3",
+        "componentOf/2",
+        "func/2",
+        "flow/3",
+        "carries/2"
+      ],
+      "link_demands": [],
+      "source_line": 4253,
+      "technique": "EX-0012.03"
+    },
+    {
+      "id": "rule_0506",
+      "head": "commandFlowDisrupted/1",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "func/2",
+        "flow/3",
+        "carries/2",
+        "componentOf/2"
+      ],
+      "link_demands": [],
+      "source_line": 4265,
+      "technique": "EX-0012.02"
+    },
+    {
+      "id": "rule_0507",
+      "head": "commandFlowDisrupted/1",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "func/2",
+        "flow/3",
+        "flowKind/2",
+        "carries/2"
+      ],
+      "link_demands": [],
+      "source_line": 4276,
+      "technique": "DE-0003.03"
+    },
+    {
+      "id": "rule_0508",
+      "head": "telemetryHidden/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "func/2",
+        "flow/3",
+        "flowKind/2",
+        "carries/2"
+      ],
+      "link_demands": [],
+      "source_line": 4287,
+      "technique": "DE-0003.06"
+    },
+    {
+      "id": "rule_0509",
+      "head": "commandFlowDisrupted/1",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "func/2",
+        "flow/3",
+        "carries/2",
+        "componentOf/2"
+      ],
+      "link_demands": [],
+      "source_line": 4298,
+      "technique": "EX-0012.10"
+    },
+    {
+      "id": "rule_0510",
+      "head": "impact/2",
+      "body": [
+        "commandFlowDisrupted/1"
+      ],
+      "link_demands": [],
+      "source_line": 4309,
+      "technique": "IMP-0011"
+    },
+    {
+      "id": "rule_0511",
+      "head": "codeAltered/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 4315,
+      "technique": "EX-0003"
+    },
+    {
+      "id": "rule_0512",
+      "head": "codeAltered/2",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "role/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 4323,
+      "technique": "IA-0002"
+    },
+    {
+      "id": "rule_0513",
+      "head": "codeAltered/2",
+      "body": [
+        "persistentAccess/2",
+        "componentOf/2",
+        "func/2",
+        "stores/3"
+      ],
+      "link_demands": [],
+      "source_line": 4332,
+      "technique": "PER-0001"
+    },
+    {
+      "id": "rule_0514",
+      "head": "impact/2",
+      "body": [
+        "persistentAccess/2"
+      ],
+      "link_demands": [],
+      "source_line": 4342,
+      "technique": "IMP-0012"
+    },
+    {
+      "id": "rule_0515",
+      "head": "codeAltered/2",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "role/2",
+        "func/2",
+        "exfilPath/2"
+      ],
+      "link_demands": [],
+      "source_line": 4349,
+      "technique": "EXF-0006.01"
+    },
+    {
+      "id": "rule_0516",
+      "head": "busReplayBurst/2",
+      "body": [
+        "busReplay/2",
+        "componentOf/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 4359,
+      "technique": "EX-0001.02"
+    },
+    {
+      "id": "rule_0517",
+      "head": "impact/2",
+      "body": [
+        "busReplayBurst/2"
+      ],
+      "link_demands": [],
+      "source_line": 4367,
+      "technique": "IMP-0013"
+    },
+    {
+      "id": "rule_0518",
+      "head": "replayCommandBurst/2",
+      "body": [
+        "replaySubmitted/2",
+        "flow/3",
+        "componentOf/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 4373,
+      "technique": "EX-0001.01"
+    },
+    {
+      "id": "rule_0519",
+      "head": "impact/2",
+      "body": [
+        "replayCommandBurst/2"
+      ],
+      "link_demands": [],
+      "source_line": 4382,
+      "technique": "IMP-0013"
+    },
+    {
+      "id": "rule_0520",
+      "head": "resourceLoad/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 4388,
+      "technique": "EX-0012.04"
+    },
+    {
+      "id": "rule_0521",
+      "head": "resourceLoad/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 4396,
+      "technique": "EX-0012.05"
+    },
+    {
+      "id": "rule_0522",
+      "head": "impact/2",
+      "body": [
+        "resourceLoad/2"
+      ],
+      "link_demands": [],
+      "source_line": 4404,
+      "technique": "IMP-0013"
+    },
+    {
+      "id": "rule_0523",
+      "head": "impact/2",
+      "body": [
+        "resourceLoad/2"
+      ],
+      "link_demands": [],
+      "source_line": 4410,
+      "technique": "IMP-0013"
+    },
+    {
+      "id": "rule_0524",
+      "head": "impact/2",
+      "body": [
+        "evasionEffect/2",
+        "onboardValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 4416,
+      "technique": "IMP-0009"
+    },
+    {
+      "id": "rule_0525",
+      "head": "impact/2",
+      "body": [
+        "evasionEffect/2",
+        "codeAltered/2"
+      ],
+      "link_demands": [],
+      "source_line": 4423,
+      "technique": "IMP-0012"
+    },
+    {
+      "id": "rule_0526",
+      "head": "telemetryHidden/2",
+      "body": [
+        "evasionEffect/2",
+        "componentOf/2",
+        "func/2",
+        "flow/3",
+        "carries/2"
+      ],
+      "link_demands": [],
+      "source_line": 4430,
+      "technique": "DE-0001"
+    },
+    {
+      "id": "rule_0527",
+      "head": "commandFlowDisrupted/1",
+      "body": [
+        "evasionValueChanged/2",
+        "componentOf/2",
+        "role/2",
+        "func/2",
+        "flow/3",
+        "flowKind/2",
+        "carries/2"
+      ],
+      "link_demands": [],
+      "source_line": 4441,
+      "technique": "DE-0003.04"
+    },
+    {
+      "id": "rule_0528",
+      "head": "telemetryHidden/2",
+      "body": [
+        "evasionValueChanged/2",
+        "componentOf/2",
+        "role/2",
+        "func/2",
+        "flow/3",
+        "carries/2"
+      ],
+      "link_demands": [],
+      "source_line": 4453,
+      "technique": "DE-0003.13"
+    },
+    {
+      "id": "rule_0529",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "attackerControls/2",
+        "componentOf/2",
+        "role/2",
+        "physicalOpportunity/3"
+      ],
+      "link_demands": [],
+      "source_line": 4465,
+      "technique": "EX-0007"
+    },
+    {
+      "id": "rule_0530",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "attackerControls/2",
+        "componentOf/2",
+        "role/2",
+        "physicalOpportunity/3",
+        "stores/3"
+      ],
+      "link_demands": [],
+      "source_line": 4474,
+      "technique": "EX-0007"
+    },
+    {
+      "id": "rule_0531",
+      "head": "codeAltered/2",
+      "body": [
+        "attackerControls/2",
+        "componentOf/2",
+        "role/2",
+        "physicalOpportunity/3"
+      ],
+      "link_demands": [],
+      "source_line": 4484,
+      "technique": "EX-0007"
+    },
+    {
+      "id": "rule_0532",
+      "head": "spoofedInput/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 4493,
+      "technique": "EX-0012.01"
+    },
+    {
+      "id": "rule_0533",
+      "head": "hardwareEffect/2",
+      "body": [
+        "writableUnit/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 4501,
+      "technique": "EX-0005.02"
+    },
+    {
+      "id": "rule_0534",
+      "head": "impact/2",
+      "body": [
+        "hardwareEffect/2"
+      ],
+      "link_demands": [],
+      "source_line": 4509,
+      "technique": "IMP-0008"
+    },
+    {
+      "id": "rule_0535",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 4515,
+      "technique": "EX-0005.02"
+    },
+    {
+      "id": "rule_0536",
+      "head": "impact/2",
+      "body": [
+        "onboardValueChanged/2"
+      ],
+      "link_demands": [],
+      "source_line": 4523,
+      "technique": "IMP-0009"
+    },
+    {
+      "id": "rule_0537",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 4529,
+      "technique": "EX-0005.02"
+    },
+    {
+      "id": "rule_0538",
+      "head": "attackerControls/2",
+      "body": [
+        "procurementOption/3"
+      ],
+      "link_demands": [],
+      "source_line": 4538,
+      "technique": "RD-0005.04"
+    },
+    {
+      "id": "rule_0539",
+      "head": "attackerControls/2",
+      "body": [
+        "procurementOption/3"
+      ],
+      "link_demands": [],
+      "source_line": 4544,
+      "technique": "RD-0005.02"
+    },
+    {
+      "id": "rule_0540",
+      "head": "hardwareEffect/2",
+      "body": [
+        "physicalEffectOn/3",
+        "componentOf/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 4550,
+      "technique": "EX-0007"
+    },
+    {
+      "id": "rule_0541",
+      "head": "attackerControls/2",
+      "body": [
+        "procurementOption/3"
+      ],
+      "link_demands": [],
+      "source_line": 4558,
+      "technique": "RD-0005.03"
+    },
+    {
+      "id": "rule_0542",
+      "head": "missionCommandSubmission/2",
+      "body": [
+        "persistentGroundAccess/2",
+        "groundCommandAccess/2",
+        "componentOf/2",
+        "groundRole/3",
+        "groundPath/3",
+        "carries/2",
+        "flow/3",
+        "flowKind/2",
+        "link/4"
+      ],
+      "link_demands": [],
+      "source_line": 4564,
+      "technique": "IA-0007.02"
+    },
+    {
+      "id": "rule_0543",
+      "head": "recoveredKey/3",
+      "body": [
+        "initialAccess/2",
+        "sideChannelObservable/3",
+        "componentOf/2",
+        "authProcessorFor/2"
+      ],
+      "link_demands": [],
+      "source_line": 4581,
+      "technique": "IA-0005.01"
+    },
+    {
+      "id": "rule_0544",
+      "head": "attackerKeyForFlow/2",
+      "body": [
+        "recoveredKey/3"
+      ],
+      "link_demands": [],
+      "source_line": 4590,
+      "technique": "RD-0003.02"
+    },
+    {
+      "id": "rule_0545",
+      "head": "recoveredKey/3",
+      "body": [
+        "sideChannelData/2",
+        "sideChannelObservable/3",
+        "componentOf/2",
+        "authProcessorFor/2"
+      ],
+      "link_demands": [],
+      "source_line": 4596,
+      "technique": "EX-0015"
+    },
+    {
+      "id": "rule_0546",
+      "head": "attackerKeyForFlow/2",
+      "body": [
+        "recoveredKey/3"
+      ],
+      "link_demands": [],
+      "source_line": 4605,
+      "technique": "RD-0003.02"
+    },
+    {
+      "id": "rule_0547",
+      "head": "recoveredKey/3",
+      "body": [
+        "sideChannelData/2",
+        "sideChannelObservable/3",
+        "componentOf/2",
+        "authProcessorFor/2"
+      ],
+      "link_demands": [],
+      "source_line": 4611,
+      "technique": "EXF-0002.02"
+    },
+    {
+      "id": "rule_0548",
+      "head": "attackerKeyForFlow/2",
+      "body": [
+        "recoveredKey/3"
+      ],
+      "link_demands": [],
+      "source_line": 4620,
+      "technique": "RD-0003.02"
+    },
+    {
+      "id": "rule_0549",
+      "head": "recoveredKey/3",
+      "body": [
+        "sideChannelData/2",
+        "sideChannelObservable/3",
+        "componentOf/2",
+        "authProcessorFor/2"
+      ],
+      "link_demands": [],
+      "source_line": 4626,
+      "technique": "EXF-0005"
+    },
+    {
+      "id": "rule_0550",
+      "head": "attackerKeyForFlow/2",
+      "body": [
+        "recoveredKey/3"
+      ],
+      "link_demands": [],
+      "source_line": 4635,
+      "technique": "RD-0003.02"
+    },
+    {
+      "id": "rule_0551",
+      "head": "attackerKeyMaterial/1",
+      "body": [
+        "attackerKeyForFlow/2"
+      ],
+      "link_demands": [],
+      "source_line": 4641,
+      "technique": "RD-0003.02"
+    },
+    {
+      "id": "rule_0552",
+      "head": "lateralReach/2",
+      "body": [
+        "uplinkContactWithKey/3",
+        "onboardCommandDelivery/3",
+        "role/2"
+      ],
+      "link_demands": [],
+      "source_line": 4647,
+      "technique": "LM-0007"
+    },
+    {
+      "id": "rule_0553",
+      "head": "persistentAccess/2",
+      "body": [
+        "uplinkContactWithKey/3"
+      ],
+      "link_demands": [],
+      "source_line": 4657,
+      "technique": "PER-0005"
+    },
+    {
+      "id": "rule_0554",
+      "head": "dataPath/3",
+      "body": [
+        "flow/3",
+        "carries/2"
+      ],
+      "link_demands": [],
+      "source_line": 4663,
+      "technique": null
+    },
+    {
+      "id": "rule_0555",
+      "head": "dataPath/3",
+      "body": [
+        "flow/3",
+        "carries/2",
+        "dataPath/3"
+      ],
+      "link_demands": [],
+      "source_line": 4670,
+      "technique": null
+    },
+    {
+      "id": "rule_0556",
+      "head": "capturedTraffic/3",
+      "body": [
+        "observedDownlink/2",
+        "carries/2",
+        "records/3",
+        "stores/3",
+        "componentOf/2",
+        "dataPath/3",
+        "flow/3"
+      ],
+      "link_demands": [],
+      "source_line": 4678,
+      "technique": "EXF-0003.02"
+    },
+    {
+      "id": "rule_0557",
+      "head": "poisonedPackageStore/2",
+      "body": [
+        "initialMode/2",
+        "serviceWriteAccess/2",
+        "stores/3"
+      ],
+      "link_demands": [],
+      "source_line": 4691,
+      "technique": "IA-0001.02"
+    },
+    {
+      "id": "rule_0558",
+      "head": "compromisedSoftwareModule/2",
+      "body": [
+        "poisonedPackageStore/2",
+        "dataPath/3",
+        "componentOf/2",
+        "role/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 4699,
+      "technique": "IA-0001.02"
+    },
+    {
+      "id": "rule_0559",
+      "head": "malwareInstalled/1",
+      "body": [
+        "compromisedSoftwareModule/2"
+      ],
+      "link_demands": [],
+      "source_line": 4709,
+      "technique": "EX-0010"
+    },
+    {
+      "id": "rule_0560",
+      "head": "evasionEffect/2",
+      "body": [
+        "compromisedSoftwareModule/2",
+        "flow/3",
+        "carries/2"
+      ],
+      "link_demands": [],
+      "source_line": 4715,
+      "technique": "DE-0012"
+    },
+    {
+      "id": "rule_0561",
+      "head": "evasionEffect/2",
+      "body": [
+        "timedExecution/2",
+        "compromisedSoftwareModule/2",
+        "flow/3",
+        "carries/2"
+      ],
+      "link_demands": [],
+      "source_line": 4725,
+      "technique": "DE-0012"
+    },
+    {
+      "id": "rule_0562",
+      "head": "capturedTraffic/3",
+      "body": [
+        "evasionEffect/2",
+        "compromisedSoftwareModule/2",
+        "flow/3",
+        "carries/2",
+        "componentOf/2",
+        "flowKind/2",
+        "observedDownlink/2"
+      ],
+      "link_demands": [],
+      "source_line": 4736,
+      "technique": "EXF-0003.02"
+    },
+    {
+      "id": "rule_0563",
+      "head": "capturedTraffic/3",
+      "body": [
+        "evasionEffect/2",
+        "compromisedSoftwareModule/2",
+        "flow/3",
+        "carries/2",
+        "componentOf/2",
+        "flowKind/2",
+        "observedDownlink/2"
+      ],
+      "link_demands": [],
+      "source_line": 4750,
+      "technique": "EXF-0003.02"
+    },
+    {
+      "id": "rule_0564",
+      "head": "busSequenceAltered/2",
+      "body": [
+        "hardwareFlawAttempt/2",
+        "func/2",
+        "flow/3",
+        "flowKind/2",
+        "carries/2",
+        "componentOf/2"
+      ],
+      "link_demands": [],
+      "source_line": 4764,
+      "technique": "EX-0005.01"
+    },
+    {
+      "id": "rule_0565",
+      "head": "impact/2",
+      "body": [
+        "busSequenceAltered/2"
+      ],
+      "link_demands": [],
+      "source_line": 4775,
+      "technique": "IMP-0011"
+    },
+    {
+      "id": "rule_0566",
+      "head": "uplinkContactWithKey/3",
+      "body": [
+        "attackerKeyForFlow/2",
+        "flowKind/2",
+        "flowProtection/3",
+        "flow/3",
+        "componentOf/2",
+        "attackerControls/2",
+        "link/4"
+      ],
+      "link_demands": [],
+      "source_line": 4781,
+      "technique": null
+    },
+    {
+      "id": "rule_0567",
+      "head": "onboardCommandDelivery/3",
+      "body": [
+        "componentOf/2",
+        "flow/3",
+        "carries/2"
+      ],
+      "link_demands": [],
+      "source_line": 4793,
+      "technique": null
+    },
+    {
+      "id": "rule_0568",
+      "head": "onboardCommandDelivery/3",
+      "body": [
+        "componentOf/2",
+        "onboardCommandRoute/4"
+      ],
+      "link_demands": [],
+      "source_line": 4802,
+      "technique": null
+    },
+    {
+      "id": "rule_0569",
+      "head": "authenticatedAt/2",
+      "body": [
+        "entryPoint/1",
+        "attackerControls/2",
+        "credentialScope/3"
+      ],
+      "link_demands": [],
+      "source_line": 4810,
+      "technique": null
+    },
+    {
+      "id": "rule_0570",
+      "head": "authenticatedAt/2",
+      "body": [
+        "groundRoute/2",
+        "attackerControls/2",
+        "credentialScope/3"
+      ],
+      "link_demands": [],
+      "source_line": 4818,
+      "technique": null
+    },
+    {
+      "id": "rule_0571",
+      "head": "authenticatedAt/2",
+      "body": [
+        "groundCredentialMove/2",
+        "attackerControls/2",
+        "credentialScope/3"
+      ],
+      "link_demands": [],
+      "source_line": 4826,
+      "technique": null
+    },
+    {
+      "id": "rule_0572",
+      "head": "groundCredentialMove/2",
+      "body": [
+        "authenticatedAt/2",
+        "groundSessionScope/3",
+        "flow/3",
+        "componentOf/2",
+        "asset/2"
+      ],
+      "link_demands": [],
+      "source_line": 4834,
+      "technique": null
+    },
+    {
+      "id": "rule_0573",
+      "head": "groundCredentialMove/2",
+      "body": [
+        "authenticatedAt/2",
+        "groundSessionScope/3",
+        "groundPath/3",
+        "componentOf/2",
+        "asset/2"
+      ],
+      "link_demands": [],
+      "source_line": 4846,
+      "technique": null
+    },
+    {
+      "id": "rule_0574",
+      "head": "groundLateralReach/2",
+      "body": [
+        "groundCredentialMove/2"
+      ],
+      "link_demands": [],
+      "source_line": 4858,
+      "technique": "LM-0007"
+    },
+    {
+      "id": "rule_0575",
+      "head": "groundFoothold/2",
+      "body": [
+        "groundLateralReach/2",
+        "dataPath/3",
+        "componentOf/2",
+        "asset/2"
+      ],
+      "link_demands": [],
+      "source_line": 4864,
+      "technique": "IA-0007"
+    },
+    {
+      "id": "rule_0576",
+      "head": "lateralReach/2",
+      "body": [
+        "authenticatedAt/2",
+        "groundRoute/2",
+        "componentOf/2",
+        "groundRole/3"
+      ],
+      "link_demands": [],
+      "source_line": 4873,
+      "technique": "LM-0007"
+    },
+    {
+      "id": "rule_0577",
+      "head": "payloadStaged/3",
+      "body": [
+        "groundFoothold/2",
+        "cyberCapability/2"
+      ],
+      "link_demands": [],
+      "source_line": 4882,
+      "technique": "RD-0004.02"
+    },
+    {
+      "id": "rule_0578",
+      "head": "cyberCapability/2",
+      "body": [
+        "attackerControls/2"
+      ],
+      "link_demands": [],
+      "source_line": 4889,
+      "technique": "RD-0003.01"
+    },
+    {
+      "id": "rule_0579",
+      "head": "maliciousCodeEffect/2",
+      "body": [
+        "payloadStaged/3",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 4895,
+      "technique": "EX-0010.02"
+    },
+    {
+      "id": "rule_0580",
+      "head": "userSegmentIngress/2",
+      "body": [
+        "entryPoint/1",
+        "componentOf/2",
+        "asset/2",
+        "groundPath/3",
+        "carries/2",
+        "func/2"
+      ],
+      "link_demands": [],
+      "source_line": 4902,
+      "technique": "IA-0009.03"
+    }
+  ]
+}

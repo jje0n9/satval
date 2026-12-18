@@ -1,0 +1,5377 @@
+{
+  "metadata": {
+    "purpose": "Complete rule dependency index for satval_rules_v2.P",
+    "scope": "All interaction_rule/2 rules parsed from the current SatVAL rules file.",
+    "format_reference": "Entries contain id, head, body, and optional link_demands.",
+    "source_file": "satval_rules_v2.P",
+    "source_sha256": "58d24ff80fbab7bbfa6a0414cb4259d9a299ef06eebb5fb39edb0abf6f6dbbb6",
+    "rule_count": 590,
+    "primitive_declaration_count": 31,
+    "derived_declaration_count": 89,
+    "link_demand_predicates": [
+      "link"
+    ],
+    "notes": [
+      "Body predicates are direct dependencies only; transitive dependencies can be obtained by following matching head predicates recursively.",
+      "Duplicate body predicates inside the same rule are removed while preserving source order.",
+      "link_demands lists direct primitive link/timing predicates present in the rule body."
+    ]
+  },
+  "rules": [
+    {
+      "id": "V2-0001",
+      "head": "attackerControls/2",
+      "body": [
+        "initialControl/2"
+      ]
+    },
+    {
+      "id": "V2-0002",
+      "head": "groundRoute/2",
+      "body": [
+        "entryPoint/1",
+        "groundPath/3"
+      ]
+    },
+    {
+      "id": "V2-0003",
+      "head": "groundReadAccess/2",
+      "body": [
+        "groundRoute/2",
+        "attackerControls/2",
+        "credentialScope/3",
+        "stores/3"
+      ]
+    },
+    {
+      "id": "V2-0004",
+      "head": "groundCommandAccess/2",
+      "body": [
+        "groundRoute/2",
+        "attackerControls/2",
+        "credentialScope/3",
+        "componentOf/2",
+        "groundRole/3"
+      ]
+    },
+    {
+      "id": "V2-0005",
+      "head": "attackerControls/2",
+      "body": [
+        "procurementOption/3"
+      ]
+    },
+    {
+      "id": "V2-0006",
+      "head": "attackerControls/2",
+      "body": [
+        "procurementOption/3"
+      ]
+    },
+    {
+      "id": "V2-0007",
+      "head": "attackerControls/2",
+      "body": [
+        "procurementOption/3",
+        "serviceRightScope/3"
+      ]
+    },
+    {
+      "id": "V2-0008",
+      "head": "attackerControls/2",
+      "body": [
+        "procurementOption/3"
+      ]
+    },
+    {
+      "id": "V2-0009",
+      "head": "designKnowledge/1",
+      "body": [
+        "publiclyAvailable/2"
+      ]
+    },
+    {
+      "id": "V2-0010",
+      "head": "designKnowledge/1",
+      "body": [
+        "attackerDataCopy/3"
+      ]
+    },
+    {
+      "id": "V2-0011",
+      "head": "observedUplink/2",
+      "body": [
+        "infrastructureReady/2",
+        "flow/3",
+        "flowKind/2",
+        "carries/2",
+        "componentOf/2",
+        "link/4"
+      ],
+      "link_demands": [
+        "link"
+      ]
+    },
+    {
+      "id": "V2-0012",
+      "head": "observedDownlink/2",
+      "body": [
+        "infrastructureReady/2",
+        "flow/3",
+        "flowKind/2",
+        "componentOf/2",
+        "link/4"
+      ],
+      "link_demands": [
+        "link"
+      ]
+    },
+    {
+      "id": "V2-0013",
+      "head": "groundFoothold/2",
+      "body": [
+        "groundReadAccess/2",
+        "componentOf/2",
+        "groundRole/3"
+      ]
+    },
+    {
+      "id": "V2-0014",
+      "head": "groundFoothold/2",
+      "body": [
+        "groundCommandAccess/2"
+      ]
+    },
+    {
+      "id": "V2-0015",
+      "head": "missionCommandSubmission/2",
+      "body": [
+        "groundCommandAccess/2",
+        "componentOf/2",
+        "groundRole/3",
+        "flow/3",
+        "flowKind/2",
+        "carries/2",
+        "link/4"
+      ],
+      "link_demands": [
+        "link"
+      ]
+    },
+    {
+      "id": "V2-0016",
+      "head": "missionCommandSubmission/2",
+      "body": [
+        "groundCommandAccess/2",
+        "groundPath/3",
+        "carries/2",
+        "componentOf/2",
+        "groundRole/3",
+        "flow/3",
+        "flowKind/2",
+        "link/4"
+      ],
+      "link_demands": [
+        "link"
+      ]
+    },
+    {
+      "id": "V2-0017",
+      "head": "attackerDataCopy/3",
+      "body": [
+        "groundFoothold/2",
+        "groundReadAccess/2",
+        "stores/3"
+      ]
+    },
+    {
+      "id": "V2-0018",
+      "head": "acceptedExportCommand/2",
+      "body": [
+        "attackerDataCopy/3",
+        "records/3",
+        "flowKind/2"
+      ]
+    },
+    {
+      "id": "V2-0019",
+      "head": "replaySubmitted/2",
+      "body": [
+        "acceptedExportCommand/2",
+        "attackerControls/2",
+        "flow/3",
+        "componentOf/2",
+        "link/4"
+      ],
+      "link_demands": [
+        "link"
+      ]
+    },
+    {
+      "id": "V2-0020",
+      "head": "replayExportSubmitted/2",
+      "body": [
+        "acceptedExportCommand/2",
+        "attackerControls/2",
+        "flow/3",
+        "componentOf/2",
+        "link/4"
+      ],
+      "link_demands": [
+        "link"
+      ]
+    },
+    {
+      "id": "V2-0021",
+      "head": "replayExportCaptured/2",
+      "body": [
+        "replayExportSubmitted/2",
+        "observedDownlink/2",
+        "flow/3",
+        "componentOf/2",
+        "carries/2",
+        "func/2",
+        "dataPath/3"
+      ]
+    },
+    {
+      "id": "V2-0022",
+      "head": "impact/2",
+      "body": [
+        "replayExportCaptured/2"
+      ]
+    },
+    {
+      "id": "V2-0023",
+      "head": "uplinkJammed/2",
+      "body": [
+        "counterspaceCapability/2",
+        "flow/3",
+        "flowKind/2",
+        "componentOf/2",
+        "link/4"
+      ],
+      "link_demands": [
+        "link"
+      ]
+    },
+    {
+      "id": "V2-0024",
+      "head": "downlinkJammed/2",
+      "body": [
+        "counterspaceCapability/2",
+        "flow/3",
+        "flowKind/2",
+        "componentOf/2",
+        "link/4"
+      ],
+      "link_demands": [
+        "link"
+      ]
+    },
+    {
+      "id": "V2-0025",
+      "head": "invalidInputLoad/2",
+      "body": [
+        "uplinkJammed/2",
+        "flow/3"
+      ]
+    },
+    {
+      "id": "V2-0026",
+      "head": "flooding/2",
+      "body": [
+        "invalidInputLoad/2"
+      ]
+    },
+    {
+      "id": "V2-0027",
+      "head": "impact/2",
+      "body": [
+        "uplinkJammed/2"
+      ]
+    },
+    {
+      "id": "V2-0028",
+      "head": "impact/2",
+      "body": [
+        "downlinkJammed/2"
+      ]
+    },
+    {
+      "id": "V2-0029",
+      "head": "impact/2",
+      "body": [
+        "flooding/2",
+        "asset/2",
+        "componentOf/2",
+        "role/2"
+      ]
+    },
+    {
+      "id": "V2-0030",
+      "head": "safeModeInduced/1",
+      "body": [
+        "flooding/2",
+        "asset/2",
+        "initialMode/2",
+        "componentOf/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0031",
+      "head": "impact/2",
+      "body": [
+        "safeModeInduced/1"
+      ]
+    },
+    {
+      "id": "V2-0032",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ]
+    },
+    {
+      "id": "V2-0033",
+      "head": "knowledge/2",
+      "body": [
+        "publiclyAvailable/2"
+      ]
+    },
+    {
+      "id": "V2-0034",
+      "head": "designKnowledge/1",
+      "body": [
+        "knowledge/2"
+      ]
+    },
+    {
+      "id": "V2-0035",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ]
+    },
+    {
+      "id": "V2-0036",
+      "head": "knowledge/2",
+      "body": [
+        "publiclyAvailable/2"
+      ]
+    },
+    {
+      "id": "V2-0037",
+      "head": "designKnowledge/1",
+      "body": [
+        "knowledge/2"
+      ]
+    },
+    {
+      "id": "V2-0038",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ]
+    },
+    {
+      "id": "V2-0039",
+      "head": "designKnowledge/1",
+      "body": [
+        "knowledge/2"
+      ]
+    },
+    {
+      "id": "V2-0040",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ]
+    },
+    {
+      "id": "V2-0041",
+      "head": "knowledge/2",
+      "body": [
+        "publiclyAvailable/2"
+      ]
+    },
+    {
+      "id": "V2-0042",
+      "head": "designKnowledge/1",
+      "body": [
+        "knowledge/2"
+      ]
+    },
+    {
+      "id": "V2-0043",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ]
+    },
+    {
+      "id": "V2-0044",
+      "head": "designKnowledge/1",
+      "body": [
+        "knowledge/2"
+      ]
+    },
+    {
+      "id": "V2-0045",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ]
+    },
+    {
+      "id": "V2-0046",
+      "head": "designKnowledge/1",
+      "body": [
+        "knowledge/2"
+      ]
+    },
+    {
+      "id": "V2-0047",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ]
+    },
+    {
+      "id": "V2-0048",
+      "head": "designKnowledge/1",
+      "body": [
+        "knowledge/2"
+      ]
+    },
+    {
+      "id": "V2-0049",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ]
+    },
+    {
+      "id": "V2-0050",
+      "head": "designKnowledge/1",
+      "body": [
+        "knowledge/2"
+      ]
+    },
+    {
+      "id": "V2-0051",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ]
+    },
+    {
+      "id": "V2-0052",
+      "head": "designKnowledge/1",
+      "body": [
+        "knowledge/2"
+      ]
+    },
+    {
+      "id": "V2-0053",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ]
+    },
+    {
+      "id": "V2-0054",
+      "head": "knowledge/2",
+      "body": [
+        "publiclyAvailable/2"
+      ]
+    },
+    {
+      "id": "V2-0055",
+      "head": "knowledge/2",
+      "body": [
+        "knowledge/2"
+      ]
+    },
+    {
+      "id": "V2-0056",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ]
+    },
+    {
+      "id": "V2-0057",
+      "head": "knowledge/2",
+      "body": [
+        "knowledge/2"
+      ]
+    },
+    {
+      "id": "V2-0058",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ]
+    },
+    {
+      "id": "V2-0059",
+      "head": "knowledge/2",
+      "body": [
+        "knowledge/2"
+      ]
+    },
+    {
+      "id": "V2-0060",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ]
+    },
+    {
+      "id": "V2-0061",
+      "head": "knowledge/2",
+      "body": [
+        "knowledge/2"
+      ]
+    },
+    {
+      "id": "V2-0062",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ]
+    },
+    {
+      "id": "V2-0063",
+      "head": "knowledge/2",
+      "body": [
+        "knowledge/2"
+      ]
+    },
+    {
+      "id": "V2-0064",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ]
+    },
+    {
+      "id": "V2-0065",
+      "head": "knowledge/2",
+      "body": [
+        "publiclyAvailable/2"
+      ]
+    },
+    {
+      "id": "V2-0066",
+      "head": "knowledge/2",
+      "body": [
+        "knowledge/2"
+      ]
+    },
+    {
+      "id": "V2-0067",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ]
+    },
+    {
+      "id": "V2-0068",
+      "head": "knowledge/2",
+      "body": [
+        "knowledge/2"
+      ]
+    },
+    {
+      "id": "V2-0069",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ]
+    },
+    {
+      "id": "V2-0070",
+      "head": "knowledge/2",
+      "body": [
+        "knowledge/2"
+      ]
+    },
+    {
+      "id": "V2-0071",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ]
+    },
+    {
+      "id": "V2-0072",
+      "head": "knowledge/2",
+      "body": [
+        "knowledge/2"
+      ]
+    },
+    {
+      "id": "V2-0073",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ]
+    },
+    {
+      "id": "V2-0074",
+      "head": "knowledge/2",
+      "body": [
+        "knowledge/2"
+      ]
+    },
+    {
+      "id": "V2-0075",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ]
+    },
+    {
+      "id": "V2-0076",
+      "head": "knowledge/2",
+      "body": [
+        "knowledge/2"
+      ]
+    },
+    {
+      "id": "V2-0077",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ]
+    },
+    {
+      "id": "V2-0078",
+      "head": "knowledge/2",
+      "body": [
+        "knowledge/2"
+      ]
+    },
+    {
+      "id": "V2-0079",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ]
+    },
+    {
+      "id": "V2-0080",
+      "head": "knowledge/2",
+      "body": [
+        "publiclyAvailable/2"
+      ]
+    },
+    {
+      "id": "V2-0081",
+      "head": "knowledge/2",
+      "body": [
+        "knowledge/2"
+      ]
+    },
+    {
+      "id": "V2-0082",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ]
+    },
+    {
+      "id": "V2-0083",
+      "head": "knowledge/2",
+      "body": [
+        "publiclyAvailable/2"
+      ]
+    },
+    {
+      "id": "V2-0084",
+      "head": "knowledge/2",
+      "body": [
+        "knowledge/2"
+      ]
+    },
+    {
+      "id": "V2-0085",
+      "head": "reconCommandKey/1",
+      "body": [
+        "attackerDataCopy/3"
+      ]
+    },
+    {
+      "id": "V2-0086",
+      "head": "attackerKeyMaterial/1",
+      "body": [
+        "reconCommandKey/1"
+      ]
+    },
+    {
+      "id": "V2-0087",
+      "head": "knowledge/2",
+      "body": [
+        "publiclyAvailable/2"
+      ]
+    },
+    {
+      "id": "V2-0088",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ]
+    },
+    {
+      "id": "V2-0089",
+      "head": "knowledge/2",
+      "body": [
+        "publiclyAvailable/2"
+      ]
+    },
+    {
+      "id": "V2-0090",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ]
+    },
+    {
+      "id": "V2-0091",
+      "head": "knowledge/2",
+      "body": [
+        "publiclyAvailable/2"
+      ]
+    },
+    {
+      "id": "V2-0092",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ]
+    },
+    {
+      "id": "V2-0093",
+      "head": "knowledge/2",
+      "body": [
+        "publiclyAvailable/2"
+      ]
+    },
+    {
+      "id": "V2-0094",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ]
+    },
+    {
+      "id": "V2-0095",
+      "head": "knowledge/2",
+      "body": [
+        "publiclyAvailable/2"
+      ]
+    },
+    {
+      "id": "V2-0096",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ]
+    },
+    {
+      "id": "V2-0097",
+      "head": "knowledge/2",
+      "body": [
+        "publiclyAvailable/2"
+      ]
+    },
+    {
+      "id": "V2-0098",
+      "head": "knowledge/2",
+      "body": [
+        "attackerDataCopy/3"
+      ]
+    },
+    {
+      "id": "V2-0099",
+      "head": "knowledge/2",
+      "body": [
+        "observedUplink/2"
+      ]
+    },
+    {
+      "id": "V2-0100",
+      "head": "knowledge/2",
+      "body": [
+        "observedDownlink/2"
+      ]
+    },
+    {
+      "id": "V2-0101",
+      "head": "knowledge/2",
+      "body": [
+        "initialMode/2",
+        "observedDownlink/2",
+        "carries/2"
+      ]
+    },
+    {
+      "id": "V2-0102",
+      "head": "knowledge/2",
+      "body": [
+        "attackerControls/2",
+        "flow/3",
+        "flowKind/2",
+        "componentOf/2",
+        "link/4",
+        "observedDownlink/2"
+      ],
+      "link_demands": [
+        "link"
+      ]
+    },
+    {
+      "id": "V2-0103",
+      "head": "knowledge/2",
+      "body": [
+        "attackerControls/2",
+        "physicalOpportunity/3",
+        "componentOf/2",
+        "hasInterface/2"
+      ]
+    },
+    {
+      "id": "V2-0104",
+      "head": "attackerControls/2",
+      "body": [
+        "procurementOption/3"
+      ]
+    },
+    {
+      "id": "V2-0105",
+      "head": "attackerControls/2",
+      "body": [
+        "procurementOption/3"
+      ]
+    },
+    {
+      "id": "V2-0106",
+      "head": "attackerControls/2",
+      "body": [
+        "procurementOption/3"
+      ]
+    },
+    {
+      "id": "V2-0107",
+      "head": "attackerControls/2",
+      "body": [
+        "procurementOption/3"
+      ]
+    },
+    {
+      "id": "V2-0108",
+      "head": "attackerControls/2",
+      "body": [
+        "procurementOption/3",
+        "serviceRightScope/3"
+      ]
+    },
+    {
+      "id": "V2-0109",
+      "head": "launchServiceAvailable/1",
+      "body": [
+        "attackerControls/2",
+        "serviceRightScope/3"
+      ]
+    },
+    {
+      "id": "V2-0110",
+      "head": "infrastructureReady/2",
+      "body": [
+        "attackerControls/2"
+      ]
+    },
+    {
+      "id": "V2-0111",
+      "head": "infrastructureReady/2",
+      "body": [
+        "attackerControls/2"
+      ]
+    },
+    {
+      "id": "V2-0112",
+      "head": "infrastructureReady/2",
+      "body": [
+        "attackerControls/2"
+      ]
+    },
+    {
+      "id": "V2-0113",
+      "head": "infrastructureReady/2",
+      "body": [
+        "attackerControls/2"
+      ]
+    },
+    {
+      "id": "V2-0114",
+      "head": "counterspaceCapability/2",
+      "body": [
+        "attackerControls/2"
+      ]
+    },
+    {
+      "id": "V2-0115",
+      "head": "counterspaceCapability/2",
+      "body": [
+        "attackerControls/2"
+      ]
+    },
+    {
+      "id": "V2-0116",
+      "head": "counterspaceCapability/2",
+      "body": [
+        "attackerControls/2"
+      ]
+    },
+    {
+      "id": "V2-0117",
+      "head": "attackerKeyMaterial/1",
+      "body": [
+        "attackerDataCopy/3"
+      ]
+    },
+    {
+      "id": "V2-0118",
+      "head": "cyberCapability/2",
+      "body": [
+        "attackerControls/2"
+      ]
+    },
+    {
+      "id": "V2-0119",
+      "head": "keyCapability/1",
+      "body": [
+        "attackerKeyMaterial/1"
+      ]
+    },
+    {
+      "id": "V2-0120",
+      "head": "groundWriteAccess/2",
+      "body": [
+        "groundRoute/2",
+        "attackerControls/2",
+        "credentialScope/3",
+        "componentOf/2",
+        "groundRole/3"
+      ]
+    },
+    {
+      "id": "V2-0121",
+      "head": "selectedDelivery/2",
+      "body": [
+        "attackerControls/2",
+        "flow/3",
+        "flowKind/2",
+        "componentOf/2",
+        "link/4"
+      ],
+      "link_demands": [
+        "link"
+      ]
+    },
+    {
+      "id": "V2-0122",
+      "head": "payloadStaged/2",
+      "body": [
+        "groundWriteAccess/2",
+        "attackerControls/2"
+      ]
+    },
+    {
+      "id": "V2-0123",
+      "head": "stagedOperation/1",
+      "body": [
+        "payloadStaged/2"
+      ]
+    },
+    {
+      "id": "V2-0124",
+      "head": "stagedOperation/1",
+      "body": [
+        "selectedDelivery/2"
+      ]
+    },
+    {
+      "id": "V2-0125",
+      "head": "compromisedInfrastructure/1",
+      "body": [
+        "groundFoothold/2",
+        "componentOf/2",
+        "groundRole/3"
+      ]
+    },
+    {
+      "id": "V2-0126",
+      "head": "compromisedInfrastructure/1",
+      "body": [
+        "groundFoothold/2",
+        "componentOf/2",
+        "groundRole/3"
+      ]
+    },
+    {
+      "id": "V2-0127",
+      "head": "compromisedInfrastructureAvailable/1",
+      "body": [
+        "compromisedInfrastructure/1"
+      ]
+    },
+    {
+      "id": "V2-0128",
+      "head": "serviceWriteAccess/2",
+      "body": [
+        "groundRoute/2",
+        "attackerControls/2",
+        "credentialScope/3",
+        "stores/3"
+      ]
+    },
+    {
+      "id": "V2-0129",
+      "head": "supplyChainPoisoned/2",
+      "body": [
+        "initialMode/2",
+        "serviceWriteAccess/2",
+        "stores/3",
+        "componentOf/2",
+        "asset/2"
+      ]
+    },
+    {
+      "id": "V2-0130",
+      "head": "supplyChainPoisoned/2",
+      "body": [
+        "initialMode/2",
+        "serviceWriteAccess/2",
+        "stores/3"
+      ]
+    },
+    {
+      "id": "V2-0131",
+      "head": "supplyChainPoisoned/2",
+      "body": [
+        "initialMode/2",
+        "componentOf/2",
+        "hasInterface/2",
+        "attackerControls/2",
+        "physicalOpportunity/3"
+      ]
+    },
+    {
+      "id": "V2-0132",
+      "head": "initialAccess/2",
+      "body": [
+        "supplyChainPoisoned/2"
+      ]
+    },
+    {
+      "id": "V2-0133",
+      "head": "initialAccess/2",
+      "body": [
+        "supplyChainPoisoned/2"
+      ]
+    },
+    {
+      "id": "V2-0134",
+      "head": "initialAccess/2",
+      "body": [
+        "supplyChainPoisoned/2"
+      ]
+    },
+    {
+      "id": "V2-0135",
+      "head": "initialAccess/2",
+      "body": [
+        "attackerControls/2",
+        "toolTargetRole/2",
+        "componentOf/2",
+        "role/2",
+        "func/2",
+        "hasInterface/2",
+        "physicalOpportunity/3"
+      ]
+    },
+    {
+      "id": "V2-0136",
+      "head": "initialAccess/2",
+      "body": [
+        "attackerControls/2",
+        "componentOf/2",
+        "flow/3",
+        "flowKind/2",
+        "link/4"
+      ],
+      "link_demands": [
+        "link"
+      ]
+    },
+    {
+      "id": "V2-0137",
+      "head": "initialAccess/2",
+      "body": [
+        "groundCommandAccess/2",
+        "componentOf/2",
+        "groundRole/3",
+        "flow/3",
+        "flowKind/2",
+        "link/4"
+      ],
+      "link_demands": [
+        "link"
+      ]
+    },
+    {
+      "id": "V2-0138",
+      "head": "initialAccess/2",
+      "body": [
+        "attackerControls/2",
+        "flow/3",
+        "flowKind/2",
+        "componentOf/2",
+        "func/2",
+        "link/4"
+      ],
+      "link_demands": [
+        "link"
+      ]
+    },
+    {
+      "id": "V2-0139",
+      "head": "initialAccess/2",
+      "body": [
+        "initialAccess/2"
+      ]
+    },
+    {
+      "id": "V2-0140",
+      "head": "initialAccess/2",
+      "body": [
+        "initialAccess/2"
+      ]
+    },
+    {
+      "id": "V2-0141",
+      "head": "initialAccess/2",
+      "body": [
+        "knowledge/2"
+      ]
+    },
+    {
+      "id": "V2-0142",
+      "head": "initialAccess/2",
+      "body": [
+        "attackerControls/2",
+        "componentOf/2",
+        "hasInterface/2",
+        "physicalOpportunity/3"
+      ]
+    },
+    {
+      "id": "V2-0143",
+      "head": "initialAccess/2",
+      "body": [
+        "attackerControls/2",
+        "componentOf/2",
+        "hasInterface/2",
+        "physicalOpportunity/3"
+      ]
+    },
+    {
+      "id": "V2-0144",
+      "head": "initialAccess/2",
+      "body": [
+        "initialAccess/2"
+      ]
+    },
+    {
+      "id": "V2-0145",
+      "head": "initialAccess/2",
+      "body": [
+        "initialAccess/2"
+      ]
+    },
+    {
+      "id": "V2-0146",
+      "head": "initialAccess/2",
+      "body": [
+        "initialAccess/2"
+      ]
+    },
+    {
+      "id": "V2-0147",
+      "head": "initialAccess/2",
+      "body": [
+        "missionCommandSubmission/2",
+        "componentOf/2",
+        "role/2",
+        "flow/3",
+        "carries/2"
+      ]
+    },
+    {
+      "id": "V2-0148",
+      "head": "initialAccess/2",
+      "body": [
+        "attackerControls/2",
+        "flow/3",
+        "flowKind/2",
+        "componentOf/2",
+        "link/4"
+      ],
+      "link_demands": [
+        "link"
+      ]
+    },
+    {
+      "id": "V2-0149",
+      "head": "initialAccess/2",
+      "body": [
+        "attackerControls/2",
+        "componentOf/2",
+        "flow/3",
+        "flowKind/2",
+        "link/4"
+      ],
+      "link_demands": [
+        "link"
+      ]
+    },
+    {
+      "id": "V2-0150",
+      "head": "initialAccess/2",
+      "body": [
+        "uplinkJammed/2"
+      ]
+    },
+    {
+      "id": "V2-0151",
+      "head": "initialAccess/2",
+      "body": [
+        "initialAccess/2"
+      ]
+    },
+    {
+      "id": "V2-0152",
+      "head": "initialAccess/2",
+      "body": [
+        "initialAccess/2"
+      ]
+    },
+    {
+      "id": "V2-0153",
+      "head": "initialAccess/2",
+      "body": [
+        "initialAccess/2"
+      ]
+    },
+    {
+      "id": "V2-0154",
+      "head": "initialAccess/2",
+      "body": [
+        "asset/2",
+        "componentOf/2",
+        "groundRoute/2",
+        "attackerControls/2",
+        "credentialScope/3",
+        "groundPath/3",
+        "groundRole/3"
+      ]
+    },
+    {
+      "id": "V2-0155",
+      "head": "initialAccess/2",
+      "body": [
+        "asset/2",
+        "componentOf/2",
+        "groundRoute/2",
+        "attackerControls/2",
+        "credentialScope/3",
+        "groundPath/3",
+        "groundRole/3"
+      ]
+    },
+    {
+      "id": "V2-0156",
+      "head": "initialAccess/2",
+      "body": [
+        "asset/2",
+        "componentOf/2",
+        "entryPoint/1",
+        "groundPath/3",
+        "carries/2",
+        "groundRole/3"
+      ]
+    },
+    {
+      "id": "V2-0157",
+      "head": "initialAccess/2",
+      "body": [
+        "initialAccess/2"
+      ]
+    },
+    {
+      "id": "V2-0158",
+      "head": "initialAccess/2",
+      "body": [
+        "initialAccess/2"
+      ]
+    },
+    {
+      "id": "V2-0159",
+      "head": "initialAccess/2",
+      "body": [
+        "initialAccess/2"
+      ]
+    },
+    {
+      "id": "V2-0160",
+      "head": "initialAccess/2",
+      "body": [
+        "initialMode/2",
+        "missionCommandSubmission/2",
+        "componentOf/2",
+        "safeCallable/2"
+      ]
+    },
+    {
+      "id": "V2-0161",
+      "head": "initialAccess/2",
+      "body": [
+        "componentOf/2",
+        "hasInterface/2",
+        "attackerControls/2",
+        "physicalOpportunity/3"
+      ]
+    },
+    {
+      "id": "V2-0162",
+      "head": "initialAccess/2",
+      "body": [
+        "initialMode/2",
+        "componentOf/2",
+        "hasInterface/2",
+        "attackerControls/2",
+        "physicalOpportunity/3"
+      ]
+    },
+    {
+      "id": "V2-0163",
+      "head": "initialAccess/2",
+      "body": [
+        "missionCommandSubmission/2",
+        "componentOf/2",
+        "role/2",
+        "flow/3",
+        "carries/2"
+      ]
+    },
+    {
+      "id": "V2-0164",
+      "head": "initialAccess/2",
+      "body": [
+        "groundWriteAccess/2",
+        "stores/3",
+        "groundPath/3",
+        "carries/2",
+        "flow/3",
+        "componentOf/2",
+        "link/4",
+        "func/2"
+      ],
+      "link_demands": [
+        "link"
+      ]
+    },
+    {
+      "id": "V2-0165",
+      "head": "serviceReadAccess/2",
+      "body": [
+        "groundRoute/2",
+        "attackerControls/2",
+        "credentialScope/3",
+        "stores/3"
+      ]
+    },
+    {
+      "id": "V2-0166",
+      "head": "sideChannelObservable/3",
+      "body": [
+        "attackerControls/2",
+        "physicalOpportunity/3",
+        "hasInterface/2"
+      ]
+    },
+    {
+      "id": "V2-0167",
+      "head": "sideChannelObservable/3",
+      "body": [
+        "attackerControls/2",
+        "componentOf/2",
+        "physicalOpportunity/3",
+        "hasInterface/2"
+      ]
+    },
+    {
+      "id": "V2-0168",
+      "head": "sideChannelObservable/3",
+      "body": [
+        "attackerControls/2",
+        "physicalOpportunity/3",
+        "hasInterface/2"
+      ]
+    },
+    {
+      "id": "V2-0169",
+      "head": "sideChannelObservable/3",
+      "body": [
+        "attackerControls/2",
+        "componentOf/2",
+        "physicalOpportunity/3",
+        "hasInterface/2"
+      ]
+    },
+    {
+      "id": "V2-0170",
+      "head": "sideChannelObservable/3",
+      "body": [
+        "attackerControls/2",
+        "physicalOpportunity/3",
+        "hasInterface/2"
+      ]
+    },
+    {
+      "id": "V2-0171",
+      "head": "sideChannelObservable/3",
+      "body": [
+        "attackerControls/2",
+        "componentOf/2",
+        "physicalOpportunity/3",
+        "hasInterface/2"
+      ]
+    },
+    {
+      "id": "V2-0172",
+      "head": "sideChannelData/2",
+      "body": [
+        "sideChannelObservable/3",
+        "componentOf/2",
+        "authProcessorFor/2"
+      ]
+    },
+    {
+      "id": "V2-0173",
+      "head": "sideChannelData/2",
+      "body": [
+        "sideChannelObservable/3",
+        "componentOf/2",
+        "authProcessorFor/2"
+      ]
+    },
+    {
+      "id": "V2-0174",
+      "head": "sideChannelData/2",
+      "body": [
+        "sideChannelObservable/3",
+        "componentOf/2",
+        "authProcessorFor/2"
+      ]
+    },
+    {
+      "id": "V2-0175",
+      "head": "sideChannelData/2",
+      "body": [
+        "observedUplink/2"
+      ]
+    },
+    {
+      "id": "V2-0176",
+      "head": "sideChannelData/2",
+      "body": [
+        "observedDownlink/2"
+      ]
+    },
+    {
+      "id": "V2-0177",
+      "head": "sideChannelData/2",
+      "body": [
+        "observedUplink/2",
+        "observedDownlink/2"
+      ]
+    },
+    {
+      "id": "V2-0178",
+      "head": "knowledge/2",
+      "body": [
+        "sideChannelData/2"
+      ]
+    },
+    {
+      "id": "V2-0179",
+      "head": "knowledge/2",
+      "body": [
+        "sideChannelData/2"
+      ]
+    },
+    {
+      "id": "V2-0180",
+      "head": "knowledge/2",
+      "body": [
+        "sideChannelData/2"
+      ]
+    },
+    {
+      "id": "V2-0181",
+      "head": "knowledge/2",
+      "body": [
+        "sideChannelData/2"
+      ]
+    },
+    {
+      "id": "V2-0182",
+      "head": "knowledge/2",
+      "body": [
+        "sideChannelData/2"
+      ]
+    },
+    {
+      "id": "V2-0183",
+      "head": "capturedTraffic/3",
+      "body": [
+        "observedUplink/2"
+      ]
+    },
+    {
+      "id": "V2-0184",
+      "head": "capturedTraffic/3",
+      "body": [
+        "observedDownlink/2",
+        "carries/2"
+      ]
+    },
+    {
+      "id": "V2-0185",
+      "head": "capturedTraffic/3",
+      "body": [
+        "observedDownlink/2",
+        "carries/2"
+      ]
+    },
+    {
+      "id": "V2-0186",
+      "head": "capturedTraffic/3",
+      "body": [
+        "observedDownlink/2",
+        "carries/2"
+      ]
+    },
+    {
+      "id": "V2-0187",
+      "head": "knowledge/2",
+      "body": [
+        "capturedTraffic/3"
+      ]
+    },
+    {
+      "id": "V2-0188",
+      "head": "knowledge/2",
+      "body": [
+        "capturedTraffic/3"
+      ]
+    },
+    {
+      "id": "V2-0189",
+      "head": "knowledge/2",
+      "body": [
+        "capturedTraffic/3"
+      ]
+    },
+    {
+      "id": "V2-0190",
+      "head": "knowledge/2",
+      "body": [
+        "capturedTraffic/3"
+      ]
+    },
+    {
+      "id": "V2-0191",
+      "head": "exfilPath/2",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "func/2",
+        "flow/3",
+        "flowKind/2",
+        "attackerControls/2",
+        "link/4"
+      ],
+      "link_demands": [
+        "link"
+      ]
+    },
+    {
+      "id": "V2-0192",
+      "head": "sideChannelData/2",
+      "body": [
+        "knowledge/2"
+      ]
+    },
+    {
+      "id": "V2-0193",
+      "head": "exfilPath/2",
+      "body": [
+        "missionCommandSubmission/2",
+        "componentOf/2",
+        "func/2",
+        "flow/3",
+        "flowKind/2",
+        "observedDownlink/2"
+      ]
+    },
+    {
+      "id": "V2-0194",
+      "head": "exfilPath/2",
+      "body": [
+        "exfilPath/2"
+      ]
+    },
+    {
+      "id": "V2-0195",
+      "head": "exfilPath/2",
+      "body": [
+        "missionCommandSubmission/2",
+        "componentOf/2",
+        "func/2",
+        "flow/3",
+        "flowKind/2",
+        "observedDownlink/2"
+      ]
+    },
+    {
+      "id": "V2-0196",
+      "head": "exfilPath/2",
+      "body": [
+        "exfilPath/2"
+      ]
+    },
+    {
+      "id": "V2-0197",
+      "head": "attackerDataCopy/3",
+      "body": [
+        "serviceReadAccess/2",
+        "componentOf/2",
+        "asset/2",
+        "stores/3"
+      ]
+    },
+    {
+      "id": "V2-0198",
+      "head": "attackerDataCopy/3",
+      "body": [
+        "serviceReadAccess/2",
+        "componentOf/2",
+        "asset/2",
+        "stores/3"
+      ]
+    },
+    {
+      "id": "V2-0199",
+      "head": "capturedTraffic/3",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "role/2",
+        "flow/3",
+        "flowKind/2",
+        "carries/2",
+        "attackerControls/2",
+        "link/4"
+      ],
+      "link_demands": [
+        "link"
+      ]
+    },
+    {
+      "id": "V2-0200",
+      "head": "lateralReach/2",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "role/2",
+        "flow/3",
+        "carries/2"
+      ]
+    },
+    {
+      "id": "V2-0201",
+      "head": "lateralReach/2",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "role/2",
+        "flow/3",
+        "carries/2",
+        "flowProtection/3"
+      ]
+    },
+    {
+      "id": "V2-0202",
+      "head": "lateralReach/2",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "flow/3",
+        "flowKind/2"
+      ]
+    },
+    {
+      "id": "V2-0203",
+      "head": "lateralReach/2",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "hasInterface/2",
+        "flow/3"
+      ]
+    },
+    {
+      "id": "V2-0204",
+      "head": "lateralReach/2",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "role/2",
+        "flow/3",
+        "flowProtection/3"
+      ]
+    },
+    {
+      "id": "V2-0205",
+      "head": "lateralReach/2",
+      "body": [
+        "initialMode/2",
+        "initialAccess/2",
+        "componentOf/2",
+        "role/2",
+        "flow/3"
+      ]
+    },
+    {
+      "id": "V2-0206",
+      "head": "lateralReach/2",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "hasInterface/2",
+        "flow/3"
+      ]
+    },
+    {
+      "id": "V2-0207",
+      "head": "lateralReach/2",
+      "body": [
+        "groundCredentialMove/2",
+        "componentOf/2",
+        "groundRole/3"
+      ]
+    },
+    {
+      "id": "V2-0208",
+      "head": "persistentAccess/2",
+      "body": [
+        "initialAccess/2",
+        "groundWriteAccess/2",
+        "stores/3",
+        "componentOf/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0209",
+      "head": "persistentAccess/2",
+      "body": [
+        "supplyChainPoisoned/2",
+        "componentOf/2",
+        "hasInterface/2"
+      ]
+    },
+    {
+      "id": "V2-0210",
+      "head": "persistentAccess/2",
+      "body": [
+        "supplyChainPoisoned/2",
+        "componentOf/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0211",
+      "head": "persistentAccess/2",
+      "body": [
+        "supplyChainPoisoned/2",
+        "componentOf/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0212",
+      "head": "persistentAccess/2",
+      "body": [
+        "persistentAccess/2"
+      ]
+    },
+    {
+      "id": "V2-0213",
+      "head": "persistentAccess/2",
+      "body": [
+        "persistentAccess/2"
+      ]
+    },
+    {
+      "id": "V2-0214",
+      "head": "persistentGroundAccess/2",
+      "body": [
+        "groundFoothold/2",
+        "entryPoint/1",
+        "groundPath/3"
+      ]
+    },
+    {
+      "id": "V2-0215",
+      "head": "persistentAccess/2",
+      "body": [
+        "missionCommandSubmission/2",
+        "componentOf/2",
+        "func/2",
+        "attackerKeyMaterial/1"
+      ]
+    },
+    {
+      "id": "V2-0216",
+      "head": "persistentGroundAccess/2",
+      "body": [
+        "attackerControls/2",
+        "credentialScope/3",
+        "groundRoute/2",
+        "componentOf/2",
+        "groundRole/3"
+      ]
+    },
+    {
+      "id": "V2-0217",
+      "head": "writableUnit/2",
+      "body": [
+        "missionCommandSubmission/2",
+        "flow/3",
+        "componentOf/2",
+        "carries/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0218",
+      "head": "writableUnit/2",
+      "body": [
+        "lateralReach/2",
+        "componentOf/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0219",
+      "head": "softwareLoadReach/2",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0220",
+      "head": "attackerControls/2",
+      "body": [
+        "asset/2",
+        "componentOf/2",
+        "operatedBy/2",
+        "codeExecution/2"
+      ]
+    },
+    {
+      "id": "V2-0221",
+      "head": "attackerControls/2",
+      "body": [
+        "procurementOption/3",
+        "launchServiceAvailable/1"
+      ]
+    },
+    {
+      "id": "V2-0222",
+      "head": "busReplay/2",
+      "body": [
+        "attackerDataCopy/3",
+        "records/3",
+        "flow/3",
+        "componentOf/2",
+        "lateralReach/2"
+      ]
+    },
+    {
+      "id": "V2-0223",
+      "head": "replayEffect/2",
+      "body": [
+        "replaySubmitted/2"
+      ]
+    },
+    {
+      "id": "V2-0224",
+      "head": "replayEffect/2",
+      "body": [
+        "busReplay/2"
+      ]
+    },
+    {
+      "id": "V2-0225",
+      "head": "timedExecution/2",
+      "body": [
+        "malwareInstalled/1",
+        "scenarioEvent/2",
+        "componentOf/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0226",
+      "head": "securityControlChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0227",
+      "head": "securityControlChanged/2",
+      "body": [
+        "codeAltered/2",
+        "componentOf/2",
+        "role/2"
+      ]
+    },
+    {
+      "id": "V2-0228",
+      "head": "codeAltered/2",
+      "body": [
+        "initialAccess/2",
+        "groundWriteAccess/2",
+        "stores/3",
+        "componentOf/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0229",
+      "head": "codeAltered/2",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "hasInterface/2",
+        "attackerControls/2",
+        "physicalOpportunity/3"
+      ]
+    },
+    {
+      "id": "V2-0230",
+      "head": "hardwareFlawAttempt/2",
+      "body": [
+        "attackerControls/2",
+        "toolTargetRole/2",
+        "componentOf/2",
+        "hasInterface/2",
+        "physicalOpportunity/3"
+      ]
+    },
+    {
+      "id": "V2-0231",
+      "head": "hardwareEffect/2",
+      "body": [
+        "writableUnit/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0232",
+      "head": "codeAltered/2",
+      "body": [
+        "writableUnit/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0233",
+      "head": "hardwareLayerAffected/1",
+      "body": [
+        "hardwareEffect/2"
+      ]
+    },
+    {
+      "id": "V2-0234",
+      "head": "securityControlChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0235",
+      "head": "hardwareEffect/2",
+      "body": [
+        "attackerControls/2",
+        "componentOf/2",
+        "physicalOpportunity/3"
+      ]
+    },
+    {
+      "id": "V2-0236",
+      "head": "timedExecution/2",
+      "body": [
+        "malwareInstalled/1",
+        "scenarioEvent/2",
+        "componentOf/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0237",
+      "head": "timedExecution/2",
+      "body": [
+        "malwareInstalled/1",
+        "scenarioEvent/2",
+        "componentOf/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0238",
+      "head": "timedExecution/2",
+      "body": [
+        "timedExecution/2"
+      ]
+    },
+    {
+      "id": "V2-0239",
+      "head": "timedExecution/2",
+      "body": [
+        "timedExecution/2"
+      ]
+    },
+    {
+      "id": "V2-0240",
+      "head": "codeExecutionAt/2",
+      "body": [
+        "cyberCapability/2",
+        "toolTargetRole/2",
+        "componentOf/2",
+        "role/2",
+        "flow/3",
+        "carries/2",
+        "initialAccess/2"
+      ]
+    },
+    {
+      "id": "V2-0241",
+      "head": "codeExecution/2",
+      "body": [
+        "codeExecution/2"
+      ]
+    },
+    {
+      "id": "V2-0242",
+      "head": "codeExecution/2",
+      "body": [
+        "cyberCapability/2",
+        "toolTargetRole/2",
+        "componentOf/2",
+        "role/2",
+        "flow/3",
+        "carries/2",
+        "initialAccess/2"
+      ]
+    },
+    {
+      "id": "V2-0243",
+      "head": "codeExecution/2",
+      "body": [
+        "codeExecution/2"
+      ]
+    },
+    {
+      "id": "V2-0244",
+      "head": "codeExecution/2",
+      "body": [
+        "cyberCapability/2",
+        "toolTargetRole/2",
+        "componentOf/2",
+        "role/2",
+        "flow/3",
+        "carries/2",
+        "initialAccess/2",
+        "designKnowledge/1",
+        "knowledge/2"
+      ]
+    },
+    {
+      "id": "V2-0245",
+      "head": "codeExecution/2",
+      "body": [
+        "codeExecution/2"
+      ]
+    },
+    {
+      "id": "V2-0246",
+      "head": "malwareInstalled/1",
+      "body": [
+        "supplyChainPoisoned/2",
+        "componentOf/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0247",
+      "head": "malwareInstalled/1",
+      "body": [
+        "supplyChainPoisoned/2",
+        "softwareLoadReach/2"
+      ]
+    },
+    {
+      "id": "V2-0248",
+      "head": "malwareInstalled/1",
+      "body": [
+        "softwareLoadReach/2",
+        "attackerControls/2",
+        "toolTargetRole/2"
+      ]
+    },
+    {
+      "id": "V2-0249",
+      "head": "maliciousCodeEffect/2",
+      "body": [
+        "malwareInstalled/1",
+        "stores/3"
+      ]
+    },
+    {
+      "id": "V2-0250",
+      "head": "maliciousCodeEffect/2",
+      "body": [
+        "malwareInstalled/1",
+        "stores/3"
+      ]
+    },
+    {
+      "id": "V2-0251",
+      "head": "maliciousCodeEffect/2",
+      "body": [
+        "malwareInstalled/1",
+        "componentOf/2",
+        "role/2"
+      ]
+    },
+    {
+      "id": "V2-0252",
+      "head": "maliciousCodeEffect/2",
+      "body": [
+        "malwareInstalled/1",
+        "codeAltered/2"
+      ]
+    },
+    {
+      "id": "V2-0253",
+      "head": "maliciousCodeEffect/2",
+      "body": [
+        "malwareInstalled/1",
+        "componentOf/2",
+        "role/2"
+      ]
+    },
+    {
+      "id": "V2-0254",
+      "head": "safeModeAbused/1",
+      "body": [
+        "initialMode/2",
+        "missionCommandSubmission/2",
+        "safeModeFeature/2"
+      ]
+    },
+    {
+      "id": "V2-0255",
+      "head": "safeModeAbused/1",
+      "body": [
+        "initialMode/2",
+        "missionCommandSubmission/2",
+        "componentOf/2",
+        "safeCallable/2"
+      ]
+    },
+    {
+      "id": "V2-0256",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2"
+      ]
+    },
+    {
+      "id": "V2-0257",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "onboardValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0258",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2"
+      ]
+    },
+    {
+      "id": "V2-0259",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "onboardValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0260",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2"
+      ]
+    },
+    {
+      "id": "V2-0261",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "onboardValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0262",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2"
+      ]
+    },
+    {
+      "id": "V2-0263",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "onboardValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0264",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2"
+      ]
+    },
+    {
+      "id": "V2-0265",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "onboardValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0266",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2"
+      ]
+    },
+    {
+      "id": "V2-0267",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "onboardValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0268",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2"
+      ]
+    },
+    {
+      "id": "V2-0269",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "onboardValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0270",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2"
+      ]
+    },
+    {
+      "id": "V2-0271",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "onboardValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0272",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2"
+      ]
+    },
+    {
+      "id": "V2-0273",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "onboardValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0274",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2"
+      ]
+    },
+    {
+      "id": "V2-0275",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "onboardValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0276",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2"
+      ]
+    },
+    {
+      "id": "V2-0277",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "onboardValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0278",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2"
+      ]
+    },
+    {
+      "id": "V2-0279",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "onboardValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0280",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2"
+      ]
+    },
+    {
+      "id": "V2-0281",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "onboardValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0282",
+      "head": "flooding/2",
+      "body": [
+        "missionCommandSubmission/2",
+        "flow/3",
+        "componentOf/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0283",
+      "head": "spoofedInput/2",
+      "body": [
+        "writableUnit/2",
+        "role/2"
+      ]
+    },
+    {
+      "id": "V2-0284",
+      "head": "spoofedInput/2",
+      "body": [
+        "lateralReach/2",
+        "flow/3",
+        "carries/2",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "V2-0285",
+      "head": "spoofedInput/2",
+      "body": [
+        "lateralReach/2",
+        "flow/3",
+        "carries/2",
+        "componentOf/2",
+        "role/2"
+      ]
+    },
+    {
+      "id": "V2-0286",
+      "head": "spoofedInput/2",
+      "body": [
+        "attackerControls/2",
+        "flow/3",
+        "flowKind/2",
+        "carries/2",
+        "componentOf/2",
+        "role/2",
+        "link/4"
+      ],
+      "link_demands": [
+        "link"
+      ]
+    },
+    {
+      "id": "V2-0287",
+      "head": "spoofedInput/2",
+      "body": [
+        "attackerControls/2",
+        "componentOf/2",
+        "role/2",
+        "physicalOpportunity/3"
+      ]
+    },
+    {
+      "id": "V2-0288",
+      "head": "spoofedInput/2",
+      "body": [
+        "spoofedInput/2"
+      ]
+    },
+    {
+      "id": "V2-0289",
+      "head": "spoofedInput/2",
+      "body": [
+        "spoofedInput/2"
+      ]
+    },
+    {
+      "id": "V2-0290",
+      "head": "spoofedInput/2",
+      "body": [
+        "spoofedInput/2"
+      ]
+    },
+    {
+      "id": "V2-0291",
+      "head": "spoofedInput/2",
+      "body": [
+        "spoofedInput/2"
+      ]
+    },
+    {
+      "id": "V2-0292",
+      "head": "spoofedInput/2",
+      "body": [
+        "spoofedInput/2"
+      ]
+    },
+    {
+      "id": "V2-0293",
+      "head": "knowledge/2",
+      "body": [
+        "sideChannelData/2"
+      ]
+    },
+    {
+      "id": "V2-0294",
+      "head": "knowledge/2",
+      "body": [
+        "sideChannelData/2"
+      ]
+    },
+    {
+      "id": "V2-0295",
+      "head": "knowledge/2",
+      "body": [
+        "sideChannelData/2"
+      ]
+    },
+    {
+      "id": "V2-0296",
+      "head": "knowledge/2",
+      "body": [
+        "sideChannelData/2"
+      ]
+    },
+    {
+      "id": "V2-0297",
+      "head": "pntJammed/2",
+      "body": [
+        "counterspaceCapability/2",
+        "flow/3",
+        "flowKind/2",
+        "carries/2",
+        "componentOf/2",
+        "role/2",
+        "link/4"
+      ],
+      "link_demands": [
+        "link"
+      ]
+    },
+    {
+      "id": "V2-0298",
+      "head": "signalDenied/1",
+      "body": [
+        "uplinkJammed/2"
+      ]
+    },
+    {
+      "id": "V2-0299",
+      "head": "signalDenied/1",
+      "body": [
+        "downlinkJammed/2"
+      ]
+    },
+    {
+      "id": "V2-0300",
+      "head": "signalDenied/1",
+      "body": [
+        "pntJammed/2"
+      ]
+    },
+    {
+      "id": "V2-0301",
+      "head": "physicalDamage/3",
+      "body": [
+        "attackerControls/2",
+        "toolTargetRole/2",
+        "componentOf/2",
+        "physicalOpportunity/3"
+      ]
+    },
+    {
+      "id": "V2-0302",
+      "head": "physicalDamage/3",
+      "body": [
+        "attackerControls/2",
+        "componentOf/2",
+        "physicalOpportunity/3"
+      ]
+    },
+    {
+      "id": "V2-0303",
+      "head": "physicalEffectOn/3",
+      "body": [
+        "physicalDamage/3"
+      ]
+    },
+    {
+      "id": "V2-0304",
+      "head": "physicalEffectOn/3",
+      "body": [
+        "attackerControls/2",
+        "componentOf/2",
+        "physicalOpportunity/3"
+      ]
+    },
+    {
+      "id": "V2-0305",
+      "head": "physicalEffectOn/3",
+      "body": [
+        "physicalEffectOn/3"
+      ]
+    },
+    {
+      "id": "V2-0306",
+      "head": "physicalEffectOn/3",
+      "body": [
+        "attackerControls/2",
+        "componentOf/2",
+        "physicalOpportunity/3"
+      ]
+    },
+    {
+      "id": "V2-0307",
+      "head": "physicalEffectOn/3",
+      "body": [
+        "physicalEffectOn/3"
+      ]
+    },
+    {
+      "id": "V2-0308",
+      "head": "physicalEffectOn/3",
+      "body": [
+        "attackerControls/2",
+        "componentOf/2",
+        "physicalOpportunity/3"
+      ]
+    },
+    {
+      "id": "V2-0309",
+      "head": "physicalEffectOn/3",
+      "body": [
+        "physicalEffectOn/3"
+      ]
+    },
+    {
+      "id": "V2-0310",
+      "head": "evasionEffect/2",
+      "body": [
+        "onboardValueChanged/2",
+        "componentOf/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0311",
+      "head": "evasionEffect/2",
+      "body": [
+        "codeAltered/2",
+        "componentOf/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0312",
+      "head": "telemetryHidden/2",
+      "body": [
+        "groundWriteAccess/2",
+        "role/2",
+        "componentOf/2",
+        "groundRole/3"
+      ]
+    },
+    {
+      "id": "V2-0313",
+      "head": "telemetryHidden/2",
+      "body": [
+        "downlinkJammed/2",
+        "carries/2"
+      ]
+    },
+    {
+      "id": "V2-0314",
+      "head": "telemetryHidden/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0315",
+      "head": "telemetryHidden/2",
+      "body": [
+        "telemetryHidden/2"
+      ]
+    },
+    {
+      "id": "V2-0316",
+      "head": "telemetryHidden/2",
+      "body": [
+        "telemetryHidden/2"
+      ]
+    },
+    {
+      "id": "V2-0317",
+      "head": "telemetryHidden/2",
+      "body": [
+        "telemetryHidden/2"
+      ]
+    },
+    {
+      "id": "V2-0318",
+      "head": "evasionValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "stores/3"
+      ]
+    },
+    {
+      "id": "V2-0319",
+      "head": "evasionValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "stores/3"
+      ]
+    },
+    {
+      "id": "V2-0320",
+      "head": "evasionValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "stores/3"
+      ]
+    },
+    {
+      "id": "V2-0321",
+      "head": "evasionValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0322",
+      "head": "evasionValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0323",
+      "head": "evasionValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0324",
+      "head": "evasionValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0325",
+      "head": "evasionValueChanged/2",
+      "body": [
+        "securityControlChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0326",
+      "head": "evasionValueChanged/2",
+      "body": [
+        "onboardValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0327",
+      "head": "evasionValueChanged/2",
+      "body": [
+        "spoofedInput/2",
+        "componentOf/2",
+        "role/2"
+      ]
+    },
+    {
+      "id": "V2-0328",
+      "head": "evasionValueChanged/2",
+      "body": [
+        "onboardValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0329",
+      "head": "evasionValueChanged/2",
+      "body": [
+        "onboardValueChanged/2",
+        "componentOf/2",
+        "role/2"
+      ]
+    },
+    {
+      "id": "V2-0330",
+      "head": "evasionValueChanged/2",
+      "body": [
+        "maliciousCodeEffect/2",
+        "componentOf/2",
+        "role/2"
+      ]
+    },
+    {
+      "id": "V2-0331",
+      "head": "evasionEffect/2",
+      "body": [
+        "evasionValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0332",
+      "head": "evasionEffect/2",
+      "body": [
+        "evasionValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0333",
+      "head": "evasionEffect/2",
+      "body": [
+        "evasionValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0334",
+      "head": "evasionEffect/2",
+      "body": [
+        "evasionValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0335",
+      "head": "evasionEffect/2",
+      "body": [
+        "evasionValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0336",
+      "head": "evasionEffect/2",
+      "body": [
+        "evasionValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0337",
+      "head": "evasionEffect/2",
+      "body": [
+        "evasionValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0338",
+      "head": "evasionEffect/2",
+      "body": [
+        "evasionValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0339",
+      "head": "evasionEffect/2",
+      "body": [
+        "evasionValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0340",
+      "head": "evasionEffect/2",
+      "body": [
+        "evasionValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0341",
+      "head": "evasionEffect/2",
+      "body": [
+        "evasionValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0342",
+      "head": "evasionEffect/2",
+      "body": [
+        "evasionValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0343",
+      "head": "evasionEffect/2",
+      "body": [
+        "evasionValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0344",
+      "head": "evasionEffect/2",
+      "body": [
+        "groundCommandAccess/2",
+        "persistentGroundAccess/2"
+      ]
+    },
+    {
+      "id": "V2-0345",
+      "head": "evasionEffect/2",
+      "body": [
+        "spoofedInput/2"
+      ]
+    },
+    {
+      "id": "V2-0346",
+      "head": "evasionEffect/2",
+      "body": [
+        "sideChannelData/2",
+        "capturedTraffic/3",
+        "flow/3",
+        "componentOf/2",
+        "attackerControls/2",
+        "link/4",
+        "attackerKeyMaterial/1"
+      ],
+      "link_demands": [
+        "link"
+      ]
+    },
+    {
+      "id": "V2-0347",
+      "head": "evasionEffect/2",
+      "body": [
+        "safeModeAbused/1",
+        "flow/3",
+        "componentOf/2",
+        "flowKind/2",
+        "safeModeFeature/2"
+      ]
+    },
+    {
+      "id": "V2-0348",
+      "head": "evasionEffect/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0349",
+      "head": "evasionEffect/2",
+      "body": [
+        "maliciousCodeEffect/2"
+      ]
+    },
+    {
+      "id": "V2-0350",
+      "head": "evasionEffect/2",
+      "body": [
+        "maliciousCodeEffect/2"
+      ]
+    },
+    {
+      "id": "V2-0351",
+      "head": "physicalConcealment/2",
+      "body": [
+        "attackerControls/2",
+        "scenarioEvent/2",
+        "componentOf/2",
+        "physicalOpportunity/3"
+      ]
+    },
+    {
+      "id": "V2-0352",
+      "head": "physicalConcealment/2",
+      "body": [
+        "scenarioEvent/2",
+        "signalDenied/1"
+      ]
+    },
+    {
+      "id": "V2-0353",
+      "head": "physicalConcealment/2",
+      "body": [
+        "spoofedInput/2",
+        "scenarioEvent/2"
+      ]
+    },
+    {
+      "id": "V2-0354",
+      "head": "physicalConcealment/2",
+      "body": [
+        "spoofedInput/2",
+        "componentOf/2",
+        "role/2"
+      ]
+    },
+    {
+      "id": "V2-0355",
+      "head": "physicalConcealment/2",
+      "body": [
+        "groundWriteAccess/2",
+        "role/2"
+      ]
+    },
+    {
+      "id": "V2-0356",
+      "head": "evasionEffect/2",
+      "body": [
+        "physicalConcealment/2"
+      ]
+    },
+    {
+      "id": "V2-0357",
+      "head": "evasionEffect/2",
+      "body": [
+        "physicalConcealment/2"
+      ]
+    },
+    {
+      "id": "V2-0358",
+      "head": "evasionEffect/2",
+      "body": [
+        "physicalConcealment/2"
+      ]
+    },
+    {
+      "id": "V2-0359",
+      "head": "evasionEffect/2",
+      "body": [
+        "physicalConcealment/2"
+      ]
+    },
+    {
+      "id": "V2-0360",
+      "head": "evasionEffect/2",
+      "body": [
+        "physicalConcealment/2"
+      ]
+    },
+    {
+      "id": "V2-0361",
+      "head": "evasionEffect/2",
+      "body": [
+        "flooding/2",
+        "asset/2",
+        "componentOf/2",
+        "stores/3"
+      ]
+    },
+    {
+      "id": "V2-0362",
+      "head": "evasionEffect/2",
+      "body": [
+        "groundCommandAccess/2",
+        "attackerControls/2",
+        "credentialScope/3"
+      ]
+    },
+    {
+      "id": "V2-0363",
+      "head": "impact/2",
+      "body": [
+        "onboardValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0364",
+      "head": "impact/2",
+      "body": [
+        "onboardValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0365",
+      "head": "impact/2",
+      "body": [
+        "onboardValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0366",
+      "head": "impact/2",
+      "body": [
+        "onboardValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0367",
+      "head": "impact/2",
+      "body": [
+        "onboardValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0368",
+      "head": "impact/2",
+      "body": [
+        "onboardValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0369",
+      "head": "impact/2",
+      "body": [
+        "onboardValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0370",
+      "head": "impact/2",
+      "body": [
+        "onboardValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0371",
+      "head": "impact/2",
+      "body": [
+        "securityControlChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0372",
+      "head": "impact/2",
+      "body": [
+        "evasionValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0373",
+      "head": "impact/2",
+      "body": [
+        "onboardValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0374",
+      "head": "impact/2",
+      "body": [
+        "spoofedInput/2"
+      ]
+    },
+    {
+      "id": "V2-0375",
+      "head": "impact/2",
+      "body": [
+        "spoofedInput/2"
+      ]
+    },
+    {
+      "id": "V2-0376",
+      "head": "impact/2",
+      "body": [
+        "evasionValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0377",
+      "head": "impact/2",
+      "body": [
+        "codeAltered/2"
+      ]
+    },
+    {
+      "id": "V2-0378",
+      "head": "impact/2",
+      "body": [
+        "codeAltered/2"
+      ]
+    },
+    {
+      "id": "V2-0379",
+      "head": "impact/2",
+      "body": [
+        "malwareInstalled/1"
+      ]
+    },
+    {
+      "id": "V2-0380",
+      "head": "impact/2",
+      "body": [
+        "codeAltered/2"
+      ]
+    },
+    {
+      "id": "V2-0381",
+      "head": "impact/2",
+      "body": [
+        "onboardValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0382",
+      "head": "impact/2",
+      "body": [
+        "spoofedInput/2"
+      ]
+    },
+    {
+      "id": "V2-0383",
+      "head": "impact/2",
+      "body": [
+        "spoofedInput/2"
+      ]
+    },
+    {
+      "id": "V2-0384",
+      "head": "impact/2",
+      "body": [
+        "replayEffect/2"
+      ]
+    },
+    {
+      "id": "V2-0385",
+      "head": "impact/2",
+      "body": [
+        "replayEffect/2"
+      ]
+    },
+    {
+      "id": "V2-0386",
+      "head": "impact/2",
+      "body": [
+        "signalDenied/1"
+      ]
+    },
+    {
+      "id": "V2-0387",
+      "head": "impact/2",
+      "body": [
+        "telemetryHidden/2"
+      ]
+    },
+    {
+      "id": "V2-0388",
+      "head": "impact/2",
+      "body": [
+        "exfilPath/2",
+        "observedDownlink/2",
+        "carries/2"
+      ]
+    },
+    {
+      "id": "V2-0389",
+      "head": "impact/2",
+      "body": [
+        "exfilPath/2",
+        "observedDownlink/2",
+        "carries/2"
+      ]
+    },
+    {
+      "id": "V2-0390",
+      "head": "impact/2",
+      "body": [
+        "evasionEffect/2"
+      ]
+    },
+    {
+      "id": "V2-0391",
+      "head": "impact/2",
+      "body": [
+        "maliciousCodeEffect/2"
+      ]
+    },
+    {
+      "id": "V2-0392",
+      "head": "impact/2",
+      "body": [
+        "maliciousCodeEffect/2"
+      ]
+    },
+    {
+      "id": "V2-0393",
+      "head": "impact/2",
+      "body": [
+        "evasionEffect/2"
+      ]
+    },
+    {
+      "id": "V2-0394",
+      "head": "impact/2",
+      "body": [
+        "securityControlChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0395",
+      "head": "impact/2",
+      "body": [
+        "evasionEffect/2"
+      ]
+    },
+    {
+      "id": "V2-0396",
+      "head": "impact/2",
+      "body": [
+        "evasionEffect/2"
+      ]
+    },
+    {
+      "id": "V2-0397",
+      "head": "impact/2",
+      "body": [
+        "evasionEffect/2"
+      ]
+    },
+    {
+      "id": "V2-0398",
+      "head": "impact/2",
+      "body": [
+        "replayEffect/2",
+        "replayExportCaptured/2"
+      ]
+    },
+    {
+      "id": "V2-0399",
+      "head": "malwareInstalled/1",
+      "body": [
+        "codeExecution/2",
+        "attackerControls/2",
+        "toolTargetRole/2"
+      ]
+    },
+    {
+      "id": "V2-0400",
+      "head": "malwareInstalled/1",
+      "body": [
+        "stagedOperation/1",
+        "softwareLoadReach/2",
+        "attackerControls/2",
+        "toolTargetRole/2"
+      ]
+    },
+    {
+      "id": "V2-0401",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "persistentAccess/2",
+        "componentOf/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0402",
+      "head": "securityControlChanged/2",
+      "body": [
+        "persistentAccess/2"
+      ]
+    },
+    {
+      "id": "V2-0403",
+      "head": "impact/2",
+      "body": [
+        "evasionEffect/2",
+        "missionCommandSubmission/2"
+      ]
+    },
+    {
+      "id": "V2-0404",
+      "head": "impact/2",
+      "body": [
+        "evasionEffect/2",
+        "missionCommandSubmission/2"
+      ]
+    },
+    {
+      "id": "V2-0405",
+      "head": "impact/2",
+      "body": [
+        "safeModeAbused/1",
+        "missionCommandSubmission/2",
+        "componentOf/2",
+        "safeCallable/2"
+      ]
+    },
+    {
+      "id": "V2-0406",
+      "head": "impact/2",
+      "body": [
+        "safeModeInduced/1",
+        "componentOf/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0407",
+      "head": "evasionEffect/2",
+      "body": [
+        "persistentGroundAccess/2",
+        "groundCommandAccess/2"
+      ]
+    },
+    {
+      "id": "V2-0408",
+      "head": "attackerDataCopy/3",
+      "body": [
+        "compromisedInfrastructureAvailable/1",
+        "groundReadAccess/2",
+        "componentOf/2",
+        "groundRole/3",
+        "stores/3"
+      ]
+    },
+    {
+      "id": "V2-0409",
+      "head": "impact/2",
+      "body": [
+        "persistentAccess/2"
+      ]
+    },
+    {
+      "id": "V2-0410",
+      "head": "impact/2",
+      "body": [
+        "evasionEffect/2",
+        "malwareInstalled/1"
+      ]
+    },
+    {
+      "id": "V2-0411",
+      "head": "impact/2",
+      "body": [
+        "timedExecution/2",
+        "componentOf/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0412",
+      "head": "impact/2",
+      "body": [
+        "timedExecution/2",
+        "componentOf/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0413",
+      "head": "impact/2",
+      "body": [
+        "hardwareLayerAffected/1",
+        "componentOf/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0414",
+      "head": "impact/2",
+      "body": [
+        "hardwareEffect/2",
+        "initialMode/2",
+        "componentOf/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0415",
+      "head": "impact/2",
+      "body": [
+        "physicalEffectOn/3",
+        "role/2",
+        "flow/3",
+        "flowKind/2"
+      ]
+    },
+    {
+      "id": "V2-0416",
+      "head": "impact/2",
+      "body": [
+        "physicalEffectOn/3",
+        "role/2",
+        "flow/3",
+        "flowKind/2"
+      ]
+    },
+    {
+      "id": "V2-0417",
+      "head": "impact/2",
+      "body": [
+        "physicalEffectOn/3",
+        "role/2",
+        "flow/3",
+        "carries/2"
+      ]
+    },
+    {
+      "id": "V2-0418",
+      "head": "impact/2",
+      "body": [
+        "spoofedInput/2"
+      ]
+    },
+    {
+      "id": "V2-0419",
+      "head": "impact/2",
+      "body": [
+        "onboardValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0420",
+      "head": "impact/2",
+      "body": [
+        "exfilPath/2"
+      ]
+    },
+    {
+      "id": "V2-0421",
+      "head": "impact/2",
+      "body": [
+        "evasionValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0422",
+      "head": "impact/2",
+      "body": [
+        "flooding/2",
+        "asset/2",
+        "componentOf/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0423",
+      "head": "impact/2",
+      "body": [
+        "onboardValueChanged/2",
+        "componentOf/2",
+        "role/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0424",
+      "head": "impact/2",
+      "body": [
+        "pntJammed/2",
+        "componentOf/2",
+        "func/2",
+        "scenarioEvent/2"
+      ]
+    },
+    {
+      "id": "V2-0425",
+      "head": "propulsionSafetyLimitChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0426",
+      "head": "safeModeInduced/1",
+      "body": [
+        "propulsionSafetyLimitChanged/2",
+        "initialMode/2",
+        "flow/3",
+        "carries/2",
+        "componentOf/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0427",
+      "head": "groundFoothold/2",
+      "body": [
+        "lateralReach/2",
+        "componentOf/2",
+        "groundRole/3"
+      ]
+    },
+    {
+      "id": "V2-0428",
+      "head": "payloadStaged/2",
+      "body": [
+        "groundFoothold/2",
+        "groundWriteAccess/2",
+        "cyberCapability/2"
+      ]
+    },
+    {
+      "id": "V2-0429",
+      "head": "capturedTraffic/3",
+      "body": [
+        "initialAccess/2",
+        "observedUplink/2",
+        "flow/3",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "V2-0430",
+      "head": "replaySubmitted/2",
+      "body": [
+        "capturedTraffic/3",
+        "attackerControls/2",
+        "flow/3",
+        "componentOf/2",
+        "link/4"
+      ],
+      "link_demands": [
+        "link"
+      ]
+    },
+    {
+      "id": "V2-0431",
+      "head": "impact/2",
+      "body": [
+        "evasionValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0432",
+      "head": "impact/2",
+      "body": [
+        "evasionValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0433",
+      "head": "impact/2",
+      "body": [
+        "evasionValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0434",
+      "head": "impact/2",
+      "body": [
+        "evasionValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0435",
+      "head": "impact/2",
+      "body": [
+        "evasionValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0436",
+      "head": "impact/2",
+      "body": [
+        "evasionValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0437",
+      "head": "impact/2",
+      "body": [
+        "evasionValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0438",
+      "head": "impact/2",
+      "body": [
+        "maliciousCodeEffect/2"
+      ]
+    },
+    {
+      "id": "V2-0439",
+      "head": "spoofedInput/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0440",
+      "head": "spoofedInput/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0441",
+      "head": "safeModeInduced/1",
+      "body": [
+        "lateralReach/2",
+        "flow/3",
+        "carries/2",
+        "componentOf/2",
+        "func/2",
+        "initialMode/2"
+      ]
+    },
+    {
+      "id": "V2-0442",
+      "head": "safeModeInduced/1",
+      "body": [
+        "lateralReach/2",
+        "flow/3",
+        "carries/2",
+        "componentOf/2",
+        "func/2",
+        "initialMode/2"
+      ]
+    },
+    {
+      "id": "V2-0443",
+      "head": "safeModeInduced/1",
+      "body": [
+        "maliciousCodeEffect/2",
+        "stores/3",
+        "flow/3",
+        "carries/2",
+        "componentOf/2",
+        "func/2",
+        "initialMode/2"
+      ]
+    },
+    {
+      "id": "V2-0444",
+      "head": "powerSafetyLimitChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0445",
+      "head": "safeModeInduced/1",
+      "body": [
+        "powerSafetyLimitChanged/2",
+        "initialMode/2",
+        "flow/3",
+        "carries/2",
+        "componentOf/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0446",
+      "head": "knowledge/2",
+      "body": [
+        "safeModeInduced/1",
+        "observedDownlink/2",
+        "carries/2"
+      ]
+    },
+    {
+      "id": "V2-0447",
+      "head": "initialAccess/2",
+      "body": [
+        "safeModeInduced/1",
+        "missionCommandSubmission/2",
+        "componentOf/2",
+        "safeCallable/2"
+      ]
+    },
+    {
+      "id": "V2-0448",
+      "head": "safeModeAbused/1",
+      "body": [
+        "safeModeInduced/1",
+        "missionCommandSubmission/2",
+        "componentOf/2",
+        "safeCallable/2"
+      ]
+    },
+    {
+      "id": "V2-0449",
+      "head": "flooding/2",
+      "body": [
+        "initialAccess/2",
+        "asset/2",
+        "componentOf/2",
+        "groundPath/3",
+        "carries/2",
+        "groundRole/3",
+        "func/2",
+        "flow/3",
+        "flowKind/2",
+        "link/4"
+      ],
+      "link_demands": [
+        "link"
+      ]
+    },
+    {
+      "id": "V2-0450",
+      "head": "attackerDataCopy/3",
+      "body": [
+        "compromisedInfrastructureAvailable/1",
+        "groundRole/3",
+        "componentOf/2",
+        "groundFoothold/2",
+        "groundPath/3",
+        "asset/2",
+        "serviceReadAccess/2",
+        "stores/3"
+      ]
+    },
+    {
+      "id": "V2-0451",
+      "head": "attackerDataCopy/3",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "asset/2",
+        "serviceReadAccess/2",
+        "stores/3"
+      ]
+    },
+    {
+      "id": "V2-0452",
+      "head": "supplyChainPoisoned/2",
+      "body": [
+        "initialAccess/2",
+        "initialMode/2",
+        "serviceWriteAccess/2",
+        "stores/3"
+      ]
+    },
+    {
+      "id": "V2-0453",
+      "head": "supplyChainPoisoned/2",
+      "body": [
+        "initialAccess/2",
+        "initialMode/2",
+        "serviceWriteAccess/2",
+        "stores/3",
+        "componentOf/2",
+        "asset/2"
+      ]
+    },
+    {
+      "id": "V2-0454",
+      "head": "initialAccess/2",
+      "body": [
+        "compromisedInfrastructureAvailable/1",
+        "groundRole/3",
+        "componentOf/2",
+        "groundCommandAccess/2",
+        "flow/3",
+        "flowKind/2",
+        "link/4"
+      ],
+      "link_demands": [
+        "link"
+      ]
+    },
+    {
+      "id": "V2-0455",
+      "head": "initialAccess/2",
+      "body": [
+        "compromisedInfrastructureAvailable/1",
+        "groundRole/3",
+        "componentOf/2",
+        "groundCommandAccess/2",
+        "flow/3",
+        "flowKind/2",
+        "link/4"
+      ],
+      "link_demands": [
+        "link"
+      ]
+    },
+    {
+      "id": "V2-0456",
+      "head": "initialAccess/2",
+      "body": [
+        "attackerControls/2",
+        "serviceRightScope/3",
+        "groundRole/3",
+        "componentOf/2",
+        "flow/3",
+        "flowKind/2",
+        "link/4"
+      ],
+      "link_demands": [
+        "link"
+      ]
+    },
+    {
+      "id": "V2-0457",
+      "head": "capturedTraffic/3",
+      "body": [
+        "attackerControls/2",
+        "serviceRightScope/3",
+        "componentOf/2",
+        "groundRole/3",
+        "flow/3",
+        "flowKind/2",
+        "carries/2"
+      ]
+    },
+    {
+      "id": "V2-0458",
+      "head": "capturedTraffic/3",
+      "body": [
+        "attackerControls/2",
+        "serviceRightScope/3",
+        "componentOf/2",
+        "groundRole/3",
+        "flow/3",
+        "flowKind/2",
+        "carries/2"
+      ]
+    },
+    {
+      "id": "V2-0459",
+      "head": "spoofedInput/2",
+      "body": [
+        "knowledge/2",
+        "cyberCapability/2",
+        "toolTargetRole/2",
+        "attackerControls/2",
+        "flow/3",
+        "flowKind/2",
+        "carries/2",
+        "flowProtection/3",
+        "componentOf/2",
+        "link/4"
+      ],
+      "link_demands": [
+        "link"
+      ]
+    },
+    {
+      "id": "V2-0460",
+      "head": "supplyChainPoisoned/2",
+      "body": [
+        "knowledge/2",
+        "initialAccess/2",
+        "initialMode/2",
+        "serviceWriteAccess/2",
+        "stores/3"
+      ]
+    },
+    {
+      "id": "V2-0461",
+      "head": "persistentAccess/2",
+      "body": [
+        "supplyChainPoisoned/2",
+        "stores/3",
+        "groundPath/3",
+        "carries/2",
+        "componentOf/2",
+        "func/2",
+        "flow/3",
+        "link/4"
+      ],
+      "link_demands": [
+        "link"
+      ]
+    },
+    {
+      "id": "V2-0462",
+      "head": "hardwareBackdoorAt/2",
+      "body": [
+        "supplyChainPoisoned/2",
+        "stores/3",
+        "groundPath/3",
+        "carries/2",
+        "componentOf/2",
+        "func/2",
+        "flow/3",
+        "link/4"
+      ],
+      "link_demands": [
+        "link"
+      ]
+    },
+    {
+      "id": "V2-0463",
+      "head": "malwareInstalled/1",
+      "body": [
+        "hardwareBackdoorAt/2",
+        "componentOf/2",
+        "flow/3",
+        "carries/2",
+        "func/2",
+        "attackerControls/2",
+        "toolTargetRole/2"
+      ]
+    },
+    {
+      "id": "V2-0464",
+      "head": "codeExecutionAt/2",
+      "body": [
+        "initialAccess/2",
+        "supplyChainPoisoned/2",
+        "cyberCapability/2",
+        "toolTargetRole/2",
+        "componentOf/2",
+        "role/2",
+        "flow/3",
+        "carries/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0465",
+      "head": "codeExecution/2",
+      "body": [
+        "codeExecution/2",
+        "cyberCapability/2",
+        "toolTargetRole/2",
+        "componentOf/2",
+        "role/2",
+        "flow/3",
+        "carries/2"
+      ]
+    },
+    {
+      "id": "V2-0466",
+      "head": "lateralReach/2",
+      "body": [
+        "codeExecution/2",
+        "componentOf/2",
+        "role/2",
+        "flow/3",
+        "carries/2",
+        "flowProtection/3"
+      ]
+    },
+    {
+      "id": "V2-0467",
+      "head": "impact/2",
+      "body": [
+        "physicalConcealment/2",
+        "componentOf/2",
+        "role/2",
+        "flow/3",
+        "carries/2"
+      ]
+    },
+    {
+      "id": "V2-0468",
+      "head": "exfilPath/2",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "role/2",
+        "flow/3",
+        "carries/2",
+        "func/2",
+        "flowKind/2",
+        "attackerControls/2",
+        "link/4"
+      ],
+      "link_demands": [
+        "link"
+      ]
+    },
+    {
+      "id": "V2-0469",
+      "head": "impact/2",
+      "body": [
+        "exfilPath/2"
+      ]
+    },
+    {
+      "id": "V2-0470",
+      "head": "attackerDataCopy/3",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "asset/2",
+        "groundPath/3",
+        "serviceReadAccess/2",
+        "stores/3"
+      ]
+    },
+    {
+      "id": "V2-0471",
+      "head": "missionCommandSubmission/2",
+      "body": [
+        "initialAccess/2",
+        "groundCommandAccess/2",
+        "componentOf/2",
+        "groundRole/3",
+        "groundPath/3",
+        "carries/2",
+        "flow/3",
+        "flowKind/2",
+        "link/4"
+      ],
+      "link_demands": [
+        "link"
+      ]
+    },
+    {
+      "id": "V2-0472",
+      "head": "initialAccess/2",
+      "body": [
+        "initialAccess/2",
+        "attackerControls/2",
+        "flow/3",
+        "flowKind/2",
+        "componentOf/2",
+        "func/2",
+        "link/4"
+      ],
+      "link_demands": [
+        "link"
+      ]
+    },
+    {
+      "id": "V2-0473",
+      "head": "capturedTraffic/3",
+      "body": [
+        "compromisedInfrastructureAvailable/1",
+        "groundRole/3",
+        "componentOf/2",
+        "groundFoothold/2",
+        "func/2",
+        "flow/3",
+        "flowKind/2",
+        "carries/2"
+      ]
+    },
+    {
+      "id": "V2-0474",
+      "head": "capturedTraffic/3",
+      "body": [
+        "compromisedInfrastructureAvailable/1",
+        "groundRole/3",
+        "componentOf/2",
+        "groundFoothold/2",
+        "func/2",
+        "flow/3",
+        "flowKind/2",
+        "carries/2"
+      ]
+    },
+    {
+      "id": "V2-0475",
+      "head": "capturedTraffic/3",
+      "body": [
+        "compromisedInfrastructureAvailable/1",
+        "groundRole/3",
+        "componentOf/2",
+        "groundFoothold/2",
+        "func/2",
+        "flow/3",
+        "flowKind/2",
+        "carries/2"
+      ]
+    },
+    {
+      "id": "V2-0476",
+      "head": "capturedTraffic/3",
+      "body": [
+        "compromisedInfrastructureAvailable/1",
+        "groundRole/3",
+        "componentOf/2",
+        "groundFoothold/2",
+        "func/2",
+        "flow/3",
+        "flowKind/2",
+        "carries/2"
+      ]
+    },
+    {
+      "id": "V2-0477",
+      "head": "initialAccess/2",
+      "body": [
+        "groundFoothold/2",
+        "groundWriteAccess/2",
+        "stores/3",
+        "groundPath/3",
+        "carries/2",
+        "flow/3",
+        "componentOf/2",
+        "link/4",
+        "func/2"
+      ],
+      "link_demands": [
+        "link"
+      ]
+    },
+    {
+      "id": "V2-0478",
+      "head": "missionCommandSubmission/2",
+      "body": [
+        "groundFoothold/2",
+        "groundCommandAccess/2",
+        "componentOf/2",
+        "groundRole/3",
+        "groundPath/3",
+        "carries/2",
+        "flow/3",
+        "flowKind/2",
+        "link/4"
+      ],
+      "link_demands": [
+        "link"
+      ]
+    },
+    {
+      "id": "V2-0479",
+      "head": "initialAccess/2",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "role/2",
+        "func/2",
+        "flow/3",
+        "carries/2"
+      ]
+    },
+    {
+      "id": "V2-0480",
+      "head": "exfilPath/2",
+      "body": [
+        "initialAccess/2",
+        "missionCommandSubmission/2",
+        "componentOf/2",
+        "func/2",
+        "flow/3",
+        "flowKind/2",
+        "observedDownlink/2"
+      ]
+    },
+    {
+      "id": "V2-0481",
+      "head": "persistentAccess/2",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "func/2",
+        "softwareLoadReach/2",
+        "attackerControls/2",
+        "toolTargetRole/2"
+      ]
+    },
+    {
+      "id": "V2-0482",
+      "head": "securityControlChanged/2",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "role/2",
+        "func/2",
+        "softwareLoadReach/2"
+      ]
+    },
+    {
+      "id": "V2-0483",
+      "head": "invalidInputLoad/2",
+      "body": [
+        "initialAccess/2",
+        "attackerControls/2",
+        "flow/3",
+        "flowKind/2",
+        "componentOf/2",
+        "link/4"
+      ],
+      "link_demands": [
+        "link"
+      ]
+    },
+    {
+      "id": "V2-0484",
+      "head": "codeExecution/2",
+      "body": [
+        "knowledge/2",
+        "cyberCapability/2",
+        "toolTargetRole/2",
+        "componentOf/2",
+        "role/2",
+        "flow/3",
+        "carries/2",
+        "initialAccess/2"
+      ]
+    },
+    {
+      "id": "V2-0485",
+      "head": "initialAccess/2",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "hasInterface/2",
+        "attackerControls/2",
+        "physicalOpportunity/3"
+      ]
+    },
+    {
+      "id": "V2-0486",
+      "head": "maliciousCodeEffect/2",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "hasInterface/2",
+        "flow/3",
+        "carries/2",
+        "role/2",
+        "attackerControls/2",
+        "toolTargetRole/2"
+      ]
+    },
+    {
+      "id": "V2-0487",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "flow/3",
+        "carries/2",
+        "role/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0488",
+      "head": "codeAltered/2",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "hasInterface/2",
+        "attackerControls/2",
+        "physicalOpportunity/3",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0489",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "role/2",
+        "flow/3",
+        "carries/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0490",
+      "head": "groundFoothold/2",
+      "body": [
+        "initialAccess/2",
+        "asset/2",
+        "componentOf/2",
+        "entryPoint/1",
+        "groundPath/3",
+        "attackerControls/2",
+        "credentialScope/3",
+        "groundRole/3"
+      ]
+    },
+    {
+      "id": "V2-0491",
+      "head": "sideChannelData/2",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "role/2",
+        "flow/3",
+        "carries/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0492",
+      "head": "initialAccess/2",
+      "body": [
+        "safeModeInduced/1",
+        "knowledge/2",
+        "missionCommandSubmission/2",
+        "componentOf/2",
+        "safeCallable/2"
+      ]
+    },
+    {
+      "id": "V2-0493",
+      "head": "safeModeAbused/1",
+      "body": [
+        "initialAccess/2",
+        "missionCommandSubmission/2",
+        "componentOf/2",
+        "safeCallable/2"
+      ]
+    },
+    {
+      "id": "V2-0494",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "safeModeAbused/1",
+        "missionCommandSubmission/2",
+        "writableUnit/2",
+        "role/2",
+        "safeCallable/2"
+      ]
+    },
+    {
+      "id": "V2-0495",
+      "head": "malwareInstalled/1",
+      "body": [
+        "safeModeAbused/1",
+        "missionCommandSubmission/2",
+        "componentOf/2",
+        "safeCallable/2",
+        "softwareLoadReach/2",
+        "attackerControls/2",
+        "toolTargetRole/2"
+      ]
+    },
+    {
+      "id": "V2-0496",
+      "head": "initialAccess/2",
+      "body": [
+        "initialAccess/2",
+        "groundCommandAccess/2",
+        "groundPath/3",
+        "carries/2",
+        "componentOf/2",
+        "role/2",
+        "flow/3",
+        "link/4"
+      ],
+      "link_demands": [
+        "link"
+      ]
+    },
+    {
+      "id": "V2-0497",
+      "head": "lateralReach/2",
+      "body": [
+        "initialAccess/2",
+        "flow/3",
+        "flowKind/2",
+        "componentOf/2",
+        "flowProtection/3"
+      ]
+    },
+    {
+      "id": "V2-0498",
+      "head": "supplyChainPoisoned/2",
+      "body": [
+        "initialAccess/2",
+        "initialMode/2",
+        "componentOf/2",
+        "hasInterface/2",
+        "attackerControls/2",
+        "physicalOpportunity/3"
+      ]
+    },
+    {
+      "id": "V2-0499",
+      "head": "evasionEffect/2",
+      "body": [
+        "maliciousCodeEffect/2",
+        "componentOf/2",
+        "role/2",
+        "flow/3",
+        "carries/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0500",
+      "head": "impact/2",
+      "body": [
+        "busReplay/2",
+        "componentOf/2",
+        "func/2",
+        "flow/3",
+        "carries/2",
+        "flowProtection/3"
+      ]
+    },
+    {
+      "id": "V2-0501",
+      "head": "safeModeInduced/1",
+      "body": [
+        "replaySubmitted/2",
+        "carries/2",
+        "flow/3",
+        "componentOf/2",
+        "func/2",
+        "initialMode/2"
+      ]
+    },
+    {
+      "id": "V2-0502",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "stores/3"
+      ]
+    },
+    {
+      "id": "V2-0503",
+      "head": "impact/2",
+      "body": [
+        "onboardValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0504",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "stores/3"
+      ]
+    },
+    {
+      "id": "V2-0505",
+      "head": "codeAltered/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "stores/3",
+        "componentOf/2",
+        "func/2",
+        "flow/3",
+        "carries/2"
+      ]
+    },
+    {
+      "id": "V2-0506",
+      "head": "commandFlowDisrupted/1",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "func/2",
+        "flow/3",
+        "carries/2",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "V2-0507",
+      "head": "commandFlowDisrupted/1",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "func/2",
+        "flow/3",
+        "flowKind/2",
+        "carries/2"
+      ]
+    },
+    {
+      "id": "V2-0508",
+      "head": "telemetryHidden/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "func/2",
+        "flow/3",
+        "flowKind/2",
+        "carries/2"
+      ]
+    },
+    {
+      "id": "V2-0509",
+      "head": "commandFlowDisrupted/1",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "func/2",
+        "flow/3",
+        "carries/2",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "V2-0510",
+      "head": "impact/2",
+      "body": [
+        "commandFlowDisrupted/1"
+      ]
+    },
+    {
+      "id": "V2-0511",
+      "head": "codeAltered/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0512",
+      "head": "codeAltered/2",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "role/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0513",
+      "head": "codeAltered/2",
+      "body": [
+        "persistentAccess/2",
+        "componentOf/2",
+        "func/2",
+        "stores/3"
+      ]
+    },
+    {
+      "id": "V2-0514",
+      "head": "impact/2",
+      "body": [
+        "persistentAccess/2"
+      ]
+    },
+    {
+      "id": "V2-0515",
+      "head": "codeAltered/2",
+      "body": [
+        "initialAccess/2",
+        "componentOf/2",
+        "role/2",
+        "func/2",
+        "exfilPath/2"
+      ]
+    },
+    {
+      "id": "V2-0516",
+      "head": "busReplayBurst/2",
+      "body": [
+        "busReplay/2",
+        "componentOf/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0517",
+      "head": "impact/2",
+      "body": [
+        "busReplayBurst/2"
+      ]
+    },
+    {
+      "id": "V2-0518",
+      "head": "replayCommandBurst/2",
+      "body": [
+        "replaySubmitted/2",
+        "flow/3",
+        "componentOf/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0519",
+      "head": "impact/2",
+      "body": [
+        "replayCommandBurst/2"
+      ]
+    },
+    {
+      "id": "V2-0520",
+      "head": "resourceLoad/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0521",
+      "head": "resourceLoad/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0522",
+      "head": "impact/2",
+      "body": [
+        "resourceLoad/2"
+      ]
+    },
+    {
+      "id": "V2-0523",
+      "head": "impact/2",
+      "body": [
+        "resourceLoad/2"
+      ]
+    },
+    {
+      "id": "V2-0524",
+      "head": "impact/2",
+      "body": [
+        "evasionEffect/2",
+        "onboardValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0525",
+      "head": "impact/2",
+      "body": [
+        "evasionEffect/2",
+        "codeAltered/2"
+      ]
+    },
+    {
+      "id": "V2-0526",
+      "head": "telemetryHidden/2",
+      "body": [
+        "evasionEffect/2",
+        "componentOf/2",
+        "func/2",
+        "flow/3",
+        "carries/2"
+      ]
+    },
+    {
+      "id": "V2-0527",
+      "head": "commandFlowDisrupted/1",
+      "body": [
+        "evasionValueChanged/2",
+        "componentOf/2",
+        "role/2",
+        "func/2",
+        "flow/3",
+        "flowKind/2",
+        "carries/2"
+      ]
+    },
+    {
+      "id": "V2-0528",
+      "head": "telemetryHidden/2",
+      "body": [
+        "evasionValueChanged/2",
+        "componentOf/2",
+        "role/2",
+        "func/2",
+        "flow/3",
+        "carries/2"
+      ]
+    },
+    {
+      "id": "V2-0529",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "attackerControls/2",
+        "componentOf/2",
+        "role/2",
+        "physicalOpportunity/3"
+      ]
+    },
+    {
+      "id": "V2-0530",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "attackerControls/2",
+        "componentOf/2",
+        "role/2",
+        "physicalOpportunity/3",
+        "stores/3"
+      ]
+    },
+    {
+      "id": "V2-0531",
+      "head": "codeAltered/2",
+      "body": [
+        "attackerControls/2",
+        "componentOf/2",
+        "role/2",
+        "physicalOpportunity/3"
+      ]
+    },
+    {
+      "id": "V2-0532",
+      "head": "spoofedInput/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0533",
+      "head": "hardwareEffect/2",
+      "body": [
+        "writableUnit/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0534",
+      "head": "impact/2",
+      "body": [
+        "hardwareEffect/2"
+      ]
+    },
+    {
+      "id": "V2-0535",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0536",
+      "head": "impact/2",
+      "body": [
+        "onboardValueChanged/2"
+      ]
+    },
+    {
+      "id": "V2-0537",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0538",
+      "head": "attackerControls/2",
+      "body": [
+        "procurementOption/3"
+      ]
+    },
+    {
+      "id": "V2-0539",
+      "head": "attackerControls/2",
+      "body": [
+        "procurementOption/3"
+      ]
+    },
+    {
+      "id": "V2-0540",
+      "head": "hardwareEffect/2",
+      "body": [
+        "physicalEffectOn/3",
+        "componentOf/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0541",
+      "head": "attackerControls/2",
+      "body": [
+        "procurementOption/3"
+      ]
+    },
+    {
+      "id": "V2-0542",
+      "head": "missionCommandSubmission/2",
+      "body": [
+        "persistentGroundAccess/2",
+        "groundCommandAccess/2",
+        "componentOf/2",
+        "groundRole/3",
+        "groundPath/3",
+        "carries/2",
+        "flow/3",
+        "flowKind/2",
+        "link/4"
+      ],
+      "link_demands": [
+        "link"
+      ]
+    },
+    {
+      "id": "V2-0543",
+      "head": "recoveredKey/3",
+      "body": [
+        "initialAccess/2",
+        "sideChannelObservable/3",
+        "componentOf/2",
+        "authProcessorFor/2"
+      ]
+    },
+    {
+      "id": "V2-0544",
+      "head": "attackerKeyForFlow/2",
+      "body": [
+        "recoveredKey/3"
+      ]
+    },
+    {
+      "id": "V2-0545",
+      "head": "recoveredKey/3",
+      "body": [
+        "sideChannelData/2",
+        "sideChannelObservable/3",
+        "componentOf/2",
+        "authProcessorFor/2"
+      ]
+    },
+    {
+      "id": "V2-0546",
+      "head": "attackerKeyForFlow/2",
+      "body": [
+        "recoveredKey/3"
+      ]
+    },
+    {
+      "id": "V2-0547",
+      "head": "recoveredKey/3",
+      "body": [
+        "sideChannelData/2",
+        "sideChannelObservable/3",
+        "componentOf/2",
+        "authProcessorFor/2"
+      ]
+    },
+    {
+      "id": "V2-0548",
+      "head": "attackerKeyForFlow/2",
+      "body": [
+        "recoveredKey/3"
+      ]
+    },
+    {
+      "id": "V2-0549",
+      "head": "recoveredKey/3",
+      "body": [
+        "sideChannelData/2",
+        "sideChannelObservable/3",
+        "componentOf/2",
+        "authProcessorFor/2"
+      ]
+    },
+    {
+      "id": "V2-0550",
+      "head": "attackerKeyForFlow/2",
+      "body": [
+        "recoveredKey/3"
+      ]
+    },
+    {
+      "id": "V2-0551",
+      "head": "attackerKeyMaterial/1",
+      "body": [
+        "attackerKeyForFlow/2"
+      ]
+    },
+    {
+      "id": "V2-0552",
+      "head": "lateralReach/2",
+      "body": [
+        "uplinkContactWithKey/3",
+        "onboardCommandDelivery/3",
+        "role/2"
+      ]
+    },
+    {
+      "id": "V2-0553",
+      "head": "persistentAccess/2",
+      "body": [
+        "uplinkContactWithKey/3"
+      ]
+    },
+    {
+      "id": "V2-0554",
+      "head": "dataPath/3",
+      "body": [
+        "flow/3",
+        "carries/2"
+      ]
+    },
+    {
+      "id": "V2-0555",
+      "head": "dataPath/3",
+      "body": [
+        "flow/3",
+        "carries/2",
+        "dataPath/3"
+      ]
+    },
+    {
+      "id": "V2-0556",
+      "head": "capturedTraffic/3",
+      "body": [
+        "observedDownlink/2",
+        "carries/2",
+        "records/3",
+        "stores/3",
+        "componentOf/2",
+        "dataPath/3",
+        "flow/3"
+      ]
+    },
+    {
+      "id": "V2-0557",
+      "head": "poisonedPackageStore/2",
+      "body": [
+        "initialMode/2",
+        "serviceWriteAccess/2",
+        "stores/3"
+      ]
+    },
+    {
+      "id": "V2-0558",
+      "head": "compromisedSoftwareModule/2",
+      "body": [
+        "poisonedPackageStore/2",
+        "dataPath/3",
+        "componentOf/2",
+        "role/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0559",
+      "head": "malwareInstalled/1",
+      "body": [
+        "compromisedSoftwareModule/2"
+      ]
+    },
+    {
+      "id": "V2-0560",
+      "head": "evasionEffect/2",
+      "body": [
+        "compromisedSoftwareModule/2",
+        "flow/3",
+        "carries/2"
+      ]
+    },
+    {
+      "id": "V2-0561",
+      "head": "evasionEffect/2",
+      "body": [
+        "timedExecution/2",
+        "compromisedSoftwareModule/2",
+        "flow/3",
+        "carries/2"
+      ]
+    },
+    {
+      "id": "V2-0562",
+      "head": "capturedTraffic/3",
+      "body": [
+        "evasionEffect/2",
+        "compromisedSoftwareModule/2",
+        "flow/3",
+        "carries/2",
+        "componentOf/2",
+        "flowKind/2",
+        "observedDownlink/2"
+      ]
+    },
+    {
+      "id": "V2-0563",
+      "head": "capturedTraffic/3",
+      "body": [
+        "evasionEffect/2",
+        "compromisedSoftwareModule/2",
+        "flow/3",
+        "carries/2",
+        "componentOf/2",
+        "flowKind/2",
+        "observedDownlink/2"
+      ]
+    },
+    {
+      "id": "V2-0564",
+      "head": "busSequenceAltered/2",
+      "body": [
+        "hardwareFlawAttempt/2",
+        "func/2",
+        "flow/3",
+        "flowKind/2",
+        "carries/2",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "V2-0565",
+      "head": "impact/2",
+      "body": [
+        "busSequenceAltered/2"
+      ]
+    },
+    {
+      "id": "V2-0567",
+      "head": "uplinkContactWithKey/3",
+      "body": [
+        "attackerKeyForFlow/2",
+        "flowKind/2",
+        "flowProtection/3",
+        "flow/3",
+        "componentOf/2",
+        "attackerControls/2",
+        "link/4"
+      ],
+      "link_demands": [
+        "link"
+      ]
+    },
+    {
+      "id": "V2-0568",
+      "head": "onboardCommandDelivery/3",
+      "body": [
+        "componentOf/2",
+        "flow/3",
+        "carries/2"
+      ]
+    },
+    {
+      "id": "V2-0569",
+      "head": "onboardCommandDelivery/3",
+      "body": [
+        "componentOf/2",
+        "onboardCommandRoute/4"
+      ]
+    },
+    {
+      "id": "V2-0570",
+      "head": "authenticatedAt/2",
+      "body": [
+        "entryPoint/1",
+        "attackerControls/2",
+        "credentialScope/3"
+      ]
+    },
+    {
+      "id": "V2-0571",
+      "head": "authenticatedAt/2",
+      "body": [
+        "groundRoute/2",
+        "attackerControls/2",
+        "credentialScope/3"
+      ]
+    },
+    {
+      "id": "V2-0572",
+      "head": "authenticatedAt/2",
+      "body": [
+        "groundCredentialMove/2",
+        "attackerControls/2",
+        "credentialScope/3"
+      ]
+    },
+    {
+      "id": "V2-0573",
+      "head": "groundCredentialMove/2",
+      "body": [
+        "authenticatedAt/2",
+        "groundSessionScope/3",
+        "flow/3",
+        "componentOf/2",
+        "asset/2"
+      ]
+    },
+    {
+      "id": "V2-0574",
+      "head": "groundCredentialMove/2",
+      "body": [
+        "authenticatedAt/2",
+        "groundSessionScope/3",
+        "groundPath/3",
+        "componentOf/2",
+        "asset/2"
+      ]
+    },
+    {
+      "id": "V2-0575",
+      "head": "groundLateralReach/2",
+      "body": [
+        "groundCredentialMove/2"
+      ]
+    },
+    {
+      "id": "V2-0576",
+      "head": "groundFoothold/2",
+      "body": [
+        "groundLateralReach/2",
+        "dataPath/3",
+        "componentOf/2",
+        "asset/2"
+      ]
+    },
+    {
+      "id": "V2-0577",
+      "head": "lateralReach/2",
+      "body": [
+        "authenticatedAt/2",
+        "groundRoute/2",
+        "componentOf/2",
+        "groundRole/3"
+      ]
+    },
+    {
+      "id": "V2-0578",
+      "head": "payloadStaged/3",
+      "body": [
+        "groundFoothold/2",
+        "cyberCapability/2"
+      ]
+    },
+    {
+      "id": "V2-0579",
+      "head": "cyberCapability/2",
+      "body": [
+        "attackerControls/2"
+      ]
+    },
+    {
+      "id": "V2-0580",
+      "head": "maliciousCodeEffect/2",
+      "body": [
+        "payloadStaged/3",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0581",
+      "head": "initialAccess/2",
+      "body": [
+        "entryPoint/1",
+        "componentOf/2",
+        "asset/2",
+        "groundPath/3",
+        "carries/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0582",
+      "head": "flooding/2",
+      "body": [
+        "initialAccess/2",
+        "entryPoint/1",
+        "componentOf/2",
+        "asset/2",
+        "groundPath/3",
+        "carries/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0583",
+      "head": "impact/2",
+      "body": [
+        "flooding/2",
+        "groundPath/3",
+        "carries/2",
+        "componentOf/2",
+        "asset/2",
+        "flow/3",
+        "flowKind/2"
+      ]
+    },
+    {
+      "id": "V2-0584",
+      "head": "initialAccess/2",
+      "body": [
+        "entryPoint/1",
+        "attackerControls/2",
+        "credentialScope/3",
+        "flow/3",
+        "carries/2",
+        "componentOf/2",
+        "role/2"
+      ]
+    },
+    {
+      "id": "V2-0585",
+      "head": "supplyChainPoisoned/2",
+      "body": [
+        "entryPoint/1",
+        "attackerControls/2",
+        "credentialScope/3",
+        "flow/3",
+        "carries/2",
+        "componentOf/2",
+        "role/2",
+        "func/2",
+        "dataPath/3",
+        "cyberCapability/2",
+        "toolTargetRole/2"
+      ]
+    },
+    {
+      "id": "V2-0586",
+      "head": "codeExecutionAt/2",
+      "body": [
+        "initialAccess/2",
+        "supplyChainPoisoned/2",
+        "entryPoint/1",
+        "componentOf/2",
+        "role/2",
+        "dataPath/3",
+        "cyberCapability/2",
+        "toolTargetRole/2"
+      ]
+    },
+    {
+      "id": "ex_0009_02_execute_through_reachable_os_management_service",
+      "head": "codeExecution/2",
+      "body": [
+        "codeExecutionAt/2",
+        "flow/3",
+        "carries/2",
+        "flowProtection/3",
+        "componentOf/2",
+        "role/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "V2-0588",
+      "head": "codeExecution/2",
+      "body": [
+        "codeExecutionAt/2"
+      ]
+    },
+    {
+      "id": "lm_0002_traverse_unsegregated_bus_from_compromised_software",
+      "head": "lateralReach/2",
+      "body": [
+        "codeExecutionAt/2",
+        "flow/3",
+        "carries/2",
+        "flowProtection/3",
+        "componentOf/2"
+      ]
+    },
+    {
+      "id": "V2-0590",
+      "head": "writableUnit/2",
+      "body": [
+        "codeExecution/2",
+        "lateralReach/2",
+        "func/2"
+      ]
+    },
+    {
+      "id": "ex_0012_06_alter_payload_data_at_writable_processor",
+      "head": "onboardValueChanged/2",
+      "body": [
+        "writableUnit/2",
+        "role/2",
+        "dataPath/3",
+        "componentOf/2"
+      ]
+    }
+  ]
+}

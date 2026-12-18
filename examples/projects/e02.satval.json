@@ -1,0 +1,659 @@
+{
+  "schema_version": 1,
+  "name": "e02_component_cross_sat_linked",
+  "statements": [
+    {
+      "id": "s000001",
+      "source": "% c12: component-level cross-satellite pivot from a relay spacecraft component\n% into a target spacecraft component over a frame-compatible ISL path.\n\nattackGoal(lateralMovementComp(red_team, relay_isl_router, sat_relay, target_payload_gateway, sat_target)).",
+      "fact": {
+        "predicate": "attackGoal",
+        "arguments": [
+          "lateralMovementComp(red_team, relay_isl_router, sat_relay, target_payload_gateway, sat_target)"
+        ]
+      }
+    },
+    {
+      "id": "s000002",
+      "source": "\n\nattacker(red_team).",
+      "fact": {
+        "predicate": "attacker",
+        "arguments": [
+          "red_team"
+        ]
+      }
+    },
+    {
+      "id": "s000003",
+      "source": "\nattackerLocated(red_team).",
+      "fact": {
+        "predicate": "attackerLocated",
+        "arguments": [
+          "red_team"
+        ]
+      }
+    },
+    {
+      "id": "s000004",
+      "source": "\nsatellite(sat_relay).",
+      "fact": {
+        "predicate": "satellite",
+        "arguments": [
+          "sat_relay"
+        ]
+      }
+    },
+    {
+      "id": "s000005",
+      "source": "\nsatellite(sat_target).",
+      "fact": {
+        "predicate": "satellite",
+        "arguments": [
+          "sat_target"
+        ]
+      }
+    },
+    {
+      "id": "s000006",
+      "source": "\nosintAvailable(sat_relay).",
+      "fact": {
+        "predicate": "osintAvailable",
+        "arguments": [
+          "sat_relay"
+        ]
+      }
+    },
+    {
+      "id": "s000007",
+      "source": "\n\nreconSourceAvailable(sat_relay, open_source, rf_link).",
+      "fact": {
+        "predicate": "reconSourceAvailable",
+        "arguments": [
+          "sat_relay",
+          "open_source",
+          "rf_link"
+        ]
+      }
+    },
+    {
+      "id": "s000008",
+      "source": "\nreconSourceAvailable(sat_relay, open_source, command).",
+      "fact": {
+        "predicate": "reconSourceAvailable",
+        "arguments": [
+          "sat_relay",
+          "open_source",
+          "command"
+        ]
+      }
+    },
+    {
+      "id": "s000009",
+      "source": "\n\ncomponentOf(red_team_sdr_tx, red_team).",
+      "fact": {
+        "predicate": "componentOf",
+        "arguments": [
+          "red_team_sdr_tx",
+          "red_team"
+        ]
+      }
+    },
+    {
+      "id": "s000010",
+      "source": "\ncomponentOf(red_team_sdr_rx, red_team).",
+      "fact": {
+        "predicate": "componentOf",
+        "arguments": [
+          "red_team_sdr_rx",
+          "red_team"
+        ]
+      }
+    },
+    {
+      "id": "s000011",
+      "source": "\nhasRFTransmitter(red_team_sdr_tx).",
+      "fact": {
+        "predicate": "hasRFTransmitter",
+        "arguments": [
+          "red_team_sdr_tx"
+        ]
+      }
+    },
+    {
+      "id": "s000012",
+      "source": "\nhasRFReceiver(red_team_sdr_rx).",
+      "fact": {
+        "predicate": "hasRFReceiver",
+        "arguments": [
+          "red_team_sdr_rx"
+        ]
+      }
+    },
+    {
+      "id": "s000013",
+      "source": "\nrfEndpoint(red_team_sdr_tx, uplink).",
+      "fact": {
+        "predicate": "rfEndpoint",
+        "arguments": [
+          "red_team_sdr_tx",
+          "uplink"
+        ]
+      }
+    },
+    {
+      "id": "s000014",
+      "source": "\nrfEndpoint(red_team_sdr_rx, downlink).",
+      "fact": {
+        "predicate": "rfEndpoint",
+        "arguments": [
+          "red_team_sdr_rx",
+          "downlink"
+        ]
+      }
+    },
+    {
+      "id": "s000015",
+      "source": "\n\ncomponentOf(relay_rf_frontend, sat_relay).",
+      "fact": {
+        "predicate": "componentOf",
+        "arguments": [
+          "relay_rf_frontend",
+          "sat_relay"
+        ]
+      }
+    },
+    {
+      "id": "s000016",
+      "source": "\ncomponentOf(relay_isl_router, sat_relay).",
+      "fact": {
+        "predicate": "componentOf",
+        "arguments": [
+          "relay_isl_router",
+          "sat_relay"
+        ]
+      }
+    },
+    {
+      "id": "s000017",
+      "source": "\ncomponentOf(target_payload_gateway, sat_target).",
+      "fact": {
+        "predicate": "componentOf",
+        "arguments": [
+          "target_payload_gateway",
+          "sat_target"
+        ]
+      }
+    },
+    {
+      "id": "s000018",
+      "source": "\n\nhasRFReceiver(relay_rf_frontend).",
+      "fact": {
+        "predicate": "hasRFReceiver",
+        "arguments": [
+          "relay_rf_frontend"
+        ]
+      }
+    },
+    {
+      "id": "s000019",
+      "source": "\nhasRFTransmitter(relay_rf_frontend).",
+      "fact": {
+        "predicate": "hasRFTransmitter",
+        "arguments": [
+          "relay_rf_frontend"
+        ]
+      }
+    },
+    {
+      "id": "s000020",
+      "source": "\nrfEndpoint(relay_rf_frontend, uplink).",
+      "fact": {
+        "predicate": "rfEndpoint",
+        "arguments": [
+          "relay_rf_frontend",
+          "uplink"
+        ]
+      }
+    },
+    {
+      "id": "s000021",
+      "source": "\nrfEndpoint(relay_rf_frontend, downlink).",
+      "fact": {
+        "predicate": "rfEndpoint",
+        "arguments": [
+          "relay_rf_frontend",
+          "downlink"
+        ]
+      }
+    },
+    {
+      "id": "s000022",
+      "source": "\nprovidesTelemetry(relay_rf_frontend).",
+      "fact": {
+        "predicate": "providesTelemetry",
+        "arguments": [
+          "relay_rf_frontend"
+        ]
+      }
+    },
+    {
+      "id": "s000023",
+      "source": "\nspaceProtocolInfo(relay_rf_frontend, uplink, relay_tc_frontend, ccsds_tc, plain).",
+      "fact": {
+        "predicate": "spaceProtocolInfo",
+        "arguments": [
+          "relay_rf_frontend",
+          "uplink",
+          "relay_tc_frontend",
+          "ccsds_tc",
+          "plain"
+        ]
+      }
+    },
+    {
+      "id": "s000024",
+      "source": "\nspaceProtocolInfo(relay_rf_frontend, downlink, relay_tm_frontend, ccsds_tm, plain).",
+      "fact": {
+        "predicate": "spaceProtocolInfo",
+        "arguments": [
+          "relay_rf_frontend",
+          "downlink",
+          "relay_tm_frontend",
+          "ccsds_tm",
+          "plain"
+        ]
+      }
+    },
+    {
+      "id": "s000025",
+      "source": "\nnetworkServiceInfo(relay_rf_frontend, relay_tc_frontend, rf, 0, user).",
+      "fact": {
+        "predicate": "networkServiceInfo",
+        "arguments": [
+          "relay_rf_frontend",
+          "relay_tc_frontend",
+          "rf",
+          "0",
+          "user"
+        ]
+      }
+    },
+    {
+      "id": "s000026",
+      "source": "\nprotocolAuthService(relay_rf_frontend, uplink, ccsds_tc, disabled).",
+      "fact": {
+        "predicate": "protocolAuthService",
+        "arguments": [
+          "relay_rf_frontend",
+          "uplink",
+          "ccsds_tc",
+          "disabled"
+        ]
+      }
+    },
+    {
+      "id": "s000027",
+      "source": "\nprotocolConfService(relay_rf_frontend, downlink, ccsds_tm, disabled).",
+      "fact": {
+        "predicate": "protocolConfService",
+        "arguments": [
+          "relay_rf_frontend",
+          "downlink",
+          "ccsds_tm",
+          "disabled"
+        ]
+      }
+    },
+    {
+      "id": "s000028",
+      "source": "\nvulExists(relay_rf_frontend, relay_frontend_rce, relay_tc_frontend, remoteExploit, privEscalation).",
+      "fact": {
+        "predicate": "vulExists",
+        "arguments": [
+          "relay_rf_frontend",
+          "relay_frontend_rce",
+          "relay_tc_frontend",
+          "remoteExploit",
+          "privEscalation"
+        ]
+      }
+    },
+    {
+      "id": "s000029",
+      "source": "\n\nflatBusArchitecture(sat_relay).",
+      "fact": {
+        "predicate": "flatBusArchitecture",
+        "arguments": [
+          "sat_relay"
+        ]
+      }
+    },
+    {
+      "id": "s000030",
+      "source": "\ninternalBusConnection(relay_rf_frontend, relay_isl_router, ttc_internal).",
+      "fact": {
+        "predicate": "internalBusConnection",
+        "arguments": [
+          "relay_rf_frontend",
+          "relay_isl_router",
+          "ttc_internal"
+        ]
+      }
+    },
+    {
+      "id": "s000031",
+      "source": "\n% Example-specific vulnerable bus handler: remote means reachable from another\n% component, not necessarily from the Internet. Flat bus access alone is not RCE.\nnetworkServiceInfo(relay_isl_router, relay_router_bus_agent, bus, 0, router_fw).",
+      "fact": {
+        "predicate": "networkServiceInfo",
+        "arguments": [
+          "relay_isl_router",
+          "relay_router_bus_agent",
+          "bus",
+          "0",
+          "router_fw"
+        ]
+      }
+    },
+    {
+      "id": "s000032",
+      "source": "\nvulExists(relay_isl_router, relay_router_bus_weakness, relay_router_bus_agent, remoteExploit, execCode).",
+      "fact": {
+        "predicate": "vulExists",
+        "arguments": [
+          "relay_isl_router",
+          "relay_router_bus_weakness",
+          "relay_router_bus_agent",
+          "remoteExploit",
+          "execCode"
+        ]
+      }
+    },
+    {
+      "id": "s000033",
+      "source": "\n\nislEndpoint(relay_isl_router).",
+      "fact": {
+        "predicate": "islEndpoint",
+        "arguments": [
+          "relay_isl_router"
+        ]
+      }
+    },
+    {
+      "id": "s000034",
+      "source": "\nislEndpoint(target_payload_gateway).",
+      "fact": {
+        "predicate": "islEndpoint",
+        "arguments": [
+          "target_payload_gateway"
+        ]
+      }
+    },
+    {
+      "id": "s000035",
+      "source": "\nnetworkServiceInfo(target_payload_gateway, target_isl_service, isl, 0, payload_fw).",
+      "fact": {
+        "predicate": "networkServiceInfo",
+        "arguments": [
+          "target_payload_gateway",
+          "target_isl_service",
+          "isl",
+          "0",
+          "payload_fw"
+        ]
+      }
+    },
+    {
+      "id": "s000036",
+      "source": "\n% The final pivot requires a target foothold as well as an available ISL window.\n% These named weaknesses are hypothetical example assumptions, not public CVEs.\nvulExists(target_payload_gateway, target_isl_parser_weakness, target_isl_service, remoteExploit, execCode).",
+      "fact": {
+        "predicate": "vulExists",
+        "arguments": [
+          "target_payload_gateway",
+          "target_isl_parser_weakness",
+          "target_isl_service",
+          "remoteExploit",
+          "execCode"
+        ]
+      }
+    },
+    {
+      "id": "s000037",
+      "source": "\n",
+      "fact": null
+    }
+  ],
+  "scenario": {
+    "time": {
+      "start_utc": "2026-05-14T00:00:00Z",
+      "end_utc": "2026-05-14T12:00:00Z",
+      "step_seconds": 300
+    },
+    "frequency_map": {
+      "KU_up": "14.25e9",
+      "KU_dn": "11.70e9"
+    },
+    "isl_constraints": {
+      "max_isl_range_km": 2500.0,
+      "check_earth_los": true
+    },
+    "entities": {
+      "attacker": {
+        "id": "red_team",
+        "location": {
+          "lat_deg": 37.5665,
+          "lon_deg": 126.978,
+          "alt_m": 50.0
+        },
+        "constraints": {
+          "min_elev_att_to_sat_deg": 10.0,
+          "min_elev_gs_to_sat_deg": 10.0
+        },
+        "rf": {
+          "uplink_tx": {
+            "freq": "KU_up",
+            "power_w": 100.0,
+            "antenna_gain_dbi": 35.0,
+            "bandwidth_hz": "1.0e6",
+            "modulation": "BPSK",
+            "waveform": "satval_cmd_uplink"
+          },
+          "downlink_rx": {
+            "freq": "KU_dn",
+            "antenna_gain_dbi": 35.0,
+            "bandwidth_hz": "1.0e6",
+            "noise_figure_db": 4.0,
+            "required_snr_db": 3.0,
+            "required_cn0_dbhz": null,
+            "modulation": "BPSK",
+            "waveform": "satval_downlink"
+          },
+          "uplink_rx": {
+            "freq": "KU_up",
+            "antenna_gain_dbi": 35.0,
+            "bandwidth_hz": "1.0e6",
+            "noise_figure_db": 4.0,
+            "required_snr_db": 3.0,
+            "required_cn0_dbhz": null,
+            "modulation": "BPSK",
+            "waveform": "satval_cmd_uplink"
+          },
+          "downlink_tx": {
+            "freq": "KU_dn",
+            "power_w": 100.0,
+            "antenna_gain_dbi": 35.0,
+            "bandwidth_hz": "1.0e6",
+            "modulation": "BPSK",
+            "waveform": "satval_downlink"
+          }
+        }
+      },
+      "satellite": [
+        {
+          "id": "sat_relay",
+          "trust_domain": "smoke_ops",
+          "rf_component": "ttc_rf_frontend_module_relay",
+          "isl": {
+            "frame_class": "smoke_laser_isl_v1",
+            "protocol": "smoke_mesh_isl_v1",
+            "auth_domain": "smoke_crosslink_keys",
+            "role": "relay"
+          },
+          "rf": {
+            "uplink_freq": "KU_up",
+            "downlink_freq": "KU_dn",
+            "uplink_rx": {
+              "antenna_gain_dbi": 25.0,
+              "bandwidth_hz": "1.0e6",
+              "noise_figure_db": 5.0,
+              "required_snr_db": 3.0,
+              "required_cn0_dbhz": null,
+              "modulations": [
+                "BPSK"
+              ],
+              "waveforms": [
+                "satval_cmd_uplink"
+              ]
+            },
+            "downlink_tx": {
+              "power_w": 10.0,
+              "antenna_gain_dbi": 25.0,
+              "bandwidth_hz": "1.0e6",
+              "modulations": [
+                "BPSK"
+              ],
+              "waveforms": [
+                "satval_downlink"
+              ]
+            }
+          },
+          "orbit": {
+            "tle": {
+              "name": "STARLINK-3570",
+              "line1": "1 51882U 22022AG  26134.09827711 -.00000330  00000-0 -26156-5 0  9996",
+              "line2": "2 51882  53.2183  65.4989 0001504  87.7889 272.3276 15.08836300233175"
+            }
+          }
+        },
+        {
+          "id": "sat_target",
+          "trust_domain": "smoke_ops",
+          "rf_component": "ttc_rf_frontend_module_target",
+          "isl": {
+            "frame_class": "smoke_laser_isl_v1",
+            "protocol": "smoke_mesh_isl_v1",
+            "auth_domain": "smoke_crosslink_keys",
+            "role": "endpoint"
+          },
+          "rf": {
+            "uplink_freq": "KU_up",
+            "downlink_freq": "KU_dn",
+            "uplink_rx": {
+              "antenna_gain_dbi": 25.0,
+              "bandwidth_hz": "1.0e6",
+              "noise_figure_db": 5.0,
+              "required_snr_db": 3.0,
+              "required_cn0_dbhz": null,
+              "modulations": [
+                "BPSK"
+              ],
+              "waveforms": [
+                "satval_cmd_uplink"
+              ]
+            },
+            "downlink_tx": {
+              "power_w": 10.0,
+              "antenna_gain_dbi": 25.0,
+              "bandwidth_hz": "1.0e6",
+              "modulations": [
+                "BPSK"
+              ],
+              "waveforms": [
+                "satval_downlink"
+              ]
+            }
+          },
+          "orbit": {
+            "tle": {
+              "name": "STARLINK-5154",
+              "line1": "1 54176U 22141V   26134.09499874 -.00000077  00000-0  13242-4 0  9990",
+              "line2": "2 54176  53.2183  70.3577 0001342  65.6522 294.4610 15.08840405195738"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "diagram": {
+    "nodes": {
+      "red_team": {
+        "label": "red_team",
+        "dfd_type": "external_entity",
+        "x": 0,
+        "y": 0
+      },
+      "sat_relay": {
+        "label": "sat_relay",
+        "dfd_type": "external_entity",
+        "x": 260,
+        "y": 0
+      },
+      "sat_target": {
+        "label": "sat_target",
+        "dfd_type": "external_entity",
+        "x": 520,
+        "y": 0
+      },
+      "red_team_sdr_tx": {
+        "label": "red_team_sdr_tx",
+        "dfd_type": "process",
+        "x": 780,
+        "y": 0
+      },
+      "red_team_sdr_rx": {
+        "label": "red_team_sdr_rx",
+        "dfd_type": "process",
+        "x": 0,
+        "y": 180
+      },
+      "relay_rf_frontend": {
+        "label": "relay_rf_frontend",
+        "dfd_type": "process",
+        "x": 260,
+        "y": 180
+      },
+      "relay_isl_router": {
+        "label": "relay_isl_router",
+        "dfd_type": "process",
+        "x": 520,
+        "y": 180
+      },
+      "target_payload_gateway": {
+        "label": "target_payload_gateway",
+        "dfd_type": "process",
+        "x": 780,
+        "y": 180
+      }
+    },
+    "boundaries": [],
+    "viewport": {
+      "x": 0,
+      "y": 0,
+      "zoom": 1
+    }
+  },
+  "analysis": {
+    "target_ids": [
+      "target_payload_gateway"
+    ]
+  },
+  "provenance": {
+    "static_name": "static.P",
+    "static_sha256": "5936f8bd9ff4bf3c927236fd56a3471165d16d5bfba6ee55130b68fc9ab74248",
+    "scenario_sources": {
+      "scenario.yaml": "time:\n  start_utc: \"2026-05-14T00:00:00Z\"\n  end_utc: \"2026-05-14T12:00:00Z\"\n  step_seconds: 300\n\nfrequency_map:\n  KU_up: 14.25e9\n  KU_dn: 11.70e9\n\nisl_constraints:\n  max_isl_range_km: 2500.0\n  check_earth_los: true\n\ninclude:\n  attacker: \"../common/attacker_red_team.yaml\"\n  satellites:\n    - \"../common/sat_relay.yaml\"\n    - \"../common/sat_target.yaml\"\n",
+      "../common/attacker_red_team.yaml": "id: \"red_team\"\n\nlocation:\n  lat_deg: 37.5665\n  lon_deg: 126.9780\n  alt_m: 50.0\n\nconstraints:\n  min_elev_att_to_sat_deg: 10.0\n  min_elev_gs_to_sat_deg: 10.0\n\nrf:\n  uplink_tx:\n    freq: \"KU_up\"\n    power_w: 100.0\n    antenna_gain_dbi: 35.0\n    bandwidth_hz: 1.0e6\n    modulation: \"BPSK\"\n    waveform: \"satval_cmd_uplink\"\n\n  downlink_rx:\n    freq: \"KU_dn\"\n    antenna_gain_dbi: 35.0\n    bandwidth_hz: 1.0e6\n    noise_figure_db: 4.0\n    required_snr_db: 3.0\n    required_cn0_dbhz: null\n    modulation: \"BPSK\"\n    waveform: \"satval_downlink\"\n\n  uplink_rx:\n    freq: \"KU_up\"\n    antenna_gain_dbi: 35.0\n    bandwidth_hz: 1.0e6\n    noise_figure_db: 4.0\n    required_snr_db: 3.0\n    required_cn0_dbhz: null\n    modulation: \"BPSK\"\n    waveform: \"satval_cmd_uplink\"\n\n  downlink_tx:\n    freq: \"KU_dn\"\n    power_w: 100.0\n    antenna_gain_dbi: 35.0\n    bandwidth_hz: 1.0e6\n    modulation: \"BPSK\"\n    waveform: \"satval_downlink\"\n",
+      "../common/sat_relay.yaml": "id: \"sat_relay\"\ntrust_domain: \"smoke_ops\"\nrf_component: \"ttc_rf_frontend_module_relay\"\n\nisl:\n  frame_class: \"smoke_laser_isl_v1\"\n  protocol: \"smoke_mesh_isl_v1\"\n  auth_domain: \"smoke_crosslink_keys\"\n  role: \"relay\"\n\nrf:\n  uplink_freq: \"KU_up\"\n  downlink_freq: \"KU_dn\"\n  uplink_rx:\n    antenna_gain_dbi: 25.0\n    bandwidth_hz: 1.0e6\n    noise_figure_db: 5.0\n    required_snr_db: 3.0\n    required_cn0_dbhz: null\n    modulations: [\"BPSK\"]\n    waveforms: [\"satval_cmd_uplink\"]\n  downlink_tx:\n    power_w: 10.0\n    antenna_gain_dbi: 25.0\n    bandwidth_hz: 1.0e6\n    modulations: [\"BPSK\"]\n    waveforms: [\"satval_downlink\"]\n\norbit:\n  tle:\n    name: \"STARLINK-3570\"\n    line1: \"1 51882U 22022AG  26134.09827711 -.00000330  00000-0 -26156-5 0  9996\"\n    line2: \"2 51882  53.2183  65.4989 0001504  87.7889 272.3276 15.08836300233175\"\n",
+      "../common/sat_target.yaml": "id: \"sat_target\"\ntrust_domain: \"smoke_ops\"\nrf_component: \"ttc_rf_frontend_module_target\"\n\nisl:\n  frame_class: \"smoke_laser_isl_v1\"\n  protocol: \"smoke_mesh_isl_v1\"\n  auth_domain: \"smoke_crosslink_keys\"\n  role: \"endpoint\"\n\nrf:\n  uplink_freq: \"KU_up\"\n  downlink_freq: \"KU_dn\"\n  uplink_rx:\n    antenna_gain_dbi: 25.0\n    bandwidth_hz: 1.0e6\n    noise_figure_db: 5.0\n    required_snr_db: 3.0\n    required_cn0_dbhz: null\n    modulations: [\"BPSK\"]\n    waveforms: [\"satval_cmd_uplink\"]\n  downlink_tx:\n    power_w: 10.0\n    antenna_gain_dbi: 25.0\n    bandwidth_hz: 1.0e6\n    modulations: [\"BPSK\"]\n    waveforms: [\"satval_downlink\"]\n\norbit:\n  tle:\n    name: \"STARLINK-5154\"\n    line1: \"1 54176U 22141V   26134.09499874 -.00000077  00000-0  13242-4 0  9990\"\n    line2: \"2 54176  53.2183  70.3577 0001342  65.6522 294.4610 15.08840405195738\"\n"
+    }
+  },
+  "extensions": {}
+}

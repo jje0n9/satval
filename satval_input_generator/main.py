@@ -8,7 +8,8 @@ from itertools import combinations
 from pathlib import Path
 from typing import Any, Optional, List, Dict, Tuple
 
-from skyfield.api import load
+from .orbit_engine import OrbitEngine
+from .antenna import RFPointing
 
 from .constants import *
 from .utils import *
@@ -28,9 +29,9 @@ def main() -> None:
     ap.add_argument("--scenario", required=True)
     ap.add_argument("--static",   required=True)
     ap.add_argument("--rules",    default=None,
-                    help="SatVAL rules file. Reserved for demand-index provenance.")
+                    help="SatVAL rules file used for input contracts and the default dependency index.")
     ap.add_argument("--rule-index", default=str(DEFAULT_RULE_INDEX_PATH),
-                    help="JSON rule index used to compute goal-demand slicing. Defaults to the bundled SatVAL index.")
+                    help="Custom JSON dependency index. By default, derive the index from --rules, or use the bundled index when --rules is omitted.")
     ap.add_argument("--out",      default="output/input.P")
     ap.add_argument(
         "--contact-index",
@@ -64,18 +65,34 @@ def main() -> None:
     run_started_at = datetime.now(timezone.utc)
     run_started_monotonic = time.perf_counter()
 
+    static_text = Path(args.static).read_text(encoding="utf-8").rstrip() + "\n"
+    from satval_rules.contracts import validate_operating_modes, validate_rf_directions
+    validate_rf_directions(static_text)
+    validate_operating_modes(static_text)
     s_path = Path(args.scenario)
     sc     = load_scenario(s_path)
-    ts     = load.timescale()
+    ts     = OrbitEngine()
+    ts.from_datetime(sc.time.start)
+    ts.from_datetime(sc.time.end)
 
-    static_text = Path(args.static).read_text(encoding="utf-8").rstrip() + "\n"
     base_rules_text: Optional[str] = None
     primitive_predicates: set[str] = set()
     if args.rules:
         base_rules_text = Path(args.rules).read_text(encoding="utf-8-sig")
         primitive_predicates = extract_primitive_predicates_from_rules(base_rules_text)
+        if "% Reviewed semantic contracts (2026-11-05)." in base_rules_text:
+            from satval_rules.inspect import validate_static_scope, contract_gaps
+            validate_static_scope(static_text)
+            contract_report = contract_gaps(static_text, base_rules_text)
+            contract_path = Path(args.out).with_name(Path(args.out).stem + "_rule_contracts.json")
+            contract_path.parent.mkdir(parents=True, exist_ok=True)
+            contract_path.write_text(json.dumps(contract_report, indent=2) + "\n", encoding="utf-8")
+            print("[RULE CONTRACTS] Input assumptions and possible missing branch conditions: " + str(contract_path))
     rule_index_path = Path(args.rule_index) if args.rule_index else None
-    rule_index_entries = load_rule_index(rule_index_path)
+    if base_rules_text and rule_index_path and rule_index_path.resolve() == DEFAULT_RULE_INDEX_PATH.resolve():
+        rule_index_entries = index_rules_text(base_rules_text)
+    else:
+        rule_index_entries = load_rule_index(rule_index_path)
     demand_profile = build_demand_profile(
         static_text,
         rule_index_entries,
@@ -115,9 +132,10 @@ def main() -> None:
                 print(f"[WARN] {sat.id} has multiple RF components in static facts: {comps}")
 
     sky_sats = {
-        sat.id: EarthSatellite(sat.tle_l1, sat.tle_l2, sat.tle_name, ts)
+        sat.id: ts.satellite(sat.tle_l1, sat.tle_l2, sat.tle_name)
         for sat in sc.sats
     }
+    pointing = RFPointing(sc, ts, sky_sats)
 
     times       = iter_times(sc.time.start, sc.time.end, sc.time.step_s)
     rogue_pairs = [(r, t) for r in sc.rogue_sats for t in sc.normal_sats]
@@ -162,7 +180,7 @@ def main() -> None:
         series = {k: {} for k in GROUND_KEYS}
 
         for dt in times:
-            fl = eval_ground_flags(sc, sat, sky, ts, dt)
+            fl = eval_ground_flags(sc, sat, sky, ts, dt, pointing)
             series["att_ul"][dt] = fl.att_ul
             series["sat_dl"][dt] = fl.sat_dl
             if sc.gs:
@@ -199,7 +217,7 @@ def main() -> None:
             series = {k: {} for k in ROGUE_KEYS}
 
             for dt in times:
-                fl = eval_rogue_flags(sc, rogue, sky_r, target, sky_t, ts, dt)
+                fl = eval_rogue_flags(sc, rogue, sky_r, target, sky_t, ts, dt, pointing)
                 series["rogue_ul"][dt]  = fl.rogue_ul
                 series["target_dl"][dt] = fl.target_dl
                 series["rogue_gs"][dt]  = fl.rogue_gs
@@ -508,6 +526,8 @@ def main() -> None:
 
     time_json_path = out_path.with_name(out_path.stem + "_time_analysis.json")
     time_report = {
+        "orbit_engine": ts.identity,
+        "rf_pointing": pointing.report(),
         "scenario": s_path.name,
         "period": {
             "start": iso_z(sc.time.start),
@@ -583,7 +603,7 @@ def main() -> None:
     }
     preprocessing_metadata_json_path.write_text(
         json.dumps(
-            preprocessing_metadata_report(
+            {"orbit_engine": ts.identity, **preprocessing_metadata_report(
                 args=args,
                 sc=sc,
                 demand_profile=demand_profile,
@@ -600,7 +620,7 @@ def main() -> None:
                 run_started_at=run_started_at,
                 run_finished_at=run_finished_at,
                 elapsed_sec=time.perf_counter() - run_started_monotonic,
-            ),
+            )},
             indent=2,
             ensure_ascii=False,
         ),

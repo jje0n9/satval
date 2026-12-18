@@ -1,0 +1,26 @@
+:- table attacker/1.
+:- table componentOf/2.
+:- table execCode/2.
+:- table hasVirtualizationBoundary/1.
+:- table internalBusConnection/3.
+:- table virtEscape/3.
+attacker(_) :- fail.
+componentOf(_,_) :- fail.
+execCode(_,_) :- fail.
+hasVirtualizationBoundary(_) :- fail.
+internalBusConnection(_,_,_) :- fail.
+virtEscape(_,_,_) :- fail.
+% SatVAL_rules.P:3318
+virtEscape(Att, SrcComp, DstComp) :-
+      attacker(Att),
+      execCode(SrcComp, _),
+      componentOf(SrcComp, Sat),
+      componentOf(DstComp, Sat),
+      hasVirtualizationBoundary(SrcComp),
+      internalBusConnection(SrcComp, DstComp, _Proto).
+execCode(vm_src,user).
+componentOf(vm_src,vm_sat).
+componentOf(vm_dst,vm_sat).
+hasVirtualizationBoundary(vm_src).
+internalBusConnection(vm_src,vm_dst,ipc).
+run :- ((virtEscape(a,vm_src,vm_dst)) -> writeln('CONTROL_UNEXPECTED:virtualization_escape') ; writeln('CONTROL_NOT_DERIVED:virtualization_escape')), halt.

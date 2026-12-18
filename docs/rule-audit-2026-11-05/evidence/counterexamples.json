@@ -1,0 +1,202 @@
+[
+  {
+    "id": "flat_bus_exec",
+    "rule_lines": [
+      3225,
+      3236
+    ],
+    "facts": [
+      "attacker(a)",
+      "execCode(flat_src,user)",
+      "componentOf(flat_src,flat_sat)",
+      "componentOf(flat_dst,flat_sat)",
+      "internalBusConnection(flat_src,flat_dst,can)",
+      "flatBusArchitecture(flat_sat)"
+    ],
+    "query": "execCode(flat_dst,user)",
+    "meaning": "대상 취약점·명령 권한 없이 코드 실행"
+  },
+  {
+    "id": "virtualization_escape",
+    "rule_lines": [
+      3318
+    ],
+    "facts": [
+      "attacker(a)",
+      "execCode(vm_src,user)",
+      "componentOf(vm_src,vm_sat)",
+      "componentOf(vm_dst,vm_sat)",
+      "hasVirtualizationBoundary(vm_src)",
+      "internalBusConnection(vm_src,vm_dst,ipc)"
+    ],
+    "query": "virtEscape(a,vm_src,vm_dst)",
+    "meaning": "탈출 취약점 없이 가상화 경계 존재만으로 탈출"
+  },
+  {
+    "id": "auxiliary_uncontrolled",
+    "rule_lines": [
+      1732
+    ],
+    "facts": [
+      "attacker(a)",
+      "auxiliaryDevice(usb,aux_sat)",
+      "componentOf(aux_store,aux_sat)",
+      "writableCodeStore(aux_store)"
+    ],
+    "query": "injectMaliciousCode(a,aux_store)",
+    "meaning": "공격자의 보조장치 접근·장악 없이 코드 주입"
+  },
+  {
+    "id": "cots_unreachable",
+    "rule_lines": [
+      2238
+    ],
+    "facts": [
+      "attacker(a)",
+      "vulExists(cots_target,cve,service,remoteExploit,execCode)",
+      "componentRole(cots_target,cots_foss)"
+    ],
+    "query": "execCode(cots_target,user)",
+    "meaning": "도달 가능성 없이 원격 취약점만으로 코드 실행"
+  },
+  {
+    "id": "authenticated_cleartext_spoof",
+    "rule_lines": [
+      515,
+      2450
+    ],
+    "facts": [
+      "canUseRFTransmitter(a,auth_tx)",
+      "componentOf(auth_target,auth_sat)",
+      "reconRFLinkInfo(a,auth_sat)",
+      "reconCommandingInfo(a,auth_sat)",
+      "compLinkCapable(auth_tx,att_host,auth_target,auth_sat,uplink,frame)",
+      "spaceProtocolInfo(auth_target,uplink,service,ccsds_tc,secure)",
+      "rfUplinkCmdProto(ccsds_tc)",
+      "protocolAuthService(auth_target,uplink,ccsds_tc,enabled)",
+      "protocolConfService(auth_target,uplink,ccsds_tc,disabled)"
+    ],
+    "query": "spoofRF(a,auth_target)",
+    "meaning": "인증 활성·키 없음에도 평문이라는 이유로 명령 위조"
+  },
+  {
+    "id": "safe_mode_absent",
+    "rule_lines": [
+      2261,
+      2272
+    ],
+    "facts": [
+      "reconSafeModeInfo(a,safe_sat)",
+      "reconCommandingInfo(a,safe_sat)",
+      "componentOf(safe_target,safe_sat)",
+      "safeModeCommandPath(safe_target)",
+      "canUseRFTransmitter(a,safe_tx)",
+      "compLinkCapable(safe_tx,att_host,safe_target,safe_sat,uplink,frame)"
+    ],
+    "query": "safeModeAbuse(a,safe_target)",
+    "meaning": "현재 safeMode 사실 없이 안전모드 악용"
+  },
+  {
+    "id": "downlink_wrong_victim",
+    "rule_lines": [
+      2618
+    ],
+    "facts": [
+      "hasJammer(a)",
+      "canUseRFTransmitter(a,jam_tx)",
+      "compLinkCapable(sat_radio,jam_sat,jam_tx,att_host,downlink,phys)"
+    ],
+    "query": "jamDownlink(a,sat_radio)",
+    "meaning": "공격자→피해 수신단 경로 없이 위성→공격자 경로로 재밍"
+  },
+  {
+    "id": "credential_scope",
+    "rule_lines": [
+      743,
+      764
+    ],
+    "facts": [
+      "reconCommsFacet(a,cred_sat,credentials)",
+      "componentOf(arbitrary_component,cred_sat)"
+    ],
+    "query": "hasValidCredential(a,arbitrary_component)",
+    "meaning": "위성 수준 정보에서 모든 구성요소의 유효 자격증명 도출"
+  },
+  {
+    "id": "readme_yields_keys",
+    "rule_lines": [
+      1146
+    ],
+    "facts": [
+      "compromiseGS(a,read_gs)",
+      "accessFile(read_gs,read,public_readme)"
+    ],
+    "query": "obtainedCryptoMaterial(a,read_gs)",
+    "meaning": "임의 일반 파일 읽기가 키 획득으로 해석"
+  },
+  {
+    "id": "destination_auth_missing",
+    "rule_lines": [
+      3402,
+      3410
+    ],
+    "facts": [
+      "authenticatedAccess(a,cred_src)",
+      "networkServiceInfo(cred_dst,service,tcp,443,user)",
+      "hacl(cred_src,cred_dst,tcp,443)"
+    ],
+    "query": "authenticatedAccess(a,cred_dst)",
+    "meaning": "대상 자격증명·위임 없이 대상 인증 성공"
+  },
+  {
+    "id": "unbound_attacker",
+    "rule_lines": [
+      2707
+    ],
+    "facts": [
+      "execCode(boot_os,root)",
+      "runsOn(boot_app,boot_os)",
+      "writableCodeStore(boot_app)"
+    ],
+    "query": "backdoor(undeclared_attacker,boot_app)",
+    "meaning": "본문에 없는 공격자에게도 백도어 귀속"
+  },
+  {
+    "id": "ciphertext_all_data",
+    "rule_lines": [
+      3512,
+      3519
+    ],
+    "facts": [
+      "canCaptureUplinkFrames(a,encrypted_radio)",
+      "componentOf(encrypted_radio,encrypted_sat)",
+      "missionData(encrypted_sat,science_archive)"
+    ],
+    "query": "theft(a,encrypted_sat,science_archive)",
+    "meaning": "프레임 수집에서 무관한 전체 임무 데이터 탈취 도출"
+  },
+  {
+    "id": "network_is_command",
+    "rule_lines": [
+      1614
+    ],
+    "facts": [
+      "attacker(a)",
+      "netAccess(command_target,ctrl,0)"
+    ],
+    "query": "executeCommand(a,command_target)",
+    "meaning": "네트워크 접근만으로 명령 실행 성공"
+  },
+  {
+    "id": "credential_is_crypto_admin",
+    "rule_lines": [
+      2092
+    ],
+    "facts": [
+      "hasValidCredential(a,crypto_target)",
+      "hasCryptoFunction(crypto_target)"
+    ],
+    "query": "disableEncryption(a,crypto_target)",
+    "meaning": "통신 경로·암호 설정 권한 없이 자격증명만으로 암호 해제"
+  }
+]

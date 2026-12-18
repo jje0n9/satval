@@ -1,0 +1,235 @@
+{
+  "passed": true,
+  "scope": "RF pointing; modes/eclipse deferred; ISL model unchanged",
+  "output": "examples\\output\\rf_pointing\\20261112T090057594681Z",
+  "checks": [
+    {
+      "case": "e01_rf_replay_from_scratch",
+      "legacy_facts_equal": true,
+      "legacy_time_evidence_equal": true,
+      "graph_nodes": 79,
+      "graph_edges": 125,
+      "raw_proof_scenarios": 6,
+      "unique_attack_scenarios": 6,
+      "graph_equal": true,
+      "risk_equal": true
+    },
+    {
+      "case": "e02_component_cross_sat_linked",
+      "legacy_facts_equal": true,
+      "legacy_time_evidence_equal": true,
+      "graph_nodes": 100,
+      "graph_edges": 163,
+      "raw_proof_scenarios": 4,
+      "unique_attack_scenarios": 3,
+      "graph_equal": true,
+      "risk_equal": true
+    },
+    {
+      "case": "space_dfd",
+      "legacy_facts_equal": true,
+      "legacy_time_evidence_equal": true,
+      "graph_nodes": 82,
+      "graph_edges": 134,
+      "raw_proof_scenarios": 8,
+      "unique_attack_scenarios": 6,
+      "graph_equal": true,
+      "risk_equal": true
+    },
+    {
+      "case": "pointed_space_example",
+      "scenario_roundtrip_equal": true,
+      "analysis_roundtrip": {
+        "graph_nodes": 82,
+        "graph_edges": 134,
+        "raw_proof_scenarios": 8,
+        "unique_attack_scenarios": 6,
+        "graph_equal": true,
+        "risk_equal": true
+      },
+      "rf_pointing": {
+        "model": "common_rf_capped_quadratic_v1",
+        "enabled": true,
+        "scope": "RF TX/RX only; shared host antenna pointing/pattern, separate existing peak gains. ISL remains range/LOS/profile only.",
+        "assumptions": "Ideal target tracking or Orekit NadirPointing with +Z antenna axis; 12*(angle/full_HPBW)^2 dB capped at max_loss_db. No slew limits, measured pattern, mode schedule or eclipse policy.",
+        "hosts": [
+          {
+            "id": "red_team",
+            "antenna": {
+              "mode": "target",
+              "target_id": "sat_main",
+              "beamwidth_deg": 30.0,
+              "max_loss_db": 30.0
+            }
+          },
+          {
+            "id": "sat_main",
+            "antenna": {
+              "mode": "target",
+              "target_id": "mission_gs",
+              "beamwidth_deg": 30.0,
+              "max_loss_db": 30.0
+            }
+          },
+          {
+            "id": "mission_gs",
+            "antenna": {
+              "mode": "target",
+              "target_id": "sat_main",
+              "beamwidth_deg": 30.0,
+              "max_loss_db": 30.0
+            }
+          }
+        ],
+        "links": [
+          {
+            "source": "mission_gs",
+            "target": "sat_main",
+            "channel": "uplink",
+            "evaluated_samples": 9,
+            "passed_samples": 9,
+            "blocked_by_pointing_samples": 0,
+            "min_loss_db": 0.0,
+            "max_loss_db": 0.0,
+            "min_margin_db": 48.54260261068879,
+            "max_margin_db": 56.775423054627396,
+            "tx_off_axis_deg": [
+              0.0,
+              0.0
+            ],
+            "rx_off_axis_deg": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "source": "red_team",
+            "target": "mission_gs",
+            "channel": "downlink",
+            "evaluated_samples": 145,
+            "passed_samples": 56,
+            "blocked_by_pointing_samples": 89,
+            "min_loss_db": 19.17634529867344,
+            "max_loss_db": 60.0,
+            "min_margin_db": -14.217899521587157,
+            "max_margin_db": 26.605755179739404,
+            "tx_off_axis_deg": [
+              0.8610681830392987,
+              157.88977511918648
+            ],
+            "rx_off_axis_deg": [
+              2.2514138250758604,
+              172.19287569373802
+            ]
+          },
+          {
+            "source": "red_team",
+            "target": "sat_main",
+            "channel": "uplink",
+            "evaluated_samples": 3,
+            "passed_samples": 3,
+            "blocked_by_pointing_samples": 0,
+            "min_loss_db": 5.2582983539665165,
+            "max_loss_db": 30.0,
+            "min_margin_db": 6.222443439691091,
+            "max_margin_db": 36.15398830566088,
+            "tx_off_axis_deg": [
+              0.0,
+              0.0
+            ],
+            "rx_off_axis_deg": [
+              19.85881105573767,
+              118.0589921922936
+            ]
+          },
+          {
+            "source": "sat_main",
+            "target": "mission_gs",
+            "channel": "downlink",
+            "evaluated_samples": 9,
+            "passed_samples": 9,
+            "blocked_by_pointing_samples": 0,
+            "min_loss_db": 0.0,
+            "max_loss_db": 0.0,
+            "min_margin_db": 39.24488270601631,
+            "max_margin_db": 47.47770314995492,
+            "tx_off_axis_deg": [
+              0.0,
+              0.0
+            ],
+            "rx_off_axis_deg": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "source": "sat_main",
+            "target": "red_team",
+            "channel": "downlink",
+            "evaluated_samples": 3,
+            "passed_samples": 1,
+            "blocked_by_pointing_samples": 2,
+            "min_loss_db": 5.2582983539665165,
+            "max_loss_db": 30.0,
+            "min_margin_db": -1.0649765083415446,
+            "max_margin_db": 28.866568357628218,
+            "tx_off_axis_deg": [
+              19.85881105573767,
+              118.0589921922936
+            ],
+            "rx_off_axis_deg": [
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "sources": {
+    "satval_input_generator\\__init__.py": "36a17f51afd90ac0914da4049d356581bdfa5debee9237fbbf54805345a8d129",
+    "satval_input_generator\\__main__.py": "70341c78cc4e64f2563c7a351f2b9fe5d3adb647e9c0e6b3ca42e6bd8fc58f62",
+    "satval_input_generator\\antenna.py": "abd464baa39f0d23af3265709150b466df238793a4b5019b1799aea13f251738",
+    "satval_input_generator\\boundary.py": "5f404cc986fe36eba03e3e37139da9741dfc1bc1d47252d4a435117573da6958",
+    "satval_input_generator\\constants.py": "25f4aac97301a960a4f1cdcf231a93f2d8f1ea618d8e60aeecb074bb6a257515",
+    "satval_input_generator\\contacts.py": "464b056435f4f141ffc72da852ee340535ffde1244b708568e2728d0726986d5",
+    "satval_input_generator\\evidence.py": "199c385cf1b213943eb55d16cdf4b3e768dac8a8bbbfe38cd6a0c4afcd8ef371",
+    "satval_input_generator\\main.py": "72f68b1401163ee3185367331d5617fcf5aa6d7fee552cdb65907f23180c823a",
+    "satval_input_generator\\models.py": "f1be2d290bb9c0bfea4b5b89f57c3509c68a684947de09353a7e09f4c1868dfb",
+    "satval_input_generator\\orbit.py": "fad611e7693a17bf75336257dfb0c218c81f22b2ebf3b53f8ac4fccff49ec0d0",
+    "satval_input_generator\\orbit_engine.py": "a1c1b335dcd375707ff2fdced1024d7a0bba2606bbdfe42612c806f64c3326d6",
+    "satval_input_generator\\orekit_runtime.py": "69827c8ad25624ebfc43dd4552eed2d02226da956aadb995b389942eff52bfaa",
+    "satval_input_generator\\reporting.py": "7eda2ea9fb7183d43b9918191e5f5f4f1cc868eb7f6c5a97cc76e46276c971d7",
+    "satval_input_generator\\rules.py": "ff64c3a6edf6fa9968f6b5ee90779c1fd396b89aa80903804fff567b0f6c95c1",
+    "satval_input_generator\\scenario.py": "e0dfc566869b071a29b5e19a550d49468350607c97e90580988ebdf55188752b",
+    "satval_input_generator\\temporal.py": "f7d43eb702d13fac03ca5d4e53cd330313b418ce734dcdf705fe310d2d96a747",
+    "satval_input_generator\\utils.py": "a7e8df26a776c0656e984ca454a6a3d8135ef8af3a0ecca1eb10f24f4317b679"
+  },
+  "browser": {
+    "passed": true,
+    "checks": [
+      "legacy default",
+      "nadir computation",
+      "target choices",
+      "advanced fields optional",
+      "invalid beamwidth blocked",
+      "save and reload",
+      "no nadir for ground",
+      "computed report",
+      "reset preserves other hosts",
+      "web analysis result with pointing evidence"
+    ],
+    "analysis": {
+      "id": "0467e7b725814650b767f7e3e9c5f576",
+      "threats": 15,
+      "paths": 6
+    },
+    "browser_errors": []
+  },
+  "tests": {
+    "existing_python_passed": 173,
+    "new_rf_pointing_passed": 23,
+    "frontend_passed": 16,
+    "frontend_build": "passed"
+  }
+}

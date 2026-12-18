@@ -1,0 +1,44 @@
+% c12: component-level cross-satellite pivot from a relay spacecraft component
+% into a target spacecraft component over a frame-compatible ISL path.
+
+attackGoal(lateralMovementComp(red_team, relay_isl_router, sat_relay, target_payload_gateway, sat_target)).
+
+attacker(red_team).
+attackerLocated(red_team).
+satellite(sat_relay).
+satellite(sat_target).
+osintAvailable(sat_relay).
+
+reconSourceAvailable(sat_relay, open_source, rf_link).
+reconSourceAvailable(sat_relay, open_source, command).
+
+componentOf(red_team_sdr_tx, red_team).
+componentOf(red_team_sdr_rx, red_team).
+hasRFTransmitter(red_team_sdr_tx).
+hasRFReceiver(red_team_sdr_rx).
+rfEndpoint(red_team_sdr_tx, uplink).
+rfEndpoint(red_team_sdr_rx, downlink).
+
+componentOf(relay_rf_frontend, sat_relay).
+componentOf(relay_isl_router, sat_relay).
+componentOf(target_payload_gateway, sat_target).
+
+hasRFReceiver(relay_rf_frontend).
+hasRFTransmitter(relay_rf_frontend).
+rfEndpoint(relay_rf_frontend, uplink).
+rfEndpoint(relay_rf_frontend, downlink).
+providesTelemetry(relay_rf_frontend).
+spaceProtocolInfo(relay_rf_frontend, uplink, relay_tc_frontend, ccsds_tc, plain).
+spaceProtocolInfo(relay_rf_frontend, downlink, relay_tm_frontend, ccsds_tm, plain).
+networkServiceInfo(relay_rf_frontend, relay_tc_frontend, rf, 0, user).
+protocolAuthService(relay_rf_frontend, uplink, ccsds_tc, disabled).
+protocolConfService(relay_rf_frontend, downlink, ccsds_tm, disabled).
+vulExists(relay_rf_frontend, relay_frontend_rce, relay_tc_frontend, remoteExploit, privEscalation).
+
+flatBusArchitecture(sat_relay).
+internalBusConnection(relay_rf_frontend, relay_isl_router, ttc_internal).
+vulExists(relay_isl_router, relay_router_bus_weakness, relay_router_bus_agent, localExploit, privEscalation).
+
+islEndpoint(relay_isl_router).
+islEndpoint(target_payload_gateway).
+networkServiceInfo(target_payload_gateway, target_isl_service, isl, 0, payload_fw).

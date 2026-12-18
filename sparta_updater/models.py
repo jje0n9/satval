@@ -1,6 +1,7 @@
 "SPARTA updater helper"
 
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Optional
 from enum import Enum
 
@@ -84,6 +85,7 @@ class PredicateInfo:
     name: str               # "replayCmd"
     arity: int              # 2
     kind: str               # "primitive" | "derived"
+    arguments: tuple[str, ...] = ()
 
 
 @dataclass
@@ -96,6 +98,11 @@ class ParsedRulesFile:
     sections: list[SectionInfo]
     sparta_id_to_rules: dict[str, list[ExistingRule]]  # "EX-0001.01" → [rules]
     raw_text: str
+    source_path: Optional[Path] = None
+
+    @property
+    def is_v2(self) -> bool:
+        return any(line.startswith("% V2-") for line in self.raw_text.splitlines())
 
 
 # ── Diff ──────────────────────────────────────────────────────
@@ -217,6 +224,7 @@ class RuleSummary:
     sparta_id: str                 # "EX-0013"
     head: str                      # "floodCommands(Att,Comp)"
     body_predicates: list[str]     # ["replayCmd", "componentOf", "reconMissionInfo"]
+    description: str = ""
 
 
 @dataclass

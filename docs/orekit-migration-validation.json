@@ -1,0 +1,457 @@
+{
+  "verified_utc": "2026-11-12T08:15:24.772583+00:00",
+  "stage": "Orekit engine replacement only",
+  "python_tests": {
+    "passed": 173,
+    "warnings": [
+      "Existing Starlette/httpx deprecation warning"
+    ]
+  },
+  "pipeline_comparison": {
+    "passed": true,
+    "cases": [
+      {
+        "case": "e01_rf_replay_from_scratch",
+        "facts_equal": true,
+        "time_evidence_equal": true,
+        "graph_nodes": 79,
+        "graph_edges": 125,
+        "raw_proof_scenarios": 6,
+        "unique_attack_scenarios": 6,
+        "graph_equal": true,
+        "risk_equal": true
+      },
+      {
+        "case": "e02_component_cross_sat_linked",
+        "facts_equal": true,
+        "time_evidence_equal": true,
+        "graph_nodes": 100,
+        "graph_edges": 163,
+        "raw_proof_scenarios": 4,
+        "unique_attack_scenarios": 3,
+        "graph_equal": true,
+        "risk_equal": true
+      },
+      {
+        "case": "space_dfd",
+        "facts_equal": true,
+        "time_evidence_equal": true,
+        "graph_nodes": 82,
+        "graph_edges": 134,
+        "raw_proof_scenarios": 8,
+        "unique_attack_scenarios": 6,
+        "graph_equal": true,
+        "risk_equal": true
+      }
+    ]
+  },
+  "geometry": {
+    "passed": true,
+    "reference": "Skyfield 1.55; bundled time data; no polar-motion table installed",
+    "note": "GCRF vs Skyfield GCRS representation and Earth orientation conventions can differ; these bounds do not validate real orbit truth.",
+    "bounds": {
+      "position_m": 50.0,
+      "velocity_m_s": 0.05,
+      "elevation_deg": 0.01,
+      "azimuth_deg": 0.02,
+      "range_m": 100.0
+    },
+    "orbit_engine": {
+      "engine": "Orekit",
+      "packages": {
+        "orekit-jpype": "13.1.9.0",
+        "JPype1": "1.7.1",
+        "jdk4py": "21.0.8.2",
+        "numpy": "2.5.4"
+      },
+      "orekit_version": "13.1.9",
+      "data_sha256": "cc26953615939485df56c9e1715a1a14174df7323b8c207ba7064b92087aacef",
+      "manifest_sha256": "d5e23c0aa5dfce2c2d89642679950e43aea9a051cef90aedf2cbd45f70384616",
+      "inertial_frame": "GCRF",
+      "terrestrial_frame": "ITRF/IERS_2010/simpleEOP",
+      "ground_shape": "WGS84",
+      "isl_obstruction_radius_km": 6371.0,
+      "contact_model": "fixed UTC samples; unchanged interval semantics",
+      "java_version": "21.0.8",
+      "data_source": "https://gitlab.orekit.org/orekit/orekit-data",
+      "data_commit": "2d6edc9118983d95c51303df05db16ada90b7ee2",
+      "eop_start_utc": "1973-01-02T00:00:00.000",
+      "eop_end_utc": "2028-01-01T00:00:00.000",
+      "eop_note": "Pinned IERS observed and predicted records; no extrapolation outside coverage."
+    },
+    "cases": [
+      {
+        "case": "00005",
+        "samples": 145,
+        "propagator": "SGP4",
+        "max_difference": {
+          "position_m": 0.7634643237489389,
+          "velocity_m_s": 0.0005949243840015834,
+          "elevation_deg": 0.00022723740638497247,
+          "azimuth_deg": 0.0005245523288408549,
+          "range_m": 9.252433306755847
+        },
+        "max_teme_position_difference_m": 4.64423021240805e-06
+      },
+      {
+        "case": "04632",
+        "samples": 145,
+        "propagator": "DeepSDP4",
+        "max_difference": {
+          "position_m": 3.4124427156322548,
+          "velocity_m_s": 0.00040142448748271706,
+          "elevation_deg": 3.0140027714509188e-05,
+          "azimuth_deg": 4.603231505484473e-05,
+          "range_m": 3.368174933711998
+        },
+        "max_teme_position_difference_m": 3.463218674050168e-05
+      },
+      {
+        "case": "08195",
+        "samples": 145,
+        "propagator": "DeepSDP4",
+        "max_difference": {
+          "position_m": 2.35906311606578,
+          "velocity_m_s": 0.0006988456902253301,
+          "elevation_deg": 8.960054804596496e-05,
+          "azimuth_deg": 0.00026057788628008893,
+          "range_m": 9.362246230011806
+        },
+        "max_teme_position_difference_m": 5.030166185158788e-05
+      },
+      {
+        "case": "e01_rf_replay_from_scratch/sat_main",
+        "samples": 145,
+        "propagator": "SGP4",
+        "max_difference": {
+          "position_m": 1.0805627025262081,
+          "velocity_m_s": 0.001224521133743005,
+          "elevation_deg": 0.00033735343525620465,
+          "azimuth_deg": 0.000957829280309852,
+          "range_m": 13.580735989080495
+        },
+        "max_teme_position_difference_m": 5.0801992382319685e-06
+      },
+      {
+        "case": "e02_component_cross_sat_linked/sat_relay",
+        "samples": 145,
+        "propagator": "SGP4",
+        "max_difference": {
+          "position_m": 1.0807706139422875,
+          "velocity_m_s": 0.0012221949005596212,
+          "elevation_deg": 0.0002936073859629573,
+          "azimuth_deg": 0.0006794521287929456,
+          "range_m": 13.935661888581308
+        },
+        "max_teme_position_difference_m": 6.348950689315161e-06
+      },
+      {
+        "case": "e02_component_cross_sat_linked/sat_target",
+        "samples": 145,
+        "propagator": "SGP4",
+        "max_difference": {
+          "position_m": 1.0805627025262081,
+          "velocity_m_s": 0.001224521133743005,
+          "elevation_deg": 0.00033735343525620465,
+          "azimuth_deg": 0.000957829280309852,
+          "range_m": 13.580735989080495
+        },
+        "max_teme_position_difference_m": 5.0801992382319685e-06
+      },
+      {
+        "case": "space_dfd/sat_main",
+        "samples": 145,
+        "propagator": "SGP4",
+        "max_difference": {
+          "position_m": 1.0805627025262081,
+          "velocity_m_s": 0.001224521133743005,
+          "elevation_deg": 0.00033735343525620465,
+          "azimuth_deg": 0.000957829280309852,
+          "range_m": 13.580735989080495
+        },
+        "max_teme_position_difference_m": 5.0801992382319685e-06
+      }
+    ]
+  },
+  "contact_modes": {
+    "passed": true,
+    "cases": [
+      {
+        "case": "spatial_full",
+        "facts_equal": true,
+        "time_evidence_equal": true
+      },
+      {
+        "case": "goal_directed",
+        "facts_equal": true,
+        "time_evidence_equal": true
+      },
+      {
+        "case": "geometry_goal",
+        "facts_equal": true,
+        "time_evidence_equal": true
+      }
+    ]
+  },
+  "editor_roundtrip": {
+    "baseline_commit": "d2566fe74505f558142e4a2df743cff6a0a18196",
+    "python": "3.13.15",
+    "mode": "full_pipeline",
+    "rules_sha256": "f90e2cdc12af11912f873acd2226fce99a1800fffc19a5521fc41eeaa2ad76b7",
+    "packages": {
+      "PyYAML": "6.0.3",
+      "orekit-jpype": "13.1.9.0",
+      "JPype1": "1.7.1",
+      "jdk4py": "21.0.8.2",
+      "numpy": "2.5.4"
+    },
+    "cases": [
+      {
+        "case": "e01_rf_replay_from_scratch",
+        "model_nodes": 6,
+        "declared_flows": 0,
+        "project_equal": true,
+        "static_equal": true,
+        "scenario_equal": true,
+        "generated_facts_equal": true,
+        "time_evidence_equal": true,
+        "editor_api_roundtrip": true,
+        "dfd_graph_equal": true,
+        "reverse_source_edit_checked": true,
+        "computed_overlay_equal": true,
+        "computed_flows": 2,
+        "unmapped_host_links": 3,
+        "computed_rf_flows": 2,
+        "computed_isl_flows": 0,
+        "executed_rules_match_reviewed_file": true,
+        "graph_nodes": 79,
+        "graph_edges": 125,
+        "raw_proof_scenarios": 6,
+        "unique_attack_scenarios": 6,
+        "graph_equal": true,
+        "risk_equal": true
+      },
+      {
+        "case": "e02_component_cross_sat_linked",
+        "model_nodes": 8,
+        "declared_flows": 1,
+        "project_equal": true,
+        "static_equal": true,
+        "scenario_equal": true,
+        "generated_facts_equal": true,
+        "time_evidence_equal": true,
+        "editor_api_roundtrip": true,
+        "dfd_graph_equal": true,
+        "reverse_source_edit_checked": true,
+        "computed_overlay_equal": true,
+        "computed_flows": 4,
+        "unmapped_host_links": 2,
+        "computed_rf_flows": 2,
+        "computed_isl_flows": 2,
+        "executed_rules_match_reviewed_file": true,
+        "graph_nodes": 100,
+        "graph_edges": 163,
+        "raw_proof_scenarios": 4,
+        "unique_attack_scenarios": 3,
+        "graph_equal": true,
+        "risk_equal": true
+      }
+    ],
+    "docker_image": [
+      "wilbercui/mulval@sha256:7bc050763812b53a02d8ff4547f5a1ee9c63ca6ffa2c1549ea772ad1f3bed96d"
+    ],
+    "passed": true
+  },
+  "space_dfd_web": {
+    "passed": true,
+    "rules_sha256": "f90e2cdc12af11912f873acd2226fce99a1800fffc19a5521fc41eeaa2ad76b7",
+    "roundtrip_equal": true,
+    "checks": [
+      {
+        "name": "space_example",
+        "id": "d7a9a13211184bce9e61fb3eac56331d",
+        "reachable": true,
+        "threats": 15,
+        "paths": 6,
+        "techniques": [
+          "EX-0009",
+          "EX-0012",
+          "EX-0014",
+          "EX-0014.02",
+          "IA-0008",
+          "IA-0008.01",
+          "RD-0001.01",
+          "REC-0003",
+          "REC-0005.04"
+        ]
+      },
+      {
+        "name": "static_scenario_roundtrip",
+        "id": "89b0f248d6174666a254c3c502d0c569",
+        "reachable": true,
+        "threats": 15,
+        "paths": 6,
+        "techniques": [
+          "EX-0009",
+          "EX-0012",
+          "EX-0014",
+          "EX-0014.02",
+          "IA-0008",
+          "IA-0008.01",
+          "RD-0001.01",
+          "REC-0003",
+          "REC-0005.04"
+        ]
+      },
+      {
+        "name": "without_rf_parser_vulnerability",
+        "id": "b47f667c48d045e1870be121eb3000ad",
+        "reachable": false,
+        "threats": 0,
+        "paths": 0,
+        "techniques": []
+      },
+      {
+        "name": "without_tt_c_obc_bus",
+        "id": "4ec6a76cd87b444fb5153306efd60a12",
+        "reachable": false,
+        "threats": 0,
+        "paths": 0,
+        "techniques": []
+      },
+      {
+        "name": "without_bus_origin_weakness",
+        "id": "fa76db0c86f244309fd9cdaa7d1df1ab",
+        "reachable": true,
+        "threats": 13,
+        "paths": 3,
+        "techniques": [
+          "EX-0009",
+          "EX-0012",
+          "EX-0014",
+          "IA-0008",
+          "IA-0008.01",
+          "RD-0001.01",
+          "REC-0003",
+          "REC-0005.04"
+        ]
+      },
+      {
+        "name": "without_interface_permission",
+        "id": "06e97217e77c44c2a5ac48019fb36bb9",
+        "reachable": false,
+        "threats": 0,
+        "paths": 0,
+        "techniques": []
+      },
+      {
+        "name": "tt_c_obc_as_generic_data_flow",
+        "id": "a6346e82495f4a43b051295f0f8c6ab8",
+        "reachable": false,
+        "threats": 0,
+        "paths": 0,
+        "techniques": []
+      }
+    ],
+    "threats": [
+      {
+        "technique": "EX-0009",
+        "conclusion": "execCode(ttc,radio_fw)"
+      },
+      {
+        "technique": "EX-0009",
+        "conclusion": "exploitCodeFlaws(red_team,ttc)"
+      },
+      {
+        "technique": "EX-0012",
+        "conclusion": "modifyOnBoardValues(red_team,obc)"
+      },
+      {
+        "technique": "EX-0014",
+        "conclusion": "spoofRF(red_team,ttc)"
+      },
+      {
+        "technique": "EX-0014.02",
+        "conclusion": "modifyOnBoardValues(red_team,obc)"
+      },
+      {
+        "technique": "EX-0014.02",
+        "conclusion": "spoofInternal(red_team,ttc,obc)"
+      },
+      {
+        "technique": "IA-0008",
+        "conclusion": "netAccess(ttc,rf,0)"
+      },
+      {
+        "technique": "IA-0008.01",
+        "conclusion": "netAccess(ttc,rf,0)"
+      },
+      {
+        "technique": "IA-0008.01",
+        "conclusion": "rogueGroundAccess(red_team,ttc)"
+      },
+      {
+        "technique": "RD-0001.01",
+        "conclusion": "canUseRFReceiver(red_team,red_team_sdr_rx)"
+      },
+      {
+        "technique": "RD-0001.01",
+        "conclusion": "canUseRFTransmitter(red_team,red_team_sdr_tx)"
+      },
+      {
+        "technique": "REC-0003",
+        "conclusion": "reconCommandingInfo(red_team,sat_main)"
+      },
+      {
+        "technique": "REC-0003",
+        "conclusion": "reconRFLinkInfo(red_team,sat_main)"
+      },
+      {
+        "technique": "REC-0005.04",
+        "conclusion": "activeScanRF(red_team,ttc)"
+      },
+      {
+        "technique": "REC-0005.04",
+        "conclusion": "reconRFLinkInfo(red_team,sat_main)"
+      }
+    ]
+  },
+  "data_manifest": {
+    "source": "https://gitlab.orekit.org/orekit/orekit-data",
+    "commit": "2d6edc9118983d95c51303df05db16ada90b7ee2",
+    "retrieved_utc": "2026-11-12",
+    "purpose": "Stage 1: TLE propagation and Earth frames; no planetary ephemerides or gravity fields",
+    "archive_sha256": "cc26953615939485df56c9e1715a1a14174df7323b8c207ba7064b92087aacef",
+    "files": {
+      "tai-utc.dat": "96017d361fda96801547dc7846c25d4a529ad48128a2aa849962966ad5b95eeb",
+      "itrf-versions.conf": "3c3c31e85e1098fb116b401ce256b1617a20b2e38612aa9d2b35d4f17f03498a",
+      "Earth-Orientation-Parameters/IAU-1980/finals.all": "17bbcdd9f02155f220923906cf00a79934849c89350ea5bd996d215b2e40a297",
+      "Earth-Orientation-Parameters/IAU-2000/finals2000A.all": "093349847399c19d5e65f475e9216eafda7c53777ac84159ca1d76abc96c3bff"
+    }
+  },
+  "production_source_sha256": {
+    "satval_input_generator/__init__.py": "36a17f51afd90ac0914da4049d356581bdfa5debee9237fbbf54805345a8d129",
+    "satval_input_generator/__main__.py": "70341c78cc4e64f2563c7a351f2b9fe5d3adb647e9c0e6b3ca42e6bd8fc58f62",
+    "satval_input_generator/boundary.py": "5f404cc986fe36eba03e3e37139da9741dfc1bc1d47252d4a435117573da6958",
+    "satval_input_generator/constants.py": "25f4aac97301a960a4f1cdcf231a93f2d8f1ea618d8e60aeecb074bb6a257515",
+    "satval_input_generator/contacts.py": "c84e03b9bbbb60ad36de915423d6945ce1dbfee7f0754e3dd1bf95b0d517ec2e",
+    "satval_input_generator/evidence.py": "199c385cf1b213943eb55d16cdf4b3e768dac8a8bbbfe38cd6a0c4afcd8ef371",
+    "satval_input_generator/main.py": "42d49411063bccdf2cb21faf1c97feaa28eed2f142427db582c44234a4bb4c75",
+    "satval_input_generator/models.py": "f0de4df331611775ea5e3696ed3346cde95db00f0a79e25378bb5b2ed09f9673",
+    "satval_input_generator/orbit.py": "fad611e7693a17bf75336257dfb0c218c81f22b2ebf3b53f8ac4fccff49ec0d0",
+    "satval_input_generator/orbit_engine.py": "ea5609e780bf0f5347d7b4d9ac1e6c8048fdabbc3b9d90f82fae8f123c2e4a40",
+    "satval_input_generator/orekit_runtime.py": "69827c8ad25624ebfc43dd4552eed2d02226da956aadb995b389942eff52bfaa",
+    "satval_input_generator/reporting.py": "7eda2ea9fb7183d43b9918191e5f5f4f1cc868eb7f6c5a97cc76e46276c971d7",
+    "satval_input_generator/rules.py": "ff64c3a6edf6fa9968f6b5ee90779c1fd396b89aa80903804fff567b0f6c95c1",
+    "satval_input_generator/scenario.py": "9477ee0a34f2b58f8cd22d02c6e908f7f58c24b4767f06ec3ad744ee00cddec6",
+    "satval_input_generator/temporal.py": "f7d43eb702d13fac03ca5d4e53cd330313b418ce734dcdf705fe310d2d96a747",
+    "satval_input_generator/utils.py": "a7e8df26a776c0656e984ca454a6a3d8135ef8af3a0ecca1eb10f24f4317b679"
+  },
+  "pending": [
+    "CCSDS OMM/OEM import/export",
+    "Attitude and directional antenna patterns",
+    "Operational modes and temporal integration",
+    "Eclipse-dependent policies",
+    "Expanded operational validation"
+  ]
+}

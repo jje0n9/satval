@@ -34,40 +34,15 @@ def _has_exact_link_time(link_key: LinkKey,
 
 def _link_visibility_for_key(link_key: LinkKey,
                              time_analysis: TimeAnalysis) -> float:
-    if time_analysis.assume_all_visible:
-        return 1.0
-    horizon = time_analysis.horizon_seconds
-    if horizon <= 0:
-        return 0.0
-
-    frm, to, dir_, qual = link_key
-    total_dur = 0.0
-    for lk in time_analysis.links:
-        if lk.from_ == frm and lk.to == to and lk.dir_ == dir_ and lk.qual == qual:
-            total_dur += lk.total_duration_sec
-
-    if total_dur <= 0:
-        return 1.0
-    return min(1.0, total_dur / horizon)
+    matches = (lk for lk in time_analysis.links
+               if (lk.from_, lk.to, lk.dir_, lk.qual) == link_key)
+    return _safe_factor(time_analysis.link_seconds(matches), time_analysis)
 
 
 def _visibility_for_dir_qual(req: LinkReq,
                              time_analysis: TimeAnalysis) -> float:
-    if time_analysis.assume_all_visible:
-        return 1.0
-    horizon = time_analysis.horizon_seconds
-    if horizon <= 0:
-        return 0.0
-
-    req_dir, req_qual = req
-    total_dur = 0.0
-    for lk in time_analysis.links:
-        if lk.dir_ == req_dir and lk.qual == req_qual:
-            total_dur += lk.total_duration_sec
-
-    if total_dur <= 0:
-        return 1.0
-    return min(1.0, total_dur / horizon)
+    matches = (lk for lk in time_analysis.links if (lk.dir_, lk.qual) == req)
+    return _safe_factor(time_analysis.link_seconds(matches), time_analysis)
 
 
 def _compact_label(label: str) -> str:
@@ -104,12 +79,9 @@ def _duration_for_passes(link_key: LinkKey,
     lk = _link_info_for_key(link_key, time_analysis)
     if lk is None:
         return 0.0
-    total = 0.0
-    for pass_no in sorted(pass_numbers):
-        idx = pass_no - 1
-        if 0 <= idx < len(lk.windows):
-            total += lk.windows[idx].duration_seconds()
-    return total
+    return time_analysis.covered_seconds(
+        lk.windows[n - 1] for n in pass_numbers if 1 <= n <= len(lk.windows)
+    )
 
 
 def _multi_pass_record(first_key: LinkKey,
@@ -168,7 +140,7 @@ def _link_precedes_opportunity(first_key: LinkKey,
         duration_sec = _duration_for_passes(first_key, valid_first_passes, time_analysis)
     else:
         lk = _link_info_for_key(first_key, time_analysis)
-        duration_sec = lk.total_duration_sec if lk else 0.0
+        duration_sec = time_analysis.link_seconds([lk]) if lk else 0.0
 
     return {
         "relation": relation_label,
@@ -210,7 +182,7 @@ def _temporal_crosslink_opportunity(label: str,
                 "relation": label,
                 "kind": "temporal_crosslink",
                 "factor": factor,
-                "duration_sec": lk.total_duration_sec if lk else 0.0,
+                "duration_sec": time_analysis.link_seconds([lk]) if lk else 0.0,
                 "valid_first_passes": [],
                 "valid_chain_count": 1,
                 "shortest_gap_sec": None,

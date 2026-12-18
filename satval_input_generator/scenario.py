@@ -4,11 +4,11 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, Optional, List, Dict
 
-from skyfield.api import EarthSatellite
 
 from .constants import *
 from .models import *
 from .utils import *
+from .antenna import parse_antenna, validate_antennas
 
 def parse_att(a: dict) -> AttCfg:
     loc = a.get("location", {}) or {}
@@ -18,6 +18,7 @@ def parse_att(a: dict) -> AttCfg:
     dn  = rf.get("downlink_rx", {}) or {}
     tx  = rf.get("downlink_tx", {}) or {}
     return AttCfg(
+        antenna=parse_antenna(rf.get("antenna")),
         id=safe_atom(a["id"], "att.id"),
         lat=float_opt(loc.get("lat_deg"), "att.lat"),
         lon=float_opt(loc.get("lon_deg"), "att.lon"),
@@ -61,6 +62,7 @@ def parse_sat(s: dict) -> SatCfg:
     role_raw = str(s.get("role", ROLE_NORMAL)).strip().lower()
     role = ROLE_ATTACKER if role_raw == ROLE_ATTACKER else ROLE_NORMAL
     return SatCfg(
+        antenna=parse_antenna(rf.get("antenna"), satellite=True),
         id=safe_atom(s["id"], "sat.id"),
         role=role,
         # uplink rx
@@ -136,6 +138,7 @@ def parse_gs(g: dict) -> GSCfg:
     dn_mods = atoms_opt(dn.get("modulations", dn.get("modulation")), "gs.dl_rx.mods")
     dn_wfs  = atoms_opt(dn.get("waveforms",  dn.get("waveform")),   "gs.dl_rx.wfs")
     return GSCfg(
+        antenna=parse_antenna(rf.get("antenna")),
         id=safe_atom(g["id"], "gs.id"),
         lat=float_opt(loc.get("lat_deg"), "gs.lat"),
         lon=float_opt(loc.get("lon_deg"), "gs.lon"),
@@ -207,6 +210,8 @@ def load_scenario(path: Path) -> Scenario:
 
     if not sats:
         raise ValueError("At least one satellite required")
+
+    validate_antennas([att_cfg, *sats, *([gs_cfg] if gs_cfg else [])])
 
     return Scenario(
         time=TimeConfig(start=start, end=end,

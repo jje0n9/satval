@@ -1,0 +1,55 @@
+% C06 is derived. The geometry fact alone is never an observation result.
+% A resource already controlled at scenario start can operate; later RD rules
+% may derive attackerControls/2 for newly acquired resources.
+derived(attackerControls(_resource, _type)).
+derived(sideChannelObservable(_observer, _processor, _kind)).
+
+interaction_rule(
+  (attackerControls(Resource, Type) :- initialControl(Resource, Type)),
+  rule_desc('Initial Resource Control', 1)).
+
+% Directly located instruments, e.g. a ground EM receiver.
+interaction_rule(
+  (sideChannelObservable(Instrument, Processor, em) :-
+    attackerControls(Instrument, em_receiver),
+    physicalOpportunity(Instrument, Processor, em_observation),
+    hasInterface(Processor, em_exposure)),
+  rule_desc('EM Observation Path', 1)).
+interaction_rule(
+  (sideChannelObservable(Instrument, Processor, thermal) :-
+    attackerControls(Instrument, thermal_sensor),
+    physicalOpportunity(Instrument, Processor, thermal_observation),
+    hasInterface(Processor, thermal_exposure)),
+  rule_desc('Thermal Observation Path', 1)).
+interaction_rule(
+  (sideChannelObservable(Instrument, Processor, power) :-
+    attackerControls(Instrument, power_probe),
+    physicalOpportunity(Instrument, Processor, power_observation),
+    hasInterface(Processor, power_exposure)),
+  rule_desc('Power Observation Path', 1)).
+
+% A satellite platform requires both platform and instrument control.
+interaction_rule(
+  (sideChannelObservable(Platform, Processor, em) :-
+    attackerControls(Platform, satellite),
+    componentOf(Instrument, Platform),
+    attackerControls(Instrument, em_receiver),
+    physicalOpportunity(Platform, Processor, em_observation),
+    hasInterface(Processor, em_exposure)),
+  rule_desc('Orbital EM Observation Path', 1)).
+interaction_rule(
+  (sideChannelObservable(Platform, Processor, thermal) :-
+    attackerControls(Platform, satellite),
+    componentOf(Instrument, Platform),
+    attackerControls(Instrument, thermal_sensor),
+    physicalOpportunity(Platform, Processor, thermal_observation),
+    hasInterface(Processor, thermal_exposure)),
+  rule_desc('Orbital Thermal Observation Path', 1)).
+interaction_rule(
+  (sideChannelObservable(Platform, Processor, power) :-
+    attackerControls(Platform, satellite),
+    componentOf(Instrument, Platform),
+    attackerControls(Instrument, power_probe),
+    physicalOpportunity(Platform, Processor, power_observation),
+    hasInterface(Processor, power_exposure)),
+  rule_desc('Orbital Power Observation Path', 1)).

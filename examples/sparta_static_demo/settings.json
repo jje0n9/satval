@@ -1,0 +1,19 @@
+{
+  "entry_points": ["user_terminal", "gs_comms", "sat_comms"],
+  "initial_modes": {"sat_main": "operational"},
+  "attacker": {
+    "initial_control": [
+      {"id": "att_tx", "type": "rf_transmitter"},
+      {"id": "att_rx", "type": "rf_receiver"}
+    ]
+  },
+  "station_operations": [
+    {"station": "mission_gs", "satellite": "sat_main",
+     "start_utc": "2026-05-14T00:00:00Z", "end_utc": "2026-05-14T12:00:00Z"}
+  ],
+  "attacker_rf_targets": [
+    {"resource": "att_tx", "flow": "uplink_main"},
+    {"resource": "att_rx", "flow": "downlink_main"}
+  ],
+  "goal": {"target": "sat_main", "technique": "IMP-0007"}
+}

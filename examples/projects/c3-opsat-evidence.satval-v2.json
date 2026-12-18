@@ -1,0 +1,511 @@
+{
+  "format": "satval-v2",
+  "model": {
+    "page": "dfd",
+    "selected": "proxy_parameter",
+    "caseStudy": {
+      "id": "C3",
+      "revision": 3,
+      "historicalGoal": "EX-0012.06",
+      "paper": "https://medium.com/the-aerospace-corporation/hacking-an-on-orbit-satellite-an-analysis-of-the-cysat-2023-demo-ae241e5b8ee5",
+      "author": "Bailey and Roeher, An Analysis of the CYSAT 2023 Demo (2023)",
+      "scenarioNotes": [
+        {
+          "title": "사건과 모델 범위",
+          "detail": "원문의 Analysis of the OPS-SAT Attack Chain과 The OPS-SAT Attack 절을 논리 DFD로 옮겼다. 실험자는 궤도상 OPS-SAT의 호스티드 페이로드에 소프트웨어를 올리고, 취약 코드를 이용해 OS 권한을 얻은 뒤 영상 데이터를 바꿨다. 이 도식은 실제 배선도나 지상국 위치를 주장하지 않는다.",
+          "pages": [],
+          "source": "https://medium.com/the-aerospace-corporation/hacking-an-on-orbit-satellite-an-analysis-of-the-cysat-2023-demo-ae241e5b8ee5"
+        },
+        {
+          "title": "목표 기법 대응",
+          "detail": "gt.txt C3의 종결점은 EX-0012.06이다. 현재 SatVAL에서 위성의 영상 데이터 내용 변경을 질의할 목표로 IMP-0010을 선택했다. 이는 원래 GT에 IMP-0010 노드가 있다는 뜻이 아니다.",
+          "pages": [],
+          "technique": "IMP-0010",
+          "target": "opsat",
+          "source": "https://sparta.aerospace.org/technique/IMP-0010/"
+        },
+        {
+          "title": "OFF 링크 판정",
+          "detail": "원문에는 실험 시각의 궤도 요소와 지상국 좌표가 없다. OFF는 DFD에 표시한 논리적 전달 관계를 사용한다. 특정 송신기와 위성 RF 수신기 사이의 물리 접촉을 확인한 것은 아니다.",
+          "pages": [],
+          "source": "https://medium.com/the-aerospace-corporation/hacking-an-on-orbit-satellite-an-analysis-of-the-cysat-2023-demo-ae241e5b8ee5"
+        },
+        {
+          "title": "규칙 연결과 해석 범위",
+          "detail": "C3 입력에서 IA-0006과 IA-0001.02로부터 EX-0009.01이 도출된다. EX-0009.01 이후 EX-0009.02와 LM-0002는 각각 OS 관리 서비스 실행과 분리되지 않은 버스 접근을 증명한다. 두 결과와 카메라에서 supervisor로 향하는 영상 흐름을 함께 사용하면 EX-0012.06 및 IMP-0010이 도출된다. SPARTA 원문은 EX-0009.02가 반드시 LM-0002보다 먼저라는 순서를 요구하지 않으므로 GT의 그 방향 간선은 규칙에 강제하지 않았다.",
+          "pages": [],
+          "source": "https://medium.com/the-aerospace-corporation/hacking-an-on-orbit-satellite-an-analysis-of-the-cysat-2023-demo-ae241e5b8ee5"
+        },
+        {
+          "title": "Thales 원본 슬라이드로 보강한 구성",
+          "detail": "해설 기사보다 상세한 발표 자료에 ground application, ground-mo-proxy, NMF, exp237, CAN의 root 서비스, supervisor와 카메라가 표시된다. 앱 제출 경로와 나중에 악성 파라미터를 보내는 경로를 별개 흐름으로 그렸다. 구체 RF 장비와 패키지 저장소는 여전히 확인되지 않는다.",
+          "pages": [],
+          "source": "https://9332937.fs1.hubspotusercontent-na1.net/hubfs/9332937/Hack%20CYSAT%20Thal%C3%A8s.pdf?_hsmi=258058261",
+          "sourceLabel": "Thales CYSAT 2023 발표 자료"
+        }
+      ],
+      "actorNotes": [
+        {
+          "title": "실험자에게 부여된 접근",
+          "detail": "원문은 연구진에게 페이로드에서 소프트웨어를 실행할 접근이 주어졌고, 실제 공격자라면 유효 자격과 업로드 능력이 필요하다고 구별한다. 이 프로젝트의 자격은 시연의 초기 권한을 나타내며 탈취 경위나 지상 명령 권한을 뜻하지 않는다.",
+          "pages": [],
+          "source": "https://medium.com/the-aerospace-corporation/hacking-an-on-orbit-satellite-an-analysis-of-the-cysat-2023-demo-ae241e5b8ee5"
+        },
+        {
+          "title": "준비된 exploit의 분석 가정",
+          "detail": "원문은 연구진이 취약 코드를 심어 나중에 이용했고 실제 공격자에게 exploit 준비와 전달 방법 선택이 필요하다고 설명한다. exploit_tool은 구체 제품이나 별도 RF 장비가 아닌 그 준비된 공격 코드의 추상화다.",
+          "pages": [],
+          "source": "https://medium.com/the-aerospace-corporation/hacking-an-on-orbit-satellite-an-analysis-of-the-cysat-2023-demo-ae241e5b8ee5"
+        }
+      ]
+    },
+    "groups": [
+      {
+        "id": "experiment_service",
+        "name": "Thales 실험 지상 소프트웨어",
+        "kind": "ground_service",
+        "layout": [
+          20,
+          35,
+          405,
+          420
+        ],
+        "evidence": {
+          "title": "실험 지상 소프트웨어",
+          "detail": "발표 자료에는 ground application과 ground-mo-proxy가 지상 세그먼트에 표시된다. 실제 지상국 건물이나 송신기의 위치는 표시되지 않는다.",
+          "pages": [],
+          "source": "https://9332937.fs1.hubspotusercontent-na1.net/hubfs/9332937/Hack%20CYSAT%20Thal%C3%A8s.pdf?_hsmi=258058261",
+          "sourceLabel": "Thales CYSAT 2023 발표 자료"
+        }
+      },
+      {
+        "id": "opsat",
+        "name": "OPS-SAT",
+        "kind": "sat",
+        "layout": [
+          465,
+          35,
+          875,
+          600
+        ],
+        "evidence": {
+          "title": "궤도상 대상 위성",
+          "detail": "원문은 ESA OPS-SAT을 실험 대상으로 명시한다. 대상은 발사 전 상태가 아니다.",
+          "pages": [],
+          "source": "https://medium.com/the-aerospace-corporation/hacking-an-on-orbit-satellite-an-analysis-of-the-cysat-2023-demo-ae241e5b8ee5"
+        }
+      }
+    ],
+    "nodes": [
+      {
+        "id": "experiment_portal",
+        "name": "ground application",
+        "asset": "experiment_service",
+        "st": "Generic Space System Process",
+        "x": 100,
+        "y": 180,
+        "v": {},
+        "evidence": {
+          "title": "ground application",
+          "detail": "연구진이 만든 지상 앱에서 페이로드 앱으로 exploit parameter를 보냈다. 소프트웨어 제출도 언급되지만 그때의 내부 전달 경로는 별도로 제시되지 않는다.",
+          "pages": [],
+          "source": "https://9332937.fs1.hubspotusercontent-na1.net/hubfs/9332937/Hack%20CYSAT%20Thal%C3%A8s.pdf?_hsmi=258058261",
+          "sourceLabel": "Thales CYSAT 2023 발표 자료"
+        }
+      },
+      {
+        "id": "hosted_payload",
+        "name": "SEPP 호스티드 실험 환경",
+        "asset": "opsat",
+        "st": "Space Segment Scientific Payload Module Process",
+        "x": 540,
+        "y": 180,
+        "v": {
+          "functions": [
+            "software_package_load"
+          ]
+        },
+        "evidence": {
+          "title": "SEPP 실험 환경",
+          "detail": "발표 자료는 SEPP 안에 exp237, exp236, exp235 실험 앱을 표시한다. 이 요소는 별도 송수신기나 패키지 저장소가 아닌 호스티드 실행 환경이다.",
+          "pages": [],
+          "source": "https://9332937.fs1.hubspotusercontent-na1.net/hubfs/9332937/Hack%20CYSAT%20Thal%C3%A8s.pdf?_hsmi=258058261",
+          "sourceLabel": "Thales CYSAT 2023 발표 자료"
+        }
+      },
+      {
+        "id": "payload_software",
+        "name": "exp237 실험 앱",
+        "asset": "opsat",
+        "st": "Generic Space System Process",
+        "x": 735,
+        "y": 180,
+        "v": {
+          "roles": [
+            "flight_software"
+          ]
+        },
+        "evidence": {
+          "title": "exp237",
+          "detail": "제출된 실험 앱 exp237은 비특권 Linux 사용자 uid=1061로 실행되며, 제출한 코드에 NMF의 역직렬화 취약점을 노출하는 파라미터가 들어 있다. flight_software는 GT의 EX-0009.01에 맞춘 추상 역할이다.",
+          "pages": [],
+          "source": "https://9332937.fs1.hubspotusercontent-na1.net/hubfs/9332937/Hack%20CYSAT%20Thal%C3%A8s.pdf?_hsmi=258058261",
+          "sourceLabel": "Thales CYSAT 2023 발표 자료"
+        }
+      },
+      {
+        "id": "onboard_os",
+        "name": "탑재 운영체제",
+        "asset": "opsat",
+        "st": "OS Process",
+        "x": 1180,
+        "y": 180,
+        "v": {},
+        "evidence": {
+          "title": "운영체제 권한 상승",
+          "detail": "원문은 업로드한 코드로 OS에서 임의 명령을 실행하고 root 권한으로 상승했다고 기록한다.",
+          "pages": [],
+          "source": "https://medium.com/the-aerospace-corporation/hacking-an-on-orbit-satellite-an-analysis-of-the-cysat-2023-demo-ae241e5b8ee5"
+        }
+      },
+      {
+        "id": "bus_peer",
+        "name": "space-shell-root 서비스",
+        "asset": "opsat",
+        "st": "Generic Space System Process",
+        "x": 1155,
+        "y": 415,
+        "v": {
+          "roles": [
+            "operating_system"
+          ],
+          "functions": [
+            "management_payload_execution"
+          ]
+        },
+        "evidence": {
+          "title": "space-shell-root",
+          "detail": "Thales 발표 자료 PDF 22쪽은 비특권 앱의 CAN 명령을 space-shell-root가 root 권한으로 실행한다고 설명한다. operating_system은 OS 관리 서비스라는 역할 분류이고 management_payload_execution은 수신 명령의 실행 기능이다. 별도 OS exploit 도구는 가정하지 않는다.",
+          "pages": [],
+          "source": "https://9332937.fs1.hubspotusercontent-na1.net/hubfs/9332937/Hack%20CYSAT%20Thal%C3%A8s.pdf?_hsmi=258058261",
+          "sourceLabel": "Thales CYSAT 2023 발표 자료"
+        }
+      },
+      {
+        "id": "camera",
+        "name": "카메라 페이로드",
+        "asset": "opsat",
+        "st": "Space Segment Scientific Payload Module Process",
+        "x": 715,
+        "y": 415,
+        "v": {},
+        "evidence": {
+          "title": "카메라 센서",
+          "detail": "발표 자료의 센서 영역에는 camera, ADCS, GPS가 표시되고 supervisor가 실험 앱에 영상 접근을 제공한다. 이 프로젝트에는 GT 목표에 필요한 카메라만 배치했다.",
+          "pages": [],
+          "source": "https://9332937.fs1.hubspotusercontent-na1.net/hubfs/9332937/Hack%20CYSAT%20Thal%C3%A8s.pdf?_hsmi=258058261",
+          "sourceLabel": "Thales CYSAT 2023 발표 자료"
+        }
+      },
+      {
+        "id": "ground_mo_proxy",
+        "name": "ground-mo-proxy",
+        "asset": "experiment_service",
+        "st": "Generic Space System Process",
+        "x": 315,
+        "y": 180,
+        "v": {},
+        "evidence": {
+          "title": "ground-mo-proxy",
+          "detail": "지상 앱과 우주 앱 사이에 ground-mo-proxy가 있고 지상 구간 MALTCP와 우주 구간 MALSPP가 그림에 표시된다.",
+          "pages": [],
+          "source": "https://9332937.fs1.hubspotusercontent-na1.net/hubfs/9332937/Hack%20CYSAT%20Thal%C3%A8s.pdf?_hsmi=258058261",
+          "sourceLabel": "Thales CYSAT 2023 발표 자료"
+        }
+      },
+      {
+        "id": "nmf",
+        "name": "nanosat-mo-framework",
+        "asset": "opsat",
+        "st": "Generic Space System Process",
+        "x": 1030,
+        "y": 180,
+        "v": {},
+        "evidence": {
+          "title": "nanosat-mo-framework",
+          "detail": "우주 앱과 지상 프록시 사이의 메시지 처리 프레임워크다. 발표 자료는 역직렬화 지점을 NMF 코드에서 보인다.",
+          "pages": [],
+          "source": "https://9332937.fs1.hubspotusercontent-na1.net/hubfs/9332937/Hack%20CYSAT%20Thal%C3%A8s.pdf?_hsmi=258058261",
+          "sourceLabel": "Thales CYSAT 2023 발표 자료"
+        }
+      },
+      {
+        "id": "supervisor",
+        "name": "SEPP supervisor",
+        "asset": "opsat",
+        "st": "Generic Space System Process",
+        "x": 960,
+        "y": 415,
+        "v": {
+          "roles": [
+            "sensor_processor"
+          ],
+          "functions": [
+            "flight_binary_patch"
+          ]
+        },
+        "evidence": {
+          "title": "SEPP supervisor",
+          "detail": "supervisor는 실험 앱에 카메라 영상과 GPS 서비스를 제공하므로 sensor_processor 역할로 분류했다. 발표 자료 28쪽은 supervisor의 컴파일된 Java 바이트코드가 담긴 JAR를 root가 수정할 수 있다고 명시한다. 기존 flight_binary_patch 기능은 이 코드 수정 가능성을 추상화하며, 정상적인 업데이트 서비스가 있다는 뜻은 아니다.",
+          "pages": [
+            28,
+            32
+          ],
+          "source": "https://9332937.fs1.hubspotusercontent-na1.net/hubfs/9332937/Hack%20CYSAT%20Thal%C3%A8s.pdf?_hsmi=258058261",
+          "sourceLabel": "Thales CYSAT 2023 발표 자료"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "experiment_upload",
+        "name": "실험 소프트웨어 전달",
+        "from": "experiment_portal",
+        "to": "hosted_payload",
+        "kind": "generic",
+        "st": "Generic Space System Data Flow",
+        "data": [
+          "update_package"
+        ],
+        "v": {},
+        "evidence": {
+          "title": "실험 소프트웨어 제출",
+          "detail": "연구진은 정상적으로 보이는 실험 앱을 제출했다. 이 선은 제출에서 호스티드 실행 환경까지의 논리적 전달만 나타내며 지상 앱과 프록시가 제출 경로였다고 단정하지 않는다.",
+          "pages": [],
+          "source": "https://9332937.fs1.hubspotusercontent-na1.net/hubfs/9332937/Hack%20CYSAT%20Thal%C3%A8s.pdf?_hsmi=258058261",
+          "sourceLabel": "Thales CYSAT 2023 발표 자료"
+        }
+      },
+      {
+        "id": "payload_load",
+        "name": "취약 코드 탑재",
+        "from": "hosted_payload",
+        "to": "payload_software",
+        "kind": "intra_segment",
+        "st": "Intra Segment Link",
+        "data": [
+          "update_package"
+        ],
+        "v": {},
+        "evidence": {
+          "title": "페이로드 → 실행 소프트웨어",
+          "detail": "원문의 취약 코드 이식을 소프트웨어 전달로 표현했다. 실제 파일 저장 위치는 공개되지 않았다.",
+          "pages": [],
+          "source": "https://medium.com/the-aerospace-corporation/hacking-an-on-orbit-satellite-an-analysis-of-the-cysat-2023-demo-ae241e5b8ee5"
+        }
+      },
+      {
+        "id": "software_os_call",
+        "name": "운영체제 명령 실행",
+        "from": "payload_software",
+        "to": "onboard_os",
+        "kind": "intra_segment",
+        "st": "Intra Segment Link",
+        "data": [
+          "command"
+        ],
+        "v": {},
+        "evidence": {
+          "title": "취약 코드 → OS",
+          "detail": "원문은 업로드된 코드의 역직렬화 취약점을 이용해 운영체제에서 임의 명령을 실행했다고 명시한다. software_update 흐름으로 고정하지 않았다.",
+          "pages": [],
+          "source": "https://medium.com/the-aerospace-corporation/hacking-an-on-orbit-satellite-an-analysis-of-the-cysat-2023-demo-ae241e5b8ee5"
+        }
+      },
+      {
+        "id": "can_message",
+        "name": "CAN 버스 메시지",
+        "from": "payload_software",
+        "to": "bus_peer",
+        "kind": "intra_segment",
+        "st": "Intra Segment Link",
+        "data": [
+          "bus_frame",
+          "command"
+        ],
+        "v": {
+          "partition_isolation": "not_used"
+        },
+        "evidence": {
+          "title": "exp237에서 root 서비스로 가는 CAN 메시지",
+          "detail": "Thales 발표 자료 PDF 22쪽은 비특권 앱도 CAN 버스로 root 서비스에 명령을 보낼 수 있다고 설명한다. Aerospace 분석은 이 버스에 분리가 없었다고 명시한다. bus_frame은 전송 형식이고 command는 전달 내용이다. 실행 성공은 시작 사실이 아니라 규칙의 결과다.",
+          "pages": [],
+          "source": "https://9332937.fs1.hubspotusercontent-na1.net/hubfs/9332937/Hack%20CYSAT%20Thal%C3%A8s.pdf?_hsmi=258058261",
+          "sourceLabel": "Thales CYSAT 2023 발표 자료"
+        }
+      },
+      {
+        "id": "can_supervisor",
+        "name": "실험 앱에서 supervisor로 가는 CAN 경로",
+        "from": "payload_software",
+        "to": "supervisor",
+        "kind": "intra_segment",
+        "st": "Intra Segment Link",
+        "data": [
+          "bus_frame"
+        ],
+        "v": {
+          "partition_isolation": "not_used"
+        },
+        "evidence": {
+          "title": "exp237에서 supervisor로 가는 CAN 경로",
+          "detail": "Thales 발표 자료 29쪽의 공격 경로는 exp237에서 CAN을 거쳐 supervisor의 nmf.jar에 이른다. Aerospace 분석은 CAN 버스의 분리 부재로 페이로드 소프트웨어가 원래 통신 대상이 아닌 소프트웨어에 메시지를 보낼 수 있었다고 설명한다. 이 선은 논리적 전달 관계이며 JAR 수정 성공 자체를 입력 사실로 두지 않는다.",
+          "pages": [
+            29
+          ],
+          "source": "https://9332937.fs1.hubspotusercontent-na1.net/hubfs/9332937/Hack%20CYSAT%20Thal%C3%A8s.pdf?_hsmi=258058261",
+          "sourceLabel": "Thales CYSAT 2023 발표 자료"
+        }
+      },
+      {
+        "id": "camera_data",
+        "name": "카메라 영상 데이터",
+        "from": "camera",
+        "to": "supervisor",
+        "kind": "intra_segment",
+        "st": "Intra Segment Link",
+        "data": [
+          "payload_science"
+        ],
+        "v": {},
+        "evidence": {
+          "title": "카메라에서 supervisor로 가는 영상 데이터",
+          "detail": "supervisor가 카메라 영상을 실험 앱에 제공하는 센서 접근 중개자라는 발표 자료를 논리적 데이터 흐름으로 표현했다.",
+          "pages": [],
+          "source": "https://9332937.fs1.hubspotusercontent-na1.net/hubfs/9332937/Hack%20CYSAT%20Thal%C3%A8s.pdf?_hsmi=258058261",
+          "sourceLabel": "Thales CYSAT 2023 발표 자료"
+        }
+      },
+      {
+        "id": "ground_parameter",
+        "name": "실험 파라미터",
+        "from": "experiment_portal",
+        "to": "ground_mo_proxy",
+        "kind": "ground_to_ground",
+        "st": "Ground to Ground Communication",
+        "data": [
+          "user_request"
+        ],
+        "v": {},
+        "evidence": {
+          "title": "실험 파라미터",
+          "detail": "발표 자료는 ground application에서 ground-mo-proxy로 MALTCP를 통해 파라미터를 전달하는 경로를 표시한다.",
+          "pages": [],
+          "source": "https://9332937.fs1.hubspotusercontent-na1.net/hubfs/9332937/Hack%20CYSAT%20Thal%C3%A8s.pdf?_hsmi=258058261",
+          "sourceLabel": "Thales CYSAT 2023 발표 자료"
+        }
+      },
+      {
+        "id": "proxy_parameter",
+        "name": "우주 앱 파라미터 전달",
+        "from": "ground_mo_proxy",
+        "to": "nmf",
+        "kind": "generic",
+        "st": "Generic Space System Data Flow",
+        "data": [
+          "user_request"
+        ],
+        "v": {},
+        "evidence": {
+          "title": "우주 앱 파라미터 전달",
+          "detail": "ground-mo-proxy에서 우주 세그먼트의 NMF로 전달되는 MALSPP 메시지 경로를 논리적으로 표시한다. RF 송신기나 접촉 창을 특정하지 않는다.",
+          "pages": [],
+          "source": "https://9332937.fs1.hubspotusercontent-na1.net/hubfs/9332937/Hack%20CYSAT%20Thal%C3%A8s.pdf?_hsmi=258058261",
+          "sourceLabel": "Thales CYSAT 2023 발표 자료"
+        }
+      },
+      {
+        "id": "nmf_parameter",
+        "name": "NMF에서 exp237로 전달",
+        "from": "nmf",
+        "to": "payload_software",
+        "kind": "intra_segment",
+        "st": "Intra Segment Link",
+        "data": [
+          "user_request"
+        ],
+        "v": {},
+        "evidence": {
+          "title": "NMF에서 exp237로 전달",
+          "detail": "NMF에서 실험 앱 exp237이 파라미터를 받아 처리하는 경로다. 악성 파라미터라는 결과는 DFD 속성에 고정하지 않는다.",
+          "pages": [],
+          "source": "https://9332937.fs1.hubspotusercontent-na1.net/hubfs/9332937/Hack%20CYSAT%20Thal%C3%A8s.pdf?_hsmi=258058261",
+          "sourceLabel": "Thales CYSAT 2023 발표 자료"
+        }
+      },
+      {
+        "id": "supervisor_images",
+        "name": "supervisor 영상 제공",
+        "from": "supervisor",
+        "to": "payload_software",
+        "kind": "intra_segment",
+        "st": "Intra Segment Link",
+        "data": [
+          "payload_science"
+        ],
+        "v": {},
+        "evidence": {
+          "title": "supervisor 영상 제공",
+          "detail": "supervisor는 실험 앱이 이미지 등 센서 값에 접근하도록 중개한다.",
+          "pages": [],
+          "source": "https://9332937.fs1.hubspotusercontent-na1.net/hubfs/9332937/Hack%20CYSAT%20Thal%C3%A8s.pdf?_hsmi=258058261",
+          "sourceLabel": "Thales CYSAT 2023 발표 자료"
+        }
+      }
+    ],
+    "scenario": {
+      "entry": "experiment_portal",
+      "target": "opsat",
+      "goal": "IMP-0010",
+      "link_mode": "off",
+      "start": "",
+      "end": "",
+      "step": "",
+      "profiles": {},
+      "modes": {
+        "opsat": "operational"
+      }
+    },
+    "resources": [
+      {
+        "id": "experiment_access",
+        "name": "실험용 페이로드 접속 자격",
+        "type": "credential",
+        "mode": "held",
+        "service": "experiment_portal",
+        "scope": "write",
+        "evidence": {
+          "title": "시연에 제공된 페이로드 접근",
+          "detail": "연구진에게 페이로드 소프트웨어 실행 접근이 주어졌고, 원문은 실제 공격자라면 유효 자격과 업로드 능력이 필요하다고 설명한다. 이 자격은 지상 송신기 명령 권한이나 패키지 저장소 쓰기 권한을 뜻하지 않는다.",
+          "pages": [],
+          "source": "https://medium.com/the-aerospace-corporation/hacking-an-on-orbit-satellite-an-analysis-of-the-cysat-2023-demo-ae241e5b8ee5"
+        }
+      },
+      {
+        "id": "prepared_exploit",
+        "name": "준비된 역직렬화 exploit",
+        "type": "exploit_tool",
+        "mode": "held",
+        "role": "flight_software",
+        "evidence": {
+          "title": "시연에 사용된 취약 코드와 exploit",
+          "detail": "원문은 연구진이 역직렬화 취약 코드를 심고 나중에 이를 이용했다고 설명한다. 이 자원은 EX-0009.01의 소프트웨어 결함 이용을 위한 공격 코드의 추상화이며 OS 단계의 별도 도구 보유까지 주장하지 않는다.",
+          "pages": [],
+          "source": "https://medium.com/the-aerospace-corporation/hacking-an-on-orbit-satellite-an-analysis-of-the-cysat-2023-demo-ae241e5b8ee5"
+        }
+      }
+    ],
+    "resourceMode": "held",
+    "resource": "experiment_access"
+  }
+}

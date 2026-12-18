@@ -35,6 +35,7 @@ hasRFReceiver
 hasRFTransmitter
 hasValidCredential
 hasVirtualizationBoundary
+hostAccount
 hostSpacecraft
 hwCommandPath
 hwLogicFlaw
@@ -52,6 +53,8 @@ modifiableOnBoardValues
 networkServiceInfo
 nonSoftwareSupplyChainFacet
 observesSideChannel
+onboardFunction
+operatingMode
 orbitalContact
 osintAvailable
 partnerRole
@@ -75,8 +78,6 @@ rfEndpoint
 rfLinkProto
 rfUplinkCmdProto
 runsOn
-safeMode
-safeModeCommandPath
 satellite
 sdrUpdatePath
 sideChannelByproduct

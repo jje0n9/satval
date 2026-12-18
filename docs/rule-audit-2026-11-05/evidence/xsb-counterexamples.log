@@ -1,0 +1,66 @@
+stdin: is not a tty
+
+XSB Version 3.6. (Gazpatcho) of April 28, 2015
+[x86_64-unknown-linux-gnu 64 bits; mode: optimal; engine: slg-wam; scheduling: local]
+[Build date: 2015-12-04]
+
+++Warning[XSB]: [Compiler] /tmp/counterexamples : Singleton variable Att in a clause of execCode/2
+++Warning[XSB]: [Compiler] /tmp/counterexamples : Singleton variable Att in a clause of backdoor/2
+++Warning[XSB]: [Compiler] /tmp/counterexamples : Singleton variable Att in a clause of execCode/2
+++Warning[XSB]: [Compiler] /tmp/counterexamples : Singleton variable Src in a clause of authenticatedAccess/2
+% Specialising partially instantiated calls to protocolAuthService/4
+++Warning[XSB]: [Compiler] /tmp/counterexamples : The specialisation of protocolAuthService/4 will cause double tabling !
+           (possible source of inefficiency)
+% Specialising partially instantiated calls to protocolConfService/4
+++Warning[XSB]: [Compiler] /tmp/counterexamples : The specialisation of protocolConfService/4 will cause double tabling !
+           (possible source of inefficiency)
+% Specialising partially instantiated calls to reconCommsFacet/3
+++Warning[XSB]: [Compiler] /tmp/counterexamples : The specialisation of reconCommsFacet/3 will cause double tabling !
+           (possible source of inefficiency)
+% Specialising partially instantiated calls to accessFile/3
+++Warning[XSB]: [Compiler] /tmp/counterexamples : The specialisation of accessFile/3 will cause double tabling !
+           (possible source of inefficiency)
+% Specialising partially instantiated calls to netAccess/3
+++Warning[XSB]: [Compiler] /tmp/counterexamples : The specialisation of netAccess/3 will cause double tabling !
+           (possible source of inefficiency)
+% Specialising partially instantiated calls to vulExists/5
+++Warning[XSB]: [Compiler] /tmp/counterexamples : The specialisation of vulExists/5 will cause double tabling !
+           (possible source of inefficiency)
+% Specialising partially instantiated calls to componentRole/2
+++Warning[XSB]: [Compiler] /tmp/counterexamples : The specialisation of componentRole/2 will cause double tabling !
+           (possible source of inefficiency)
+% Specialising partially instantiated calls to compLinkCapable/6
+++Warning[XSB]: [Compiler] /tmp/counterexamples : The specialisation of compLinkCapable/6 will cause double tabling !
+           (possible source of inefficiency)
+++Warning[XSB]: [Compiler] /tmp/counterexamples : The specialisation of compLinkCapable/6 will cause double tabling !
+           (possible source of inefficiency)
+% Specialising partially instantiated calls to spaceProtocolInfo/5
+++Warning[XSB]: [Compiler] /tmp/counterexamples : The specialisation of spaceProtocolInfo/5 will cause double tabling !
+           (possible source of inefficiency)
+% Specialising partially instantiated calls to execCode/2
+++Warning[XSB]: [Compiler] /tmp/counterexamples : The specialisation of execCode/2 will cause double tabling !
+           (possible source of inefficiency)
+++Warning[XSB]: [Compiler] /tmp/counterexamples : The specialisation of execCode/2 will cause double tabling !
+           (possible source of inefficiency)
+% Specialising partially instantiated calls to hasValidCredential/2
+++Warning[XSB]: [Compiler] /tmp/counterexamples : The specialisation of hasValidCredential/2 will cause double tabling !
+           (possible source of inefficiency)
+% Specialising partially instantiated calls to authenticatedAccess/2
+++Warning[XSB]: [Compiler] /tmp/counterexamples : The specialisation of authenticatedAccess/2 will cause double tabling !
+           (possible source of inefficiency)
+
+End XSB (cputime 0.02 secs, elapsetime 0.02 secs)
+| ?- CONFIRMED:flat_bus_exec
+CONFIRMED:virtualization_escape
+CONFIRMED:auxiliary_uncontrolled
+CONFIRMED:cots_unreachable
+CONFIRMED:authenticated_cleartext_spoof
+CONFIRMED:safe_mode_absent
+CONFIRMED:downlink_wrong_victim
+CONFIRMED:credential_scope
+CONFIRMED:readme_yields_keys
+CONFIRMED:destination_auth_missing
+CONFIRMED:unbound_attacker
+CONFIRMED:ciphertext_all_data
+CONFIRMED:network_is_command
+CONFIRMED:credential_is_crypto_admin

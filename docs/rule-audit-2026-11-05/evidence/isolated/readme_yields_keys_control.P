@@ -1,0 +1,12 @@
+:- table accessFile/3.
+:- table compromiseGS/2.
+:- table obtainedCryptoMaterial/2.
+accessFile(_,_,_) :- fail.
+compromiseGS(_,_) :- fail.
+obtainedCryptoMaterial(_,_) :- fail.
+% SatVAL_rules.P:1146
+obtainedCryptoMaterial(Att, GS) :-
+      compromiseGS(Att, GS),
+      accessFile(GS, read, _Path).
+accessFile(read_gs,read,public_readme).
+run :- ((obtainedCryptoMaterial(a,read_gs)) -> writeln('CONTROL_UNEXPECTED:readme_yields_keys') ; writeln('CONTROL_NOT_DERIVED:readme_yields_keys')), halt.

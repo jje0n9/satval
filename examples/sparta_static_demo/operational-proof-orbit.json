@@ -1,0 +1,86 @@
+{
+  "time": {
+    "start_utc": "2026-05-14T00:00Z",
+    "end_utc": "2026-05-14T12:00Z",
+    "step_seconds": 60
+  },
+  "frequency_map": {
+    "demo_up": 2050000000,
+    "demo_down": 2220000000
+  },
+  "entities": {
+    "satellite": [
+      {
+        "id": "s1",
+        "orbit": {
+          "tle": {
+            "name": "Haesol verification",
+            "line1": "1 99001U 26001A   26134.00000000  .00000000  00000-0  00000-0 0  9994",
+            "line2": "2 99001  50.0000 120.0000 0003000  45.0000 315.0000 15.10000000    18"
+          }
+        },
+        "rf": {
+          "uplink_rx": {
+            "antenna_gain_dbi": 8,
+            "bandwidth_hz": 100000,
+            "noise_figure_db": 4,
+            "required_snr_db": 5,
+            "modulations": [
+              "bpsk"
+            ],
+            "waveforms": [
+              "demo_command"
+            ]
+          },
+          "downlink_tx": {
+            "power_w": 8,
+            "antenna_gain_dbi": 8,
+            "bandwidth_hz": 100000,
+            "modulations": [
+              "bpsk"
+            ],
+            "waveforms": [
+              "demo_telemetry"
+            ]
+          },
+          "uplink_freq": "demo_up",
+          "downlink_freq": "demo_down"
+        }
+      }
+    ],
+    "ground_station": {
+      "id": "gs1",
+      "location": {
+        "lat_deg": 30,
+        "lon_deg": 15,
+        "alt_m": 50
+      },
+      "rf": {
+        "uplink_tx": {
+          "power_w": 20,
+          "antenna_gain_dbi": 28,
+          "bandwidth_hz": 100000,
+          "modulation": "bpsk",
+          "waveform": "demo_command",
+          "freq": "demo_up"
+        },
+        "downlink_rx": {
+          "antenna_gain_dbi": 28,
+          "bandwidth_hz": 100000,
+          "noise_figure_db": 3,
+          "required_snr_db": 5,
+          "modulation": "bpsk",
+          "waveform": "demo_telemetry",
+          "freq": "demo_down"
+        }
+      }
+    },
+    "attacker": {
+      "id": "unlocated_actor"
+    }
+  },
+  "additional_ground_stations": [],
+  "isl_constraints": {
+    "check_earth_los": true
+  }
+}

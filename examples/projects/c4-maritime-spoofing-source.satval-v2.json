@@ -1,0 +1,85 @@
+{
+  "format": "satval-v2",
+  "model": {
+    "page": "dfd",
+    "selected": "vessel_gps",
+    "caseStudy": {
+      "id": "C4",
+      "revision": 5,
+      "historicalGoal": "IMP-0002",
+      "paper": "https://conferences.ds.unipi.gr/cybericps2024/assets/papers/3.pdf",
+      "author": "Frøseth et al., Threat Modeling in Satellite Communications for Maritime Operations (2024)",
+      "scenarioNotes": [
+        {
+          "title": "사건 성격",
+          "detail": "§4.4와 그림 5~6은 실제 침해 기록이 아니라 지상국 접근과 SDR 기반 GPS 신호 위조를 가정한 위협 모델이다. 그림의 Starlink 구성은 고수준 개념도이며 실제 관제 배선도, 접촉 시각, RF 도달 거리를 제공하지 않는다.",
+          "pages": [12, 13, 14]
+        },
+        {
+          "title": "현행 목표 후보",
+          "detail": "논문은 선박 GPS 수신기의 항법 오류와 선박 운항 장애를 구형 IMP-0002로 표현한다. 거짓 항법 정보라는 메커니즘에는 현행 IMP-0010 데이터 조작이 가장 가깝다. 다만 SPARTA IMP-0010은 우주선이 사용하거나 처리하는 정보를 정의하므로 선박 수신기 피해에 대한 적용은 의미상 후보이며 공식 1:1 대응이나 규칙 도출의 증거가 아니다.",
+          "pages": [12, 14, 16],
+          "source": "https://sparta.aerospace.org/technique/IMP-0010/"
+        },
+        {
+          "title": "논리 링크와 공격 신호 구분",
+          "detail": "그림 1과 5의 지상 게이트웨이, 위성 간 ISL, 선박 Starlink 단말의 일반 통신 흐름을 DFD로 옮겼다. 선박 GPS 수신기에는 별도의 정상 PNT 신호 입력을 표시했다. 지상국의 SDR가 Starlink 위성망을 거쳐 선박 GPS 수신기에 도달한다는 기술적 전달 경로는 논문에 규명되지 않아 DFD의 확정 흐름으로 그리지 않았다.",
+          "pages": [3, 12, 14]
+        },
+        {
+          "title": "OFF 링크 판정 범위",
+          "detail": "궤도 정보, 지상국 위치, 공격자 SDR 위치 및 시각이 없다. OFF에서는 그려진 지상국·위성·선박 단말 간 논리 링크만 사용한다. 정상 GPS 환경 신호를 공격자 SDR가 수신기에 주입할 수 있는지는 별도로 증명되지 않는다.",
+          "pages": [3, 12, 14]
+        },
+        {
+          "title": "C4 규칙 검토 결과",
+          "detail": "현재 저장된 RF 수신기 가정으로 RD-0001이 독립 도출된다. 지상국 침입용 exploit 도구를 추가 가정한 별도 검증에서는 RD-0003도 도출된다. 두 기법은 현재 IMP-0010 목표 증명 그래프에 연결되지 않는다. 백업 경로 침입과 지상국 지속 접근은 가능한 선택 가지지만 현재 DFD와 선행 공격 결과만으로는 도출되지 않는다. 직접 피해 대상인 선박 GPS 수신기는 현행 SPARTA EX-0014.04의 우주선 PNT 수신기와 다르다.",
+          "pages": [13, 14, 15, 16]
+        }
+      ],
+      "actorNotes": [
+        {
+          "title": "SDR와 스캐너의 추상화",
+          "detail": "논문 §4.4는 스캔 장비로 주파수와 프로토콜을 알아내고, SDR을 확보해 가짜 GPS 신호를 보낸다고 설명한다. RF 수신기와 PNT 신호 모사 장비는 이 준비된 능력을 모델에서 표현한다. 실제 장비 사양, 소유 시점, 선박까지의 거리 및 수신 성공은 제시되지 않는다.",
+          "pages": [13, 14]
+        }
+      ]
+    },
+    "groups": [
+      {"id":"control_site","name":"관제센터 개념 영역","kind":"ground_service","layout":[20,35,255,230],"evidence":{"title":"관제센터","detail":"그림 1과 5는 관제센터를 지상 게이트웨이와 구분한다. 본문은 Starlink 관제센터의 구체 구성이 공개되지 않았다고 명시한다.","pages":[3,4,12]}},
+      {"id":"ground_gateway","name":"지상 게이트웨이 개념 영역","kind":"ground","layout":[310,35,255,230],"evidence":{"title":"지상 게이트웨이","detail":"그림 1과 5의 Ground Stations Gateway를 논리 영역으로 표현했다. 백업 지상국의 실제 존재, 침해 또는 명령 권한은 확인되지 않는다.","pages":[3,12,14]}},
+      {"id":"sat_a","name":"LEO 위성 A","kind":"sat","layout":[20,310,235,225],"evidence":{"title":"위성 A","detail":"그림 1과 5의 3개 위성 개념도 중 첫 번째다. 실제 Starlink 위성 식별자나 궤도값은 제시되지 않는다.","pages":[3,12]}},
+      {"id":"sat_b","name":"LEO 위성 B","kind":"sat","layout":[285,310,235,225],"evidence":{"title":"위성 B","detail":"그림 1과 5의 가운데 위성이다. 개념상 ISL 양쪽 끝을 표시한다.","pages":[3,12]}},
+      {"id":"sat_c","name":"LEO 위성 C","kind":"sat","layout":[550,310,235,225],"evidence":{"title":"위성 C","detail":"그림 1과 5의 세 번째 위성이다. 선박 단말과의 통신 링크를 표시한다.","pages":[3,12]}},
+      {"id":"vessel","name":"선박 사용자 영역","kind":"user_segment","layout":[820,310,345,225],"evidence":{"title":"선박 사용자 영역","detail":"본문 3~4쪽과 그림 1은 선박의 Starlink 단말과 사용자 영역을 설명한다. §4.4는 선박 GPS 수신기를 가짜 GPS 신호의 직접 대상으로 명시한다.","pages":[3,4,14]}},
+      {"id":"gnss_environment","name":"외부 항법 신호 환경","kind":"external","layout":[820,35,345,230],"evidence":{"title":"항법 신호의 외부 출처","detail":"GPS 수신기가 정상적으로 소비하는 외부 PNT 신호의 논리 출처다. 논문은 특정 GNSS 위성, 주파수, 수신 조건을 제시하지 않는다.","pages":[4,14]}}
+    ],
+    "nodes": [
+      {"id":"control_center","name":"관제센터","asset":"control_site","st":"Ground Segment Command Module Process","x":145,"y":150,"v":{},"evidence":{"title":"관제센터","detail":"그림 1과 5가 관제센터와 지상 게이트웨이를 별도 요소로 표시한다. 세부 서비스와 제품은 알려져 있지 않다.","pages":[3,12]}},
+      {"id":"gateway_radio","name":"지상 게이트웨이 송수신","asset":"ground_gateway","st":"Ground Segment Transmission and Reception Module Process","x":440,"y":150,"v":{},"evidence":{"title":"지상 게이트웨이","detail":"그림 1과 5가 위성 통신용 Gateway를 표시한다. 이 요소를 Entry로 둔 것은 논문 §4.4의 침해된 지상국 가정을 나타내며 실제 침해 사실은 아니다.","pages":[3,12,14]}},
+      {"id":"sat_a_comms","name":"위성 A 통신 모듈","asset":"sat_a","st":"Space Segment Communication Module Process","x":135,"y":415,"v":{},"evidence":{"title":"위성 A 통신","detail":"그림 1과 5의 지상국과 첫 위성 사이 RF 통신 끝점을 추상화했다.","pages":[3,12]}},
+      {"id":"sat_b_comms","name":"위성 B 통신 모듈","asset":"sat_b","st":"Space Segment Communication Module Process","x":400,"y":415,"v":{},"evidence":{"title":"위성 B 통신","detail":"그림 1과 5의 위성 간 ISL 끝점을 추상화했다.","pages":[3,12]}},
+      {"id":"sat_c_comms","name":"위성 C 통신 모듈","asset":"sat_c","st":"Space Segment Communication Module Process","x":665,"y":415,"v":{},"evidence":{"title":"위성 C 통신","detail":"그림 1과 5의 ISL 및 선박 단말 RF 통신 끝점을 추상화했다.","pages":[3,12]}},
+      {"id":"vessel_terminal","name":"선박 Starlink 단말","asset":"vessel","st":"User Segment Transmission and Reception Module Process","x":925,"y":400,"v":{},"evidence":{"title":"선박 통신 단말","detail":"본문 3~4쪽과 그림 1은 선박 Starlink 안테나·라우터·전원으로 구성된 사용자 장비를 설명한다. GPS 수신기와 같은 장비로 간주하지 않는다.","pages":[3,4]}},
+      {"id":"vessel_gps","name":"선박 GPS 수신기","asset":"vessel","st":"Generic Space System Process","x":1060,"y":485,"v":{"roles":["pnt_receiver"]},"evidence":{"title":"가짜 신호의 직접 대상","detail":"§4.4는 SDR가 생성한 가짜 GPS 신호가 선박 GPS 수신기를 속이도록 설계됐다고 명시한다. 실제 수신 성공이나 항법 오류 관측은 보고하지 않는다.","pages":[14]}},
+      {"id":"gnss_source","name":"정상 GNSS 신호 출처","asset":"gnss_environment","st":"Generic External Entity","x":990,"y":150,"v":{},"evidence":{"title":"정상 GPS 신호","detail":"선박 GPS 수신기의 정상 외부 PNT 신호를 표현한 추상 출처다. 논문이 특정 GNSS 송신 위성을 식별했다는 뜻은 아니다.","pages":[4,14]}}
+    ],
+    "edges": [
+      {"id":"control_to_gateway","name":"관제 데이터 전달","from":"control_center","to":"gateway_radio","kind":"ground_to_ground","st":"Ground to Ground Communication","data":[],"v":{},"evidence":{"title":"관제센터에서 게이트웨이","detail":"그림 1과 3은 관제센터와 지상 게이트웨이의 Control and Data Link를 표시한다. 세부 명령 종류는 제시되지 않아 지정하지 않았다.","pages":[3,10]}},
+      {"id":"gateway_uplink","name":"게이트웨이 상향 RF","from":"gateway_radio","to":"sat_a_comms","kind":"uplink","st":"Uplink or Downlink Communication","data":[],"v":{},"evidence":{"title":"지상국에서 위성","detail":"그림 1은 지상국과 위성 간 Ka 또는 Ku 대역 RF 링크를 표시한다. 어느 한 대역으로 확정하지 않아 실제 주파수는 미지정 상태다.","pages":[3]}},
+      {"id":"gateway_downlink","name":"게이트웨이 하향 RF","from":"sat_a_comms","to":"gateway_radio","kind":"downlink","st":"Uplink or Downlink Communication","data":[],"v":{},"evidence":{"title":"위성에서 지상국","detail":"그림 1은 위성과 지상국의 양방향 RF 통신을 표시한다. 실제 접촉 창과 전송 데이터 세부 종류는 없다.","pages":[3]}},
+      {"id":"isl_ab","name":"위성 A에서 B ISL","from":"sat_a_comms","to":"sat_b_comms","kind":"crosslink","st":"Crosslink Communication","data":[],"v":{},"evidence":{"title":"위성 간 링크 A B","detail":"그림 1과 5에서 인접 위성 간 ISL을 표시한다. 그림은 공격자가 이 링크를 통제한다는 근거가 아니다.","pages":[3,12]}},
+      {"id":"isl_bc","name":"위성 B에서 C ISL","from":"sat_b_comms","to":"sat_c_comms","kind":"crosslink","st":"Crosslink Communication","data":[],"v":{},"evidence":{"title":"위성 간 링크 B C","detail":"그림 1과 5에서 인접 위성 간 ISL을 표시한다. 구체 트래픽 내용은 주어지지 않는다.","pages":[3,12]}},
+      {"id":"sat_to_terminal","name":"위성에서 선박 단말 RF","from":"sat_c_comms","to":"vessel_terminal","kind":"downlink","st":"Uplink or Downlink Communication","data":[],"v":{},"evidence":{"title":"위성에서 선박 통신 단말","detail":"그림 1의 위성과 선박 Starlink 장비 간 RF 서비스를 표현한다. 이 통신 데이터가 GPS 항법 신호라는 뜻은 아니다.","pages":[3]}},
+      {"id":"terminal_to_sat","name":"선박 단말에서 위성 RF","from":"vessel_terminal","to":"sat_c_comms","kind":"uplink","st":"Uplink or Downlink Communication","data":[],"v":{},"evidence":{"title":"선박 단말에서 위성","detail":"그림 1의 양방향 사용자 통신을 표현한다. 위성 명령 권한이나 GPS 신호 경로를 뜻하지 않는다.","pages":[3]}},
+      {"id":"gnss_to_vessel","name":"정상 GPS 신호","from":"gnss_source","to":"vessel_gps","kind":"environment_signal","st":"Space Environment Signals","data":["pnt"],"v":{},"evidence":{"title":"정상 PNT 입력","detail":"§4.4는 선박 GPS 수신기가 GPS 신호를 소비한다고 설명한다. 이 선은 정상 입력이며 공격자 SDR의 실제 도달을 증명하지 않는다.","pages":[14]}}
+    ],
+    "scenario": {"entry":"gateway_radio","target":"vessel_gps","goal":"IMP-0010","link_mode":"off","start":"","end":"","step":"","profiles":{},"modes":{"sat_a":"operational","sat_b":"operational","sat_c":"operational"}},
+    "resources": [
+      {"id":"rf_scanner","name":"RF 스캔 장비","type":"rf_receiver","mode":"held","evidence":{"title":"주파수·프로토콜 조사 장비","detail":"§4.4의 정찰 절은 스캔 장비로 대상 지상국 또는 선박의 주파수와 프로토콜을 파악한다고 기술한다. 능동 탐침 송신 여부와 대상 RF 접촉은 확정되지 않았다.","pages":[13]}},
+      {"id":"sdr_pnt","name":"GPS 모사 SDR","type":"pnt_spoofer","mode":"held","evidence":{"title":"GPS 스푸핑용 SDR","detail":"§4.4는 SDR을 확보 또는 개발해 선박 GPS 수신기를 속일 신호를 만들고 보낸다고 가정한다. 초기 보유는 RD 단계가 끝난 뒤의 능력 상태를 추상화한 것이며 선박까지의 실제 RF 도달을 뜻하지 않는다.","pages":[13,14]}}
+    ],
+    "resourceMode":"held",
+    "resource":"sdr_pnt"
+  }
+}

@@ -1,0 +1,441 @@
+{
+  "scope": "44 active graph leaf codes; excludes retired S03/S08/S09/S29",
+  "source_graph": "tmp\\sparta-xlsx-review-20261202\\graph-static-contract-v3.json",
+  "graph_paths": 1255,
+  "path_referenced_leaf_codes": 30,
+  "primitive_count": 27,
+  "producer_arity_match": true,
+  "status_counts": {
+    "ready": 20,
+    "conditional": 22,
+    "gap": 2
+  },
+  "rows": [
+    {
+      "code": "A01",
+      "status": "ready",
+      "predicates": "entryPoint/1, attackGoal/1",
+      "reason": "DFD 객체로 Entry와 목표를 검증하고 목표는 meta 질의로 둔다.",
+      "ui_fields": [
+        "scenario_focus"
+      ]
+    },
+    {
+      "code": "A02",
+      "status": "conditional",
+      "predicates": "initialControl/2, link/4",
+      "reason": "초기 RF 수신기는 표현되지만 현재 접촉 계산은 공격자 공통 RF 프로필 하나를 쓴다.",
+      "ui_fields": [
+        "attacker_equipment"
+      ]
+    },
+    {
+      "code": "A03",
+      "status": "conditional",
+      "predicates": "initialControl/2, link/4",
+      "reason": "초기 RF 송신기는 표현되지만 자원별 독립 위치·RF 프로필은 아직 없다.",
+      "ui_fields": [
+        "attacker_equipment"
+      ]
+    },
+    {
+      "code": "A04",
+      "status": "conditional",
+      "predicates": "initialControl/2, link/4",
+      "reason": "상향은 위성 수신기, 하향은 지상 수신기와 같은 시점에 접촉해야 한다. 프레임·방해 성공은 만들지 않는다.",
+      "ui_fields": [
+        "attacker_equipment"
+      ]
+    },
+    {
+      "code": "A05",
+      "status": "gap",
+      "predicates": "initialControl/2; PNT 신호 전달 계산 없음",
+      "reason": "제어 신호 스푸퍼의 상향 접촉은 가능하지만 PNT environment_signal의 실제 전달 기회는 계산되지 않는다.",
+      "ui_fields": [
+        "attacker_equipment"
+      ]
+    },
+    {
+      "code": "A06",
+      "status": "conditional",
+      "predicates": "initialControl/2, toolTargetRole/2",
+      "reason": "초기 도구와 대상 역할은 나오지만 실제 빌드 결함의 적용·성공은 증명하지 않는다.",
+      "ui_fields": [
+        "attacker_initial_tool"
+      ]
+    },
+    {
+      "code": "A07",
+      "status": "conditional",
+      "predicates": "initialControl/2, physicalOpportunity/3",
+      "reason": "레이저·HPM 종류와 시선·거리·목표 지향 설정이 있는 경우만 물리 기회를 낸다.",
+      "ui_fields": [
+        "attacker_equipment"
+      ]
+    },
+    {
+      "code": "A08",
+      "status": "conditional",
+      "predicates": "initialControl/2, physicalOpportunity/3",
+      "reason": "운동에너지 자산과 거리·시선·상대속도 한계를 검사하지만 충돌 성공은 아니다.",
+      "ui_fields": [
+        "attacker_equipment"
+      ]
+    },
+    {
+      "code": "A09",
+      "status": "gap",
+      "predicates": "initialControl/2; 기만 자산 관측 계산 없음",
+      "reason": "초기 궤도 자산은 표현되나 기만 자산이 조기경보 센서의 시야·서명 조건을 충족하는지 계산하지 않는다.",
+      "ui_fields": [
+        "attacker_equipment"
+      ]
+    },
+    {
+      "code": "A10",
+      "status": "ready",
+      "predicates": "initialControl/2, serviceRightScope/3",
+      "reason": "초기 서비스 이용권과 그 사용 범위를 별도로 출력한다.",
+      "ui_fields": [
+        "attacker_initial_service_right"
+      ]
+    },
+    {
+      "code": "A11",
+      "status": "conditional",
+      "predicates": "initialControl/2, credentialScope/3",
+      "reason": "초기 자격의 지정 범위만 출력한다. 실제 로그인 결과는 선행 TECH 또는 후속 rule이다.",
+      "ui_fields": [
+        "attacker_initial_credential"
+      ]
+    },
+    {
+      "code": "A12",
+      "status": "ready",
+      "predicates": "procurementOption/3",
+      "reason": "조달 경로만 출력하며 초기 통제와 같은 자원 ID를 중복 사용하지 못하게 검증한다.",
+      "ui_fields": [
+        "attacker_procurement"
+      ]
+    },
+    {
+      "code": "C01",
+      "status": "conditional",
+      "predicates": "link/4",
+      "reason": "RF 신호·프레임 접촉은 계산한다. 광 지향과 자원별 RF 프로필은 아직 미해결이다.",
+      "ui_fields": [
+        "scenario_window",
+        "derived_rf_contact"
+      ]
+    },
+    {
+      "code": "C02",
+      "status": "conditional",
+      "predicates": "link/4",
+      "reason": "위성 간 거리·시선·ISL 프로필을 사용한다. 광 교차링크의 실제 지향은 계산하지 않는다.",
+      "ui_fields": [
+        "scenario_window",
+        "derived_rf_contact"
+      ]
+    },
+    {
+      "code": "C03",
+      "status": "ready",
+      "predicates": "flow/3, carries/2, func/2, link/4",
+      "reason": "지상 방향·자료 종류·중간 전달 기능을 검사해 직접 Flow 또는 Route ID의 link를 만든다.",
+      "ui_fields": [
+        "derived_ground_path"
+      ]
+    },
+    {
+      "code": "C04",
+      "status": "ready",
+      "predicates": "groundRole/3, link/4",
+      "reason": "임무 역할·지상국 운용 창·SatVAL 접촉을 같은 지상국과 위성에 결합한다.",
+      "ui_fields": [
+        "scenario_window",
+        "derived_ground_active"
+      ]
+    },
+    {
+      "code": "C05",
+      "status": "conditional",
+      "predicates": "physicalOpportunity/3",
+      "reason": "지원하는 물리 종류의 위치·거리·시선과 선택된 인터페이스를 검사한다. 기만 센서 시야는 미지원이다.",
+      "ui_fields": [
+        "scenario_window",
+        "derived_physical_opportunity"
+      ]
+    },
+    {
+      "code": "C06",
+      "status": "conditional",
+      "predicates": "sideChannelObservable/3 derived",
+      "reason": "계측 장비 통제·물리 기회·같은 처리 요소의 노출을 규칙에서 결합한다. MulVAL 실행 검증은 아직 없다.",
+      "ui_fields": [
+        "scenario_window",
+        "derived_side_channel"
+      ]
+    },
+    {
+      "code": "S01",
+      "status": "conditional",
+      "predicates": "asset/2, componentOf/2, role/2, func/2",
+      "reason": "JSON 구조는 출력되지만 원본 TMT 35개 스텐실에서 기본 역할·기능을 자동 매핑하는 UI 연결은 없다.",
+      "ui_fields": [
+        "node_identity"
+      ]
+    },
+    {
+      "code": "S02",
+      "status": "ready",
+      "predicates": "flow/3, flowKind/2, carries/2",
+      "reason": "DFD 화살표의 방향·유형·내용을 분리해 출력한다.",
+      "ui_fields": [
+        "flow_topology",
+        "flow_content"
+      ]
+    },
+    {
+      "code": "S04",
+      "status": "ready",
+      "predicates": "initialMode/2",
+      "reason": "시작 모드는 요소가 아니라 위성 ID에 붙는다.",
+      "ui_fields": [
+        "satellite_start_mode"
+      ]
+    },
+    {
+      "code": "S05",
+      "status": "conditional",
+      "predicates": "func/2 및 선행 derived 결과",
+      "reason": "34개 TECH의 직접 명령 가지에서만 구체 동작을 읽는다. 기능 사실만으로 명령 수락을 만들지 않는다.",
+      "ui_fields": [
+        "process_action",
+        "safe_action"
+      ]
+    },
+    {
+      "code": "S06",
+      "status": "ready",
+      "predicates": "flowProtection/3",
+      "reason": "명령 흐름의 인증 사용·미사용만 출력하고 미확인은 생략한다.",
+      "ui_fields": [
+        "command_auth"
+      ]
+    },
+    {
+      "code": "S07",
+      "status": "ready",
+      "predicates": "stores/3, publiclyAvailable/2",
+      "reason": "자료 존재·공개 출처는 출력하지만 공격자 열람·확보로 승격하지 않는다.",
+      "ui_fields": [
+        "store_inventory",
+        "public_artifact"
+      ]
+    },
+    {
+      "code": "S10",
+      "status": "ready",
+      "predicates": "func/2, stores/3",
+      "reason": "FDIR·감시·기록 기능과 저장 데이터 종류를 분리한다.",
+      "ui_fields": [
+        "process_action",
+        "monitor_log_fdir"
+      ]
+    },
+    {
+      "code": "S11",
+      "status": "ready",
+      "predicates": "func/2",
+      "reason": "선택한 이미지·파일·테이블 적재 기능만 출력한다.",
+      "ui_fields": [
+        "process_action",
+        "update_load"
+      ]
+    },
+    {
+      "code": "S12",
+      "status": "conditional",
+      "predicates": "initialMode/2, safeCallable/2, safeModeFeature/2",
+      "reason": "Safe 시작 상태와 확인된 추가 기능·보호 차이를 구분한다.",
+      "ui_fields": [
+        "process_action",
+        "safe_action"
+      ]
+    },
+    {
+      "code": "S13",
+      "status": "ready",
+      "predicates": "componentOf/2, operatedBy/2, flow/3",
+      "reason": "호스트 위성 소속과 다른 운영 주체를 분리한다.",
+      "ui_fields": [
+        "node_identity",
+        "payload_host_relation"
+      ]
+    },
+    {
+      "code": "S14",
+      "status": "ready",
+      "predicates": "groundRole/3",
+      "reason": "주·예비·제공자 역할이 실제 지상국과 위성 ID에 연결되는지 검증한다.",
+      "ui_fields": [
+        "node_identity",
+        "ground_mission_role"
+      ]
+    },
+    {
+      "code": "S15",
+      "status": "ready",
+      "predicates": "func/2, stores/3, flow/3, carries/2",
+      "reason": "AI 모델 소비 기능·자료 저장·입력 흐름을 각각 표시한다.",
+      "ui_fields": [
+        "ai_model_use"
+      ]
+    },
+    {
+      "code": "S16",
+      "status": "ready",
+      "predicates": "stores/3, records/3",
+      "reason": "저장 자료가 실제로 선택된 경우에만 원본 흐름 기록을 출력한다.",
+      "ui_fields": [
+        "store_inventory",
+        "monitor_log_fdir"
+      ]
+    },
+    {
+      "code": "S17",
+      "status": "conditional",
+      "predicates": "flowKind/2, carries/2, link/4",
+      "reason": "상·하향 설계 흐름은 출력한다. 실제 RF 접촉은 시나리오 계산이 있어야 한다.",
+      "ui_fields": [
+        "flow_topology",
+        "flow_content",
+        "rf_link_class"
+      ]
+    },
+    {
+      "code": "S18",
+      "status": "conditional",
+      "predicates": "link/4",
+      "reason": "대역·변조·파형은 SatVAL 계산에서 비교한다. 공격 자원별 프로필 구분은 아직 없다.",
+      "ui_fields": [
+        "rf_link_class"
+      ]
+    },
+    {
+      "code": "S19",
+      "status": "conditional",
+      "predicates": "flowKind/2, link/4",
+      "reason": "교차링크 설계는 출력한다. 실제 광 지향이 필요한 가지는 미해결이다.",
+      "ui_fields": [
+        "flow_topology"
+      ]
+    },
+    {
+      "code": "S20",
+      "status": "conditional",
+      "predicates": "hasInterface/2, physicalOpportunity/3",
+      "reason": "대상 인터페이스와 물리 접근을 별도로 확인한 가지에만 적용한다.",
+      "ui_fields": [
+        "physical_interface"
+      ]
+    },
+    {
+      "code": "S21",
+      "status": "ready",
+      "predicates": "func/2, flow/3, carries/2",
+      "reason": "센서·추적·액추에이터 기능과 실제 입력 화살표를 표현한다.",
+      "ui_fields": [
+        "process_action",
+        "sensor_function"
+      ]
+    },
+    {
+      "code": "S22",
+      "status": "ready",
+      "predicates": "componentOf/2, stores/3, flow/3, carries/2",
+      "reason": "협력기관 자료의 존재·소속·피드를 표현하되 공격자 확보로 간주하지 않는다.",
+      "ui_fields": [
+        "flow_topology",
+        "flow_content",
+        "store_inventory"
+      ]
+    },
+    {
+      "code": "S23",
+      "status": "conditional",
+      "predicates": "initialControl/2 또는 RD derived",
+      "reason": "초기 계측기 보유와 나중에 획득한 통제를 나눈다.",
+      "ui_fields": [
+        "attacker_equipment"
+      ]
+    },
+    {
+      "code": "S25",
+      "status": "conditional",
+      "predicates": "func/2, flow/3, carries/2",
+      "reason": "PNT·시간원 기능과 설계 입력은 표현되지만 기만 신호의 실제 전달은 계산되지 않는다.",
+      "ui_fields": [
+        "flow_topology",
+        "flow_content",
+        "sensor_function"
+      ]
+    },
+    {
+      "code": "S26",
+      "status": "conditional",
+      "predicates": "hasInterface/2, physicalOpportunity/3",
+      "reason": "시험·디버그·도킹 인터페이스는 선택할 수 있지만 물리 기회는 별도 계산이 필요하다.",
+      "ui_fields": [
+        "physical_interface"
+      ]
+    },
+    {
+      "code": "S27",
+      "status": "ready",
+      "predicates": "flow/3, carries/2, flowProtection/3",
+      "reason": "버스 흐름과 송신원 인증 상태를 분리한다.",
+      "ui_fields": [
+        "flow_topology",
+        "flow_content",
+        "bus_integrity"
+      ]
+    },
+    {
+      "code": "S28",
+      "status": "ready",
+      "predicates": "scenarioEvent/2",
+      "reason": "선택한 외부 사건만 출력하고 방어자의 실제 주의 분산을 만들지 않는다.",
+      "ui_fields": [
+        "scenario_external_event"
+      ]
+    },
+    {
+      "code": "S30",
+      "status": "ready",
+      "predicates": "flowProtection/3",
+      "reason": "내용 암호화의 확인된 상태만 흐름에 출력한다.",
+      "ui_fields": [
+        "content_encryption"
+      ]
+    },
+    {
+      "code": "S31",
+      "status": "conditional",
+      "predicates": "authProcessorFor/2",
+      "reason": "실제로 명령을 실어 나르는 흐름과 해당 인증 처리 요소를 명시한 가지에만 출력한다.",
+      "ui_fields": [
+        "auth_processor_flow"
+      ]
+    }
+  ],
+  "blocking_findings": [
+    "A05 PNT/control spoofing delivery lacks a verified environment-signal contact producer.",
+    "A09 decoy signature inside a target early-warning sensor field of view lacks a verified producer.",
+    "Optical crosslink pointing is unresolved; no optical link fact is emitted.",
+    "The current TMT stencil UI does not export the reviewed JSON contract or its default role/func map.",
+    "link/4 compresses contact time; cross-link attack chains need a separate chronological path check before success is claimed."
+  ]
+}

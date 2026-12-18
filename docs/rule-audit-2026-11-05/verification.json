@@ -1,0 +1,55 @@
+{
+  "rule_hash_unchanged": true,
+  "review_rows": 125,
+  "mapped_rule_coverage": 355,
+  "helper_rows": 102,
+  "official_pages": 125,
+  "index_entries": 226,
+  "all_finding_line_references_valid": true,
+  "all_review_ids_resolved": true,
+  "unbound_head_variables": [
+    {
+      "line": 2707,
+      "variables": [
+        "Att"
+      ],
+      "head": "backdoor(Att, Comp)"
+    }
+  ],
+  "isolated_confirmed": [
+    "authenticated_cleartext_spoof",
+    "auxiliary_uncontrolled",
+    "ciphertext_all_data",
+    "cots_unreachable",
+    "credential_is_crypto_admin",
+    "credential_scope",
+    "destination_auth_missing",
+    "downlink_wrong_victim",
+    "flat_bus_exec",
+    "network_is_command",
+    "readme_yields_keys",
+    "safe_mode_absent",
+    "unbound_attacker",
+    "virtualization_escape"
+  ],
+  "ablation_not_derived": [
+    "authenticated_cleartext_spoof",
+    "auxiliary_uncontrolled",
+    "ciphertext_all_data",
+    "cots_unreachable",
+    "credential_is_crypto_admin",
+    "credential_scope",
+    "destination_auth_missing",
+    "downlink_wrong_victim",
+    "flat_bus_exec",
+    "network_is_command",
+    "readme_yields_keys",
+    "safe_mode_absent",
+    "unbound_attacker",
+    "virtualization_escape"
+  ],
+  "xsb_version": "3.6 (Gazpatcho)",
+  "docker_image": "wilbercui/mulval",
+  "docker_image_id": "sha256:7bc050763812b53a02d8ff4547f5a1ee9c63ca6ffa2c1549ea772ad1f3bed96d",
+  "caveat": "The fixtures extract selected original clauses and seed their premises. They show rule-level behavior, not full MulVAL end-to-end physical feasibility. Removing one necessary premise is a harness control, not a validation of a proposed fix."
+}

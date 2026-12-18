@@ -6,6 +6,7 @@ from datetime import datetime
 from typing import Optional, List, Dict
 
 from .constants import *
+from .antenna import AntennaConfig
 
 @dataclass
 class TimeConfig:
@@ -113,6 +114,7 @@ class AttCfg:
     dl_tx_freq: Optional[str]; dl_tx_pw: Optional[float]
     dl_tx_gain: Optional[float]; dl_tx_bw: Optional[float]
     dl_tx_mod: Optional[str]; dl_tx_wf: Optional[str]
+    antenna: Optional[AntennaConfig] = None
 
 @dataclass
 class GSCfg:
@@ -126,6 +128,7 @@ class GSCfg:
     dl_rx_gain: Optional[float]; dl_rx_bw: Optional[float]
     dl_rx_nf: Optional[float]; dl_rx_snr: Optional[float]; dl_rx_cn0: Optional[float]
     dl_rx_mods: Optional[List[str]]; dl_rx_wfs: Optional[List[str]]
+    antenna: Optional[AntennaConfig] = None
 
 @dataclass
 class SatCfg:
@@ -158,6 +161,7 @@ class SatCfg:
     rf_component: Optional[str]
 
     tle_name: str; tle_l1: str; tle_l2: str
+    antenna: Optional[AntennaConfig] = None
 
     asset_scope: Optional[str] = None
     modeling_role: Optional[str] = None

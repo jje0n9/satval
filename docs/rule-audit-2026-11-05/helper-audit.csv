@@ -1,0 +1,247 @@
+﻿line,head,body,findings,direct_consumer_techniques,review
+380,"injectErroneousTraffic(_Att, _Comp)",fail,,EX-0013.02,구조·의존 관계 검토; 단독 적합성 인증 아님
+473,"protocolOriginWeak(Comp, Dir, Proto)","spaceProtocolInfo(Comp, Dir, _Prog, Proto, _Mode),
+      protocolAuthService(Comp, Dir, Proto, disabled)",,EX-0014; IA-0008.01,구조·의존 관계 검토; 단독 적합성 인증 아님
+480,"protocolReplayWeak(Comp, Dir, Proto)","spaceProtocolInfo(Comp, Dir, _Prog, Proto, _Mode),
+      protocolAntiReplay(Comp, Dir, Proto, disabled)",,,구조·의존 관계 검토; 단독 적합성 인증 아님
+487,"protocolReplayWeak(Comp, Dir, Proto)","spaceProtocolInfo(Comp, Dir, _Prog, Proto, _Mode),
+      protocolAntiReplay(Comp, Dir, Proto, weak)",,,구조·의존 관계 검토; 단독 적합성 인증 아님
+494,"protocolPayloadLeak(Comp, Dir, Proto)","spaceProtocolInfo(Comp, Dir, _Prog, Proto, _Mode),
+      protocolConfService(Comp, Dir, Proto, disabled)",,IA-0004.01; REC-0005.02,구조·의존 관계 검토; 단독 적합성 인증 아님
+501,"protocolMetadataLeak(Comp, Dir, Proto)","spaceProtocolInfo(Comp, Dir, _Prog, Proto, _Mode),
+      rfLinkProto(Proto)",,,구조·의존 관계 검토; 단독 적합성 인증 아님
+508,"protocolControlPlaneExposed(Comp, Dir, Proto)","spaceProtocolInfo(Comp, Dir, _Prog, Proto, _Mode),
+      protocolAuthService(Comp, Dir, Proto, disabled)",,EX-0013.01; EX-0013.02; EX-0014,구조·의존 관계 검토; 단독 적합성 인증 아님
+515,"protocolControlPlaneExposed(Comp, Dir, Proto)","spaceProtocolInfo(Comp, Dir, _Prog, Proto, _Mode),
+      protocolAuthService(Comp, Dir, Proto, enabled),
+      protocolConfService(Comp, Dir, Proto, disabled)",F03,EX-0013.01; EX-0013.02; EX-0014,지적사항 참조
+523,"protocolDowngradeRisk(Comp, Dir, Proto)","spaceProtocolInfo(Comp, Dir, _Prog, Proto, _Mode),
+      protocolOpMode(Comp, Dir, Proto, contingency)",,,구조·의존 관계 검토; 단독 적합성 인증 아님
+530,"protocolDowngradeRisk(Comp, Dir, Proto)","spaceProtocolInfo(Comp, Dir, _Prog, Proto, _Mode),
+      protocolOpMode(Comp, Dir, Proto, reduced_secure)",,,구조·의존 관계 검토; 단독 적합성 인증 아님
+537,"protocolOriginWeak(Comp, Dir, Proto)","spaceProtocolInfo(Comp, Dir, _Prog, Proto, Mode),
+      protocolWeakness(Proto, Mode, Dir, _VulID, remoteExploit, originSpoofable)",,EX-0014; IA-0008.01,구조·의존 관계 검토; 단독 적합성 인증 아님
+544,"protocolReplayWeak(Comp, Dir, Proto)","spaceProtocolInfo(Comp, Dir, _Prog, Proto, Mode),
+      protocolWeakness(Proto, Mode, Dir, _VulID, remoteExploit, replayable)",,,구조·의존 관계 검토; 단독 적합성 인증 아님
+551,"protocolPayloadLeak(Comp, Dir, Proto)","spaceProtocolInfo(Comp, Dir, _Prog, Proto, Mode),
+      protocolWeakness(Proto, Mode, Dir, _VulID, passiveExploit, payloadDisclosure)",,IA-0004.01; REC-0005.02,구조·의존 관계 검토; 단독 적합성 인증 아님
+558,"protocolMetadataLeak(Comp, Dir, Proto)","spaceProtocolInfo(Comp, Dir, _Prog, Proto, Mode),
+      protocolWeakness(Proto, Mode, Dir, _VulID, passiveExploit, metadataDisclosure)",,,구조·의존 관계 검토; 단독 적합성 인증 아님
+565,"protocolControlPlaneExposed(Comp, Dir, Proto)","spaceProtocolInfo(Comp, Dir, _Prog, Proto, Mode),
+      protocolWeakness(Proto, Mode, Dir, _VulID, remoteExploit, copMgmtUnprotected)",,EX-0013.01; EX-0013.02; EX-0014,구조·의존 관계 검토; 단독 적합성 인증 아님
+572,"protocolControlPlaneExposed(Comp, Dir, Proto)","spaceProtocolInfo(Comp, Dir, _Prog, Proto, Mode),
+      protocolWeakness(Proto, Mode, Dir, _VulID, remoteExploit, protocolControlUnprotected)",,EX-0013.01; EX-0013.02; EX-0014,구조·의존 관계 검토; 단독 적합성 인증 아님
+583,"reconDesignFacet(Att, Sat, Facet)","attacker(Att),
+      reconSourceAvailable(Sat, _SourceClass, Facet)",,EX-0005.01; RD-0003,구조·의존 관계 검토; 단독 적합성 인증 아님
+666,"reconCommsFacet(Att, Sat, Facet)","attacker(Att),
+      reconSourceAvailable(Sat, _SourceClass, Facet)",,REC-0003; REC-0003.03; REC-0003.04,구조·의존 관계 검토; 단독 적합성 인증 아님
+676,"reconCommsInfo(Att, Sat)","reconCommsFacet(Att, Sat, _Facet)",,IA-0002; IA-0004.02; IA-0008.01; RD-0003; RD-0004.01,구조·의존 관계 검토; 단독 적합성 인증 아님
+682,"reconCommsInfo(Att, Sat)","reconUplinkSession(Att, Sat, _Comp)",,IA-0002; IA-0004.02; IA-0008.01; RD-0003; RD-0004.01,구조·의존 관계 검토; 단독 적합성 인증 아님
+786,"reconInfo(Att, Sat)","reconUplinkSession(Att, Sat, _Comp)",,,구조·의존 관계 검토; 단독 적합성 인증 아님
+833,"reconFSWDevInfo(Att, Sat)","reconFSWDevFacet(Att, Sat, _Facet)",,EXF-0008; RD-0003,구조·의존 관계 검토; 단독 적합성 인증 아님
+1246,"supplyChainOpportunity(Att, Sat, software_design)","reconFSWDevInfo(Att, Sat),
+      reconSupplyChainInfo(Att, Sat),
+      supplyChainAccess(Att, Sat)",F08,IA-0001; IA-0001.02,지적사항 참조
+1254,"supplyChainOpportunity(Att, Sat, software_design)","reconDesignFacet(Att, Sat, software_design),
+      reconFSWDevInfo(Att, Sat),
+      reconDesignFacet(Att, Sat, data_bus),
+      reconSupplyChainInfo(Att, Sat),
+      trustedPathOpportunity(Att, Sat, vendor)",F08,IA-0001; IA-0001.02,지적사항 참조
+1264,"supplyChainOpportunity(Att, Sat, software_design)","reconFSWDevInfo(Att, Sat),
+      reconSupplyChainInfo(Att, Sat),
+      trustedPathOpportunity(Att, Sat, mission_collaborator)",F08,IA-0001; IA-0001.02,지적사항 참조
+1272,"supplyChainOpportunity(Att, Sat, Facet)","nonSoftwareSupplyChainFacet(Facet),
+      reconDesignFacet(Att, Sat, Facet),
+      reconSupplyChainInfo(Att, Sat),
+      supplyChainAccess(Att, Sat)",F08,IA-0001; IA-0001.02,지적사항 참조
+1281,"supplyChainOpportunity(Att, Sat, Facet)","nonSoftwareSupplyChainFacet(Facet),
+      reconDesignFacet(Att, Sat, Facet),
+      reconSupplyChainInfo(Att, Sat),
+      trustedPathOpportunity(Att, Sat, vendor)",F08,IA-0001; IA-0001.02,지적사항 참조
+1290,"supplyChainOpportunity(Att, Sat, Facet)","nonSoftwareSupplyChainFacet(Facet),
+      reconDesignFacet(Att, Sat, Facet),
+      reconSupplyChainInfo(Att, Sat),
+      trustedPathOpportunity(Att, Sat, mission_collaborator)",F08,IA-0001; IA-0001.02,지적사항 참조
+1682,"issueCommand(Att, Comp)","trustedPathOpportunity(Att, Sat, vendor),
+      componentOf(Comp, Sat),
+      spaceProtocolInfo(Comp, uplink, _, Proto, _),
+      protocolControlPlaneExposed(Comp, uplink, Proto)",F03; F08,,지적사항 참조
+1692,"trustedUserControlPath(Att, UserNode, Comp, Sat, Proto, Port)","hasValidCredential(Att, UserNode),
+      componentOf(UserNode, Sat),
+      componentOf(Comp, Sat),
+      hacl(UserNode, Comp, Proto, Port),
+      networkServiceInfo(Comp, _Prog, Proto, Port, _Perm),
+      controlPlaneService(Proto, Port)",,EX-0013.01; IA-0009.03,구조·의존 관계 검토; 단독 적합성 인증 아님
+1862,"replayTimingFeasible(Att, Sat)","canUseRFTransmitter(Att, RFNodeTx),
+      canUseRFReceiver(Att, RFNodeRx),
+      componentOf(RFNodeTx, RFHost),
+      componentOf(RFNodeRx, RFHost),
+      linkPrecedes(Sat, RFHost, downlink, frame,
+                   RFHost, Sat, uplink, frame)",,,구조·의존 관계 검토; 단독 적합성 인증 아님
+1873,"capturedReplayMaterial(Att, Comp)","uplinkExfil(Att, Comp),
+      componentOf(Comp, Sat),
+      reconCommandingInfo(Att, Sat)",F07,EX-0001.01,지적사항 참조
+1881,"reconstructedReplayMaterial(Att, Comp)","componentOf(Comp, Sat),
+      compromisedGSExfil(Att, Sat)",F07,EX-0001.01,지적사항 참조
+1888,"replayInjectionPath(Att, Comp)","componentOf(Comp, Sat),
+      rogueGroundAccess(Att, Comp),
+      reconCommsInfo(Att, Sat),
+      spaceProtocolInfo(Comp, uplink, _Prog, Proto, _Mode),
+      rfUplinkCmdProto(Proto),
+      protocolReplayWeak(Comp, uplink, Proto)",F07,EX-0001.01,지적사항 참조
+1899,"replayAcceptanceContext(Att, Sat)","replayTimingFeasible(Att, Sat)",F07,EX-0001.01,지적사항 참조
+1905,"replayAcceptanceContext(Att, Sat)","reconTimingWindow(Att, Sat)",F07,EX-0001.01,지적사항 참조
+1911,"replayAcceptanceContext(Att, Sat)","reconUplinkSession(Att, Sat, _Comp),
+      reconCommandingInfo(Att, Sat)",F07,EX-0001.01,지적사항 참조
+2203,"execCode(OS, user)","execCode(Comp, user),
+      vulExists(Comp, _, _, remoteExploit, execCode),
+      runsOn(Comp, OS)",F06,DE-0001; DE-0002.03; DE-0006; DE-0007; DE-0010; DE-0012; EX-0001.02; EX-0003; EX-0004; EX-0005.01; EX-0009.02; EX-0012; EX-0014.02; EXF-0010; IA-0001; IA-0002; IA-0003; IA-0004.01; IA-0011; IA-0012; LM-0001; LM-0002; LM-0005; LM-0006; PER-0002.02; PER-0004; RD-0002.01; RD-0002.02,지적사항 참조
+2229,"execCode(Payload, Perm)","execCode(OS, Perm),
+      runsOn(Payload, OS),
+      isPayload(Payload, Sat)",F06,DE-0001; DE-0002.03; DE-0006; DE-0007; DE-0010; DE-0012; EX-0001.02; EX-0003; EX-0004; EX-0005.01; EX-0009.02; EX-0012; EX-0014.02; EXF-0010; IA-0001; IA-0002; IA-0003; IA-0004.01; IA-0011; IA-0012; LM-0001; LM-0002; LM-0005; LM-0006; PER-0002.02; PER-0004; RD-0002.01; RD-0002.02,지적사항 참조
+2246,"injectMaliciousCode(Att, Comp)","stagedPayload(Att, Comp),
+      writableCodeStore(Comp)",F12,EX-0002; EX-0008.02; EX-0009.01; EX-0010; EXF-0008; IA-0001; IA-0002; IA-0006; IA-0011; IA-0012; PER-0001,지적사항 참조
+2348,disruption(Comp),"floodCommands(_, Comp)",F17,IMP-0002,지적사항 참조
+2354,denial(Comp),"floodCommands(_, Comp)",F17,IMP-0003,지적사항 참조
+2360,degradation(Comp),"floodCommands(_, Comp)",F17,IMP-0004,지적사항 참조
+3161,"componentCollusion(Att, Sat)","componentCollusion(Att, Comp1, Comp2),
+      componentOf(Comp1, Sat),
+      componentOf(Comp2, Sat)",F11; F14,DE-0012; EXF-0003.02,지적사항 참조
+3394,"authenticatedAccess(Att, Node)","hasValidCredential(Att, Node),
+      networkServiceInfo(Node, _Service, Proto, Port, _Perm),
+      netAccess(Node, Proto, Port)",,DE-0004; DE-0011; EX-0013.02; LM-0007; PER-0004; PER-0005; RD-0002.01; RD-0002.02,구조·의존 관계 검토; 단독 적합성 인증 아님
+3427,"replayReturnTimingFeasible(Att, Sat)","canUseRFTransmitter(Att, RFNodeTx),
+      canUseRFReceiver(Att, RFNodeRx),
+      componentOf(RFNodeTx, RFHost),
+      componentOf(RFNodeRx, RFHost),
+      linkPrecedes(RFHost, Sat, uplink, frame,
+                   Sat, RFHost, downlink, frame)",,EXF-0001,구조·의존 관계 검토; 단독 적합성 인증 아님
+3757,"rfEndpoint(Comp, uplink)","spaceProtocolInfo(Comp, uplink, _Prog, _Proto, _Mode)",,IA-0004.02,구조·의존 관계 검토; 단독 적합성 인증 아님
+3763,"rfEndpoint(Comp, downlink)","spaceProtocolInfo(Comp, downlink, _Prog, _Proto, _Mode)",,IA-0004.02,구조·의존 관계 검토; 단독 적합성 인증 아님
+3769,"rfEndpoint(Comp, uplink)","networkServiceInfo(Comp, _Prog, rf, _Port, _Perm)",,IA-0004.02,구조·의존 관계 검토; 단독 적합성 인증 아님
+3775,"rfEndpoint(Comp, downlink)","networkServiceInfo(Comp, _Prog, rf, _Port, _Perm)",,IA-0004.02,구조·의존 관계 검토; 단독 적합성 인증 아님
+3781,"rfEndpoint(Node, uplink)",hasRFTransmitter(Node),F10,IA-0004.02,지적사항 참조
+3787,"rfEndpoint(Node, uplink)",hasRFReceiver(Node),F10,IA-0004.02,지적사항 참조
+3793,"rfEndpoint(Node, downlink)",hasRFTransmitter(Node),F10,IA-0004.02,지적사항 참조
+3799,"rfEndpoint(Node, downlink)",hasRFReceiver(Node),F10,IA-0004.02,지적사항 참조
+3805,islEndpoint(Comp),"spaceProtocolInfo(Comp, isl, _Prog, _Proto, _Mode)",,,구조·의존 관계 검토; 단독 적합성 인증 아님
+3811,islEndpoint(Comp),"networkServiceInfo(Comp, _Prog, isl, _Port, _Perm)",,,구조·의존 관계 검토; 단독 적합성 인증 아님
+3817,"compLinkCapable(SrcComp, SrcHost, DstComp, DstHost, Dir, Quality)","componentOf(SrcComp, SrcHost),
+      componentOf(DstComp, DstHost),
+      rfEndpoint(SrcComp, Dir),
+      rfEndpoint(DstComp, Dir),
+      linkCapable(SrcHost, DstHost, Dir, Quality)",F10,EX-0006; EX-0011; EX-0014; EX-0016.01; EX-0016.02; EX-0016.03; EXF-0003.02; EXF-0006.01; EXF-0006.02; IA-0002; IA-0003; IA-0004.01; IA-0004.02; IA-0007.02; IA-0008.01; IA-0010; IA-0013; RD-0002.01; RD-0004.01; REC-0005.02; REC-0005.04,지적사항 참조
+3827,"compLinkCapable(SrcComp, SrcHost, DstComp, DstHost, isl, Quality)","componentOf(SrcComp, SrcHost),
+      componentOf(DstComp, DstHost),
+      islEndpoint(SrcComp),
+      islEndpoint(DstComp),
+      linkCapable(SrcHost, DstHost, isl, Quality)",,EX-0006; EX-0011; EX-0014; EX-0016.01; EX-0016.02; EX-0016.03; EXF-0003.02; EXF-0006.01; EXF-0006.02; IA-0002; IA-0003; IA-0004.01; IA-0004.02; IA-0007.02; IA-0008.01; IA-0010; IA-0013; RD-0002.01; RD-0004.01; REC-0005.02; REC-0005.04,구조·의존 관계 검토; 단독 적합성 인증 아님
+3842,"exfiltrated(Att, Sat, DataType)","theft(Att, Sat, DataType)",,,구조·의존 관계 검토; 단독 적합성 인증 아님
+3848,"execCode(Comp, root)","compromiseBootMem(Att, Comp)",,DE-0001; DE-0002.03; DE-0006; DE-0007; DE-0010; DE-0012; EX-0001.02; EX-0003; EX-0004; EX-0005.01; EX-0009.02; EX-0012; EX-0014.02; EXF-0010; IA-0001; IA-0002; IA-0003; IA-0004.01; IA-0011; IA-0012; LM-0001; LM-0002; LM-0005; LM-0006; PER-0002.02; PER-0004; RD-0002.01; RD-0002.02,구조·의존 관계 검토; 단독 적합성 인증 아님
+3854,"persistence(Att, Comp)","replaceCryptoKeys(Att, Comp)",,,구조·의존 관계 검토; 단독 적합성 인증 아님
+3860,"defenseEvasion(Att, Sat)","bootkitEvasion(Att, Comp),
+      componentOf(Comp, Sat)",,,구조·의존 관계 검토; 단독 적합성 인증 아님
+3867,"netAccess(DstComp, vchan, 0)","virtEscape(_, _, DstComp)",,EX-0009.01; EX-0009.02; IA-0003; IA-0007.02; LM-0003,구조·의존 관계 검토; 단독 적합성 인증 아님
+3873,"lateralMovement(Att, Sat, Sat)","busSegregationExploit(Att, Comp1, Comp2),
+      componentOf(Comp1, Sat),
+      componentOf(Comp2, Sat)",,LM-0007,구조·의존 관계 검토; 단독 적합성 인증 아님
+3881,"lateralMovement(Att, RelaySat, TargetSat)","lateralMovementComp(Att, _RelayComp, RelaySat, _TargetComp, TargetSat)",,LM-0007,구조·의존 관계 검토; 단독 적합성 인증 아님
+3887,"componentFoothold(Att, Comp, Sat)","hijackUplink(Att, Comp),
+      componentOf(Comp, Sat)",,LM-0003,구조·의존 관계 검토; 단독 적합성 인증 아님
+3894,"componentFoothold(Att, Comp, Sat)","authenticatedAccess(Att, Comp),
+      componentOf(Comp, Sat)",,LM-0003,구조·의존 관계 검토; 단독 적합성 인증 아님
+3901,"componentFoothold(Att, Comp, Sat)","validGSCommandPath(Att, _GS, Comp, Sat)",,LM-0003,구조·의존 관계 검토; 단독 적합성 인증 아님
+3907,"componentFoothold(Att, Payload, Sat)","payloadAccessOpportunity(Att, Payload),
+      componentOf(Payload, Sat)",,LM-0003,구조·의존 관계 검토; 단독 적합성 인증 아님
+3914,"componentFoothold(Att, Comp, Sat)","injectMaliciousCode(Att, Comp),
+      componentOf(Comp, Sat),
+      execCode(Comp, _)",,LM-0003,구조·의존 관계 검토; 단독 적합성 인증 아님
+3922,"componentFoothold(Att, Comp, Sat)","compromiseBootMem(Att, Comp),
+      componentOf(Comp, Sat),
+      execCode(Comp, _)",,LM-0003,구조·의존 관계 검토; 단독 적합성 인증 아님
+3930,"componentFoothold(Att, Comp, Sat)","exploitHWFW(Att, Comp),
+      componentOf(Comp, Sat),
+      execCode(Comp, _)",,LM-0003,구조·의존 관계 검토; 단독 적합성 인증 아님
+3938,"componentFoothold(Att, Comp, Sat)","exploitCodeFlaws(Att, Comp),
+      componentOf(Comp, Sat),
+      execCode(Comp, _)",,LM-0003,구조·의존 관계 검토; 단독 적합성 인증 아님
+3946,"componentFoothold(Att, TargetComp, TargetSat)","crosslinkHopComp(Att, _RelayComp, _RelaySat, TargetComp, TargetSat),
+      execCode(TargetComp, _)",,LM-0003,구조·의존 관계 검토; 단독 적합성 인증 아님
+3953,"satFoothold(Att, Sat)","initialAccess(Att, Sat)",,,구조·의존 관계 검토; 단독 적합성 인증 아님
+3959,"satFoothold(Att, Sat)","componentFoothold(Att, _Comp, Sat)",,,구조·의존 관계 검토; 단독 적합성 인증 아님
+3965,"netAccess(Comp, ctrl, 0)","componentFoothold(_, Comp, _Sat),
+      networkServiceInfo(Comp, _, ctrl, 0, _)",,EX-0009.01; EX-0009.02; IA-0003; IA-0007.02; LM-0003,구조·의존 관계 검토; 단독 적합성 인증 아님
+3972,"netAccess(Comp, rf, 0)","componentFoothold(_, Comp, _Sat),
+      networkServiceInfo(Comp, _, rf, 0, _)",,EX-0009.01; EX-0009.02; IA-0003; IA-0007.02; LM-0003,구조·의존 관계 검토; 단독 적합성 인증 아님
+3979,"netAccess(Comp, backup, 0)","componentFoothold(_, Comp, _Sat),
+      networkServiceInfo(Comp, _, backup, 0, _)",,EX-0009.01; EX-0009.02; IA-0003; IA-0007.02; LM-0003,구조·의존 관계 검토; 단독 적합성 인증 아님
+3986,"vulExists(Comp, VulID, Prog, Range, Consequence)","spaceProtocolInfo(Comp, Dir, Prog, Proto, Mode),
+      protocolWeakness(Proto, Mode, Dir, VulID, Range, Consequence)",,EX-0009; EX-0009.01; EX-0009.02; EX-0009.03; IA-0013,구조·의존 관계 검토; 단독 적합성 인증 아님
+3993,"netAccess(Dst, Protocol, Port)","execCode(Src, _Perm),
+      hacl(Src, Dst, Protocol, Port)",,EX-0009.01; EX-0009.02; IA-0003; IA-0007.02; LM-0003,구조·의존 관계 검토; 단독 적합성 인증 아님
+4000,"netAccess(Dst, Protocol, Port)","attackerLocated(Zone),
+      hacl(Zone, Dst, Protocol, Port)",,EX-0009.01; EX-0009.02; IA-0003; IA-0007.02; LM-0003,구조·의존 관계 검토; 단독 적합성 인증 아님
+4007,"netAccess(H, Protocol, Port)","attackerLocated(H),
+      networkServiceInfo(H, _Prog, Protocol, Port, _Perm)",,EX-0009.01; EX-0009.02; IA-0003; IA-0007.02; LM-0003,구조·의존 관계 검토; 단독 적합성 인증 아님
+4014,"execCode(Comp, Perm)","vulExists(Comp, _VulID, Prog, remoteExploit, privEscalation),
+      networkServiceInfo(Comp, Prog, Protocol, Port, Perm),
+      netAccess(Comp, Protocol, Port)",,DE-0001; DE-0002.03; DE-0006; DE-0007; DE-0010; DE-0012; EX-0001.02; EX-0003; EX-0004; EX-0005.01; EX-0009.02; EX-0012; EX-0014.02; EXF-0010; IA-0001; IA-0002; IA-0003; IA-0004.01; IA-0011; IA-0012; LM-0001; LM-0002; LM-0005; LM-0006; PER-0002.02; PER-0004; RD-0002.01; RD-0002.02,구조·의존 관계 검토; 단독 적합성 인증 아님
+4022,"execCode(Comp, root)","execCode(Comp, _Perm),
+      vulExists(Comp, _VulID, _Prog, localExploit, privEscalation)",,DE-0001; DE-0002.03; DE-0006; DE-0007; DE-0010; DE-0012; EX-0001.02; EX-0003; EX-0004; EX-0005.01; EX-0009.02; EX-0012; EX-0014.02; EXF-0010; IA-0001; IA-0002; IA-0003; IA-0004.01; IA-0011; IA-0012; LM-0001; LM-0002; LM-0005; LM-0006; PER-0002.02; PER-0004; RD-0002.01; RD-0002.02,구조·의존 관계 검토; 단독 적합성 인증 아님
+4029,"accessFile(Comp, Access, Path)","execCode(Comp, User),
+      localFileProtection(Comp, User, Access, Path)",,EXF-0007; EXF-0009; PER-0003; RD-0002.01; RD-0003.01; RD-0003.02; RD-0004.02; REC-0003.04,구조·의존 관계 검토; 단독 적합성 인증 아님
+4036,"accessFile(GS, Access, Path)","compromiseGS(_, GS),
+      localFileProtection(GS, _User, Access, Path)",F05,EXF-0007; EXF-0009; PER-0003; RD-0002.01; RD-0003.01; RD-0003.02; RD-0004.02; REC-0003.04,지적사항 참조
+4043,"serviceFileAccess(Att, Comp, Access, Path)","authenticatedAccess(Att, Comp),
+      networkServiceInfo(Comp, _Service, _Proto, _Port, Perm),
+      localFileProtection(Comp, Perm, Access, Path)",F04,EXF-0007; RD-0003; RD-0003.01; RD-0004.02,지적사항 참조
+4051,"denial(Comp, Host)","denial(Comp),
+      componentOf(Comp, Host)",,IMP-0003,구조·의존 관계 검토; 단독 적합성 인증 아님
+4058,"canCaptureUplinkFrames(Att, Comp)","canUseRFReceiver(Att, RFNode),
+      compLinkCapable(RFNode, _RFHost, Comp, _Sat, uplink, frame),
+      spaceProtocolInfo(Comp, uplink, _Prog, Proto, _Mode),
+      rfLinkProto(Proto)",F10,EXF-0003.01,지적사항 참조
+4067,"hijackUplink(Att, Comp)","canUseRFTransmitter(Att, RFNode),
+      componentOf(Comp, Sat),
+      reconCommandingInfo(Att, Sat),
+      compLinkCapable(RFNode, RFHost, Comp, Sat, uplink, frame),
+      gsUplinkOverlapOpportunity(RFHost, _GS, Sat),
+      spaceProtocolInfo(Comp, uplink, _Prog, Proto, _Mode),
+      rfUplinkCmdProto(Proto),
+      protocolOriginWeak(Comp, uplink, Proto)",,EX-0005.02; IA-0008,구조·의존 관계 검토; 단독 적합성 인증 아님
+4080,"eavesdropUplink(Att, Comp)","canUseRFReceiver(Att, RFNode),
+      compLinkCapable(RFNode, _RFHost, Comp, _Sat, uplink, frame),
+      spaceProtocolInfo(Comp, uplink, _Prog, Proto, _Mode),
+      rfLinkProto(Proto),
+      protocolPayloadLeak(Comp, uplink, Proto)",F10,EXF-0002; EXF-0003.01; REC-0005.01,지적사항 참조
+4090,"eavesdropUplink(Att, Comp)","compromiseGS(Att, GS),
+      accessFile(GS, read, Path),
+      uplinkFrameArtifact(GS, Path, _Sat, Comp, Proto),
+      rfLinkProto(Proto)",,EXF-0002; EXF-0003.01; REC-0005.01,구조·의존 관계 검토; 단독 적합성 인증 아님
+4109,"eavesdropDownlink(Att, Comp)","compromiseGS(Att, GS),
+      accessFile(GS, read, Path),
+      downlinkFrameArtifact(GS, Path, _Sat, Comp, Proto),
+      rfLinkProto(Proto)",,EXF-0001; EXF-0002; EXF-0003.02; REC-0003.03; REC-0005.02; REC-0007,구조·의존 관계 검토; 단독 적합성 인증 아님
+4118,"deception(Comp, uplink_content)","hijackUplink(_, Comp)",,EX-0014; IMP-0001,구조·의존 관계 검토; 단독 적합성 인증 아님
+4124,"reconInfo(Att, Sat)","componentOf(Comp, Sat),
+      canUseRFReceiver(Att, RFNode),
+      compLinkCapable(RFNode, _RFHost, Comp, Sat, uplink, frame),
+      spaceProtocolInfo(Comp, uplink, _Prog, Proto, _Mode),
+      rfLinkProto(Proto),
+      protocolMetadataLeak(Comp, uplink, Proto)",F10,,지적사항 참조
+4135,"reconInfo(Att, Sat)","componentOf(Comp, Sat),
+      canUseRFReceiver(Att, RFNode),
+      compLinkCapable(Comp, Sat, RFNode, _RFHost, downlink, frame),
+      spaceProtocolInfo(Comp, downlink, _Prog, Proto, _Mode),
+      rfLinkProto(Proto),
+      protocolMetadataLeak(Comp, downlink, Proto)",,,구조·의존 관계 검토; 단독 적합성 인증 아님
+4146,"initialAccess(Att, Sat)","hijackUplink(Att, Comp),
+      componentOf(Comp, Sat)",,,구조·의존 관계 검토; 단독 적합성 인증 아님
+4167,"orbitalContactReachable(Src, Target)","orbitalContact(Src, Target)",,,구조·의존 관계 검토; 단독 적합성 인증 아님
+4173,"orbitalContactReachable(Src, Target)","orbitalContact(Src, Hop1),
+      orbitalContact(Hop1, Target)",,,구조·의존 관계 검토; 단독 적합성 인증 아님
+4180,"orbitalContactReachable(Src, Target)","orbitalContact(Src, Hop1),
+      orbitalContact(Hop1, Hop2),
+      orbitalContact(Hop2, Target)",,,구조·의존 관계 검토; 단독 적합성 인증 아님
+4188,"targetContactExposure(Src, Target)","attacker(Src),
+      orbitalContactReachable(Src, Target)",,,구조·의존 관계 검토; 단독 적합성 인증 아님

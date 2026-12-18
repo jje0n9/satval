@@ -1,0 +1,13 @@
+{
+  "source": "https://gitlab.orekit.org/orekit/orekit-data",
+  "commit": "2d6edc9118983d95c51303df05db16ada90b7ee2",
+  "retrieved_utc": "2026-11-12",
+  "purpose": "Stage 1: TLE propagation and Earth frames; no planetary ephemerides or gravity fields",
+  "archive_sha256": "cc26953615939485df56c9e1715a1a14174df7323b8c207ba7064b92087aacef",
+  "files": {
+    "tai-utc.dat": "96017d361fda96801547dc7846c25d4a529ad48128a2aa849962966ad5b95eeb",
+    "itrf-versions.conf": "3c3c31e85e1098fb116b401ce256b1617a20b2e38612aa9d2b35d4f17f03498a",
+    "Earth-Orientation-Parameters/IAU-1980/finals.all": "17bbcdd9f02155f220923906cf00a79934849c89350ea5bd996d215b2e40a297",
+    "Earth-Orientation-Parameters/IAU-2000/finals2000A.all": "093349847399c19d5e65f475e9216eafda7c53777ac84159ca1d76abc96c3bff"
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "format": "satval-v2",
+  "model": {
+    "page": "dfd",
+    "selected": "command_uplink",
+    "caseStudy": {
+      "id": "C2",
+      "revision": 4,
+      "historicalGoal": "IMP-0002",
+      "paper": "https://sparta.aerospace.org/resources/SPARTA_Overview_InDepth_Nov22.pdf",
+      "author": "Bailey, Roeher, Tinney, SPARTA Overview (2022)",
+      "scenarioNotes": [
+        {
+          "title": "사례와 DFD 범위",
+          "detail": "원문 16~17쪽의 시연은 지상국 UDP에서 명령 패킷을 기록해 다시 보내며, UDP가 RF 링크를 모사한다. 이 DFD는 gt.txt C2의 RF 도청·비인가 지상 송신 가지를 검토하기 위한 임무 명령 경로의 추상도다. 실제 RF 도청이나 궤도 접촉이 시연에서 확인되었다는 뜻은 아니다.",
+          "pages": [16, 17]
+        },
+        {
+          "title": "OFF 링크 판정",
+          "detail": "원문에 위성 TLE, 지상국 좌표, 접촉 시각과 RF 장비 수치가 없어 접촉 계산을 할 수 없다. OFF는 그려진 임무 상향링크를 사용할 수 있는 것으로 가정한다. 공격자 장비의 프레임 접촉은 공격자 가정 탭에서 별도로 명시한다.",
+          "pages": [16, 17]
+        },
+        {
+          "title": "Entry의 의미",
+          "detail": "gt.txt C2의 RF 가지에서는 정상 지상 송수신기를 침해하지 않는다. 공격자가 접근하는 DFD 면은 위성 명령 수신 인터페이스이므로 그 요소를 Entry로 선택했다. 공격자 장비의 실제 도달은 별도의 가정이다.",
+          "pages": [16, 17]
+        },
+        {
+          "title": "명령 카운터 하향 응답",
+          "detail": "원문 16쪽은 위성 비행 소프트웨어가 명령 수신 사실을 나타내는 명령 카운터 데이터를 하향 전송한다고 설명한다. 따라서 위성 명령 처리에서 통신 인터페이스로의 상태 전달과 지상 송수신기로의 하향 흐름을 추가했다. 실제 카운터 값이나 공격 성공을 시작 사실로 입력하지 않았다.",
+          "pages": [16]
+        },
+        {
+          "title": "목표 기법 대응",
+          "detail": "gt.txt C2의 종결점 IMP-0002는 폐기된 ID다. 현재 v2에서는 명령 재전송으로 명령·데이터 흐름이 바뀌는 경로를 IMP-0011로 질의한다. 이 대응은 rule 기반 분석 가설이며 원문이 현재 IMP-0011을 직접 지정한 것은 아니다.",
+          "pages": [17],
+          "technique": "IMP-0011",
+          "target": "c2_sat"
+        }
+      ],
+      "actorNotes": [
+        {
+          "title": "RF 대체 경로의 명시적 분석 가정",
+          "detail": "원문 16~17쪽은 실제 시연이 지상국 UDP 캡처·재전송이며, 같은 공격을 RF 신호 도청으로도 적용할 수 있다고 구별한다. gt.txt C2의 RF 경로를 검증하기 위해 공격자 수신기와 송신기의 보유, 해당 상향링크의 명령 프레임 관측·송신 가능성을 각각 분석 가정으로 입력했다. 이는 실제 시연에서 확인된 RF 장비나 접촉 시각이 아니다.",
+          "pages": [16, 17]
+        }
+      ]
+    },
+    "groups": [
+      {
+        "id": "c2_ground",
+        "name": "시연 지상 명령 구간",
+        "kind": "ground",
+        "layout": [35, 35, 360, 310],
+        "evidence": {"title": "지상국 명령 구간", "detail": "원문 16쪽은 지상국에서 명령 패킷을 기록·재전송하는 시연을 설명한다. 이는 물리적 배치가 아닌 논리적 명령 구간이다.", "pages": [16]}
+      },
+      {
+        "id": "c2_sat",
+        "name": "시연 대상 위성",
+        "kind": "sat",
+        "layout": [485, 35, 350, 310],
+        "evidence": {"title": "위성", "detail": "원문 16쪽의 재전송 명령을 다시 처리하는 대상 spacecraft를 하나의 위성 자산으로 표시했다.", "pages": [16]}
+      }
+    ],
+    "nodes": [
+      {
+        "id": "ground_command",
+        "name": "지상 명령 처리",
+        "asset": "c2_ground",
+        "st": "Ground Segment Command Module Process",
+        "x": 95,
+        "y": 160,
+        "v": {},
+        "evidence": {"title": "지상 명령 처리", "detail": "원문 16쪽의 기록·재전송된 command packets를 생성·전달하는 지상 명령 처리 단계를 추상화했다. 구체적 제품은 확인되지 않는다.", "pages": [16]}
+      },
+      {
+        "id": "ground_radio",
+        "name": "지상 송수신 인터페이스",
+        "asset": "c2_ground",
+        "st": "Ground Segment Transmission and Reception Module Process",
+        "x": 270,
+        "y": 160,
+        "v": {},
+        "evidence": {"title": "지상 송수신 인터페이스", "detail": "원문 16쪽은 UDP가 RF 링크를 모사한다고 명시한다. 실제 RF 장비 모델이 아닌 명령 링크의 지상 끝점을 나타낸다.", "pages": [16]}
+      },
+      {
+        "id": "sat_comms",
+        "name": "위성 통신 인터페이스",
+        "asset": "c2_sat",
+        "st": "Space Segment Communication Module Process",
+        "x": 550,
+        "y": 160,
+        "v": {},
+        "evidence": {"title": "위성 통신 인터페이스", "detail": "원문 16쪽에서 기록된 명령의 재전송을 받는 spacecraft의 명령 수신 끝점을 추상화했다. 통신기 세부 구성은 확인되지 않는다.", "pages": [16]}
+      },
+      {
+        "id": "sat_cdh",
+        "name": "위성 명령 처리",
+        "asset": "c2_sat",
+        "st": "Space Segment Command and Data Handling Module Process",
+        "x": 720,
+        "y": 160,
+        "v": {},
+        "evidence": {"title": "위성 명령 처리", "detail": "원문 16쪽은 flight software가 재전송된 명령을 다시 처리한다고 설명한다. 세부 컴퓨터 구성은 알 수 없어 명령 처리 기능만 나타낸다.", "pages": [16]}
+      }
+    ],
+    "edges": [
+      {
+        "id": "ground_command_path",
+        "name": "지상 명령 전달",
+        "from": "ground_command",
+        "to": "ground_radio",
+        "kind": "intra_segment",
+        "st": "Intra Segment Link",
+        "data": ["command"],
+        "v": {},
+        "evidence": {"title": "지상 명령 → 송수신", "detail": "원문 16쪽의 지상국 명령 패킷 전달을 논리적 흐름으로 표현했다. 내부 배선의 존재를 주장하지 않는다.", "pages": [16]}
+      },
+      {
+        "id": "command_uplink",
+        "name": "위성 명령 상향링크",
+        "from": "ground_radio",
+        "to": "sat_comms",
+        "kind": "uplink",
+        "st": "Uplink or Downlink Communication",
+        "data": ["command"],
+        "v": {},
+        "evidence": {"title": "지상 → 위성 명령", "detail": "원문 16쪽은 UDP가 RF 링크를 모사했다고 설명한다. gt.txt C2 RF 가지를 검토하기 위해 이 명령 전달을 설계상 상향 흐름으로 추상화했다. 실제 RF 접촉을 관측한 것은 아니다.", "pages": [16]}
+      },
+      {
+        "id": "onboard_command_path",
+        "name": "위성 명령 처리 경로",
+        "from": "sat_comms",
+        "to": "sat_cdh",
+        "kind": "intra_segment",
+        "st": "Intra Segment Link",
+        "data": ["command"],
+        "v": {},
+        "evidence": {"title": "위성 수신 → 명령 처리", "detail": "원문 16쪽의 flight software 재처리를 위성 내부 명령 경로로 추상화했다. 실제 버스 종류와 물리 연결은 확인되지 않는다.", "pages": [16]}
+      },
+      {
+        "id": "command_counter_path",
+        "name": "명령 카운터 전달",
+        "from": "sat_cdh",
+        "to": "sat_comms",
+        "kind": "intra_segment",
+        "st": "Intra Segment Link",
+        "data": ["status_event"],
+        "bend": -48,
+        "v": {},
+        "evidence": {"title": "명령 처리 → 통신 인터페이스", "detail": "원문 16쪽은 비행 소프트웨어가 명령 수신을 나타내는 카운터 데이터를 하향 전송한다고 설명한다. 내부 전달 단계는 논리적 추상화이며 실제 버스 유형은 특정하지 않는다.", "pages": [16]}
+      },
+      {
+        "id": "command_counter_downlink",
+        "name": "명령 카운터 하향링크",
+        "from": "sat_comms",
+        "to": "ground_radio",
+        "kind": "downlink",
+        "st": "Uplink or Downlink Communication",
+        "data": ["status_event"],
+        "bend": -48,
+        "v": {},
+        "evidence": {"title": "위성 → 지상 명령 카운터", "detail": "원문 16쪽은 spacecraft flight software가 명령을 받았음을 알리는 command counter data를 지상으로 하향 전송한다고 명시한다. 구체적 값이나 재전송 성공은 초기 DFD 사실로 고정하지 않았다.", "pages": [16]}
+      }
+    ],
+    "scenario": {
+      "entry": "sat_comms",
+      "target": "c2_sat",
+      "goal": "IMP-0011",
+      "link_mode": "off",
+      "start": "",
+      "end": "",
+      "step": "",
+      "profiles": {},
+      "modes": {}
+    },
+    "resources": [
+      {
+        "id": "c2_receiver",
+        "name": "가정된 RF 명령 수신기",
+        "type": "rf_receiver",
+        "mode": "held",
+        "flow": "command_uplink",
+        "contact": "assumed",
+        "band": "unknown",
+        "evidence": {
+          "title": "RF 상향링크 관측 가정",
+          "detail": "원문 16~17쪽은 실제 UDP 시연과 구분하여 RF 신호 도청을 대체 경로로 언급한다. gt.txt C2의 REC-0005.01 가지를 실행하기 위해 수신 장비 보유와 명령 프레임 관측 가능성을 명시적으로 가정한다. 실제 장비·위치가 확인된 사실은 아니다.",
+          "pages": [16, 17]
+        }
+      },
+      {
+        "id": "c2_transmitter",
+        "name": "가정된 비인가 RF 송신기",
+        "type": "rf_transmitter",
+        "mode": "held",
+        "flow": "command_uplink",
+        "contact": "assumed",
+        "band": "unknown",
+        "evidence": {
+          "title": "RF 명령 프레임 송신 가정",
+          "detail": "원문 16~17쪽은 기록한 명령을 다시 보내는 행위와 RF 대체 가능성을 설명한다. gt.txt C2의 IA-0008.01 및 EX-0001.01 가지를 위해 공격자 송신 장비의 보유와 대상 상향링크 수신기로의 프레임 전달 가능성을 명시적으로 가정한다. 명령 수락이나 실제 RF 도달의 관측 증거는 아니다.",
+          "pages": [16, 17]
+        }
+      }
+    ],
+    "resourceMode": "held",
+    "resource": "c2_receiver"
+  }
+}

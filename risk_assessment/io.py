@@ -1,5 +1,6 @@
 import csv
 import json as _json
+import math
 import os as _os
 from datetime import datetime, timezone, timedelta
 from typing import Dict, List, Optional, Tuple
@@ -32,6 +33,10 @@ def load_time_analysis(path: str) -> TimeAnalysis:
         raise ValueError(f"Cannot parse period from {path}")
 
     horizon = (p_end - p_start).total_seconds()
+    step = obj.get("step_s")
+    if step is not None and (isinstance(step, bool) or not isinstance(step, (int, float))
+                             or not math.isfinite(step) or step <= 0):
+        raise ValueError(f"Invalid sampling interval in {path}")
 
     links: List[LinkTimeInfo] = []
     for lk in obj.get("links", []):
@@ -52,6 +57,7 @@ def load_time_analysis(path: str) -> TimeAnalysis:
 
     return TimeAnalysis(
         horizon_seconds=horizon,
+        step_seconds=step or 0.0,
         period_start=p_start,
         period_end=p_end,
         links=links,

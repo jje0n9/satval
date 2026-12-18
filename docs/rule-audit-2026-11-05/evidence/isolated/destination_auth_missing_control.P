@@ -1,0 +1,19 @@
+:- table authenticatedAccess/2.
+:- table hacl/4.
+:- table lateralMovement/3.
+:- table networkServiceInfo/5.
+authenticatedAccess(_,_) :- fail.
+hacl(_,_,_,_) :- fail.
+lateralMovement(_,_,_) :- fail.
+networkServiceInfo(_,_,_,_,_) :- fail.
+% SatVAL_rules.P:3402
+lateralMovement(Att, Src, Dst) :-
+      authenticatedAccess(Att, Src),
+      networkServiceInfo(Dst, _Service, Proto, Port, _Perm),
+      hacl(Src, Dst, Proto, Port).
+% SatVAL_rules.P:3410
+authenticatedAccess(Att, Dst) :-
+      lateralMovement(Att, Src, Dst).
+networkServiceInfo(cred_dst,service,tcp,443,user).
+hacl(cred_src,cred_dst,tcp,443).
+run :- ((authenticatedAccess(a,cred_dst)) -> writeln('CONTROL_UNEXPECTED:destination_auth_missing') ; writeln('CONTROL_NOT_DERIVED:destination_auth_missing')), halt.

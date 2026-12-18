@@ -1,0 +1,41 @@
+[Evidence review for individual claims]
+
+Review the meaning of each occurrence of a predicate, including the conclusion.
+Use only the source text and project inputs supplied for this review. Keep the
+existing response format. Keep evaluation answers and material derived from
+those answers outside the review.
+
+For each occurrence, ask what would have to be true for its plain-language
+description to be accurate. Identify the shortest supplied passage that bears
+on that claim. Check the subject, object, relation, direction, scope and time.
+Preserve words such as "may", "typically", "seeks" and "observed". A mention of
+two objects alone does not establish the relation between them. Check repeated
+occurrences separately when their arguments differ.
+
+Distinguish the following kinds of support.
+* Source statement. Attribute only the part the passage actually says. A quotation
+  supplied for a whole clause can support different parts of that clause to
+  different degrees.
+* Project representation. Identify when distinct names, categories or shared
+  identifiers are conventions of the supplied SatVAL schema. A convention
+  explains the encoding. It does not establish a fact about a particular system.
+* Scenario assumption. Attribute a case-specific fact to the supplied project
+  input or written design decision that actually declares it. Keep its scope
+  limited to that case.
+* Unresolved. If the material supports only a related topic, a narrower claim
+  or a possibility, retain that distinction. Treat missing evidence as unknown.
+  Do not invent a citation, an author intention or a scenario assumption.
+
+For example, a public inventory listing a document supports the claim that
+the document is listed. Reading it, owning a copy and classifying it under a
+project-specific label are three separate claims, each with its own basis.
+
+Use a historical author's note only at its recorded level of detail. A note
+about the entire clause is not an attribution for each term. When a different
+sentence in the same document supplies better support, credit it as a later
+review finding. Preserve the original quotation separately. Distinguish fields
+defined by the schema, values selected for the scenario, computed facts and
+states inferred by the model. Treat a dependency
+diagram as documentation of the model, not independent evidence about the world.
+If a separate review record is requested, record the passage, the supported
+part of the claim, the project decision and any uncertainty there.

@@ -3,7 +3,11 @@
 Referenced in LLM system prompts to guide correct predicate usage.
 """
 
-# key: "name/arity", value: one-line description
+from .config import LEGACY_RULES
+from .models import ParsedRulesFile
+from .parser import RulesParser
+
+# Descriptions for the original SatVAL_rules.P vocabulary.
 
 PRIMITIVE_DESCRIPTIONS: dict[str, str] = {
     'linkCapable/4': 'linkCapable(From, To, Dir, Quality) — communication link from From to To is feasible in direction Dir at Quality level Quality (Dir=uplink/downlink/isl, Quality=phys/frame)',
@@ -31,7 +35,7 @@ PRIMITIVE_DESCRIPTIONS: dict[str, str] = {
     'atloAccess/2': "atloAccess(Att, Sat) — attacker has access to Sat's ATLO (Assembly, Test, Launch Operations) phase",
     'hostSpacecraft/2': 'hostSpacecraft(HostSat, PayloadSat) — HostSat hosts PayloadSat or a hosted payload',
     'launchVehicleInterface/2': 'launchVehicleInterface(LV, Sat) — launch vehicle interface LV is connected to Sat',
-    'safeMode/1': 'safeMode(Sat) — Sat is in safe mode state',
+    'operatingMode/2': 'operatingMode(Entity, Mode) — current scenario mode of the named spacecraft or component',
     'missionData/2': 'missionData(Sat, DataType) — Sat holds/processes mission data of DataType',
     'hasOOBLink/1': 'hasOOBLink(Sat) — Sat has an out-of-band (OOB) communication link',
     'hasPNTReceiver/1': 'hasPNTReceiver(Comp) — Comp has PNT (Positioning, Navigation, Timing) receiver capability',
@@ -56,7 +60,6 @@ PRIMITIVE_DESCRIPTIONS: dict[str, str] = {
     'sdrUpdatePath/1': 'sdrUpdatePath(Comp) — SDR update path exists for Comp',
     'payloadCommandPath/1': 'payloadCommandPath(Payload) — command delivery path exists to Payload',
     'hasVirtualizationBoundary/1': 'hasVirtualizationBoundary(Comp) — Comp has a virtualization / isolation boundary',
-    'safeModeCommandPath/1': 'safeModeCommandPath(Comp) — safe mode command delivery path exists to Comp. Description triggers: safing scripts, recovery command, safe-mode command, safe mode entry path',
     'providesTelemetry/1': 'providesTelemetry(Comp) — Comp generates or provides telemetry',
     'modifiableOnBoardValues/1': "modifiableOnBoardValues(Comp) — Comp's on-board state values / config registers are modifiable",
     'hasHWFWAttackSurface/1': 'hasHWFWAttackSurface(Comp) — Comp has a hardware/firmware attack surface',
@@ -83,6 +86,8 @@ PRIMITIVE_DESCRIPTIONS: dict[str, str] = {
 
 DERIVED_DESCRIPTIONS: dict[str, str] = {
     'impact/2': 'impact(Target, Type) — final mission/security impact of Type on Target (top-level outcome aggregate)',
+    'onboardFunction/3': 'onboardFunction(Sat, Comp, Function) — component provides the named native spacecraft function',
+    'nativeFunctionImpact/5': 'nativeFunctionImpact(Att, Sat, Comp, Function, Vector) — modeled impact via that native spacecraft function',
     'exfiltrated/3': 'exfiltrated(Att, Sat, DataType) — attacker successfully exfiltrated DataType data from Sat',
     'execCode/2': 'execCode(Host, User) — code execution achieved on Host with User privilege (canonical compromise state)',
     'netAccess/3': "netAccess(Host, Proto, Port) — network access achieved to Host's Proto/Port service",
@@ -124,9 +129,9 @@ DERIVED_DESCRIPTIONS: dict[str, str] = {
     'reconFSWDevInfo/2': "reconFSWDevInfo(Att, Sat) — attacker has gathered Sat's flight software development/deployment info",
     'reconSupplyChainInfo/2': "reconSupplyChainInfo(Att, Sat) — attacker has gathered Sat's supply chain info",
     'reconMissionInfo/2': "reconMissionInfo(Att, Sat) — attacker has gathered Sat's mission info / operational schedule",
-    'reconSafeModeInfo/2': "reconSafeModeInfo(Att, Sat) — attacker has gathered Sat's safe mode conditions, entry methods, behavior",
-    'safeModeOpportunity/2': "safeModeOpportunity(Att, Comp) — conditions and paths exist for attacker to exploit reduced protections during Comp's safe-mode/recovery state",
-    'safeModeAbuse/2': "safeModeAbuse(Att, Comp) — attacker abuses Comp's safe-mode or recovery behavior as an attack vector",
+    'reconSafeModeInfo/2': "reconSafeModeInfo(Att, Sat) — actor has evidence of Sat's current safe mode",
+    'safeModeOpportunity/2': 'safeModeOpportunity(Att, Comp) — attacker can reach Comp over an uplink while aware that its spacecraft is in safe mode',
+    'safeModeAbuse/2': 'safeModeAbuse(Att, Comp) — actor can attempt a command over a reachable safe-mode uplink',
     'authenticatedAccess/2': 'authenticatedAccess(Att, Node) — attacker has authenticated access to Node',
     'partnerSiteFoothold/3': 'partnerSiteFoothold(Att, Partner, Sat) — attacker has foothold via Partner site for Sat access',
     'canCaptureUplinkFrames/2': 'canCaptureUplinkFrames(Att, Comp) — attacker can capture uplink frames for Comp (via file/storage access)',
@@ -140,7 +145,6 @@ DERIVED_DESCRIPTIONS: dict[str, str] = {
     'exploitHWFWDesign/2': "exploitHWFWDesign(Att, Comp) — attacker can exploit Comp's HW/FW design weaknesses",
     'abuseHWCommand/2': "abuseHWCommand(Att, Comp) — attacker can abuse Comp's hardware command path",
     'timeSyncExec/2': 'timeSyncExec(Att, Comp) — attacker can trigger malicious execution on Comp using time-based or time-synchronized conditions',
-    'exploitSafeMode/2': "exploitSafeMode(Att, Comp) — attacker exploits Comp's safe-mode posture as an execution or access vector",
     'pntGeofence/2': "pntGeofence(Att, Comp) — attacker can manipulate Comp's PNT/geofence behavior",
     'sideChannelAttack/2': 'sideChannelAttack(Att, Comp) — attacker can perform side-channel attack on Comp',
     'sideChannelObservation/3': 'sideChannelObservation(Att, Comp, Kind) — attacker can observe side-channel evidence of kind Kind from Comp (e.g. timing, traffic_pattern)',
@@ -159,7 +163,6 @@ DERIVED_DESCRIPTIONS: dict[str, str] = {
     'inhibitSC/2': "inhibitSC(Att, Comp) — attacker can inhibit Comp or its spacecraft's functionality",
     'obfuscateValues/2': "obfuscateValues(Att, Comp) — attacker can obfuscate Comp's values/state/telemetry",
     'masquerade/2': 'masquerade(Att, Comp) — attacker can masquerade as Comp or its legitimate entity',
-    'subvertSafeMode/2': 'subvertSafeMode(Att, Comp) — attacker can subvert safe mode protections for offensive advantage',
     'modifyWhitelist/2': "modifyWhitelist(Att, Comp) — attacker can modify Comp's process whitelist",
     'rootkitEvasion/2': 'rootkitEvasion(Att, Comp) — attacker can deploy rootkit-level stealth on Comp',
     'bootkitEvasion/2': 'bootkitEvasion(Att, Comp) — attacker can deploy boot-stage stealth on Comp',
@@ -218,11 +221,9 @@ RELATION_NOTES = """
 - hasRF...: hardware attribute — the device HAS the capability
 - canUseRF...: attacker state — the attacker CAN USE the capability
 
-### safeModeOpportunity / safeModeAbuse / exploitSafeMode / subvertSafeMode
+### safeModeOpportunity / safeModeAbuse
 - safeModeOpportunity: opportunity opens
-- safeModeAbuse: can abuse safe mode behavior
-- exploitSafeMode: actively exploits safe mode as attack vector
-- subvertSafeMode: subverts safe mode protections for offensive advantage
+- safeModeAbuse: a command attempt is possible
 
 ### compromiseGS / groundPresence
 - groundPresence: foothold/presence at ground station (weaker)
@@ -234,7 +235,7 @@ CAPABILITY_FAMILIES: dict[str, set[str]] = {
     "rf_command_delivery": {"replayCmd", "hijackUplink", "spoofRF"},
     "bus_internal_delivery": {"replayBus", "spoofInternal"},
     "recon_comms_family": {"reconCommsInfo", "reconRFLinkInfo", "reconMissionChannelInfo"},
-    "safe_mode_attack": {"safeModeAbuse", "exploitSafeMode", "subvertSafeMode"},
+    "safe_mode_attack": {"safeModeAbuse"},
     "exfil_path": {"replayExfil", "replayExfilPath", "sideChannelExfil",
                    "uplinkExfil", "downlinkExfil", "oobCommsExfil"},
     "credential_ops": {"credentialPersist", "credentialExposure",
@@ -243,12 +244,60 @@ CAPABILITY_FAMILIES: dict[str, set[str]] = {
 }
 
 
-def get_all_descriptions() -> dict[str, str]:
+V2_INPUTS = {
+    "asset/2": "Asset identifier and its kind.",
+    "componentOf/2": "Unit or mounted instrument and its containing asset.",
+    "role/2": "Role assigned to a unit.",
+    "func/2": "Function implemented by a unit.",
+    "flow/3": "Flow identifier, source, and destination, in that order.",
+    "flowKind/2": "Classification of a flow.",
+    "carries/2": "Data kind carried by a flow or computed route reference.",
+    "flowProtection/3": "Recorded state of a protection feature on a flow.",
+    "stores/3": "Store, kind of data, and the subject of the data.",
+    "publiclyAvailable/2": "Kind of information publicly available about a subject.",
+    "records/3": "Store, recorded flow, and the kind of data recorded.",
+    "hasInterface/2": "Interface kind exposed by a unit.",
+    "authProcessorFor/2": "Authentication processor associated with a flow.",
+    "groundRole/3": "Ground station, spacecraft served, and assigned role.",
+    "operatedBy/2": "Unit and responsible operator.",
+    "toolTargetRole/2": "Role for which a resource is applicable.",
+    "credentialScope/3": "Resource, service, and scope of credential use.",
+    "serviceRightScope/3": "Resource, service provider, and permitted use.",
+    "initialControl/2": "Resource and resource type selected as a starting assumption.",
+    "procurementOption/3": "Resource, provider, and type available for procurement.",
+    "entryPoint/1": "Entry selected in the scenario.",
+    "initialMode/2": "Spacecraft mode at the start of the scenario.",
+    "safeCallable/2": "Action available on a unit in safe mode.",
+    "safeModeFeature/2": "Safe-mode feature of a subject.",
+    "scenarioEvent/2": "Event selected for a scenario target.",
+    "link/4": "Computed link endpoints, flow or route reference, and capability.",
+    "physicalOpportunity/3": "Computed physical opportunity by resource, target, and kind.",
+}
+
+
+def get_all_descriptions(parsed: ParsedRulesFile | None = None) -> dict[str, str]:
     """Return all predicate descriptions as a single dict."""
-    merged = {}
-    merged.update(PRIMITIVE_DESCRIPTIONS)
-    merged.update(DERIVED_DESCRIPTIONS)
-    return merged
+    if parsed is None:
+        parsed = RulesParser().parse()
+    labels = {}
+    for rule in parsed.rules:
+        labels.setdefault(f"{rule.head_predicate}/{len(rule.head_args)}", rule.rule_desc_text)
+    legacy = parsed.source_path == LEGACY_RULES
+    v2 = parsed.is_v2
+    descriptions = {}
+    for pred in (*parsed.primitives, *parsed.derived):
+        key = f"{pred.name}/{pred.arity}"
+        if legacy:
+            source = PRIMITIVE_DESCRIPTIONS if pred.kind == "primitive" else DERIVED_DESCRIPTIONS
+            if key in source:
+                descriptions[key] = source[key]
+                continue
+        declaration = f"{pred.name}({', '.join(pred.arguments)})"
+        note = V2_INPUTS.get(key, "") if v2 and pred.kind == "primitive" else ""
+        if pred.kind == "derived" and key in labels:
+            note = f"Example rule label: {labels[key]}"
+        descriptions[key] = f"{declaration} — {note}" if note else declaration
+    return descriptions
 
 
 def _split_camel(name: str) -> list[str]:
@@ -258,42 +307,39 @@ def _split_camel(name: str) -> list[str]:
     return [t for t in tokens if len(t) >= 3]
 
 
-_predicate_keywords_cache: dict[str, set[str]] | None = None
+def families_for(parsed: ParsedRulesFile) -> dict[str, set[str]]:
+    names = {p.name for p in parsed.derived}
+    return {key: members & names for key, members in CAPABILITY_FAMILIES.items()
+            if members & names}
 
 
-def get_predicate_keywords() -> dict[str, set[str]]:
-    "SPARTA updater instruction.\n"
-    global _predicate_keywords_cache
-    if _predicate_keywords_cache is not None:
-        return _predicate_keywords_cache
-
+def get_predicate_keywords(descriptions: dict[str, str] | None = None) -> dict[str, set[str]]:
     import re
     from .config import CROSS_REF_STOPWORDS
 
     result: dict[str, set[str]] = {}
-    for key, desc_text in get_all_descriptions().items():
+    for key, desc_text in (get_all_descriptions() if descriptions is None else descriptions).items():
         name = key.split("/")[0]
         kws = set(_split_camel(name))
         for w in re.findall(r'[A-Za-z]+', desc_text):
             w_lower = w.lower()
             if len(w_lower) >= 3 and w_lower not in CROSS_REF_STOPWORDS:
                 kws.add(w_lower)
-        result[name] = kws
-
-    _predicate_keywords_cache = result
+        result.setdefault(name, set()).update(kws)
     return result
 
 
-def format_for_prompt() -> str:
+def format_for_prompt(parsed: ParsedRulesFile | None = None) -> str:
     """Generate predicate description text for insertion into system prompts."""
+    if parsed is None:
+        parsed = RulesParser().parse()
+    descriptions = get_all_descriptions(parsed)
     lines = []
-    lines.append("[Primitive predicates]")
-    for desc in PRIMITIVE_DESCRIPTIONS.values():
-        lines.append(f"  {desc}")
-    lines.append("")
-    lines.append("[Derived predicates]")
-    for desc in DERIVED_DESCRIPTIONS.values():
-        lines.append(f"  {desc}")
-    lines.append("")
-    lines.append(RELATION_NOTES)
+    for heading, declarations in (("Primitive", parsed.primitives), ("Derived", parsed.derived)):
+        lines.append(f"[{heading} predicates]")
+        for pred in declarations:
+            key = f"{pred.name}/{pred.arity}"
+            lines.append(f"  {key}  {descriptions[key]}")
+    if parsed.source_path == LEGACY_RULES:
+        lines.extend(("", RELATION_NOTES))
     return "\n".join(lines)

@@ -1,5 +1,7 @@
 PyYAML>=6.0
-skyfield>=1.49
+orekit-jpype==13.1.9.0
+JPype1==1.7.1
+jdk4py==21.0.8.2
 numpy>=1.26
 requests>=2.31
 beautifulsoup4>=4.12

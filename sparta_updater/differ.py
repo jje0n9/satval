@@ -55,11 +55,14 @@ class RuleDiffer:
     def _classify_technique(self, tech: Technique) -> DiffItem:
         """Classify one technique as covered, new, modified, or excluded."""
         if is_excluded(tech.id):
+            present = [r for sid, rules in self.parsed.sparta_id_to_rules.items()
+                       if sid == tech.id or sid.startswith(tech.id + ".") for r in rules]
             return DiffItem(
                 technique=tech,
-                status=DiffStatus.EXCLUDED,
-                existing_rules=[],
-                reason="excluded from SatVAL scope",
+                status=DiffStatus.COVERED if present else DiffStatus.EXCLUDED,
+                existing_rules=present,
+                reason=(f"{len(present)} reviewed rule(s); excluded from automatic updates"
+                        if present else "excluded from automatic updates"),
             )
 
         existing_rules = list(self.parsed.sparta_id_to_rules.get(tech.id, []))
@@ -68,14 +71,14 @@ class RuleDiffer:
 
         seen_sub_ids: set[str] = set()
         for sub in tech.sub_techniques:
-            if is_excluded(sub.id) or sub.id in seen_sub_ids:
+            if sub.id in seen_sub_ids:
                 continue
             seen_sub_ids.add(sub.id)
             sub_rules = self.parsed.sparta_id_to_rules.get(sub.id, [])
             if sub_rules:
                 existing_rules.extend(sub_rules)
                 covered_subs.append(sub.id)
-            else:
+            elif not is_excluded(sub.id):
                 missing_subs.append(sub.id)
 
         has_rules = len(existing_rules) > 0

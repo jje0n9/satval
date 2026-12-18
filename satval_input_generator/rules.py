@@ -103,6 +103,17 @@ def load_rule_index(path: Optional[Path]) -> List[RuleIndexEntry]:
         ))
     return entries
 
+
+def index_rules_text(text: str) -> List[RuleIndexEntry]:
+    """Use the selected rules as the authority for default goal-demand slicing."""
+    from satval_rules.inspect import index_document
+    return [RuleIndexEntry(
+        head=predicate_sig_from_term(row["head"]),
+        body=[predicate_sig_from_term(term) for term in row["body"]],
+        link_demands=row["link_demands"],
+        rule_id=row["id"],
+    ) for row in index_document(text)["rules"]]
+
 def extract_primitive_predicates_from_rules(rules_text: str) -> set[str]:
     primitives: set[str] = set()
     for line in rules_text.splitlines():

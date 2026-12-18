@@ -146,7 +146,9 @@ def run_mulval(args: argparse.Namespace, input_path: Path, rules: Path, out_dir:
         f"timeout {int(args.mulval_timeout)} "
         f"graph_gen.sh {shlex.quote('/graphs/' + rel_for_docker(input_path))} "
         f"{args.graph_args} "
-        f"-a {shlex.quote('/graphs/' + rel_for_docker(rules))}"
+        # -a silently adds MulVAL defaults (including write-any-file -> root).
+        # The reviewed file is the complete rule set, so select it with -r.
+        f"-r {shlex.quote('/graphs/' + rel_for_docker(rules))}"
     )
     cmd = [
         "docker",

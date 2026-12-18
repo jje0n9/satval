@@ -1,0 +1,16 @@
+time:
+  start_utc: "2026-05-14T00:00:00Z"
+  end_utc: "2026-05-14T12:00:00Z"
+  step_seconds: 300
+frequency_map:
+  KU_up: 14.25e9
+  KU_dn: 11.70e9
+rf_constraints:
+  ground_station_attack:
+    max_range_km: 100.0
+    require_satellite_visibility_gate: true
+include:
+  attacker: "../common/attacker_colocated_mission_gs.yaml"
+  ground_station: "../common/ground_station_mission_gs.yaml"
+  satellites:
+    - "../common/sat_main.yaml"

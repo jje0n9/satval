@@ -1,0 +1,242 @@
+stdin: is not a tty
+
+XSB Version 3.6. (Gazpatcho) of April 28, 2015
+[x86_64-unknown-linux-gnu 64 bits; mode: optimal; engine: slg-wam; scheduling: local]
+[Build date: 2015-12-04]
+
+
+End XSB (cputime 0.00 secs, elapsetime 0.01 secs)
+| ?- CONFIRMED:authenticated_cleartext_spoof
+
+XSB Version 3.6. (Gazpatcho) of April 28, 2015
+[x86_64-unknown-linux-gnu 64 bits; mode: optimal; engine: slg-wam; scheduling: local]
+[Build date: 2015-12-04]
+
+| ?- CONTROL_NOT_DERIVED:authenticated_cleartext_spoof
+
+End XSB (cputime 0.01 secs, elapsetime 0.01 secs)
+
+XSB Version 3.6. (Gazpatcho) of April 28, 2015
+[x86_64-unknown-linux-gnu 64 bits; mode: optimal; engine: slg-wam; scheduling: local]
+[Build date: 2015-12-04]
+
+| ?- CONFIRMED:auxiliary_uncontrolled
+
+End XSB (cputime 0.01 secs, elapsetime 0.01 secs)
+
+XSB Version 3.6. (Gazpatcho) of April 28, 2015
+[x86_64-unknown-linux-gnu 64 bits; mode: optimal; engine: slg-wam; scheduling: local]
+[Build date: 2015-12-04]
+
+| ?- CONTROL_NOT_DERIVED:auxiliary_uncontrolled
+
+End XSB (cputime 0.00 secs, elapsetime 0.01 secs)
+
+XSB Version 3.6. (Gazpatcho) of April 28, 2015
+[x86_64-unknown-linux-gnu 64 bits; mode: optimal; engine: slg-wam; scheduling: local]
+[Build date: 2015-12-04]
+
+
+| ?- CONFIRMED:ciphertext_all_data
+End XSB (cputime 0.00 secs, elapsetime 0.01 secs)
+
+XSB Version 3.6. (Gazpatcho) of April 28, 2015
+[x86_64-unknown-linux-gnu 64 bits; mode: optimal; engine: slg-wam; scheduling: local]
+[Build date: 2015-12-04]
+
+| ?- CONTROL_NOT_DERIVED:ciphertext_all_data
+
+End XSB (cputime 0.01 secs, elapsetime 0.01 secs)
+
+XSB Version 3.6. (Gazpatcho) of April 28, 2015
+[x86_64-unknown-linux-gnu 64 bits; mode: optimal; engine: slg-wam; scheduling: local]
+[Build date: 2015-12-04]
+
+++Warning[XSB]: [Compiler] /tmp/cots_unreachable : Singleton variable Att in a clause of execCode/2
+| ?- CONFIRMED:cots_unreachable
+
+End XSB (cputime 0.01 secs, elapsetime 0.01 secs)
+
+XSB Version 3.6. (Gazpatcho) of April 28, 2015
+[x86_64-unknown-linux-gnu 64 bits; mode: optimal; engine: slg-wam; scheduling: local]
+[Build date: 2015-12-04]
+
+++Warning[XSB]: [Compiler] /tmp/cots_unreachable_control : Singleton variable Att in a clause of execCode/2
+
+| ?- CONTROL_NOT_DERIVED:cots_unreachable
+End XSB (cputime 0.01 secs, elapsetime 0.01 secs)
+
+XSB Version 3.6. (Gazpatcho) of April 28, 2015
+[x86_64-unknown-linux-gnu 64 bits; mode: optimal; engine: slg-wam; scheduling: local]
+[Build date: 2015-12-04]
+
+
+| ?- CONFIRMED:credential_is_crypto_admin
+End XSB (cputime 0.00 secs, elapsetime 0.01 secs)
+
+XSB Version 3.6. (Gazpatcho) of April 28, 2015
+[x86_64-unknown-linux-gnu 64 bits; mode: optimal; engine: slg-wam; scheduling: local]
+[Build date: 2015-12-04]
+
+| ?- CONTROL_NOT_DERIVED:credential_is_crypto_admin
+
+End XSB (cputime 0.00 secs, elapsetime 0.01 secs)
+
+XSB Version 3.6. (Gazpatcho) of April 28, 2015
+[x86_64-unknown-linux-gnu 64 bits; mode: optimal; engine: slg-wam; scheduling: local]
+[Build date: 2015-12-04]
+
+| ?- CONFIRMED:credential_scope
+
+End XSB (cputime 0.01 secs, elapsetime 0.01 secs)
+
+XSB Version 3.6. (Gazpatcho) of April 28, 2015
+[x86_64-unknown-linux-gnu 64 bits; mode: optimal; engine: slg-wam; scheduling: local]
+[Build date: 2015-12-04]
+
+| ?- CONTROL_NOT_DERIVED:credential_scope
+
+End XSB (cputime 0.01 secs, elapsetime 0.01 secs)
+
+XSB Version 3.6. (Gazpatcho) of April 28, 2015
+[x86_64-unknown-linux-gnu 64 bits; mode: optimal; engine: slg-wam; scheduling: local]
+[Build date: 2015-12-04]
+
+++Warning[XSB]: [Compiler] /tmp/destination_auth_missing : Singleton variable Src in a clause of authenticatedAccess/2
+% Specialising partially instantiated calls to authenticatedAccess/2
+++Warning[XSB]: [Compiler] /tmp/destination_auth_missing : The specialisation of authenticatedAccess/2 will cause double tabling !
+           (possible source of inefficiency)
+| ?- CONFIRMED:destination_auth_missing
+
+End XSB (cputime 0.01 secs, elapsetime 0.01 secs)
+
+XSB Version 3.6. (Gazpatcho) of April 28, 2015
+[x86_64-unknown-linux-gnu 64 bits; mode: optimal; engine: slg-wam; scheduling: local]
+[Build date: 2015-12-04]
+
+++Warning[XSB]: [Compiler] /tmp/destination_auth_missing_control : Singleton variable Src in a clause of authenticatedAccess/2
+
+End XSB (cputime 0.00 secs, elapsetime 0.01 secs)
+| ?- CONTROL_NOT_DERIVED:destination_auth_missing
+
+XSB Version 3.6. (Gazpatcho) of April 28, 2015
+[x86_64-unknown-linux-gnu 64 bits; mode: optimal; engine: slg-wam; scheduling: local]
+[Build date: 2015-12-04]
+
+| ?- CONFIRMED:downlink_wrong_victim
+
+End XSB (cputime 0.01 secs, elapsetime 0.01 secs)
+
+XSB Version 3.6. (Gazpatcho) of April 28, 2015
+[x86_64-unknown-linux-gnu 64 bits; mode: optimal; engine: slg-wam; scheduling: local]
+[Build date: 2015-12-04]
+
+| ?- CONTROL_NOT_DERIVED:downlink_wrong_victim
+
+End XSB (cputime 0.00 secs, elapsetime 0.01 secs)
+
+XSB Version 3.6. (Gazpatcho) of April 28, 2015
+[x86_64-unknown-linux-gnu 64 bits; mode: optimal; engine: slg-wam; scheduling: local]
+[Build date: 2015-12-04]
+
+++Warning[XSB]: [Compiler] /tmp/flat_bus_exec : Singleton variable Att in a clause of execCode/2
+% Specialising partially instantiated calls to execCode/2
+++Warning[XSB]: [Compiler] /tmp/flat_bus_exec : The specialisation of execCode/2 will cause double tabling !
+           (possible source of inefficiency)
+| ?- CONFIRMED:flat_bus_exec
+
+End XSB (cputime 0.01 secs, elapsetime 0.01 secs)
+
+XSB Version 3.6. (Gazpatcho) of April 28, 2015
+[x86_64-unknown-linux-gnu 64 bits; mode: optimal; engine: slg-wam; scheduling: local]
+[Build date: 2015-12-04]
+
+++Warning[XSB]: [Compiler] /tmp/flat_bus_exec_control : Singleton variable Att in a clause of execCode/2
+% Specialising partially instantiated calls to execCode/2
+++Warning[XSB]: [Compiler] /tmp/flat_bus_exec_control : The specialisation of execCode/2 will cause double tabling !
+           (possible source of inefficiency)
+
+End XSB (cputime 0.00 secs, elapsetime 0.01 secs)
+| ?- CONTROL_NOT_DERIVED:flat_bus_exec
+
+XSB Version 3.6. (Gazpatcho) of April 28, 2015
+[x86_64-unknown-linux-gnu 64 bits; mode: optimal; engine: slg-wam; scheduling: local]
+[Build date: 2015-12-04]
+
+
+End XSB (cputime 0.01 secs, elapsetime 0.01 secs)
+| ?- CONFIRMED:network_is_command
+
+XSB Version 3.6. (Gazpatcho) of April 28, 2015
+[x86_64-unknown-linux-gnu 64 bits; mode: optimal; engine: slg-wam; scheduling: local]
+[Build date: 2015-12-04]
+
+
+End XSB (cputime 0.01 secs, elapsetime 0.01 secs)
+| ?- CONTROL_NOT_DERIVED:network_is_command
+
+XSB Version 3.6. (Gazpatcho) of April 28, 2015
+[x86_64-unknown-linux-gnu 64 bits; mode: optimal; engine: slg-wam; scheduling: local]
+[Build date: 2015-12-04]
+
+| ?- CONFIRMED:readme_yields_keys
+
+End XSB (cputime 0.00 secs, elapsetime 0.01 secs)
+
+XSB Version 3.6. (Gazpatcho) of April 28, 2015
+[x86_64-unknown-linux-gnu 64 bits; mode: optimal; engine: slg-wam; scheduling: local]
+[Build date: 2015-12-04]
+
+
+End XSB (cputime 0.00 secs, elapsetime 0.01 secs)
+| ?- CONTROL_NOT_DERIVED:readme_yields_keys
+
+XSB Version 3.6. (Gazpatcho) of April 28, 2015
+[x86_64-unknown-linux-gnu 64 bits; mode: optimal; engine: slg-wam; scheduling: local]
+[Build date: 2015-12-04]
+
+| ?- CONFIRMED:safe_mode_absent
+
+End XSB (cputime 0.01 secs, elapsetime 0.01 secs)
+
+XSB Version 3.6. (Gazpatcho) of April 28, 2015
+[x86_64-unknown-linux-gnu 64 bits; mode: optimal; engine: slg-wam; scheduling: local]
+[Build date: 2015-12-04]
+
+| ?- CONTROL_NOT_DERIVED:safe_mode_absent
+
+End XSB (cputime 0.01 secs, elapsetime 0.01 secs)
+
+XSB Version 3.6. (Gazpatcho) of April 28, 2015
+[x86_64-unknown-linux-gnu 64 bits; mode: optimal; engine: slg-wam; scheduling: local]
+[Build date: 2015-12-04]
+
+++Warning[XSB]: [Compiler] /tmp/unbound_attacker : Singleton variable Att in a clause of backdoor/2
+| ?- CONFIRMED:unbound_attacker
+
+End XSB (cputime 0.01 secs, elapsetime 0.01 secs)
+
+XSB Version 3.6. (Gazpatcho) of April 28, 2015
+[x86_64-unknown-linux-gnu 64 bits; mode: optimal; engine: slg-wam; scheduling: local]
+[Build date: 2015-12-04]
+
+++Warning[XSB]: [Compiler] /tmp/unbound_attacker_control : Singleton variable Att in a clause of backdoor/2
+
+End XSB (cputime 0.00 secs, elapsetime 0.01 secs)
+| ?- CONTROL_NOT_DERIVED:unbound_attacker
+
+XSB Version 3.6. (Gazpatcho) of April 28, 2015
+[x86_64-unknown-linux-gnu 64 bits; mode: optimal; engine: slg-wam; scheduling: local]
+[Build date: 2015-12-04]
+
+| ?- CONFIRMED:virtualization_escape
+
+End XSB (cputime 0.01 secs, elapsetime 0.01 secs)
+
+XSB Version 3.6. (Gazpatcho) of April 28, 2015
+[x86_64-unknown-linux-gnu 64 bits; mode: optimal; engine: slg-wam; scheduling: local]
+[Build date: 2015-12-04]
+
+| ?- CONTROL_NOT_DERIVED:virtualization_escape
+
+End XSB (cputime 0.01 secs, elapsetime 0.01 secs)

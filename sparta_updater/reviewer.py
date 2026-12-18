@@ -12,6 +12,9 @@ from rich.syntax import Syntax
 from rich.table import Table
 
 from . import config as _config
+from .chain_map_builder import atom_signature, source_rule_id
+from .parser import RulesParser
+from .schema import declared_signatures, predicate_errors
 from .models import (
     ApplyResult, GeneratedRule, ParsedRulesFile,
     ReviewAction, ReviewedRule, SubTechDecision, Tactic,
@@ -274,9 +277,9 @@ class Reviewer:
             original=rule,
             action=ReviewAction.EDIT,
             final_prolog=final_prolog,
-            final_primitives=new_prims or list(rule.new_primitives),
-            final_derived=new_derivs or list(rule.new_derived),
-            final_tabled=new_tableds or list(rule.new_tabled),
+            final_primitives=new_prims,
+            final_derived=new_derivs,
+            final_tabled=new_tableds,
         )
 
 
@@ -293,17 +296,21 @@ class Reviewer:
                 new_tabled_added=[],
             )
 
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        if parsed.source_path and self.rules_path.resolve() != parsed.source_path:
+            raise ValueError("Apply target differs from the source used in review.")
+        if self.rules_path.read_text(encoding="utf-8") != parsed.raw_text:
+            raise ValueError("Rules changed since review; reload before applying.")
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
         backup_path = self.rules_path.with_name(
             f"{self.rules_path.stem}_backup_{timestamp}{self.rules_path.suffix}"
         )
-        shutil.copy2(self.rules_path, backup_path)
 
         lines = parsed.raw_text.split("\n")
+        tags = [source_rule_id(lines, rule.line_start) for rule in parsed.rules]
+        last_tag = max((int(tag.split("-")[1]) for tag in tags if tag), default=0)
 
-        existing_prim_names = {p.name for p in parsed.primitives}
-        existing_derived_names = {d.name for d in parsed.derived}
-        existing_tabled_names = {name for name, _ in parsed.tabled}
+        primitives, derived = declared_signatures(parsed)
+        tabled = {f"{name}/{arity}" for name, arity in parsed.tabled}
 
         from .dedup import extract_rule_blocks, rule_signature
 
@@ -325,6 +332,15 @@ class Reviewer:
                 if sig in existing_sigs or sig in new_sigs:
                     continue
                 new_sigs.add(sig)
+                if last_tag:
+                    # Give the new clause its own corpus ID; adjacent clause tags
+                    # must stay attached to their original source.
+                    block_rules = RulesParser().parse_text(block_text).rules
+                    if len(block_rules) != 1:
+                        raise ValueError("Reviewed block does not contain one valid rule.")
+                    last_tag += 1
+                    tech_id = block_rules[0].sparta_id or r.original.technique_id
+                    block_text = f"% V2-{last_tag:04d} {tech_id} updater\n{block_text}"
                 section_rules.setdefault(tactic, []).append(block_text)
                 actual_inserted += 1
                 surviving_reviewed_indices.add(idx)
@@ -332,49 +348,48 @@ class Reviewer:
         all_new_prims: list[str] = []
         all_new_derived: list[str] = []
         all_new_tabled: list[str] = []
+        formatted = {"primitive": [], "derived": [], "tabled": []}
 
         for idx, r in enumerate(reviewed):
             if idx not in surviving_reviewed_indices:
                 continue
-            for decl in r.final_primitives:
-                name = _extract_pred_name(decl)
-                if name and name not in existing_prim_names:
-                    existing_prim_names.add(name)
-                    all_new_prims.append(decl)
-            for decl in r.final_derived:
-                name = _extract_pred_name(decl)
-                if name and name not in existing_derived_names:
-                    existing_derived_names.add(name)
-                    all_new_derived.append(decl)
-            for decl in r.final_tabled:
-                name = _extract_tabled_name(decl)
-                if name and name not in existing_tabled_names:
-                    existing_tabled_names.add(name)
-                    all_new_tabled.append(decl)
+            for kind, additions, known, pending in (
+                ("primitive", r.final_primitives, primitives, all_new_prims),
+                ("derived", r.final_derived, derived, all_new_derived),
+                ("tabled", r.final_tabled, tabled, all_new_tabled),
+            ):
+                for decl in additions:
+                    signature, line = _reviewed_declaration(decl, kind)
+                    if signature not in known:
+                        known.add(signature)
+                        pending.append(decl)
+                        formatted[kind].append(line)
+
+        if actual_inserted and parsed.is_v2:
+            # Validate the approved clauses against the declarations that will
+            # actually be written, including declarations from other kept drafts.
+            inserted = "\n".join(block for blocks in section_rules.values() for block in blocks)
+            errors = predicate_errors(inserted, primitives, derived, tabled)
+            if errors:
+                raise ValueError("Invalid reviewed v2 rules:\n" + "\n".join(errors))
 
         insertions: list[tuple[int, str]] = []
 
         if all_new_prims:
             last_prim_line = self._find_last_declaration_line(lines, "primitive")
-            prim_text = "\n".join(
-                _ensure_primitive_format(p) for p in all_new_prims
-            )
+            prim_text = "\n".join(formatted["primitive"])
             insertions.append((last_prim_line, prim_text))
 
         if all_new_derived:
             last_derived_line = self._find_last_declaration_line(lines, "derived")
-            derived_text = "\n".join(
-                _ensure_derived_format(d) for d in all_new_derived
-            )
+            derived_text = "\n".join(formatted["derived"])
             insertions.append((last_derived_line, derived_text))
 
         if all_new_tabled:
             last_tabled_line = self._find_last_tabled_line(lines)
             if last_tabled_line < 0:
                 last_tabled_line = self._find_last_declaration_line(lines, "derived") + 1
-            tabled_text = "\n".join(
-                _ensure_tabled_format(t) for t in all_new_tabled
-            )
+            tabled_text = "\n".join(formatted["tabled"])
             insertions.append((last_tabled_line, tabled_text))
 
         for tactic, prolog_texts in section_rules.items():
@@ -388,8 +403,16 @@ class Reviewer:
             for j, nl in enumerate(new_lines):
                 lines.insert(line_idx + 1 + j, nl)
 
-        final_text = "\n".join(lines)
-        self.rules_path.write_text(final_text, encoding="utf-8")
+        shutil.copy2(self.rules_path, backup_path)
+        if actual_inserted:
+            final_text = "\n".join(lines)
+            with tempfile.NamedTemporaryFile(dir=self.rules_path.parent, delete=False) as handle:
+                temporary = Path(handle.name)
+            try:
+                temporary.write_text(final_text, encoding="utf-8")
+                temporary.replace(self.rules_path)
+            finally:
+                temporary.unlink(missing_ok=True)
 
         return ApplyResult(
             backup_path=str(backup_path),
@@ -441,67 +464,20 @@ class Reviewer:
 
 
 
-def _extract_pred_name(decl: str) -> str | None:
-    """Extract a predicate name from primitive/derived declarations."""
-    m = re.match(r"(?:primitive|derived)\((\w+)\(", decl)
-    if m:
-        return m.group(1)
-    m = re.match(r"(\w+)\(", decl)
-    if m:
-        return m.group(1)
-    m = re.match(r"(\w+)/\d+", decl)
-    if m:
-        return m.group(1)
-    return None
-
-
-def _extract_tabled_name(decl: str) -> str | None:
-    """Extract a predicate name from a table declaration."""
-    m = re.match(r":-\s*table\s+(\w+)/\d+", decl.strip())
-    if m:
-        return m.group(1)
-    return None
-
-
-def _ensure_primitive_format(decl: str) -> str:
-    """Return a primitive declaration in canonical syntax."""
-    decl = decl.strip().rstrip(".")
-    if decl.startswith("primitive("):
-        return decl + "."
-    # name(args) -> primitive(name(args)).
-    if "(" in decl:
-        return f"primitive({decl})."
-    # name/arity -> primitive(name(_a1, ..., _aN)).
-    m = re.match(r"(\w+)/(\d+)", decl)
-    if m:
-        name, arity = m.group(1), int(m.group(2))
-        args = ", ".join(f"_{chr(97 + j)}" for j in range(arity))
-        return f"primitive({name}({args}))."
-    return f"% Unknown primitive declaration: {decl}"
-
-
-def _ensure_derived_format(decl: str) -> str:
-    """Return a derived declaration in canonical syntax."""
-    decl = decl.strip().rstrip(".")
-    if decl.startswith("derived("):
-        return decl + "."
-    if "(" in decl:
-        return f"derived({decl})."
-    m = re.match(r"(\w+)/(\d+)", decl)
-    if m:
-        name, arity = m.group(1), int(m.group(2))
-        args = ", ".join(f"_{chr(97 + j)}" for j in range(arity))
-        return f"derived({name}({args}))."
-    return f"% Unknown derived declaration: {decl}"
-
-
-def _ensure_tabled_format(decl: str) -> str:
-    """Return a table declaration in canonical syntax."""
-    decl = decl.strip().rstrip(".")
-    if decl.startswith(":- table"):
-        return decl + "."
-    # name/arity -> :- table name/arity.
-    m = re.match(r"(\w+)/(\d+)", decl)
-    if m:
-        return f":- table {m.group(1)}/{m.group(2)}."
-    return f"% Unknown table declaration: {decl}"
+def _reviewed_declaration(decl: str, kind: str) -> tuple[str, str]:
+    """Return the signature and the exact Prolog declaration to insert."""
+    term = decl.strip().removesuffix(".").strip()
+    if kind == "tabled":
+        term = re.sub(r"^:-\s*table\s+", "", term)
+    elif term.startswith(kind + "(") and term.endswith(")"):
+        term = term[len(kind) + 1:-1].strip()
+    indicator = re.fullmatch(r"([a-z]\w*)/(0|[1-9]\d*)", term)
+    if indicator:
+        if kind == "tabled":
+            return term, f":- table {term}."
+        name, arity = indicator.groups()
+        args = ", ".join(f"_a{i + 1}" for i in range(int(arity)))
+        return term, f"{kind}({name}({args}))."
+    if kind != "tabled" and re.fullmatch(r"[a-z]\w*\(\s*(?:\w+\s*(?:,\s*\w+\s*)*)?\)", term):
+        return atom_signature(term), f"{kind}({term})."
+    raise ValueError(f"Invalid {kind} declaration: {decl}")

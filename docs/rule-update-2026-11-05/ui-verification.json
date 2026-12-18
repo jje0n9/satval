@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "contract_rows": 41,
+  "contract_search": true,
+  "editor_health": true,
+  "examples": {
+    "e01": {
+      "updated_input": true,
+      "rf": 2,
+      "isl": 0
+    },
+    "e02": {
+      "updated_input": true,
+      "rf": 2,
+      "isl": 2
+    }
+  },
+  "page_errors": []
+}

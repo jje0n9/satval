@@ -11,6 +11,7 @@ import requests
 from .config import (
     CLAUDE_DEFAULT_MODEL,
     CROSS_REF_STOPWORDS,
+    EXCLUDED_TECHNIQUES,
     OLLAMA_DEFAULT_MODEL,
     OLLAMA_URL,
 )
@@ -25,12 +26,16 @@ from .models import (
     Tactic,
     Technique,
 )
+from satval_project.prolog import code_mask, lexical_spans
 from .chain_map import ChainMapLoader
+from .interaction import RULE_START, interactions
 from .parser import RulesParser
 from .predicate_dict import format_for_prompt as predicate_dict_prompt
 from .predicate_dict import get_all_descriptions as get_predicate_descriptions
 from .predicate_dict import get_predicate_keywords
+from .predicate_dict import families_for
 from .rule_summary import RuleSummaryBuilder
+from .schema import declared_signatures, predicate_errors
 from .sparta_cross_ref import SpartaCrossRef
 
 logger = logging.getLogger(__name__)
@@ -133,11 +138,16 @@ class RuleGenerator:
         self.backend = backend
         self.parsed = parsed_rules
         self.parser = parser
-        self.original_parsed = original_parsed or parsed_rules
+        # The broader comparison reference, when supplied by an evaluator, must
+        # never become a source of examples or summaries for the model.
+        self.original_parsed = parsed_rules
+        if original_parsed is not None and original_parsed.raw_text != parsed_rules.raw_text:
+            logger.info("Using only the selected rules for model context; comparison reference omitted.")
         self.all_techniques: list[Technique] = all_techniques or []
         self.cross_ref = SpartaCrossRef(self.all_techniques) if self.all_techniques else None
         self.summary_builder = RuleSummaryBuilder(self.original_parsed)
-        self.chain_map_loader = ChainMapLoader()
+        self.chain_map_loader = ChainMapLoader(parsed_rules)
+        self.descriptions = get_predicate_descriptions(parsed_rules)
 
 
     def assess_modification_needed(
@@ -291,8 +301,8 @@ class RuleGenerator:
             "```json\n"
             '[\n'
             '  {"sub_id": "EX-0020.01", "individual": true,\n'
-            '   "reason": "uplink and downlink paths require different linkCapable directions",\n'
-            '   "distinct_primitives": ["linkCapable(..., uplink, ...)"]},\n'
+            '   "reason": "requires a distinct documented precondition",\n'
+            '   "distinct_primitives": []},\n'
             '  {"sub_id": "EX-0020.02", "individual": false,\n'
             '   "reason": "covered by the parent technique body pattern",\n'
             '   "distinct_primitives": []}\n'
@@ -428,7 +438,7 @@ class RuleGenerator:
         deriv_list = "\n".join(
             f"  {p.name}/{p.arity}" for p in self.parsed.derived
         )
-        pred_desc = predicate_dict_prompt()
+        pred_desc = predicate_dict_prompt(self.parsed)
 
         return (
             "You are a Prolog rule generator for the SatVAL satellite attack-graph framework.\n"
@@ -450,10 +460,9 @@ class RuleGenerator:
             "4. Confidence must be 0.1 through 1.0. Use 1.0 for direct causal rules and "
             "0.5 or lower for speculative links.\n"
             "5. Prolog variables must start with uppercase letters.\n"
-            "6. Do not model out-of-scope physical or non-cyber techniques such as side-channel, "
-            "kinetic physical attack, non-kinetic physical attack, rendezvous and proximity "
-            "operations, visiting vehicle interfaces, or non-cyber capabilities. Excluded ids "
-            "include EX-0015, EX-0017, EX-0018, IA-0005, LM-0004, RD-0005, and REC-0005.03.\n"
+            "6. Describe only abstract conditions for defensive architecture review. "
+            "Keep operational procedures and exploit details out of the rules. "
+            f"Excluded from automatic updates: {', '.join(sorted(EXCLUDED_TECHNIQUES))}.\n"
             "7. If you introduce a new predicate, list it before the rules using comments:\n"
             "   % NEW_PRIMITIVE: name/arity\n"
             "   % NEW_DERIVED: name/arity\n"
@@ -518,7 +527,7 @@ class RuleGenerator:
             shortlist_names = {c.name for c in candidates}
             remaining = sorted(all_heads - shortlist_names)[:8]
             if remaining:
-                all_desc = get_predicate_descriptions()
+                all_desc = self.descriptions
                 hint_lines = []
                 for h in remaining:
                     arity = next((p.arity for p in self.parsed.derived if p.name == h), None)
@@ -559,16 +568,6 @@ class RuleGenerator:
             "### Step B: Map postconditions to heads\n"
             "Choose an existing derived head when appropriate. Introduce a new derived "
             "predicate only when the attack outcome is not represented by existing heads.\n\n"
-            "[Derived reuse example]\n"
-            "Good:\n"
-            "  floodCommands(Att, Comp) :-\n"
-            "      replayCmd(Att, Comp).\n\n"
-            "Bad:\n"
-            "  floodCommands(Att, Comp) :-\n"
-            "      canUseRFTransmitter(Att, RFNode),\n"
-            "      canCaptureUplinkFrames(Att, Comp),\n"
-            "      linkCapable(RFNode, Comp, uplink, frame),\n"
-            "      spaceProtocolInfo(Comp, uplink, _, Proto, _).\n\n"
             "### Step C: Generate rules\n"
             "Generate only interaction_rule/2 clauses for the target technique. Use one "
             "rule per materially distinct attack path. Keep rule bodies minimal and "
@@ -815,7 +814,7 @@ class RuleGenerator:
                     tech_keywords.add(w_lower)
 
         if tech_keywords:
-            pred_kw_index = get_predicate_keywords()
+            pred_kw_index = get_predicate_keywords(self.descriptions)
             seen_desc: set[str] = set()
             for pred_name, pred_kws in pred_kw_index.items():
                 if pred_name in seen_desc:
@@ -838,10 +837,10 @@ class RuleGenerator:
                     seen_desc.add(pred_name)
                     _add(pred_name, 1.0, "description keyword overlap")
 
-        from .predicate_dict import CAPABILITY_FAMILIES
+        families = families_for(self.parsed)
         direct_preds = set(scores.keys())
         for pred in direct_preds:
-            for family_name, members in CAPABILITY_FAMILIES.items():
+            for family_name, members in families.items():
                 if pred in members:
                     base = scores[pred]
                     expand_count = 0
@@ -902,7 +901,7 @@ class RuleGenerator:
             "for this technique. Prefer these before expanding into primitive bundles.\n"
         )
 
-        all_desc = get_predicate_descriptions()
+        all_desc = self.descriptions
         for c in candidates:
             key = f"{c.name}/{c.arity}"
             desc = all_desc.get(key, f"{c.name}/{c.arity}")
@@ -988,7 +987,7 @@ class RuleGenerator:
         seed_head_preds = all_tactic_head_preds
 
         chain1_rules: list[ExistingRule] = []
-        for pred in seed_body_preds:
+        for pred in sorted(seed_body_preds):
             for rule in head_to_rules.get(pred, []):
                 if _add(rule):
                     chain1_rules.append(rule)
@@ -1004,7 +1003,7 @@ class RuleGenerator:
             chain1_body_preds.update(r.body_predicates)
         chain1_body_preds -= seed_body_preds
 
-        for pred in chain1_body_preds:
+        for pred in sorted(chain1_body_preds):
             for rule in head_to_rules.get(pred, []):
                 _add(rule)
 
@@ -1030,20 +1029,21 @@ class RuleGenerator:
                 sub_decisions=decisions,
             )
 
+        annotations = self._annotation_comments(prolog_text)
         new_primitives = [
             f"{m.group(1)}/{m.group(2)}"
-            for m in _NEW_PRIMITIVE_RE.finditer(prolog_text)
+            for m in _NEW_PRIMITIVE_RE.finditer(annotations)
         ]
         new_derived = [
             f"{m.group(1)}/{m.group(2)}"
-            for m in _NEW_DERIVED_RE.finditer(prolog_text)
+            for m in _NEW_DERIVED_RE.finditer(annotations)
         ]
         new_tabled = [
             f"{m.group(1)}/{m.group(2)}"
-            for m in _NEW_TABLED_RE.finditer(prolog_text)
+            for m in _NEW_TABLED_RE.finditer(annotations)
         ]
 
-        if "interaction_rule" not in prolog_text:
+        if not RULE_START.search(code_mask(prolog_text)):
             errors.append("no interaction_rule found")
 
         paren_err = self._check_balanced_parens(prolog_text)
@@ -1077,68 +1077,37 @@ class RuleGenerator:
             return "\n\n".join(matches).strip()
 
         blocks = []
-        for m in re.finditer(r"((?:%[^\n]*\n[\n]*)*interaction_rule\s*\()", raw):
-            start = m.start()
-            depth = 0
-            j = m.end() - 1
-            end = None
-            text = raw
-            while j < len(text):
-                ch = text[j]
-                if ch == "'":
-                    j += 1
-                    while j < len(text):
-                        if text[j] == "'":
-                            if j + 1 < len(text) and text[j + 1] == "'":
-                                j += 2
-                            else:
-                                break
-                        j += 1
-                elif ch == "(":
-                    depth += 1
-                elif ch == ")":
-                    depth -= 1
-                    if depth == 0:
-                        end = j + 1
-                        break
-                j += 1
-            if end is not None:
-                if end < len(text) and text[end] == ".":
-                    end += 1
-                blocks.append(text[start:end])
+        previous_end = 0
+        # Unfenced responses may have a prose introduction such as "Here's the rule".
+        scan = re.sub(r"(?<=\w)'(?=\w)", " ", raw)
+        for rule in interactions(scan):
+            gap = raw[previous_end:rule.start]
+            comments = re.search(r"(?:^[ \t]*%[^\n]*\n[ \t\r\n]*)+\Z", gap, re.M)
+            start = previous_end + comments.start() if comments else rule.start
+            blocks.append(raw[start:rule.end])
+            previous_end = rule.end
+        if blocks:
+            blocks.extend(self._annotation_comments(raw[previous_end:]).splitlines())
+        return "\n\n".join(blocks).strip()
 
-        return "\n\n".join(blocks).strip() if blocks else ""
+    @staticmethod
+    def _annotation_comments(text: str) -> str:
+        return "\n".join(text[start:end] for start, end in lexical_spans(text)
+                         if text[start] == "%")
 
     def _check_balanced_parens(self, text: str) -> str:
-        """Return a validation message when brackets are unbalanced."""
+        """Return a validation message when executable brackets are unbalanced."""
         stack: list[str] = []
-        in_quote = False
-        i = 0
-        while i < len(text):
-            ch = text[i]
-            if ch == "'" and not in_quote:
-                in_quote = True
-            elif ch == "'" and in_quote:
-                if i + 1 < len(text) and text[i + 1] == "'":
-                    i += 2
-                    continue
-                in_quote = False
-            elif not in_quote:
-                if ch == "%":
-                    while i < len(text) and text[i] != "\n":
-                        i += 1
-                    i += 1
-                    continue
-                if ch in _PAREN_PAIRS:
-                    stack.append(ch)
-                elif ch in _PAREN_PAIRS.values():
-                    if not stack:
-                        return f"unexpected closing bracket '{ch}'"
-                    opener = stack.pop()
-                    expected = _PAREN_PAIRS[opener]
-                    if ch != expected:
-                        return f"'{opener}' expected '{expected}', got '{ch}'"
-            i += 1
+        for ch in code_mask(text):
+            if ch in _PAREN_PAIRS:
+                stack.append(ch)
+            elif ch in _PAREN_PAIRS.values():
+                if not stack:
+                    return f"unexpected closing bracket '{ch}'"
+                opener = stack.pop()
+                expected = _PAREN_PAIRS[opener]
+                if ch != expected:
+                    return f"'{opener}' expected '{expected}', got '{ch}'"
 
         if stack:
             return f"unclosed brackets: {''.join(stack)}"
@@ -1147,7 +1116,10 @@ class RuleGenerator:
     def _check_rule_descs(self, text: str, technique: Technique) -> list[str]:
         """Validate rule_desc id and character constraints."""
         errors = []
-        for m in re.finditer(r"rule_desc\(\s*'([^']*)'\s*,", text):
+        for rule in interactions(text):
+            m = re.match(r"rule_desc\s*\(\s*'((?:''|\\.|[^'\\])*)'\s*,", rule.descriptor)
+            if not m:
+                continue
             desc = m.group(1)
             id_match = re.match(
                 r"^(EXF|EX|PER|DE|LM|IA|RD|REC|IMP)\s+\d{4}",
@@ -1165,40 +1137,34 @@ class RuleGenerator:
         return errors
 
     def _check_predicates(self, text: str) -> list[str]:
+        if not self.parsed.is_v2:
+            return self._check_predicate_names(text)
+        primitives, derived = declared_signatures(self.parsed)
+        annotations = self._annotation_comments(text)
+        primitives.update(f"{n}/{a}" for n, a in _NEW_PRIMITIVE_RE.findall(annotations))
+        derived.update(f"{n}/{a}" for n, a in _NEW_DERIVED_RE.findall(annotations))
+        tabled = {f"{name}/{arity}" for name, arity in self.parsed.tabled}
+        tabled.update(f"{n}/{a}" for n, a in _NEW_TABLED_RE.findall(annotations))
+        return predicate_errors(text, primitives, derived, tabled)
+
+    def _check_predicate_names(self, text: str) -> list[str]:
         """Validate that generated predicates are declared or known."""
         errors = []
         known = {p.name for p in self.parsed.primitives}
         known.update(p.name for p in self.parsed.derived)
 
-        new_declared = set()
-        for m in _NEW_PRIMITIVE_RE.finditer(text):
-            known.add(m.group(1))
-            new_declared.add(m.group(1))
-        for m in _NEW_DERIVED_RE.finditer(text):
-            known.add(m.group(1))
-            new_declared.add(m.group(1))
+        annotations = self._annotation_comments(text)
+        for pattern in (_NEW_PRIMITIVE_RE, _NEW_DERIVED_RE):
+            known.update(m[1] for m in pattern.finditer(annotations))
 
-        for rule_m in re.finditer(
-            r"interaction_rule\s*\(\s*\((.+?)\)\s*,\s*rule_desc",
-            text, re.DOTALL
-        ):
-            inner = rule_m.group(1)
-            if ":-" not in inner:
+        for rule in interactions(text):
+            if not rule.head or not rule.descriptor:
+                errors.append("invalid interaction_rule wrapper or missing rule_desc")
                 continue
-            head_part, body_part = inner.split(":-", 1)
-
-            head_m = re.match(r"\s*(\w+)\s*\(", head_part)
-            if head_m:
-                head_pred = head_m.group(1)
-                if head_pred not in known and head_pred not in new_declared:
-                    errors.append(
-                        f"head predicate '{head_pred}' derived "
-                        "is not declared"
-                    )
-
-            # body predicates
-            body_preds = re.findall(r"(\w+)\s*\(", body_part)
-            for pred in body_preds:
+            head = rule.head_name
+            if head and head not in known:
+                errors.append(f"head predicate '{head}' derived is not declared")
+            for pred in rule.body_names:
                 if pred not in known and pred not in ("not", "is"):
                     errors.append(f"   predicate: {pred}")
 
@@ -1207,7 +1173,10 @@ class RuleGenerator:
     def _check_confidence(self, text: str) -> list[str]:
         """Validate rule confidence values."""
         errors = []
-        for m in re.finditer(r"rule_desc\(\s*'[^']*'\s*,\s*([0-9.]+)\s*\)", text):
+        for rule in interactions(text):
+            m = re.match(r"rule_desc\s*\(\s*'(?:''|\\.|[^'\\])*'\s*,\s*([0-9.]+)\s*\)", rule.descriptor)
+            if not m:
+                continue
             try:
                 conf = float(m.group(1))
                 if conf < 0.0 or conf > 1.0:
@@ -1262,7 +1231,7 @@ class RuleGenerator:
         deriv_list = "\n".join(
             f"  {p.name}/{p.arity}" for p in self.parsed.derived
         )
-        pred_desc = predicate_dict_prompt()
+        pred_desc = predicate_dict_prompt(self.parsed)
 
         new_heads_str = ", ".join(sorted(new_heads))
 
@@ -1300,7 +1269,7 @@ class RuleGenerator:
         self, affected: AffectedTechnique, new_heads: set[str],
     ) -> str:
         """Build the user prompt for pass-2 affected-technique generation."""
-        all_descs = get_predicate_descriptions()
+        all_descs = self.descriptions
 
         lines = [
             f"[Affected technique]\n"
@@ -1374,20 +1343,21 @@ class RuleGenerator:
                 sub_decisions=[],
             )
 
+        annotations = self._annotation_comments(prolog_text)
         new_primitives = [
             f"{m.group(1)}/{m.group(2)}"
-            for m in _NEW_PRIMITIVE_RE.finditer(prolog_text)
+            for m in _NEW_PRIMITIVE_RE.finditer(annotations)
         ]
         new_derived = [
             f"{m.group(1)}/{m.group(2)}"
-            for m in _NEW_DERIVED_RE.finditer(prolog_text)
+            for m in _NEW_DERIVED_RE.finditer(annotations)
         ]
         new_tabled = [
             f"{m.group(1)}/{m.group(2)}"
-            for m in _NEW_TABLED_RE.finditer(prolog_text)
+            for m in _NEW_TABLED_RE.finditer(annotations)
         ]
 
-        if prolog_text.strip() and "interaction_rule" not in prolog_text:
+        if prolog_text.strip() and not RULE_START.search(code_mask(prolog_text)):
             errors.append("no interaction_rule found")
 
         if prolog_text.strip():

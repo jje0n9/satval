@@ -1,0 +1,5091 @@
+% SPARTA MulVAL rules v2. This file contains only reviewed executable clauses.
+% A derived impact is attack-graph reachability, not observed mission damage.
+% Rule-by-rule evidence and coverage status are in the companion workbook.
+% SPARTA attack-graph input declarations.
+% Ground facts are exported from the DFD, scenario, attacker assumptions,
+% and verified pre-analysis computations into static.P.
+% Attack results must be declared as derived predicates in the rule file.
+
+% System structure and properties. componentOf/2 also records instrument mounts
+% selected in attacker assumptions; attacker assets are never drawn in the DFD.
+primitive(asset(_asset, _kind)).
+primitive(componentOf(_unit, _asset)).
+primitive(role(_unit, _role)).
+primitive(func(_unit, _action)).
+primitive(flow(_flow, _from, _to)).
+primitive(flowKind(_flow, _kind)).
+% The reference is a drawn Flow ID or a computed ground Route ID.
+primitive(carries(_reference, _dataKind)).
+primitive(flowProtection(_flow, _feature, _state)).
+primitive(stores(_store, _dataKind, _subject)).
+primitive(publiclyAvailable(_subject, _dataKind)).
+primitive(records(_store, _flow, _dataKind)).
+primitive(hasInterface(_unit, _kind)).
+primitive(authProcessorFor(_processor, _flow)).
+primitive(groundRole(_station, _sat, _role)).
+primitive(operatedBy(_unit, _operator)).
+
+% Attacker resources and initial assumptions.
+primitive(toolTargetRole(_resource, _role)).
+primitive(credentialScope(_resource, _service, _use)).
+% Optional management segment admitted by this login at its ground gateway.
+primitive(groundSessionScope(_credential, _gateway, _segment)).
+% Older exported static.P files used the VPN-specific spelling.
+primitive(vpnSessionScope(_credential, _gateway, _segment)).
+primitive(serviceRightScope(_resource, _provider, _use)).
+% Initial vendor-side ability to alter a named software module before integration.
+primitive(supplierAccess(_resource, _supplier, _module)).
+primitive(distinctUnit(_first, _second)).
+% Type is part of the selected starting assumption, not a second resource fact.
+primitive(initialControl(_resource, _type)).
+primitive(procurementOption(_resource, _provider, _type)).
+
+% Scenario selections.
+primitive(entryPoint(_entry)).
+primitive(initialMode(_sat, _mode)).
+primitive(safeCallable(_unit, _action)).
+primitive(safeModeFeature(_subject, _feature)).
+primitive(scenarioEvent(_target, _event)).
+
+% Verified pre-analysis facts. RF/optical contact uses a drawn Flow ID.
+% A ground path is derived from directed DFD flows and retains a deterministic
+% Route ID so carries/2 can identify the data crossing every hop.
+% Neither fact grants service access, command acceptance, or compromise.
+primitive(link(_from, _to, _reference, _capability)).
+primitive(groundPath(_from, _to, _reference)).
+% Verified, directed command route within a single spacecraft.
+primitive(onboardCommandRoute(_sat, _from, _to, _reference)).
+primitive(physicalOpportunity(_resource, _target, _kind)).
+
+% The IMP target is a query, not a primitive or an achieved result.
+meta(attackGoal(_goal)).
+
+derived(acceptedExportCommand(_0,_1)).
+derived(attackerControls(_0,_1)).
+derived(attackerDataCopy(_0,_1,_2)).
+derived(attackerKeyForFlow(_0,_1)).
+derived(attackerKeyMaterial(_0)).
+derived(authenticatedAt(_0,_1)).
+derived(busReplay(_0,_1)).
+derived(busReplayBurst(_0,_1)).
+derived(busSequenceAltered(_0,_1)).
+derived(capturedTraffic(_0,_1,_2)).
+derived(codeAltered(_0,_1)).
+derived(codeExecution(_0,_1)).
+derived(codeExecutionAt(_0,_1)).
+derived(commandFlowDisrupted(_0)).
+derived(compromisedInfrastructure(_0)).
+derived(compromisedInfrastructureAvailable(_0)).
+derived(compromisedSoftwareModule(_0,_1)).
+derived(counterspaceCapability(_0,_1)).
+derived(cyberCapability(_0,_1)).
+derived(dataPath(_0,_1,_2)).
+derived(designKnowledge(_0)).
+derived(downlinkJammed(_0,_1)).
+derived(evasionEffect(_0,_1)).
+derived(evasionValueChanged(_0,_1)).
+derived(exfilPath(_0,_1)).
+derived(flooding(_0,_1)).
+derived(groundCommandAccess(_0,_1)).
+derived(groundCredentialMove(_0,_1)).
+derived(groundFoothold(_0,_1)).
+derived(groundLateralReach(_0,_1)).
+derived(groundReadAccess(_0,_1)).
+derived(groundRoute(_0,_1)).
+derived(groundWriteAccess(_0,_1)).
+derived(hardwareBackdoorAt(_0,_1)).
+derived(hardwareEffect(_0,_1)).
+derived(hardwareFlawAttempt(_0,_1)).
+derived(hardwareLayerAffected(_0)).
+derived(impact(_0,_1)).
+derived(infrastructureReady(_0,_1)).
+derived(initialAccess(_0,_1)).
+derived(invalidInputLoad(_0,_1)).
+derived(keyCapability(_0)).
+derived(knowledge(_0,_1)).
+derived(lateralReach(_0,_1)).
+derived(launchServiceAvailable(_0)).
+derived(maliciousCodeEffect(_0,_1)).
+derived(malwareInstalled(_0)).
+derived(missionCommandSubmission(_0,_1)).
+derived(observedDownlink(_0,_1)).
+derived(observedUplink(_0,_1)).
+derived(onboardCommandDelivery(_0,_1,_2)).
+derived(onboardValueChanged(_0,_1)).
+derived(payloadStaged(_0,_1)).
+derived(payloadStaged(_0,_1,_2)).
+derived(persistentAccess(_0,_1)).
+derived(persistentGroundAccess(_0,_1)).
+derived(physicalConcealment(_0,_1)).
+derived(physicalDamage(_0,_1,_2)).
+derived(physicalEffectOn(_0,_1,_2)).
+derived(pntJammed(_0,_1)).
+derived(poisonedPackageStore(_0,_1)).
+derived(powerSafetyLimitChanged(_0,_1)).
+derived(propulsionSafetyLimitChanged(_0,_1)).
+derived(reconCommandKey(_0)).
+derived(recoveredKey(_0,_1,_2)).
+derived(replayCommandBurst(_0,_1)).
+derived(replayEffect(_0,_1)).
+derived(replayExportCaptured(_0,_1)).
+derived(replayExportSubmitted(_0,_1)).
+derived(replaySubmitted(_0,_1)).
+derived(resourceLoad(_0,_1)).
+derived(safeModeAbused(_0)).
+derived(safeModeInduced(_0)).
+derived(securityControlChanged(_0,_1)).
+derived(selectedDelivery(_0,_1)).
+derived(serviceReadAccess(_0,_1)).
+derived(serviceWriteAccess(_0,_1)).
+derived(sideChannelData(_0,_1)).
+derived(sideChannelObservable(_0,_1,_2)).
+derived(signalDenied(_0)).
+derived(softwareLoadReach(_0,_1)).
+derived(spoofedInput(_0,_1)).
+derived(stagedOperation(_0)).
+derived(supplyChainPoisoned(_0,_1)).
+derived(telemetryHidden(_0,_1)).
+derived(timedExecution(_0,_1)).
+derived(uplinkContactWithKey(_0,_1,_2)).
+derived(uplinkJammed(_0,_1)).
+derived(writableUnit(_0,_1)).
+:- table acceptedExportCommand/2.
+:- table attackerControls/2.
+:- table attackerDataCopy/3.
+:- table attackerKeyForFlow/2.
+:- table attackerKeyMaterial/1.
+:- table authenticatedAt/2.
+:- table busReplay/2.
+:- table busReplayBurst/2.
+:- table busSequenceAltered/2.
+:- table capturedTraffic/3.
+:- table codeAltered/2.
+:- table codeExecution/2.
+:- table codeExecutionAt/2.
+:- table commandFlowDisrupted/1.
+:- table compromisedInfrastructure/1.
+:- table compromisedInfrastructureAvailable/1.
+:- table compromisedSoftwareModule/2.
+:- table counterspaceCapability/2.
+:- table cyberCapability/2.
+:- table dataPath/3.
+:- table designKnowledge/1.
+:- table downlinkJammed/2.
+:- table evasionEffect/2.
+:- table evasionValueChanged/2.
+:- table exfilPath/2.
+:- table flooding/2.
+:- table groundCommandAccess/2.
+:- table groundCredentialMove/2.
+:- table groundFoothold/2.
+:- table groundLateralReach/2.
+:- table groundReadAccess/2.
+:- table groundRoute/2.
+:- table groundWriteAccess/2.
+:- table hardwareBackdoorAt/2.
+:- table hardwareEffect/2.
+:- table hardwareFlawAttempt/2.
+:- table hardwareLayerAffected/1.
+:- table impact/2.
+:- table infrastructureReady/2.
+:- table initialAccess/2.
+:- table invalidInputLoad/2.
+:- table keyCapability/1.
+:- table knowledge/2.
+:- table lateralReach/2.
+:- table launchServiceAvailable/1.
+:- table maliciousCodeEffect/2.
+:- table malwareInstalled/1.
+:- table missionCommandSubmission/2.
+:- table observedDownlink/2.
+:- table observedUplink/2.
+:- table onboardCommandDelivery/3.
+:- table onboardValueChanged/2.
+:- table payloadStaged/2.
+:- table payloadStaged/3.
+:- table persistentAccess/2.
+:- table persistentGroundAccess/2.
+:- table physicalConcealment/2.
+:- table physicalDamage/3.
+:- table physicalEffectOn/3.
+:- table pntJammed/2.
+:- table poisonedPackageStore/2.
+:- table powerSafetyLimitChanged/2.
+:- table propulsionSafetyLimitChanged/2.
+:- table reconCommandKey/1.
+:- table recoveredKey/3.
+:- table replayCommandBurst/2.
+:- table replayEffect/2.
+:- table replayExportCaptured/2.
+:- table replayExportSubmitted/2.
+:- table replaySubmitted/2.
+:- table resourceLoad/2.
+:- table safeModeAbused/1.
+:- table safeModeInduced/1.
+:- table securityControlChanged/2.
+:- table selectedDelivery/2.
+:- table serviceReadAccess/2.
+:- table serviceWriteAccess/2.
+:- table sideChannelData/2.
+:- table sideChannelObservable/3.
+:- table signalDenied/1.
+:- table softwareLoadReach/2.
+:- table spoofedInput/2.
+:- table stagedOperation/1.
+:- table supplyChainPoisoned/2.
+:- table telemetryHidden/2.
+:- table timedExecution/2.
+:- table uplinkContactWithKey/3.
+:- table uplinkJammed/2.
+:- table writableUnit/2.
+
+% V2-0001 HELPER https://github.com/risksense/mulval/blob/master/kb/interaction_rules.P
+interaction_rule(
+  (attackerControls(Resource, Type) :-
+    initialControl(Resource, Type)),
+  rule_desc('Initial Resource Control', 1)).
+
+% V2-0002 HELPER https://github.com/risksense/mulval/blob/master/kb/interaction_rules.P
+interaction_rule(
+  (groundRoute(Entry, Service) :-
+    entryPoint(Entry),
+    groundPath(Entry,Service,Route)),
+  rule_desc('Reach Ground Service', 1)).
+
+% V2-0003 HELPER https://github.com/risksense/mulval/blob/master/kb/interaction_rules.P
+interaction_rule(
+  (groundReadAccess(Store, Sat) :-
+    groundRoute(Entry, Store),
+    attackerControls(Cred, credential),
+    credentialScope(Cred, Store, read),
+    stores(Store, Kind, Sat)),
+  rule_desc('Read Ground Store', 1)).
+
+% V2-0004 HELPER https://github.com/risksense/mulval/blob/master/kb/interaction_rules.P
+interaction_rule(
+  (groundCommandAccess(Commander, Sat) :-
+    groundRoute(Entry, Commander),
+    attackerControls(Cred, credential),
+    credentialScope(Cred, Commander, command),
+    componentOf(Commander, Station),
+    groundRole(Station, Sat, Role)),
+  rule_desc('Command Ground Service', 1)).
+
+% V2-0005 RD-0001.01 https://sparta.aerospace.org/technique/RD-0001/01/
+interaction_rule(
+  (attackerControls(Resource, rf_receiver) :-
+    procurementOption(Resource, Provider, rf_receiver)),
+  rule_desc('RD 0001 01 Acquire RF Receiver', 1)).
+
+% V2-0006 RD-0001.01 https://sparta.aerospace.org/technique/RD-0001/01/
+interaction_rule(
+  (attackerControls(Resource, rf_transmitter) :-
+    procurementOption(Resource, Provider, rf_transmitter)),
+  rule_desc('RD 0001 01 Acquire RF Transmitter', 1)).
+
+% V2-0007 RD-0001.02 https://sparta.aerospace.org/technique/RD-0001/02/
+interaction_rule(
+  (attackerControls(Resource, service_right) :-
+    procurementOption(Resource, Provider, service_right),
+    serviceRightScope(Resource, Provider, Use)),
+  rule_desc('RD 0001 02 Acquire Ground Service Right', 1)).
+
+% V2-0008 RD-0005.04 https://sparta.aerospace.org/technique/RD-0005/04/
+interaction_rule(
+  (attackerControls(Resource, jammer) :-
+    procurementOption(Resource, Provider, jammer)),
+  rule_desc('RD 0005 04 Acquire Jammer', 1)).
+
+% V2-0009 REC-0001 https://sparta.aerospace.org/technique/REC-0001/
+interaction_rule(
+  (designKnowledge(Sat) :-
+    publiclyAvailable(Sat, design_config)),
+  rule_desc('REC 0001 Gather Public Design Information', 1)).
+
+% V2-0010 REC-0001 https://sparta.aerospace.org/technique/REC-0001/
+interaction_rule(
+  (designKnowledge(Sat) :-
+    attackerDataCopy(Sat, design_config, Store)),
+  rule_desc('REC 0001 Gather Private Design Information', 1)).
+
+% V2-0011 REC-0005.01 https://sparta.aerospace.org/technique/REC-0005/01/
+interaction_rule(
+  (observedUplink(Sat, Flow) :-
+    infrastructureReady(Receiver, rf_receiver),
+    flow(Flow, GroundTx, SatComms),
+    flowKind(Flow, uplink),
+    carries(Flow, command),
+    componentOf(SatComms, Sat),
+    link(GroundTx, Receiver, Flow, rf_frame)),
+  rule_desc('REC 0005 01 Capture Uplink Frames', 1)).
+
+% V2-0012 REC-0005.02 https://sparta.aerospace.org/technique/REC-0005/02/
+interaction_rule(
+  (observedDownlink(Sat, Flow) :-
+    infrastructureReady(Receiver, rf_receiver),
+    flow(Flow, SatComms, GroundRx),
+    flowKind(Flow, downlink),
+    componentOf(SatComms, Sat),
+    link(SatComms, Receiver, Flow, rf_frame)),
+  rule_desc('REC 0005 02 Capture Downlink Frames', 1)).
+
+% V2-0013 IA-0007 https://sparta.aerospace.org/technique/IA-0007/
+interaction_rule(
+  (groundFoothold(Service, Sat) :-
+    groundReadAccess(Service, Sat),
+    componentOf(Service, Station),
+    groundRole(Station, Sat, Role)),
+  rule_desc('IA 0007 Ground Read Foothold', 1)).
+
+% V2-0014 IA-0007 https://sparta.aerospace.org/technique/IA-0007/
+interaction_rule(
+  (groundFoothold(Service, Sat) :-
+    groundCommandAccess(Service, Sat)),
+  rule_desc('IA 0007 Ground Command Foothold', 1)).
+
+% V2-0015 IA-0007.02 https://sparta.aerospace.org/technique/IA-0007/02/
+interaction_rule(
+  (missionCommandSubmission(Sat, Uplink) :-
+    groundCommandAccess(GroundTx, Sat),
+    componentOf(GroundTx, Station),
+    groundRole(Station, Sat, Role),
+    flow(Uplink, GroundTx, SatComms),
+    flowKind(Uplink, uplink),
+    carries(Uplink, command),
+    componentOf(SatComms, Sat),
+    link(GroundTx, SatComms, Uplink, rf_frame)),
+  rule_desc('IA 0007 02 Command Via Mission Ground', 1)).
+
+% V2-0016 IA-0007.02 https://sparta.aerospace.org/technique/IA-0007/02/
+interaction_rule(
+  (missionCommandSubmission(Sat, Uplink) :-
+    groundCommandAccess(Commander, Sat),
+    groundPath(Commander,GroundTx,Route),
+    carries(Route, command),
+    componentOf(GroundTx, Station),
+    groundRole(Station, Sat, Role),
+    flow(Uplink, GroundTx, SatComms),
+    flowKind(Uplink, uplink),
+    carries(Uplink, command),
+    componentOf(SatComms, Sat),
+    link(GroundTx, SatComms, Uplink, rf_frame)),
+  rule_desc('IA 0007 02 Route Command Via Mission Ground', 1)).
+
+% V2-0017 EXF-0007 https://sparta.aerospace.org/technique/EXF-0007/
+interaction_rule(
+  (attackerDataCopy(Sat, Kind, Store) :-
+    groundFoothold(Store, Sat),
+    groundReadAccess(Store, Sat),
+    stores(Store, Kind, Sat)),
+  rule_desc('EXF 0007 Copy Ground Archive', 1)).
+
+% V2-0018 HELPER https://sparta.aerospace.org/technique/EX-0001/01/
+interaction_rule(
+  (acceptedExportCommand(Sat, Uplink) :-
+    attackerDataCopy(Sat, accepted_data_export_command, Store),
+    records(Store, Uplink, accepted_data_export_command),
+    flowKind(Uplink, uplink)),
+  rule_desc('Recognize Accepted Export Command', 1)).
+
+% V2-0019 EX-0001.01 https://sparta.aerospace.org/technique/EX-0001/01/
+interaction_rule(
+  (replaySubmitted(Sat, Uplink) :-
+    acceptedExportCommand(Sat, Uplink),
+    attackerControls(Transmitter, rf_transmitter),
+    flow(Uplink, GroundTx, SatComms),
+    componentOf(SatComms, Sat),
+    link(Transmitter, SatComms, Uplink, rf_frame)),
+  rule_desc('EX 0001 01 Submit Accepted Export Command', 1)).
+
+% V2-0020 EX-0001.01 https://sparta.aerospace.org/technique/EX-0001/01/
+interaction_rule(
+  (replayExportSubmitted(Sat, Uplink) :-
+    acceptedExportCommand(Sat, Uplink),
+    attackerControls(Transmitter, rf_transmitter),
+    flow(Uplink, GroundTx, SatComms),
+    componentOf(SatComms, Sat),
+    link(Transmitter, SatComms, Uplink, rf_frame)),
+  rule_desc('EX 0001 01 Submit Recorded Export Command', 1)).
+
+% V2-0021 EXF-0001 https://sparta.aerospace.org/technique/EXF-0001/
+interaction_rule(
+  (replayExportCaptured(Sat, Downlink) :-
+    replayExportSubmitted(Sat, Uplink),
+    observedDownlink(Sat, Downlink),
+    flow(Downlink, SatComms, GroundRx),
+    componentOf(SatComms, Sat),
+    carries(Downlink, payload_science),
+    componentOf(ExportUnit, Sat),
+    func(ExportUnit, data_export),
+    dataPath(ExportUnit, SatComms, payload_science)),
+  rule_desc('EXF 0001 Replay Export Downlink', 1)).
+
+% V2-0022 IMP-0007 https://sparta.aerospace.org/technique/IMP-0007/
+interaction_rule(
+  (impact(Sat, 'IMP-0007') :-
+    replayExportCaptured(Sat, Downlink)),
+  rule_desc('IMP 0007 Native Export Function Abuse', 1)).
+
+% V2-0023 EX-0016.01 https://sparta.aerospace.org/technique/EX-0016/01/
+interaction_rule(
+  (uplinkJammed(Sat, Uplink) :-
+    counterspaceCapability(Jammer, jammer),
+    flow(Uplink, GroundTx, SatComms),
+    flowKind(Uplink, uplink),
+    componentOf(SatComms, Sat),
+    link(Jammer, SatComms, Uplink, rf_signal)),
+  rule_desc('EX 0016 01 Jam Spacecraft Uplink', 1)).
+
+% V2-0024 EX-0016.02 https://sparta.aerospace.org/technique/EX-0016/02/
+interaction_rule(
+  (downlinkJammed(Sat, Downlink) :-
+    counterspaceCapability(Jammer, jammer),
+    flow(Downlink, SatComms, GroundRx),
+    flowKind(Downlink, downlink),
+    componentOf(SatComms, Sat),
+    link(Jammer, GroundRx, Downlink, rf_signal)),
+  rule_desc('EX 0016 02 Jam Ground Downlink', 1)).
+
+% V2-0025 EX-0013.02 https://sparta.aerospace.org/technique/EX-0013/02/
+interaction_rule(
+  (invalidInputLoad(Sat, SatComms) :-
+    uplinkJammed(Sat, Uplink),
+    flow(Uplink, GroundTx, SatComms)),
+  rule_desc('EX 0013 02 Flood Receiver With RF Noise', 1)).
+
+% V2-0026 EX-0013 https://sparta.aerospace.org/technique/EX-0013/
+interaction_rule(
+  (flooding(Sat, SatComms) :-
+    invalidInputLoad(Sat, SatComms)),
+  rule_desc('EX 0013 Flood Spacecraft Receiver', 1)).
+
+% V2-0027 IMP-0011 https://sparta.aerospace.org/technique/IMP-0011/
+interaction_rule(
+  (impact(Sat, 'IMP-0011') :-
+    uplinkJammed(Sat, Uplink)),
+  rule_desc('IMP 0011 Uplink Flow Disruption', 1)).
+
+% V2-0028 IMP-0011 https://sparta.aerospace.org/technique/IMP-0011/
+interaction_rule(
+  (impact(Sat, 'IMP-0011') :-
+    downlinkJammed(Sat, Downlink)),
+  rule_desc('IMP 0011 Downlink Flow Disruption', 1)).
+
+% V2-0029 IMP-0013 https://sparta.aerospace.org/technique/IMP-0013/
+interaction_rule(
+  (impact(Sat, 'IMP-0013') :-
+    flooding(Sat, SatComms),
+    asset(Sat, satellite),
+    componentOf(SatComms, Sat),
+    role(SatComms, com)),
+  rule_desc('IMP 0013 Receiver Resource Contention', 1)).
+
+% V2-0030 EX-0013 https://sparta.aerospace.org/technique/EX-0013/
+interaction_rule(
+  (safeModeInduced(Sat) :-
+    flooding(Sat, SatComms),
+    asset(Sat, satellite),
+    initialMode(Sat, operational),
+    componentOf(Fdir, Sat),
+    func(Fdir, watchdog_fdir)),
+  rule_desc('EX 0013 Flood Induced Safe Transition', 1)).
+
+% V2-0031 IMP-0008 https://sparta.aerospace.org/technique/IMP-0008/
+interaction_rule(
+  (impact(Sat, 'IMP-0008') :-
+    safeModeInduced(Sat)),
+  rule_desc('IMP 0008 Flood Induced Mode Change', 1)).
+
+% V2-0032 REC-0001.01 https://sparta.aerospace.org/technique/REC-0001/01/
+interaction_rule(
+  (knowledge(Sat, software_design) :-
+    attackerDataCopy(Sat, software_design, Store)),
+  rule_desc('REC 0001 01 Gather Software Design Private Source', 1)).
+
+% V2-0033 REC-0001.01 https://sparta.aerospace.org/technique/REC-0001/01/
+interaction_rule(
+  (knowledge(Sat, software_design) :-
+    publiclyAvailable(Sat, software_design)),
+  rule_desc('REC 0001 01 Gather Software Design Public Source', 1)).
+
+% V2-0034 REC-0001 https://sparta.aerospace.org/technique/REC-0001/
+interaction_rule(
+  (designKnowledge(Sat) :-
+    knowledge(Sat, software_design)),
+  rule_desc('REC 0001 Combine Gather Spacecraft Design Information', 1)).
+
+% V2-0035 REC-0001.02 https://sparta.aerospace.org/technique/REC-0001/02/
+interaction_rule(
+  (knowledge(Sat, firmware_design) :-
+    attackerDataCopy(Sat, firmware_design, Store)),
+  rule_desc('REC 0001 02 Gather Firmware Private Source', 1)).
+
+% V2-0036 REC-0001.02 https://sparta.aerospace.org/technique/REC-0001/02/
+interaction_rule(
+  (knowledge(Sat, firmware_design) :-
+    publiclyAvailable(Sat, firmware_design)),
+  rule_desc('REC 0001 02 Gather Firmware Public Source', 1)).
+
+% V2-0037 REC-0001 https://sparta.aerospace.org/technique/REC-0001/
+interaction_rule(
+  (designKnowledge(Sat) :-
+    knowledge(Sat, firmware_design)),
+  rule_desc('REC 0001 Combine Gather Spacecraft Design Information', 1)).
+
+% V2-0038 REC-0001.03 https://sparta.aerospace.org/technique/REC-0001/03/
+interaction_rule(
+  (knowledge(Sat, cryptographic_design) :-
+    attackerDataCopy(Sat, cryptographic_design, Store)),
+  rule_desc('REC 0001 03 Gather Cryptographic Algorithms Private Source', 1)).
+
+% V2-0039 REC-0001 https://sparta.aerospace.org/technique/REC-0001/
+interaction_rule(
+  (designKnowledge(Sat) :-
+    knowledge(Sat, cryptographic_design)),
+  rule_desc('REC 0001 Combine Gather Spacecraft Design Information', 1)).
+
+% V2-0040 REC-0001.04 https://sparta.aerospace.org/technique/REC-0001/04/
+interaction_rule(
+  (knowledge(Sat, data_bus_design) :-
+    attackerDataCopy(Sat, data_bus_design, Store)),
+  rule_desc('REC 0001 04 Gather Data Bus Private Source', 1)).
+
+% V2-0041 REC-0001.04 https://sparta.aerospace.org/technique/REC-0001/04/
+interaction_rule(
+  (knowledge(Sat, data_bus_design) :-
+    publiclyAvailable(Sat, data_bus_design)),
+  rule_desc('REC 0001 04 Gather Data Bus Public Source', 1)).
+
+% V2-0042 REC-0001 https://sparta.aerospace.org/technique/REC-0001/
+interaction_rule(
+  (designKnowledge(Sat) :-
+    knowledge(Sat, data_bus_design)),
+  rule_desc('REC 0001 Combine Gather Spacecraft Design Information', 1)).
+
+% V2-0043 REC-0001.05 https://sparta.aerospace.org/technique/REC-0001/05/
+interaction_rule(
+  (knowledge(Sat, thermal_design) :-
+    attackerDataCopy(Sat, thermal_design, Store)),
+  rule_desc('REC 0001 05 Gather Thermal Control System Private Source', 1)).
+
+% V2-0044 REC-0001 https://sparta.aerospace.org/technique/REC-0001/
+interaction_rule(
+  (designKnowledge(Sat) :-
+    knowledge(Sat, thermal_design)),
+  rule_desc('REC 0001 Combine Gather Spacecraft Design Information', 1)).
+
+% V2-0045 REC-0001.06 https://sparta.aerospace.org/technique/REC-0001/06/
+interaction_rule(
+  (knowledge(Sat, maneuver_control_design) :-
+    attackerDataCopy(Sat, maneuver_control_design, Store)),
+  rule_desc('REC 0001 06 Gather Maneuver   Control Private Source', 1)).
+
+% V2-0046 REC-0001 https://sparta.aerospace.org/technique/REC-0001/
+interaction_rule(
+  (designKnowledge(Sat) :-
+    knowledge(Sat, maneuver_control_design)),
+  rule_desc('REC 0001 Combine Gather Spacecraft Design Information', 1)).
+
+% V2-0047 REC-0001.07 https://sparta.aerospace.org/technique/REC-0001/07/
+interaction_rule(
+  (knowledge(Sat, payload_design) :-
+    attackerDataCopy(Sat, payload_design, Store)),
+  rule_desc('REC 0001 07 Gather Payload Private Source', 1)).
+
+% V2-0048 REC-0001 https://sparta.aerospace.org/technique/REC-0001/
+interaction_rule(
+  (designKnowledge(Sat) :-
+    knowledge(Sat, payload_design)),
+  rule_desc('REC 0001 Combine Gather Spacecraft Design Information', 1)).
+
+% V2-0049 REC-0001.08 https://sparta.aerospace.org/technique/REC-0001/08/
+interaction_rule(
+  (knowledge(Sat, power_design) :-
+    attackerDataCopy(Sat, power_design, Store)),
+  rule_desc('REC 0001 08 Gather Power Private Source', 1)).
+
+% V2-0050 REC-0001 https://sparta.aerospace.org/technique/REC-0001/
+interaction_rule(
+  (designKnowledge(Sat) :-
+    knowledge(Sat, power_design)),
+  rule_desc('REC 0001 Combine Gather Spacecraft Design Information', 1)).
+
+% V2-0051 REC-0001.09 https://sparta.aerospace.org/technique/REC-0001/09/
+interaction_rule(
+  (knowledge(Sat, fault_management_design) :-
+    attackerDataCopy(Sat, fault_management_design, Store)),
+  rule_desc('REC 0001 09 Gather Fault Management Private Source', 1)).
+
+% V2-0052 REC-0001 https://sparta.aerospace.org/technique/REC-0001/
+interaction_rule(
+  (designKnowledge(Sat) :-
+    knowledge(Sat, fault_management_design)),
+  rule_desc('REC 0001 Combine Gather Spacecraft Design Information', 1)).
+
+% V2-0053 REC-0002.01 https://sparta.aerospace.org/technique/REC-0002/01/
+interaction_rule(
+  (knowledge(Sat, spacecraft_identifiers) :-
+    attackerDataCopy(Sat, spacecraft_identifiers, Store)),
+  rule_desc('REC 0002 01 Gather Identifiers Private Source', 1)).
+
+% V2-0054 REC-0002.01 https://sparta.aerospace.org/technique/REC-0002/01/
+interaction_rule(
+  (knowledge(Sat, spacecraft_identifiers) :-
+    publiclyAvailable(Sat, spacecraft_identifiers)),
+  rule_desc('REC 0002 01 Gather Identifiers Public Source', 1)).
+
+% V2-0055 REC-0002 https://sparta.aerospace.org/technique/REC-0002/
+interaction_rule(
+  (knowledge(Sat, spacecraft_descriptors) :-
+    knowledge(Sat, spacecraft_identifiers)),
+  rule_desc('REC 0002 Combine Gather Spacecraft Descriptors', 1)).
+
+% V2-0056 REC-0002.02 https://sparta.aerospace.org/technique/REC-0002/02/
+interaction_rule(
+  (knowledge(Sat, mission_organization) :-
+    attackerDataCopy(Sat, mission_organization, Store)),
+  rule_desc('REC 0002 02 Gather Organization Private Source', 1)).
+
+% V2-0057 REC-0002 https://sparta.aerospace.org/technique/REC-0002/
+interaction_rule(
+  (knowledge(Sat, spacecraft_descriptors) :-
+    knowledge(Sat, mission_organization)),
+  rule_desc('REC 0002 Combine Gather Spacecraft Descriptors', 1)).
+
+% V2-0058 REC-0002.03 https://sparta.aerospace.org/technique/REC-0002/03/
+interaction_rule(
+  (knowledge(Sat, mission_operations) :-
+    attackerDataCopy(Sat, mission_operations, Store)),
+  rule_desc('REC 0002 03 Gather Operations Private Source', 1)).
+
+% V2-0059 REC-0002 https://sparta.aerospace.org/technique/REC-0002/
+interaction_rule(
+  (knowledge(Sat, spacecraft_descriptors) :-
+    knowledge(Sat, mission_operations)),
+  rule_desc('REC 0002 Combine Gather Spacecraft Descriptors', 1)).
+
+% V2-0060 REC-0003.01 https://sparta.aerospace.org/technique/REC-0003/01/
+interaction_rule(
+  (knowledge(Sat, communications_equipment) :-
+    attackerDataCopy(Sat, communications_equipment, Store)),
+  rule_desc('REC 0003 01 Gather Communications Equipment Private Source', 1)).
+
+% V2-0061 REC-0003 https://sparta.aerospace.org/technique/REC-0003/
+interaction_rule(
+  (knowledge(Sat, communications_posture) :-
+    knowledge(Sat, communications_equipment)),
+  rule_desc('REC 0003 Combine Gather Spacecraft Communications Information', 1)).
+
+% V2-0062 REC-0003.02 https://sparta.aerospace.org/technique/REC-0003/02/
+interaction_rule(
+  (knowledge(Sat, commanding_details) :-
+    attackerDataCopy(Sat, commanding_details, Store)),
+  rule_desc('REC 0003 02 Gather Commanding Details Private Source', 1)).
+
+% V2-0063 REC-0003 https://sparta.aerospace.org/technique/REC-0003/
+interaction_rule(
+  (knowledge(Sat, communications_posture) :-
+    knowledge(Sat, commanding_details)),
+  rule_desc('REC 0003 Combine Gather Spacecraft Communications Information', 1)).
+
+% V2-0064 REC-0003.03 https://sparta.aerospace.org/technique/REC-0003/03/
+interaction_rule(
+  (knowledge(Sat, mission_channels) :-
+    attackerDataCopy(Sat, mission_channels, Store)),
+  rule_desc('REC 0003 03 Gather Mission Specific Channel Scanning Private Source', 1)).
+
+% V2-0065 REC-0003.03 https://sparta.aerospace.org/technique/REC-0003/03/
+interaction_rule(
+  (knowledge(Sat, mission_channels) :-
+    publiclyAvailable(Sat, mission_channels)),
+  rule_desc('REC 0003 03 Gather Mission Specific Channel Scanning Public Source', 1)).
+
+% V2-0066 REC-0003 https://sparta.aerospace.org/technique/REC-0003/
+interaction_rule(
+  (knowledge(Sat, communications_posture) :-
+    knowledge(Sat, mission_channels)),
+  rule_desc('REC 0003 Combine Gather Spacecraft Communications Information', 1)).
+
+% V2-0067 REC-0003.04 https://sparta.aerospace.org/technique/REC-0003/04/
+interaction_rule(
+  (knowledge(Sat, valid_credentials) :-
+    attackerDataCopy(Sat, valid_credentials, Store)),
+  rule_desc('REC 0003 04 Gather Valid Credentials Private Source', 1)).
+
+% V2-0068 REC-0003 https://sparta.aerospace.org/technique/REC-0003/
+interaction_rule(
+  (knowledge(Sat, communications_posture) :-
+    knowledge(Sat, valid_credentials)),
+  rule_desc('REC 0003 Combine Gather Spacecraft Communications Information', 1)).
+
+% V2-0069 REC-0004.01 https://sparta.aerospace.org/technique/REC-0004/01/
+interaction_rule(
+  (knowledge(Sat, flight_termination_design) :-
+    attackerDataCopy(Sat, flight_termination_design, Store)),
+  rule_desc('REC 0004 01 Gather Flight Termination Private Source', 1)).
+
+% V2-0070 REC-0004 https://sparta.aerospace.org/technique/REC-0004/
+interaction_rule(
+  (knowledge(Sat, launch_information) :-
+    knowledge(Sat, flight_termination_design)),
+  rule_desc('REC 0004 Combine Gather Launch Information', 1)).
+
+% V2-0071 REC-0006.01 https://sparta.aerospace.org/technique/REC-0006/01/
+interaction_rule(
+  (knowledge(Sat, fsw_development_environment) :-
+    attackerDataCopy(Sat, fsw_development_environment, Store)),
+  rule_desc('REC 0006 01 Gather Development Environment Private Source', 1)).
+
+% V2-0072 REC-0006 https://sparta.aerospace.org/technique/REC-0006/
+interaction_rule(
+  (knowledge(Sat, fsw_development) :-
+    knowledge(Sat, fsw_development_environment)),
+  rule_desc('REC 0006 Combine Gather FSW Development Information', 1)).
+
+% V2-0073 REC-0006.02 https://sparta.aerospace.org/technique/REC-0006/02/
+interaction_rule(
+  (knowledge(Sat, fsw_security_testing) :-
+    attackerDataCopy(Sat, fsw_security_testing, Store)),
+  rule_desc('REC 0006 02 Gather Security Testing Tools Private Source', 1)).
+
+% V2-0074 REC-0006 https://sparta.aerospace.org/technique/REC-0006/
+interaction_rule(
+  (knowledge(Sat, fsw_development) :-
+    knowledge(Sat, fsw_security_testing)),
+  rule_desc('REC 0006 Combine Gather FSW Development Information', 1)).
+
+% V2-0075 REC-0008.01 https://sparta.aerospace.org/technique/REC-0008/01/
+interaction_rule(
+  (knowledge(Sat, hardware_supply_chain) :-
+    attackerDataCopy(Sat, hardware_supply_chain, Store)),
+  rule_desc('REC 0008 01 Gather Hardware Recon Private Source', 1)).
+
+% V2-0076 REC-0008 https://sparta.aerospace.org/technique/REC-0008/
+interaction_rule(
+  (knowledge(Sat, supply_chain) :-
+    knowledge(Sat, hardware_supply_chain)),
+  rule_desc('REC 0008 Combine Gather Supply Chain Information', 1)).
+
+% V2-0077 REC-0008.02 https://sparta.aerospace.org/technique/REC-0008/02/
+interaction_rule(
+  (knowledge(Sat, software_supply_chain) :-
+    attackerDataCopy(Sat, software_supply_chain, Store)),
+  rule_desc('REC 0008 02 Gather Software Recon Private Source', 1)).
+
+% V2-0078 REC-0008 https://sparta.aerospace.org/technique/REC-0008/
+interaction_rule(
+  (knowledge(Sat, supply_chain) :-
+    knowledge(Sat, software_supply_chain)),
+  rule_desc('REC 0008 Combine Gather Supply Chain Information', 1)).
+
+% V2-0079 REC-0008.03 https://sparta.aerospace.org/technique/REC-0008/03/
+interaction_rule(
+  (knowledge(Sat, known_weaknesses) :-
+    attackerDataCopy(Sat, known_weaknesses, Store)),
+  rule_desc('REC 0008 03 Gather Known Vulnerabilities Private Source', 1)).
+
+% V2-0080 REC-0008.03 https://sparta.aerospace.org/technique/REC-0008/03/
+interaction_rule(
+  (knowledge(Sat, known_weaknesses) :-
+    publiclyAvailable(Sat, known_weaknesses)),
+  rule_desc('REC 0008 03 Gather Known Vulnerabilities Public Source', 1)).
+
+% V2-0081 REC-0008 https://sparta.aerospace.org/technique/REC-0008/
+interaction_rule(
+  (knowledge(Sat, supply_chain) :-
+    knowledge(Sat, known_weaknesses)),
+  rule_desc('REC 0008 Combine Gather Supply Chain Information', 1)).
+
+% V2-0082 REC-0008.04 https://sparta.aerospace.org/technique/REC-0008/04/
+interaction_rule(
+  (knowledge(Sat, business_relationships) :-
+    attackerDataCopy(Sat, business_relationships, Store)),
+  rule_desc('REC 0008 04 Gather Business Relationships Private Source', 1)).
+
+% V2-0083 REC-0008.04 https://sparta.aerospace.org/technique/REC-0008/04/
+interaction_rule(
+  (knowledge(Sat, business_relationships) :-
+    publiclyAvailable(Sat, business_relationships)),
+  rule_desc('REC 0008 04 Gather Business Relationships Public Source', 1)).
+
+% V2-0084 REC-0008 https://sparta.aerospace.org/technique/REC-0008/
+interaction_rule(
+  (knowledge(Sat, supply_chain) :-
+    knowledge(Sat, business_relationships)),
+  rule_desc('REC 0008 Combine Gather Supply Chain Information', 1)).
+
+% V2-0085 REC-0003.04 https://sparta.aerospace.org/technique/REC-0003/04/
+interaction_rule(
+  (reconCommandKey(Sat) :-
+    attackerDataCopy(Sat, credential_key, Store)),
+  rule_desc('REC 0003 04 Gather Command Authentication Key', 1)).
+
+% V2-0086 HELPER https://github.com/risksense/mulval/blob/master/kb/interaction_rules.P
+interaction_rule(
+  (attackerKeyMaterial(Sat) :-
+    reconCommandKey(Sat)),
+  rule_desc('Classify Reconnaissance Command Key', 1)).
+
+% V2-0087 REC-0002 https://sparta.aerospace.org/technique/REC-0002/
+interaction_rule(
+  (knowledge(Sat, spacecraft_descriptors) :-
+    publiclyAvailable(Sat, spacecraft_descriptors)),
+  rule_desc('REC 0002 Gather Gather Spacecraft Descriptors Public Source', 1)).
+
+% V2-0088 REC-0002 https://sparta.aerospace.org/technique/REC-0002/
+interaction_rule(
+  (knowledge(Sat, spacecraft_descriptors) :-
+    attackerDataCopy(Sat, spacecraft_descriptors, Store)),
+  rule_desc('REC 0002 Gather Gather Spacecraft Descriptors Private Source', 1)).
+
+% V2-0089 REC-0003 https://sparta.aerospace.org/technique/REC-0003/
+interaction_rule(
+  (knowledge(Sat, communications_posture) :-
+    publiclyAvailable(Sat, communications_design)),
+  rule_desc('REC 0003 Gather Gather Spacecraft Communications Information Public Source', 1)).
+
+% V2-0090 REC-0003 https://sparta.aerospace.org/technique/REC-0003/
+interaction_rule(
+  (knowledge(Sat, communications_posture) :-
+    attackerDataCopy(Sat, communications_design, Store)),
+  rule_desc('REC 0003 Gather Gather Spacecraft Communications Information Private Source', 1)).
+
+% V2-0091 REC-0004 https://sparta.aerospace.org/technique/REC-0004/
+interaction_rule(
+  (knowledge(Sat, launch_information) :-
+    publiclyAvailable(Sat, launch_information)),
+  rule_desc('REC 0004 Gather Gather Launch Information Public Source', 1)).
+
+% V2-0092 REC-0004 https://sparta.aerospace.org/technique/REC-0004/
+interaction_rule(
+  (knowledge(Sat, launch_information) :-
+    attackerDataCopy(Sat, launch_information, Store)),
+  rule_desc('REC 0004 Gather Gather Launch Information Private Source', 1)).
+
+% V2-0093 REC-0006 https://sparta.aerospace.org/technique/REC-0006/
+interaction_rule(
+  (knowledge(Sat, fsw_development) :-
+    publiclyAvailable(Sat, fsw_development)),
+  rule_desc('REC 0006 Gather Gather FSW Development Information Public Source', 1)).
+
+% V2-0094 REC-0006 https://sparta.aerospace.org/technique/REC-0006/
+interaction_rule(
+  (knowledge(Sat, fsw_development) :-
+    attackerDataCopy(Sat, fsw_development, Store)),
+  rule_desc('REC 0006 Gather Gather FSW Development Information Private Source', 1)).
+
+% V2-0095 REC-0008 https://sparta.aerospace.org/technique/REC-0008/
+interaction_rule(
+  (knowledge(Sat, supply_chain) :-
+    publiclyAvailable(Sat, supply_chain)),
+  rule_desc('REC 0008 Gather Gather Supply Chain Information Public Source', 1)).
+
+% V2-0096 REC-0008 https://sparta.aerospace.org/technique/REC-0008/
+interaction_rule(
+  (knowledge(Sat, supply_chain) :-
+    attackerDataCopy(Sat, supply_chain, Store)),
+  rule_desc('REC 0008 Gather Gather Supply Chain Information Private Source', 1)).
+
+% V2-0097 REC-0009 https://sparta.aerospace.org/technique/REC-0009/
+interaction_rule(
+  (knowledge(Sat, mission_information) :-
+    publiclyAvailable(Sat, mission_overview)),
+  rule_desc('REC 0009 Gather Gather Mission Information Public Source', 1)).
+
+% V2-0098 REC-0009 https://sparta.aerospace.org/technique/REC-0009/
+interaction_rule(
+  (knowledge(Sat, mission_information) :-
+    attackerDataCopy(Sat, mission_overview, Store)),
+  rule_desc('REC 0009 Gather Gather Mission Information Private Source', 1)).
+
+% V2-0099 REC-0005 https://sparta.aerospace.org/technique/REC-0005/
+interaction_rule(
+  (knowledge(Sat, mission_traffic) :-
+    observedUplink(Sat, Flow)),
+  rule_desc('REC 0005 Inspect Uplink Traffic', 1)).
+
+% V2-0100 REC-0005 https://sparta.aerospace.org/technique/REC-0005/
+interaction_rule(
+  (knowledge(Sat, mission_traffic) :-
+    observedDownlink(Sat, Flow)),
+  rule_desc('REC 0005 Inspect Downlink Traffic', 1)).
+
+% V2-0101 REC-0007 https://sparta.aerospace.org/technique/REC-0007/
+interaction_rule(
+  (knowledge(Sat, safe_mode_indicators) :-
+    initialMode(Sat, safe),
+    observedDownlink(Sat, Flow),
+    carries(Flow, status_event)),
+  rule_desc('REC 0007 Observe Safe Mode Indicators', 1)).
+
+% V2-0102 REC-0005.04 https://sparta.aerospace.org/technique/REC-0005/04/
+interaction_rule(
+  (knowledge(Sat, active_rf_response) :-
+    attackerControls(Transmitter, rf_transmitter),
+    flow(Uplink, GroundTx, SatComms),
+    flowKind(Uplink, uplink),
+    componentOf(SatComms, Sat),
+    link(Transmitter, SatComms, Uplink, rf_frame),
+    observedDownlink(Sat, Downlink)),
+  rule_desc('REC 0005 04 Probe RF Response', 1)).
+
+% V2-0103 REC-0005.03 https://sparta.aerospace.org/technique/REC-0005/03/
+interaction_rule(
+  (knowledge(Sat, proximity_emissions) :-
+    attackerControls(Platform, satellite),
+    physicalOpportunity(Platform, Sat, proximity),
+    componentOf(Instrument, Platform),
+    attackerControls(Instrument, em_receiver),
+    componentOf(TargetUnit, Sat),
+    hasInterface(TargetUnit, em_exposure)),
+  rule_desc('REC 0005 03 Observe Proximity Emissions', 1)).
+
+% V2-0104 RD-0001.03 https://sparta.aerospace.org/technique/RD-0001/03/
+interaction_rule(
+  (attackerControls(Resource, satellite) :-
+    procurementOption(Resource, Provider, satellite)),
+  rule_desc('RD 0001 03 Acquire Spacecraft', 1)).
+
+% V2-0105 RD-0005.02 https://sparta.aerospace.org/technique/RD-0005/02/
+interaction_rule(
+  (attackerControls(Resource, laser_hpm) :-
+    procurementOption(Resource, Provider, laser_hpm)),
+  rule_desc('RD 0005 02 Acquire Directed Energy Asset', 1)).
+
+% V2-0106 RD-0005.03 https://sparta.aerospace.org/technique/RD-0005/03/
+interaction_rule(
+  (attackerControls(Resource, kinetic_asset) :-
+    procurementOption(Resource, Provider, kinetic_asset)),
+  rule_desc('RD 0005 03 Acquire Kinetic Asset', 1)).
+
+% V2-0107 RD-0003.01 https://sparta.aerospace.org/technique/RD-0003/01/
+interaction_rule(
+  (attackerControls(Resource, exploit_tool) :-
+    procurementOption(Resource, Provider, exploit_tool)),
+  rule_desc('RD 0003 01 Acquire Exploit Tool', 1)).
+
+% V2-0108 RD-0001.04 https://sparta.aerospace.org/technique/RD-0001/04/
+interaction_rule(
+  (attackerControls(Right, service_right) :-
+    procurementOption(Right, Provider, service_right),
+    serviceRightScope(Right, Provider, launch)),
+  rule_desc('RD 0001 04 Acquire Launch Service', 1)).
+
+% V2-0109 RD-0005.01 https://sparta.aerospace.org/technique/RD-0005/01/
+interaction_rule(
+  (launchServiceAvailable(Provider) :-
+    attackerControls(Right, service_right),
+    serviceRightScope(Right, Provider, launch)),
+  rule_desc('RD 0005 01 Use Acquired Launch Service', 1)).
+
+% V2-0110 RD-0001 https://sparta.aerospace.org/technique/RD-0001/
+interaction_rule(
+  (infrastructureReady(Resource, rf_receiver) :-
+    attackerControls(Resource, rf_receiver)),
+  rule_desc('RD 0001 Prepare Attack Infrastructure', 1)).
+
+% V2-0111 RD-0001 https://sparta.aerospace.org/technique/RD-0001/
+interaction_rule(
+  (infrastructureReady(Resource, rf_transmitter) :-
+    attackerControls(Resource, rf_transmitter)),
+  rule_desc('RD 0001 Prepare Attack Infrastructure', 1)).
+
+% V2-0112 RD-0001 https://sparta.aerospace.org/technique/RD-0001/
+interaction_rule(
+  (infrastructureReady(Resource, satellite) :-
+    attackerControls(Resource, satellite)),
+  rule_desc('RD 0001 Prepare Attack Infrastructure', 1)).
+
+% V2-0113 RD-0001 https://sparta.aerospace.org/technique/RD-0001/
+interaction_rule(
+  (infrastructureReady(Resource, service_right) :-
+    attackerControls(Resource, service_right)),
+  rule_desc('RD 0001 Prepare Attack Infrastructure', 1)).
+
+% V2-0114 RD-0005 https://sparta.aerospace.org/technique/RD-0005/
+interaction_rule(
+  (counterspaceCapability(Resource, jammer) :-
+    attackerControls(Resource, jammer)),
+  rule_desc('RD 0005 Prepare Counterspace Capability', 1)).
+
+% V2-0115 RD-0005 https://sparta.aerospace.org/technique/RD-0005/
+interaction_rule(
+  (counterspaceCapability(Resource, laser_hpm) :-
+    attackerControls(Resource, laser_hpm)),
+  rule_desc('RD 0005 Prepare Counterspace Capability', 1)).
+
+% V2-0116 RD-0005 https://sparta.aerospace.org/technique/RD-0005/
+interaction_rule(
+  (counterspaceCapability(Resource, kinetic_asset) :-
+    attackerControls(Resource, kinetic_asset)),
+  rule_desc('RD 0005 Prepare Counterspace Capability', 1)).
+
+% V2-0117 RD-0003.02 https://sparta.aerospace.org/technique/RD-0003/02/
+interaction_rule(
+  (attackerKeyMaterial(Sat) :-
+    attackerDataCopy(Sat, credential_key, Store)),
+  rule_desc('RD 0003 02 Obtain Ground Cryptographic Material', 1)).
+
+% V2-0118 RD-0003 https://sparta.aerospace.org/technique/RD-0003/
+interaction_rule(
+  (cyberCapability(Resource, exploit_tool) :-
+    attackerControls(Resource, exploit_tool)),
+  rule_desc('RD 0003 Prepare Exploit Capability', 1)).
+
+% V2-0119 RD-0003 https://sparta.aerospace.org/technique/RD-0003/
+interaction_rule(
+  (keyCapability(Sat) :-
+    attackerKeyMaterial(Sat)),
+  rule_desc('RD 0003 Prepare Key Capability', 1)).
+
+% V2-0120 HELPER https://github.com/risksense/mulval/blob/master/kb/interaction_rules.P
+interaction_rule(
+  (groundWriteAccess(Service, Sat) :-
+    groundRoute(Entry, Service),
+    attackerControls(Cred, credential),
+    credentialScope(Cred, Service, write),
+    componentOf(Service, Station),
+    groundRole(Station, Sat, Role)),
+  rule_desc('Write Ground Service', 1)).
+
+% V2-0121 RD-0004.01 https://sparta.aerospace.org/technique/RD-0004/01/
+interaction_rule(
+  (selectedDelivery(Sat, uplink) :-
+    attackerControls(Transmitter, rf_transmitter),
+    flow(Uplink, GroundTx, SatComms),
+    flowKind(Uplink, uplink),
+    componentOf(SatComms, Sat),
+    link(Transmitter, SatComms, Uplink, rf_frame)),
+  rule_desc('RD 0004 01 Select RF Delivery Path', 1)).
+
+% V2-0122 RD-0004.02 https://sparta.aerospace.org/technique/RD-0004/02/
+interaction_rule(
+  (payloadStaged(Sat, Service) :-
+    groundWriteAccess(Service, Sat),
+    attackerControls(Payload, exploit_tool)),
+  rule_desc('RD 0004 02 Stage Payload On Ground', 1)).
+
+% V2-0123 RD-0004 https://sparta.aerospace.org/technique/RD-0004/
+interaction_rule(
+  (stagedOperation(Sat) :-
+    payloadStaged(Sat, Service)),
+  rule_desc('RD 0004 Prepare Staged Operation', 1)).
+
+% V2-0124 RD-0004 https://sparta.aerospace.org/technique/RD-0004/
+interaction_rule(
+  (stagedOperation(Sat) :-
+    selectedDelivery(Sat, uplink)),
+  rule_desc('RD 0004 Prepare RF Operation', 1)).
+
+% V2-0125 RD-0002.01 https://sparta.aerospace.org/technique/RD-0002/01/
+interaction_rule(
+  (compromisedInfrastructure(Station) :-
+    groundFoothold(Service, Sat),
+    componentOf(Service, Station),
+    groundRole(Station, Sat, Role)),
+  rule_desc('RD 0002 01 Compromise Mission Ground Infrastructure', 1)).
+
+% V2-0126 RD-0002.02 https://sparta.aerospace.org/technique/RD-0002/02/
+interaction_rule(
+  (compromisedInfrastructure(Station) :-
+    groundFoothold(Service, Sat),
+    componentOf(Service, Station),
+    groundRole(Station, Sat, provider)),
+  rule_desc('RD 0002 02 Compromise Provider Ground Infrastructure', 1)).
+
+% V2-0127 RD-0002 https://sparta.aerospace.org/technique/RD-0002/
+interaction_rule(
+  (compromisedInfrastructureAvailable(Station) :-
+    compromisedInfrastructure(Station)),
+  rule_desc('RD 0002 Use Compromised Infrastructure', 1)).
+
+% V2-0128 HELPER https://github.com/risksense/mulval/blob/master/kb/interaction_rules.P
+interaction_rule(
+  (serviceWriteAccess(Store, Sat) :-
+    groundRoute(Entry, Store),
+    attackerControls(Cred, credential),
+    credentialScope(Cred, Store, write),
+    stores(Store, Kind, Sat)),
+  rule_desc('Write Reachable Store', 1)).
+
+% V2-0129 IA-0001.01 https://sparta.aerospace.org/technique/IA-0001/01/
+interaction_rule(
+  (supplyChainPoisoned(Sat, software_dependency) :-
+    initialMode(Sat, pre_launch),
+    serviceWriteAccess(Store, Sat),
+    stores(Store, software_dependency, Sat),
+    componentOf(Store, Supplier),
+    asset(Supplier, supplier)),
+  rule_desc('IA 0001 01 Poison Software Dependencies', 1)).
+
+% V2-0130 IA-0001.02 https://sparta.aerospace.org/technique/IA-0001/02/
+interaction_rule(
+  (supplyChainPoisoned(Sat, update_package) :-
+    initialMode(Sat, pre_launch),
+    serviceWriteAccess(Store, Sat),
+    stores(Store, update_package, Sat)),
+  rule_desc('IA 0001 02 Poison Delivered Software', 1)).
+
+% V2-0131 IA-0001.03 https://sparta.aerospace.org/technique/IA-0001/03/
+interaction_rule(
+  (supplyChainPoisoned(Sat, hardware) :-
+    initialMode(Sat, pre_launch),
+    componentOf(Unit, Sat),
+    hasInterface(Unit, test_debug),
+    attackerControls(Resource, maintenance_tool),
+    physicalOpportunity(Resource, Unit, test_access)),
+  rule_desc('IA 0001 03 Alter Prelaunch Hardware', 1)).
+
+% V2-0132 IA-0001 https://sparta.aerospace.org/technique/IA-0001/
+interaction_rule(
+  (initialAccess(Sat, supply_chain) :-
+    supplyChainPoisoned(Sat, software_dependency)),
+  rule_desc('IA 0001 Enter Through Supply Chain', 1)).
+
+% V2-0133 IA-0001 https://sparta.aerospace.org/technique/IA-0001/
+interaction_rule(
+  (initialAccess(Sat, supply_chain) :-
+    supplyChainPoisoned(Sat, update_package)),
+  rule_desc('IA 0001 Enter Through Supply Chain', 1)).
+
+% V2-0134 IA-0001 https://sparta.aerospace.org/technique/IA-0001/
+interaction_rule(
+  (initialAccess(Sat, supply_chain) :-
+    supplyChainPoisoned(Sat, hardware)),
+  rule_desc('IA 0001 Enter Through Supply Chain', 1)).
+
+% V2-0135 IA-0002 https://sparta.aerospace.org/technique/IA-0002/
+interaction_rule(
+  (initialAccess(Sat, software_defined_radio) :-
+    attackerControls(Tool, exploit_tool),
+    toolTargetRole(Tool, com),
+    componentOf(Radio, Sat),
+    role(Radio, com),
+    func(Radio, software_defined_radio),
+    hasInterface(Radio, test_debug),
+    attackerControls(Probe, maintenance_tool),
+    physicalOpportunity(Probe, Radio, test_access)),
+  rule_desc('IA 0002 Reach Software Defined Radio', 1)).
+
+% V2-0136 IA-0003 https://sparta.aerospace.org/technique/IA-0003/
+interaction_rule(
+  (initialAccess(TargetSat, crosslink_neighbor) :-
+    attackerControls(NeighborSat, satellite),
+    componentOf(NeighborComms, NeighborSat),
+    flow(Crosslink, NeighborComms, TargetComms),
+    flowKind(Crosslink, crosslink),
+    componentOf(TargetComms, TargetSat),
+    link(NeighborComms, TargetComms, Crosslink, rf_frame)),
+  rule_desc('IA 0003 Enter Via Controlled Neighbor', 1)).
+
+% V2-0137 IA-0004.01 https://sparta.aerospace.org/technique/IA-0004/01/
+interaction_rule(
+  (initialAccess(Sat, backup_ground) :-
+    groundCommandAccess(Commander, Sat),
+    componentOf(Commander, Station),
+    groundRole(Station, Sat, backup),
+    componentOf(GroundTx, Station),
+    flow(Uplink, GroundTx, SatComms),
+    flowKind(Uplink, uplink),
+    componentOf(SatComms, Sat),
+    link(GroundTx, SatComms, Uplink, rf_frame)),
+  rule_desc('IA 0004 01 Use Backup Ground Station', 1)).
+
+% V2-0138 IA-0004.02 https://sparta.aerospace.org/technique/IA-0004/02/
+interaction_rule(
+  (initialAccess(Sat, backup_receiver) :-
+    attackerControls(Transmitter, rf_transmitter),
+    flow(Uplink, GroundTx, Receiver),
+    flowKind(Uplink, uplink),
+    componentOf(Receiver, Sat),
+    func(Receiver, backup_receive),
+    link(Transmitter, Receiver, Uplink, rf_frame)),
+  rule_desc('IA 0004 02 Use Backup Spacecraft Receiver', 1)).
+
+% V2-0139 IA-0004 https://sparta.aerospace.org/technique/IA-0004/
+interaction_rule(
+  (initialAccess(Sat, secondary_channel) :-
+    initialAccess(Sat, backup_ground)),
+  rule_desc('IA 0004 Enter Via Secondary Channel', 1)).
+
+% V2-0140 IA-0004 https://sparta.aerospace.org/technique/IA-0004/
+interaction_rule(
+  (initialAccess(Sat, secondary_channel) :-
+    initialAccess(Sat, backup_receiver)),
+  rule_desc('IA 0004 Enter Via Secondary Channel', 1)).
+
+% V2-0141 IA-0005.01 https://sparta.aerospace.org/technique/IA-0005/01/
+interaction_rule(
+  (initialAccess(Sat, proximity_emanations) :-
+    knowledge(Sat, proximity_emissions)),
+  rule_desc('IA 0005 01 Observe Proximity Emanations', 1)).
+
+% V2-0142 IA-0005.02 https://sparta.aerospace.org/technique/IA-0005/02/
+interaction_rule(
+  (initialAccess(Sat, docking) :-
+    attackerControls(Platform, satellite),
+    componentOf(Unit, Sat),
+    hasInterface(Unit, docking_robotic),
+    physicalOpportunity(Platform, Unit, docking)),
+  rule_desc('IA 0005 02 Use Docked Vehicle Interface', 1)).
+
+% V2-0143 IA-0005.03 https://sparta.aerospace.org/technique/IA-0005/03/
+interaction_rule(
+  (initialAccess(Sat, grappling) :-
+    attackerControls(Platform, satellite),
+    componentOf(Unit, Sat),
+    hasInterface(Unit, docking_robotic),
+    physicalOpportunity(Platform, Unit, proximity)),
+  rule_desc('IA 0005 03 Use Grappling Interface', 1)).
+
+% V2-0144 IA-0005 https://sparta.aerospace.org/technique/IA-0005/
+interaction_rule(
+  (initialAccess(Sat, proximity) :-
+    initialAccess(Sat, proximity_emanations)),
+  rule_desc('IA 0005 Approach Spacecraft', 1)).
+
+% V2-0145 IA-0005 https://sparta.aerospace.org/technique/IA-0005/
+interaction_rule(
+  (initialAccess(Sat, proximity) :-
+    initialAccess(Sat, docking)),
+  rule_desc('IA 0005 Approach Spacecraft', 1)).
+
+% V2-0146 IA-0005 https://sparta.aerospace.org/technique/IA-0005/
+interaction_rule(
+  (initialAccess(Sat, proximity) :-
+    initialAccess(Sat, grappling)),
+  rule_desc('IA 0005 Approach Spacecraft', 1)).
+
+% V2-0147 IA-0006 https://sparta.aerospace.org/technique/IA-0006/
+interaction_rule(
+  (initialAccess(Sat, hosted_payload) :-
+    missionCommandSubmission(Sat, Uplink),
+    componentOf(Payload, Sat),
+    role(Payload, payload),
+    componentOf(Comms, Sat),
+    flow(Bus, Comms, Payload),
+    carries(Bus, command)),
+  rule_desc('IA 0006 Enter Through Hosted Payload', 1)).
+
+% V2-0148 IA-0008.01 https://sparta.aerospace.org/technique/IA-0008/01/
+interaction_rule(
+  (initialAccess(Sat, rogue_ground) :-
+    attackerControls(Transmitter, rf_transmitter),
+    flow(Uplink, GroundTx, SatComms),
+    flowKind(Uplink, uplink),
+    componentOf(SatComms, Sat),
+    link(Transmitter, SatComms, Uplink, rf_frame)),
+  rule_desc('IA 0008 01 Transmit From Rogue Ground', 1)).
+
+% V2-0149 IA-0008.02 https://sparta.aerospace.org/technique/IA-0008/02/
+interaction_rule(
+  (initialAccess(Sat, rogue_spacecraft) :-
+    attackerControls(RogueSat, satellite),
+    componentOf(RogueComms, RogueSat),
+    flow(Crosslink, RogueComms, SatComms),
+    flowKind(Crosslink, crosslink),
+    componentOf(SatComms, Sat),
+    link(RogueComms, SatComms, Crosslink, rf_frame)),
+  rule_desc('IA 0008 02 Transmit From Rogue Spacecraft', 1)).
+
+% V2-0150 IA-0008.03 https://sparta.aerospace.org/technique/IA-0008/03/
+interaction_rule(
+  (initialAccess(Sat, counterspace_interference) :-
+    uplinkJammed(Sat, Flow)),
+  rule_desc('IA 0008 03 Interfere Using Counterspace Asset', 1)).
+
+% V2-0151 IA-0008 https://sparta.aerospace.org/technique/IA-0008/
+interaction_rule(
+  (initialAccess(Sat, rogue_entity) :-
+    initialAccess(Sat, rogue_ground)),
+  rule_desc('IA 0008 Enter From Rogue Entity', 1)).
+
+% V2-0152 IA-0008 https://sparta.aerospace.org/technique/IA-0008/
+interaction_rule(
+  (initialAccess(Sat, rogue_entity) :-
+    initialAccess(Sat, rogue_spacecraft)),
+  rule_desc('IA 0008 Enter From Rogue Entity', 1)).
+
+% V2-0153 IA-0008 https://sparta.aerospace.org/technique/IA-0008/
+interaction_rule(
+  (initialAccess(Sat, rogue_entity) :-
+    initialAccess(Sat, counterspace_interference)),
+  rule_desc('IA 0008 Enter From Rogue Entity', 1)).
+
+% V2-0154 IA-0009.01 https://sparta.aerospace.org/technique/IA-0009/01/
+interaction_rule(
+  (initialAccess(Sat, collaborator) :-
+    asset(Partner, partner),
+    componentOf(PartnerService, Partner),
+    groundRoute(Entry, PartnerService),
+    attackerControls(Cred, credential),
+    credentialScope(Cred, PartnerService, write),
+    groundPath(PartnerService,MissionService,Route),
+    componentOf(MissionService, Station),
+    groundRole(Station, Sat, Role)),
+  rule_desc('IA 0009 01 Enter Via Mission Collaborator', 1)).
+
+% V2-0155 IA-0009.02 https://sparta.aerospace.org/technique/IA-0009/02/
+interaction_rule(
+  (initialAccess(Sat, vendor) :-
+    asset(Vendor, supplier),
+    componentOf(VendorService, Vendor),
+    groundRoute(Entry, VendorService),
+    attackerControls(Cred, credential),
+    credentialScope(Cred, VendorService, write),
+    groundPath(VendorService,MissionService,Route),
+    componentOf(MissionService, Station),
+    groundRole(Station, Sat, Role)),
+  rule_desc('IA 0009 02 Enter Via Vendor', 1)).
+
+% V2-0156 IA-0009.03 https://sparta.aerospace.org/technique/IA-0009/03/
+interaction_rule(
+  (initialAccess(Sat, user_segment) :-
+    asset(UserAsset, user_segment),
+    componentOf(UserService, UserAsset),
+    entryPoint(UserService),
+    groundPath(UserService,MissionService,Route),
+    carries(Route, user_tasking),
+    componentOf(MissionService, Station),
+    groundRole(Station, Sat, Role)),
+  rule_desc('IA 0009 03 Enter Via User Segment', 1)).
+
+% V2-0157 IA-0009 https://sparta.aerospace.org/technique/IA-0009/
+interaction_rule(
+  (initialAccess(Sat, trusted_relationship) :-
+    initialAccess(Sat, collaborator)),
+  rule_desc('IA 0009 Enter Through Trusted Relationship', 1)).
+
+% V2-0158 IA-0009 https://sparta.aerospace.org/technique/IA-0009/
+interaction_rule(
+  (initialAccess(Sat, trusted_relationship) :-
+    initialAccess(Sat, vendor)),
+  rule_desc('IA 0009 Enter Through Trusted Relationship', 1)).
+
+% V2-0159 IA-0009 https://sparta.aerospace.org/technique/IA-0009/
+interaction_rule(
+  (initialAccess(Sat, trusted_relationship) :-
+    initialAccess(Sat, user_segment)),
+  rule_desc('IA 0009 Enter Through Trusted Relationship', 1)).
+
+% V2-0160 IA-0010 https://sparta.aerospace.org/technique/IA-0010/
+interaction_rule(
+  (initialAccess(Sat, safe_recovery) :-
+    initialMode(Sat, safe),
+    missionCommandSubmission(Sat, Uplink),
+    componentOf(Unit, Sat),
+    safeCallable(Unit, safe_recovery)),
+  rule_desc('IA 0010 Use Safe Mode Recovery', 1)).
+
+% V2-0161 IA-0011 https://sparta.aerospace.org/technique/IA-0011/
+interaction_rule(
+  (initialAccess(Sat, auxiliary_device) :-
+    componentOf(Unit, Sat),
+    hasInterface(Unit, test_debug),
+    attackerControls(Resource, maintenance_tool),
+    physicalOpportunity(Resource, Unit, test_access)),
+  rule_desc('IA 0011 Enter Through Auxiliary Interface', 1)).
+
+% V2-0162 IA-0012 https://sparta.aerospace.org/technique/IA-0012/
+interaction_rule(
+  (initialAccess(Sat, atlo) :-
+    initialMode(Sat, pre_launch),
+    componentOf(Unit, Sat),
+    hasInterface(Unit, test_debug),
+    attackerControls(Resource, maintenance_tool),
+    physicalOpportunity(Resource, Unit, test_access)),
+  rule_desc('IA 0012 Enter During Assembly Testing', 1)).
+
+% V2-0163 IA-0013 https://sparta.aerospace.org/technique/IA-0013/
+interaction_rule(
+  (initialAccess(Sat, host_spacecraft) :-
+    missionCommandSubmission(Sat, Uplink),
+    componentOf(Payload, Sat),
+    role(Payload, payload),
+    componentOf(Comms, Sat),
+    flow(Bus, Comms, Payload),
+    carries(Bus, command)),
+  rule_desc('IA 0013 Enter Payload From Host Command', 1)).
+
+% V2-0164 IA-0007.01 https://sparta.aerospace.org/technique/IA-0007/01/
+interaction_rule(
+  (initialAccess(Sat, on_orbit_update) :-
+    groundWriteAccess(Store, Sat),
+    stores(Store, update_package, Sat),
+    groundPath(Store,GroundTx,Route),
+    carries(Route, update_package),
+    flow(PackageFlow, GroundTx, SatComms),
+    carries(PackageFlow, update_package),
+    componentOf(SatComms, Sat),
+    link(GroundTx, SatComms, PackageFlow, rf_frame),
+    componentOf(UpdateUnit, Sat),
+    func(UpdateUnit, software_update),
+    flow(Bus, SatComms, UpdateUnit),
+    carries(Bus, update_package)),
+  rule_desc('IA 0007 01 Deliver Altered On Orbit Update', 1)).
+
+% V2-0165 HELPER https://github.com/risksense/mulval/blob/master/kb/interaction_rules.P
+interaction_rule(
+  (serviceReadAccess(Store, Sat) :-
+    groundRoute(Entry, Store),
+    attackerControls(Cred, credential),
+    credentialScope(Cred, Store, read),
+    stores(Store, Kind, Sat)),
+  rule_desc('Read Reachable Data Store', 1)).
+
+% V2-0166 HELPER https://github.com/risksense/mulval/blob/master/kb/interaction_rules.P
+interaction_rule(
+  (sideChannelObservable(Observer, Processor, power) :-
+    attackerControls(Observer, power_probe),
+    physicalOpportunity(Observer, Processor, power_observation),
+    hasInterface(Processor, power_exposure)),
+  rule_desc('Observe POWER Side Channel', 1)).
+
+% V2-0167 HELPER https://github.com/risksense/mulval/blob/master/kb/interaction_rules.P
+interaction_rule(
+  (sideChannelObservable(Platform, Processor, power) :-
+    attackerControls(Platform, satellite),
+    componentOf(Instrument, Platform),
+    attackerControls(Instrument, power_probe),
+    physicalOpportunity(Platform, Processor, power_observation),
+    hasInterface(Processor, power_exposure)),
+  rule_desc('Observe Orbital POWER Side Channel', 1)).
+
+% V2-0168 HELPER https://github.com/risksense/mulval/blob/master/kb/interaction_rules.P
+interaction_rule(
+  (sideChannelObservable(Observer, Processor, em) :-
+    attackerControls(Observer, em_receiver),
+    physicalOpportunity(Observer, Processor, em_observation),
+    hasInterface(Processor, em_exposure)),
+  rule_desc('Observe EM Side Channel', 1)).
+
+% V2-0169 HELPER https://github.com/risksense/mulval/blob/master/kb/interaction_rules.P
+interaction_rule(
+  (sideChannelObservable(Platform, Processor, em) :-
+    attackerControls(Platform, satellite),
+    componentOf(Instrument, Platform),
+    attackerControls(Instrument, em_receiver),
+    physicalOpportunity(Platform, Processor, em_observation),
+    hasInterface(Processor, em_exposure)),
+  rule_desc('Observe Orbital EM Side Channel', 1)).
+
+% V2-0170 HELPER https://github.com/risksense/mulval/blob/master/kb/interaction_rules.P
+interaction_rule(
+  (sideChannelObservable(Observer, Processor, thermal) :-
+    attackerControls(Observer, thermal_sensor),
+    physicalOpportunity(Observer, Processor, thermal_observation),
+    hasInterface(Processor, thermal_exposure)),
+  rule_desc('Observe THERMAL Side Channel', 1)).
+
+% V2-0171 HELPER https://github.com/risksense/mulval/blob/master/kb/interaction_rules.P
+interaction_rule(
+  (sideChannelObservable(Platform, Processor, thermal) :-
+    attackerControls(Platform, satellite),
+    componentOf(Instrument, Platform),
+    attackerControls(Instrument, thermal_sensor),
+    physicalOpportunity(Platform, Processor, thermal_observation),
+    hasInterface(Processor, thermal_exposure)),
+  rule_desc('Observe Orbital THERMAL Side Channel', 1)).
+
+% V2-0172 EXF-0002.01 https://sparta.aerospace.org/technique/EXF-0002/01/
+interaction_rule(
+  (sideChannelData(Sat, power) :-
+    sideChannelObservable(Observer, Processor, power),
+    componentOf(Processor, Sat),
+    authProcessorFor(Processor, Flow)),
+  rule_desc('EXF 0002 01 Extract POWER Side Channel', 1)).
+
+% V2-0173 EXF-0002.02 https://sparta.aerospace.org/technique/EXF-0002/02/
+interaction_rule(
+  (sideChannelData(Sat, em) :-
+    sideChannelObservable(Observer, Processor, em),
+    componentOf(Processor, Sat),
+    authProcessorFor(Processor, Flow)),
+  rule_desc('EXF 0002 02 Extract EM Side Channel', 1)).
+
+% V2-0174 EXF-0002.05 https://sparta.aerospace.org/technique/EXF-0002/05/
+interaction_rule(
+  (sideChannelData(Sat, thermal) :-
+    sideChannelObservable(Observer, Processor, thermal),
+    componentOf(Processor, Sat),
+    authProcessorFor(Processor, Flow)),
+  rule_desc('EXF 0002 05 Extract THERMAL Side Channel', 1)).
+
+% V2-0175 EXF-0002.03 https://sparta.aerospace.org/technique/EXF-0002/03/
+interaction_rule(
+  (sideChannelData(Sat, traffic) :-
+    observedUplink(Sat, Flow)),
+  rule_desc('EXF 0002 03 Analyze Traffic Pattern', 1)).
+
+% V2-0176 EXF-0002.03 https://sparta.aerospace.org/technique/EXF-0002/03/
+interaction_rule(
+  (sideChannelData(Sat, traffic) :-
+    observedDownlink(Sat, Flow)),
+  rule_desc('EXF 0002 03 Analyze Downlink Pattern', 1)).
+
+% V2-0177 EXF-0002.04 https://sparta.aerospace.org/technique/EXF-0002/04/
+interaction_rule(
+  (sideChannelData(Sat, timing) :-
+    observedUplink(Sat, Uplink),
+    observedDownlink(Sat, Downlink)),
+  rule_desc('EXF 0002 04 Measure Protocol Timing', 1)).
+
+% V2-0178 EXF-0002 https://sparta.aerospace.org/technique/EXF-0002/
+interaction_rule(
+  (knowledge(Sat, side_channel) :-
+    sideChannelData(Sat, power)),
+  rule_desc('EXF 0002 Extract Side Channel Data', 1)).
+
+% V2-0179 EXF-0002 https://sparta.aerospace.org/technique/EXF-0002/
+interaction_rule(
+  (knowledge(Sat, side_channel) :-
+    sideChannelData(Sat, em)),
+  rule_desc('EXF 0002 Extract Side Channel Data', 1)).
+
+% V2-0180 EXF-0002 https://sparta.aerospace.org/technique/EXF-0002/
+interaction_rule(
+  (knowledge(Sat, side_channel) :-
+    sideChannelData(Sat, thermal)),
+  rule_desc('EXF 0002 Extract Side Channel Data', 1)).
+
+% V2-0181 EXF-0002 https://sparta.aerospace.org/technique/EXF-0002/
+interaction_rule(
+  (knowledge(Sat, side_channel) :-
+    sideChannelData(Sat, traffic)),
+  rule_desc('EXF 0002 Extract Side Channel Data', 1)).
+
+% V2-0182 EXF-0002 https://sparta.aerospace.org/technique/EXF-0002/
+interaction_rule(
+  (knowledge(Sat, side_channel) :-
+    sideChannelData(Sat, timing)),
+  rule_desc('EXF 0002 Extract Side Channel Data', 1)).
+
+% V2-0183 EXF-0003.01 https://sparta.aerospace.org/technique/EXF-0003/01/
+interaction_rule(
+  (capturedTraffic(Sat, Flow, command) :-
+    observedUplink(Sat, Flow)),
+  rule_desc('EXF 0003 01 Capture Uplink Data', 1)).
+
+% V2-0184 EXF-0003.02 https://sparta.aerospace.org/technique/EXF-0003/02/
+interaction_rule(
+  (capturedTraffic(Sat, Flow, status_event) :-
+    observedDownlink(Sat, Flow),
+    carries(Flow, status_event)),
+  rule_desc('EXF 0003 02 Capture Downlink Data', 1)).
+
+% V2-0185 EXF-0003.02 https://sparta.aerospace.org/technique/EXF-0003/02/
+interaction_rule(
+  (capturedTraffic(Sat, Flow, payload_science) :-
+    observedDownlink(Sat, Flow),
+    carries(Flow, payload_science)),
+  rule_desc('EXF 0003 02 Capture Downlink Data', 1)).
+
+% V2-0186 EXF-0003.02 https://sparta.aerospace.org/technique/EXF-0003/02/
+interaction_rule(
+  (capturedTraffic(Sat, Flow, telemetry) :-
+    observedDownlink(Sat, Flow),
+    carries(Flow, telemetry)),
+  rule_desc('EXF 0003 02 Capture Downlink Data', 1)).
+
+% V2-0187 EXF-0003 https://sparta.aerospace.org/technique/EXF-0003/
+interaction_rule(
+  (knowledge(Sat, intercepted_traffic) :-
+    capturedTraffic(Sat, Flow, command)),
+  rule_desc('EXF 0003 Capture Mission Uplink', 1)).
+
+% V2-0188 EXF-0003 https://sparta.aerospace.org/technique/EXF-0003/
+interaction_rule(
+  (knowledge(Sat, intercepted_traffic) :-
+    capturedTraffic(Sat, Flow, status_event)),
+  rule_desc('EXF 0003 Capture Mission Downlink', 1)).
+
+% V2-0189 EXF-0003 https://sparta.aerospace.org/technique/EXF-0003/
+interaction_rule(
+  (knowledge(Sat, intercepted_traffic) :-
+    capturedTraffic(Sat, Flow, payload_science)),
+  rule_desc('EXF 0003 Capture Mission Downlink', 1)).
+
+% V2-0190 EXF-0003 https://sparta.aerospace.org/technique/EXF-0003/
+interaction_rule(
+  (knowledge(Sat, intercepted_traffic) :-
+    capturedTraffic(Sat, Flow, telemetry)),
+  rule_desc('EXF 0003 Capture Mission Downlink', 1)).
+
+% V2-0191 EXF-0004 https://sparta.aerospace.org/technique/EXF-0004/
+interaction_rule(
+  (exfilPath(Sat, out_of_band) :-
+    initialAccess(Sat, secondary_channel),
+    componentOf(Radio, Sat),
+    func(Radio, contingency_link),
+    flow(Downlink, Radio, GroundRx),
+    flowKind(Downlink, downlink),
+    attackerControls(Receiver, rf_receiver),
+    link(Radio, Receiver, Downlink, rf_frame)),
+  rule_desc('EXF 0004 Use Secondary Downlink', 1)).
+
+% V2-0192 EXF-0005 https://sparta.aerospace.org/technique/EXF-0005/
+interaction_rule(
+  (sideChannelData(Sat, proximity) :-
+    knowledge(Sat, proximity_emissions)),
+  rule_desc('EXF 0005 Collect Proximity Leakage', 1)).
+
+% V2-0193 EXF-0006.01 https://sparta.aerospace.org/technique/EXF-0006/01/
+interaction_rule(
+  (exfilPath(Sat, sdr) :-
+    missionCommandSubmission(Sat, Uplink),
+    componentOf(Radio, Sat),
+    func(Radio, software_defined_radio),
+    func(Radio, configuration_write),
+    flow(Downlink, Radio, GroundRx),
+    flowKind(Downlink, downlink),
+    observedDownlink(Sat, Downlink)),
+  rule_desc('EXF 0006 01 Redirect Radio Output', 1)).
+
+% V2-0194 EXF-0006 https://sparta.aerospace.org/technique/EXF-0006/
+interaction_rule(
+  (exfilPath(Sat, modified_communications) :-
+    exfilPath(Sat, sdr)),
+  rule_desc('EXF 0006 Use Altered Radio Configuration', 1)).
+
+% V2-0195 EXF-0006.02 https://sparta.aerospace.org/technique/EXF-0006/02/
+interaction_rule(
+  (exfilPath(Sat, transponder) :-
+    missionCommandSubmission(Sat, Uplink),
+    componentOf(Radio, Sat),
+    func(Radio, transponder),
+    func(Radio, configuration_write),
+    flow(Downlink, Radio, GroundRx),
+    flowKind(Downlink, downlink),
+    observedDownlink(Sat, Downlink)),
+  rule_desc('EXF 0006 02 Redirect Radio Output', 1)).
+
+% V2-0196 EXF-0006 https://sparta.aerospace.org/technique/EXF-0006/
+interaction_rule(
+  (exfilPath(Sat, modified_communications) :-
+    exfilPath(Sat, transponder)),
+  rule_desc('EXF 0006 Use Altered Radio Configuration', 1)).
+
+% V2-0197 EXF-0008 https://sparta.aerospace.org/technique/EXF-0008/
+interaction_rule(
+  (attackerDataCopy(Sat, Kind, Store) :-
+    serviceReadAccess(Store, Sat),
+    componentOf(Store, Supplier),
+    asset(Supplier, supplier),
+    stores(Store, Kind, Sat)),
+  rule_desc('EXF 0008 Copy Development Artifacts', 1)).
+
+% V2-0198 EXF-0009 https://sparta.aerospace.org/technique/EXF-0009/
+interaction_rule(
+  (attackerDataCopy(Sat, Kind, Store) :-
+    serviceReadAccess(Store, Sat),
+    componentOf(Store, Partner),
+    asset(Partner, partner),
+    stores(Store, Kind, Sat)),
+  rule_desc('EXF 0009 Copy Partner Artifacts', 1)).
+
+% V2-0199 EXF-0010 https://sparta.aerospace.org/technique/EXF-0010/
+interaction_rule(
+  (capturedTraffic(Sat, Downlink, payload_science) :-
+    initialAccess(Sat, hosted_payload),
+    componentOf(Payload, Sat),
+    role(Payload, payload),
+    flow(Downlink, Payload, GroundRx),
+    flowKind(Downlink, downlink),
+    carries(Downlink, payload_science),
+    attackerControls(Receiver, rf_receiver),
+    link(Payload, Receiver, Downlink, rf_frame)),
+  rule_desc('EXF 0010 Collect Payload Channel', 1)).
+
+% V2-0200 LM-0001 https://sparta.aerospace.org/technique/LM-0001/
+interaction_rule(
+  (lateralReach(Sat, Target) :-
+    initialAccess(Sat, hosted_payload),
+    componentOf(Payload, Sat),
+    role(Payload, payload),
+    flow(Bus, Payload, Target),
+    carries(Bus, bus_frame),
+    componentOf(Target, Sat)),
+  rule_desc('LM 0001 Traverse Hosted Payload Gateway', 1)).
+
+% V2-0201 LM-0002 https://sparta.aerospace.org/technique/LM-0002/
+interaction_rule(
+  (lateralReach(Sat, Target) :-
+    initialAccess(Sat, hosted_payload),
+    componentOf(Payload, Sat),
+    role(Payload, payload),
+    flow(Bus, Payload, Target),
+    carries(Bus, bus_frame),
+    flowProtection(Bus, bus_source_auth, not_used),
+    componentOf(Target, Sat)),
+  rule_desc('LM 0002 Traverse Flat Bus', 1)).
+
+% V2-0202 LM-0003 https://sparta.aerospace.org/technique/LM-0003/
+interaction_rule(
+  (lateralReach(TargetSat, TargetComms) :-
+    initialAccess(TargetSat, crosslink_neighbor),
+    componentOf(TargetComms, TargetSat),
+    flow(Crosslink, NeighborComms, TargetComms),
+    flowKind(Crosslink, crosslink)),
+  rule_desc('LM 0003 Hop Across Crosslink', 1)).
+
+% V2-0203 LM-0004 https://sparta.aerospace.org/technique/LM-0004/
+interaction_rule(
+  (lateralReach(Sat, Target) :-
+    initialAccess(Sat, docking),
+    componentOf(DockUnit, Sat),
+    hasInterface(DockUnit, docking_robotic),
+    flow(InterfaceFlow, DockUnit, Target),
+    componentOf(Target, Sat)),
+  rule_desc('LM 0004 Traverse Docking Interface', 1)).
+
+% V2-0204 LM-0005 https://sparta.aerospace.org/technique/LM-0005/
+interaction_rule(
+  (lateralReach(Sat, Target) :-
+    initialAccess(Sat, hosted_payload),
+    componentOf(Source, Sat),
+    componentOf(Target, Sat),
+    role(Source, virtual_partition),
+    role(Target, virtual_partition),
+    flow(Shared, Source, Target),
+    flowProtection(Shared, partition_isolation, not_used)),
+  rule_desc('LM 0005 Escape Virtual Partition', 1)).
+
+% V2-0205 LM-0006.01 https://sparta.aerospace.org/technique/LM-0006/01/
+interaction_rule(
+  (lateralReach(Sat, Target) :-
+    initialMode(Sat, pre_launch),
+    initialAccess(Sat, atlo),
+    componentOf(Rideshare, Sat),
+    role(Rideshare, rideshare_payload),
+    flow(Shared, Rideshare, Target),
+    componentOf(Target, Sat)),
+  rule_desc('LM 0006 01 Traverse Rideshare Interface', 1)).
+
+% V2-0206 LM-0006 https://sparta.aerospace.org/technique/LM-0006/
+interaction_rule(
+  (lateralReach(Sat, Target) :-
+    initialAccess(Sat, atlo),
+    componentOf(TestUnit, Sat),
+    hasInterface(TestUnit, test_debug),
+    flow(InterfaceFlow, TestUnit, Target),
+    componentOf(Target, Sat)),
+  rule_desc('LM 0006 Traverse Launch Interface', 1)).
+
+% V2-0207 LM-0007 https://sparta.aerospace.org/technique/LM-0007/
+interaction_rule(
+  (lateralReach(Sat, Service) :-
+    groundCredentialMove(Gateway, Service),
+    componentOf(Service, Station),
+    groundRole(Station, Sat, Role)),
+  rule_desc('LM 0007 Traverse With Scoped Credential', 1)).
+
+% V2-0208 PER-0001 https://sparta.aerospace.org/technique/PER-0001/
+interaction_rule(
+  (persistentAccess(Sat, memory) :-
+    initialAccess(Sat, on_orbit_update),
+    groundWriteAccess(Store, Sat),
+    stores(Store, boot_image, Sat),
+    componentOf(Boot, Sat),
+    func(Boot, boot_image_load)),
+  rule_desc('PER 0001 Persist In Boot Memory', 1)).
+
+% V2-0209 PER-0002.01 https://sparta.aerospace.org/technique/PER-0002/01/
+interaction_rule(
+  (persistentAccess(Sat, hardware_backdoor) :-
+    supplyChainPoisoned(Sat, hardware),
+    componentOf(Unit, Sat),
+    hasInterface(Unit, test_debug)),
+  rule_desc('PER 0002 01 Keep Hardware Backdoor', 1)).
+
+% V2-0210 PER-0002.02 https://sparta.aerospace.org/technique/PER-0002/02/
+interaction_rule(
+  (persistentAccess(Sat, software_backdoor) :-
+    supplyChainPoisoned(Sat, software_dependency),
+    componentOf(Loader, Sat),
+    func(Loader, software_package_load)),
+  rule_desc('PER 0002 02 Keep Software Backdoor', 1)).
+
+% V2-0211 PER-0002.02 https://sparta.aerospace.org/technique/PER-0002/02/
+interaction_rule(
+  (persistentAccess(Sat, software_backdoor) :-
+    supplyChainPoisoned(Sat, update_package),
+    componentOf(Loader, Sat),
+    func(Loader, software_package_load)),
+  rule_desc('PER 0002 02 Keep Software Backdoor', 1)).
+
+% V2-0212 PER-0002 https://sparta.aerospace.org/technique/PER-0002/
+interaction_rule(
+  (persistentAccess(Sat, backdoor) :-
+    persistentAccess(Sat, hardware_backdoor)),
+  rule_desc('PER 0002 Maintain Backdoor Access', 1)).
+
+% V2-0213 PER-0002 https://sparta.aerospace.org/technique/PER-0002/
+interaction_rule(
+  (persistentAccess(Sat, backdoor) :-
+    persistentAccess(Sat, software_backdoor)),
+  rule_desc('PER 0002 Maintain Backdoor Access', 1)).
+
+% V2-0214 PER-0003 https://sparta.aerospace.org/technique/PER-0003/
+interaction_rule(
+  (persistentGroundAccess(Service, Sat) :-
+    groundFoothold(Service, Sat),
+    entryPoint(Entry),
+    groundPath(Entry,Service,Route)),
+  rule_desc('PER 0003 Maintain Ground Presence', 1)).
+
+% V2-0215 PER-0004 https://sparta.aerospace.org/technique/PER-0004/
+interaction_rule(
+  (persistentAccess(Sat, rekey) :-
+    missionCommandSubmission(Sat, Uplink),
+    componentOf(KeyUnit, Sat),
+    func(KeyUnit, rekey),
+    attackerKeyMaterial(Sat)),
+  rule_desc('PER 0004 Persist Through Rekey', 1)).
+
+% V2-0216 PER-0005 https://sparta.aerospace.org/technique/PER-0005/
+interaction_rule(
+  (persistentGroundAccess(Service, Sat) :-
+    attackerControls(Cred, credential),
+    credentialScope(Cred, Service, login),
+    groundRoute(Entry, Service),
+    componentOf(Service, Station),
+    groundRole(Station, Sat, Role)),
+  rule_desc('PER 0005 Persist With Credential', 1)).
+
+% V2-0217 HELPER https://github.com/risksense/mulval/blob/master/kb/interaction_rules.P
+interaction_rule(
+  (writableUnit(Sat, Unit) :-
+    missionCommandSubmission(Sat, Uplink),
+    flow(Uplink, GroundTx, Comms),
+    componentOf(Comms, Sat),
+    flow(Bus, Comms, Unit),
+    carries(Bus, command),
+    componentOf(Unit, Sat),
+    func(Unit, configuration_write)),
+  rule_desc('Command Reaches Writable Unit', 1)).
+
+% V2-0218 HELPER https://github.com/risksense/mulval/blob/master/kb/interaction_rules.P
+interaction_rule(
+  (writableUnit(Sat, Unit) :-
+    lateralReach(Sat, Unit),
+    componentOf(Unit, Sat),
+    func(Unit, configuration_write)),
+  rule_desc('Lateral Reach To Writable Unit', 1)).
+
+% V2-0219 HELPER https://github.com/risksense/mulval/blob/master/kb/interaction_rules.P
+interaction_rule(
+  (softwareLoadReach(Sat, Unit) :-
+    initialAccess(Sat, on_orbit_update),
+    componentOf(Unit, Sat),
+    func(Unit, software_package_load)),
+  rule_desc('Reach Software Load Function', 1)).
+
+% V2-0220 RD-0002.03 https://sparta.aerospace.org/technique/RD-0002/03/
+interaction_rule(
+  (attackerControls(ThirdSat, satellite) :-
+    asset(ThirdSat, satellite),
+    componentOf(ThirdUnit, ThirdSat),
+    operatedBy(ThirdUnit, Operator),
+    asset(Operator, partner),
+    codeExecution(ThirdSat, onboard)),
+  rule_desc('RD 0002 03 Control Third Party Spacecraft', 1)).
+
+% V2-0221 RD-0001.03 https://sparta.aerospace.org/technique/RD-0001/03/
+interaction_rule(
+  (attackerControls(Resource, satellite) :-
+    procurementOption(Resource, Provider, satellite),
+    launchServiceAvailable(Provider)),
+  rule_desc('RD 0001 03 Acquire And Launch Spacecraft', 1)).
+
+% V2-0222 EX-0001.02 https://sparta.aerospace.org/technique/EX-0001/02/
+interaction_rule(
+  (busReplay(Sat, Target) :-
+    attackerDataCopy(Sat, bus_frame, Store),
+    records(Store, Bus, bus_frame),
+    flow(Bus, Source, Target),
+    componentOf(Source, Sat),
+    componentOf(Target, Sat),
+    lateralReach(Sat, Source)),
+  rule_desc('EX 0001 02 Replay Recorded Bus Traffic', 1)).
+
+% V2-0223 EX-0001 https://sparta.aerospace.org/technique/EX-0001/
+interaction_rule(
+  (replayEffect(Sat, command) :-
+    replaySubmitted(Sat, Uplink)),
+  rule_desc('EX 0001 Replay Recorded Command', 1)).
+
+% V2-0224 EX-0001 https://sparta.aerospace.org/technique/EX-0001/
+interaction_rule(
+  (replayEffect(Sat, bus_frame) :-
+    busReplay(Sat, Target)),
+  rule_desc('EX 0001 Replay Recorded Bus Message', 1)).
+
+% V2-0225 EX-0002 https://sparta.aerospace.org/technique/EX-0002/
+interaction_rule(
+  (timedExecution(Sat, geofence) :-
+    malwareInstalled(Sat),
+    scenarioEvent(Sat, geofence_trigger),
+    componentOf(Nav, Sat),
+    func(Nav, navigation_solution)),
+  rule_desc('EX 0002 Execute On Geofence', 1)).
+
+% V2-0226 EX-0003 https://sparta.aerospace.org/technique/EX-0003/
+interaction_rule(
+  (securityControlChanged(Sat, authentication) :-
+    writableUnit(Sat, Auth),
+    role(Auth, authentication),
+    func(Auth, configuration_write)),
+  rule_desc('EX 0003 Change Authentication Policy', 1)).
+
+% V2-0227 EX-0003 https://sparta.aerospace.org/technique/EX-0003/
+interaction_rule(
+  (securityControlChanged(Sat, authentication) :-
+    codeAltered(Sat, flight_software),
+    componentOf(Auth, Sat),
+    role(Auth, authentication)),
+  rule_desc('EX 0003 Patch Authentication Code', 1)).
+
+% V2-0228 EX-0004 https://sparta.aerospace.org/technique/EX-0004/
+interaction_rule(
+  (codeAltered(Sat, boot_chain) :-
+    initialAccess(Sat, on_orbit_update),
+    groundWriteAccess(Store, Sat),
+    stores(Store, boot_image, Sat),
+    componentOf(Boot, Sat),
+    func(Boot, boot_image_load)),
+  rule_desc('EX 0004 Alter Boot Image', 1)).
+
+% V2-0229 EX-0004 https://sparta.aerospace.org/technique/EX-0004/
+interaction_rule(
+  (codeAltered(Sat, boot_chain) :-
+    initialAccess(Sat, atlo),
+    componentOf(Boot, Sat),
+    hasInterface(Boot, test_debug),
+    attackerControls(Tool, maintenance_tool),
+    physicalOpportunity(Tool, Boot, test_access)),
+  rule_desc('EX 0004 Alter Boot Interface', 1)).
+
+% V2-0230 EX-0005.01 https://sparta.aerospace.org/technique/EX-0005/01/
+interaction_rule(
+  (hardwareFlawAttempt(Sat, Unit) :-
+    attackerControls(Tool, exploit_tool),
+    toolTargetRole(Tool, hardware),
+    componentOf(Unit, Sat),
+    hasInterface(Unit, test_debug),
+    attackerControls(Probe, maintenance_tool),
+    physicalOpportunity(Probe, Unit, test_access)),
+  rule_desc('EX 0005 01 Attempt Hardware Design Flaw', 1)).
+
+% V2-0231 EX-0005.02 https://sparta.aerospace.org/technique/EX-0005/02/
+interaction_rule(
+  (hardwareEffect(Sat, hardware_command) :-
+    writableUnit(Sat, Unit),
+    func(Unit, maintenance_command)),
+  rule_desc('EX 0005 02 Issue Low Level Hardware Command', 1)).
+
+% V2-0232 EX-0005.02 https://sparta.aerospace.org/technique/EX-0005/02/
+interaction_rule(
+  (codeAltered(Sat, programmable_logic) :-
+    writableUnit(Sat, Unit),
+    func(Unit, programmable_logic_load)),
+  rule_desc('EX 0005 02 Reprogram Hardware Logic', 1)).
+
+% V2-0233 EX-0005 https://sparta.aerospace.org/technique/EX-0005/
+interaction_rule(
+  (hardwareLayerAffected(Sat) :-
+    hardwareEffect(Sat, hardware_command)),
+  rule_desc('EX 0005 Exploit Hardware Layer', 1)).
+
+% V2-0234 EX-0006 https://sparta.aerospace.org/technique/EX-0006/
+interaction_rule(
+  (securityControlChanged(Sat, encryption) :-
+    writableUnit(Sat, Crypto),
+    role(Crypto, cryptography),
+    func(Crypto, encryption_control)),
+  rule_desc('EX 0006 Change Link Encryption Setting', 1)).
+
+% V2-0235 EX-0007 https://sparta.aerospace.org/technique/EX-0007/
+interaction_rule(
+  (hardwareEffect(Sat, single_event_upset) :-
+    attackerControls(Source, emp_asset),
+    componentOf(Unit, Sat),
+    physicalOpportunity(Source, Unit, emp_exposure)),
+  rule_desc('EX 0007 Induce Single Event Upset', 1)).
+
+% V2-0236 EX-0008.01 https://sparta.aerospace.org/technique/EX-0008/01/
+interaction_rule(
+  (timedExecution(Sat, absolute) :-
+    malwareInstalled(Sat),
+    scenarioEvent(Sat, absolute_time_trigger),
+    componentOf(Clock, Sat),
+    func(Clock, timekeeping)),
+  rule_desc('EX 0008 01 Execute At Absolute Time', 1)).
+
+% V2-0237 EX-0008.02 https://sparta.aerospace.org/technique/EX-0008/02/
+interaction_rule(
+  (timedExecution(Sat, relative) :-
+    malwareInstalled(Sat),
+    scenarioEvent(Sat, reference_event),
+    componentOf(Clock, Sat),
+    func(Clock, timekeeping)),
+  rule_desc('EX 0008 02 Execute After Event', 1)).
+
+% V2-0238 EX-0008 https://sparta.aerospace.org/technique/EX-0008/
+interaction_rule(
+  (timedExecution(Sat, scheduled) :-
+    timedExecution(Sat, absolute)),
+  rule_desc('EX 0008 Execute Timed Logic', 1)).
+
+% V2-0239 EX-0008 https://sparta.aerospace.org/technique/EX-0008/
+interaction_rule(
+  (timedExecution(Sat, scheduled) :-
+    timedExecution(Sat, relative)),
+  rule_desc('EX 0008 Execute Timed Logic', 1)).
+
+% V2-0240 EX-0009.01 https://sparta.aerospace.org/technique/EX-0009/01/
+interaction_rule(
+  (codeExecutionAt(Sat, Unit) :-
+    cyberCapability(Tool, exploit_tool),
+    toolTargetRole(Tool, flight_software),
+    componentOf(Unit, Sat),
+    role(Unit, flight_software),
+    flow(Input, Source, Unit),
+    carries(Input, command),
+    initialAccess(Sat, rogue_entity)),
+  rule_desc('EX 0009 01 Exploit Flight Software Input', 1)).
+
+% V2-0241 EX-0009 https://sparta.aerospace.org/technique/EX-0009/
+interaction_rule(
+  (codeExecution(Sat, onboard) :-
+    codeExecution(Sat, flight_software)),
+  rule_desc('EX 0009 Exploit Onboard Code', 1)).
+
+% V2-0242 EX-0009.02 https://sparta.aerospace.org/technique/EX-0009/02/
+interaction_rule(
+  (codeExecution(Sat, operating_system) :-
+    cyberCapability(Tool, exploit_tool),
+    toolTargetRole(Tool, operating_system),
+    componentOf(Unit, Sat),
+    role(Unit, operating_system),
+    flow(Input, Source, Unit),
+    carries(Input, software_update),
+    initialAccess(Sat, rogue_entity)),
+  rule_desc('EX 0009 02 Exploit Operating System Input', 1)).
+
+% V2-0243 EX-0009 https://sparta.aerospace.org/technique/EX-0009/
+interaction_rule(
+  (codeExecution(Sat, onboard) :-
+    codeExecution(Sat, operating_system)),
+  rule_desc('EX 0009 Exploit Onboard Code', 1)).
+
+% V2-0244 EX-0009.03 https://sparta.aerospace.org/technique/EX-0009/03/
+interaction_rule(
+  (codeExecution(Sat, cots_foss) :-
+    cyberCapability(Tool, exploit_tool),
+    toolTargetRole(Tool, cots_foss),
+    componentOf(Unit, Sat),
+    role(Unit, cots_foss),
+    flow(Input, Source, Unit),
+    carries(Input, command),
+    initialAccess(Sat, rogue_entity),
+    designKnowledge(Sat),
+    knowledge(Sat, software_design)),
+  rule_desc('EX 0009 03 Exploit Known Software Defect', 1)).
+
+% V2-0245 EX-0009 https://sparta.aerospace.org/technique/EX-0009/
+interaction_rule(
+  (codeExecution(Sat, onboard) :-
+    codeExecution(Sat, cots_foss)),
+  rule_desc('EX 0009 Exploit Onboard Code', 1)).
+
+% V2-0246 EX-0010 https://sparta.aerospace.org/technique/EX-0010/
+interaction_rule(
+  (malwareInstalled(Sat) :-
+    supplyChainPoisoned(Sat, software_dependency),
+    componentOf(Loader, Sat),
+    func(Loader, software_package_load)),
+  rule_desc('EX 0010 Install Poisoned Dependency', 1)).
+
+% V2-0247 EX-0010 https://sparta.aerospace.org/technique/EX-0010/
+interaction_rule(
+  (malwareInstalled(Sat) :-
+    supplyChainPoisoned(Sat, update_package),
+    softwareLoadReach(Sat, Loader)),
+  rule_desc('EX 0010 Install Poisoned Update', 1)).
+
+% V2-0248 EX-0010 https://sparta.aerospace.org/technique/EX-0010/
+interaction_rule(
+  (malwareInstalled(Sat) :-
+    softwareLoadReach(Sat, Loader),
+    attackerControls(Payload, exploit_tool),
+    toolTargetRole(Payload, software_package)),
+  rule_desc('EX 0010 Load Malicious Code Through Update', 1)).
+
+% V2-0249 EX-0010.01 https://sparta.aerospace.org/technique/EX-0010/01/
+interaction_rule(
+  (maliciousCodeEffect(Sat, ransomware) :-
+    malwareInstalled(Sat),
+    stores(Store, payload_science, Sat)),
+  rule_desc('EX 0010 01 Run Ransomware', 1)).
+
+% V2-0250 EX-0010.02 https://sparta.aerospace.org/technique/EX-0010/02/
+interaction_rule(
+  (maliciousCodeEffect(Sat, wiper) :-
+    malwareInstalled(Sat),
+    stores(Store, payload_science, Sat)),
+  rule_desc('EX 0010 02 Run Wiper', 1)).
+
+% V2-0252 EX-0010.04 https://sparta.aerospace.org/technique/EX-0010/04/
+interaction_rule(
+  (maliciousCodeEffect(Sat, bootkit) :-
+    malwareInstalled(Sat),
+    codeAltered(Sat, boot_chain)),
+  rule_desc('EX 0010 04 Run Bootkit', 1)).
+
+% V2-0254 EX-0011 https://sparta.aerospace.org/technique/EX-0011/
+interaction_rule(
+  (safeModeAbused(Sat) :-
+    initialMode(Sat, safe),
+    missionCommandSubmission(Sat, Uplink),
+    safeModeFeature(Uplink, reduced_protection)),
+  rule_desc('EX 0011 Use Safe Mode Protections', 1)).
+
+% V2-0255 EX-0011 https://sparta.aerospace.org/technique/EX-0011/
+interaction_rule(
+  (safeModeAbused(Sat) :-
+    initialMode(Sat, safe),
+    missionCommandSubmission(Sat, Uplink),
+    componentOf(Unit, Sat),
+    safeCallable(Unit, safe_recovery)),
+  rule_desc('EX 0011 Use Safe Recovery Command', 1)).
+
+% V2-0256 EX-0012.01 https://sparta.aerospace.org/technique/EX-0012/01/
+interaction_rule(
+  (onboardValueChanged(Sat, register) :-
+    writableUnit(Sat, Unit),
+    role(Unit, register_bank)),
+  rule_desc('EX 0012 01 Change Device Register', 1)).
+
+% V2-0257 EX-0012 https://sparta.aerospace.org/technique/EX-0012/
+interaction_rule(
+  (onboardValueChanged(Sat, onboard) :-
+    onboardValueChanged(Sat, register)),
+  rule_desc('EX 0012 Change Onboard Value', 1)).
+
+% V2-0258 EX-0012.02 https://sparta.aerospace.org/technique/EX-0012/02/
+interaction_rule(
+  (onboardValueChanged(Sat, routing_table) :-
+    writableUnit(Sat, Unit),
+    role(Unit, cdh)),
+  rule_desc('EX 0012 02 Change Internal Routing Table', 1)).
+
+% V2-0259 EX-0012 https://sparta.aerospace.org/technique/EX-0012/
+interaction_rule(
+  (onboardValueChanged(Sat, onboard) :-
+    onboardValueChanged(Sat, routing_table)),
+  rule_desc('EX 0012 Change Onboard Value', 1)).
+
+% V2-0260 EX-0012.03 https://sparta.aerospace.org/technique/EX-0012/03/
+interaction_rule(
+  (onboardValueChanged(Sat, memory) :-
+    writableUnit(Sat, Unit),
+    role(Unit, file_system)),
+  rule_desc('EX 0012 03 Write Onboard Memory', 1)).
+
+% V2-0261 EX-0012 https://sparta.aerospace.org/technique/EX-0012/
+interaction_rule(
+  (onboardValueChanged(Sat, onboard) :-
+    onboardValueChanged(Sat, memory)),
+  rule_desc('EX 0012 Change Onboard Value', 1)).
+
+% V2-0262 EX-0012.04 https://sparta.aerospace.org/technique/EX-0012/04/
+interaction_rule(
+  (onboardValueChanged(Sat, subscriber_table) :-
+    writableUnit(Sat, Unit),
+    role(Unit, cdh)),
+  rule_desc('EX 0012 04 Change Subscriber Table', 1)).
+
+% V2-0263 EX-0012 https://sparta.aerospace.org/technique/EX-0012/
+interaction_rule(
+  (onboardValueChanged(Sat, onboard) :-
+    onboardValueChanged(Sat, subscriber_table)),
+  rule_desc('EX 0012 Change Onboard Value', 1)).
+
+% V2-0264 EX-0012.05 https://sparta.aerospace.org/technique/EX-0012/05/
+interaction_rule(
+  (onboardValueChanged(Sat, schedule) :-
+    writableUnit(Sat, Unit),
+    role(Unit, cdh)),
+  rule_desc('EX 0012 05 Change Scheduling Parameters', 1)).
+
+% V2-0265 EX-0012 https://sparta.aerospace.org/technique/EX-0012/
+interaction_rule(
+  (onboardValueChanged(Sat, onboard) :-
+    onboardValueChanged(Sat, schedule)),
+  rule_desc('EX 0012 Change Onboard Value', 1)).
+
+% V2-0266 EX-0012.06 https://sparta.aerospace.org/technique/EX-0012/06/
+interaction_rule(
+  (onboardValueChanged(Sat, payload_data) :-
+    writableUnit(Sat, Unit),
+    role(Unit, payload)),
+  rule_desc('EX 0012 06 Change Payload Data', 1)).
+
+% V2-0267 EX-0012 https://sparta.aerospace.org/technique/EX-0012/
+interaction_rule(
+  (onboardValueChanged(Sat, onboard) :-
+    onboardValueChanged(Sat, payload_data)),
+  rule_desc('EX 0012 Change Onboard Value', 1)).
+
+% V2-0268 EX-0012.07 https://sparta.aerospace.org/technique/EX-0012/07/
+interaction_rule(
+  (onboardValueChanged(Sat, propulsion) :-
+    writableUnit(Sat, Unit),
+    role(Unit, propulsion)),
+  rule_desc('EX 0012 07 Change Propulsion Values', 1)).
+
+% V2-0269 EX-0012 https://sparta.aerospace.org/technique/EX-0012/
+interaction_rule(
+  (onboardValueChanged(Sat, onboard) :-
+    onboardValueChanged(Sat, propulsion)),
+  rule_desc('EX 0012 Change Onboard Value', 1)).
+
+% V2-0270 EX-0012.08 https://sparta.aerospace.org/technique/EX-0012/08/
+interaction_rule(
+  (onboardValueChanged(Sat, attitude) :-
+    writableUnit(Sat, Unit),
+    role(Unit, adcs)),
+  rule_desc('EX 0012 08 Change Attitude Values', 1)).
+
+% V2-0271 EX-0012 https://sparta.aerospace.org/technique/EX-0012/
+interaction_rule(
+  (onboardValueChanged(Sat, onboard) :-
+    onboardValueChanged(Sat, attitude)),
+  rule_desc('EX 0012 Change Onboard Value', 1)).
+
+% V2-0272 EX-0012.09 https://sparta.aerospace.org/technique/EX-0012/09/
+interaction_rule(
+  (onboardValueChanged(Sat, power) :-
+    writableUnit(Sat, Unit),
+    role(Unit, eps)),
+  rule_desc('EX 0012 09 Change Power Values', 1)).
+
+% V2-0273 EX-0012 https://sparta.aerospace.org/technique/EX-0012/
+interaction_rule(
+  (onboardValueChanged(Sat, onboard) :-
+    onboardValueChanged(Sat, power)),
+  rule_desc('EX 0012 Change Onboard Value', 1)).
+
+% V2-0274 EX-0012.10 https://sparta.aerospace.org/technique/EX-0012/10/
+interaction_rule(
+  (onboardValueChanged(Sat, command_handling) :-
+    writableUnit(Sat, Unit),
+    role(Unit, cdh)),
+  rule_desc('EX 0012 10 Change Command Handling Values', 1)).
+
+% V2-0275 EX-0012 https://sparta.aerospace.org/technique/EX-0012/
+interaction_rule(
+  (onboardValueChanged(Sat, onboard) :-
+    onboardValueChanged(Sat, command_handling)),
+  rule_desc('EX 0012 Change Onboard Value', 1)).
+
+% V2-0276 EX-0012.11 https://sparta.aerospace.org/technique/EX-0012/11/
+interaction_rule(
+  (onboardValueChanged(Sat, watchdog) :-
+    writableUnit(Sat, Unit),
+    role(Unit, watchdog)),
+  rule_desc('EX 0012 11 Change Watchdog Values', 1)).
+
+% V2-0277 EX-0012 https://sparta.aerospace.org/technique/EX-0012/
+interaction_rule(
+  (onboardValueChanged(Sat, onboard) :-
+    onboardValueChanged(Sat, watchdog)),
+  rule_desc('EX 0012 Change Onboard Value', 1)).
+
+% V2-0278 EX-0012.12 https://sparta.aerospace.org/technique/EX-0012/12/
+interaction_rule(
+  (onboardValueChanged(Sat, clock) :-
+    writableUnit(Sat, Unit),
+    role(Unit, clock)),
+  rule_desc('EX 0012 12 Change System Clock', 1)).
+
+% V2-0279 EX-0012 https://sparta.aerospace.org/technique/EX-0012/
+interaction_rule(
+  (onboardValueChanged(Sat, onboard) :-
+    onboardValueChanged(Sat, clock)),
+  rule_desc('EX 0012 Change Onboard Value', 1)).
+
+% V2-0280 EX-0012.13 https://sparta.aerospace.org/technique/EX-0012/13/
+interaction_rule(
+  (onboardValueChanged(Sat, ai_training) :-
+    writableUnit(Sat, Unit),
+    role(Unit, ai_model)),
+  rule_desc('EX 0012 13 Poison AI Training Data', 1)).
+
+% V2-0281 EX-0012 https://sparta.aerospace.org/technique/EX-0012/
+interaction_rule(
+  (onboardValueChanged(Sat, onboard) :-
+    onboardValueChanged(Sat, ai_training)),
+  rule_desc('EX 0012 Change Onboard Value', 1)).
+
+% V2-0282 EX-0013.01 https://sparta.aerospace.org/technique/EX-0013/01/
+interaction_rule(
+  (flooding(Sat, Comms) :-
+    missionCommandSubmission(Sat, Uplink),
+    flow(Uplink, GroundTx, Comms),
+    componentOf(Comms, Sat),
+    func(Comms, command_receive)),
+  rule_desc('EX 0013 01 Flood With Valid Commands', 1)).
+
+% V2-0283 EX-0014.01 https://sparta.aerospace.org/technique/EX-0014/01/
+interaction_rule(
+  (spoofedInput(Sat, time) :-
+    writableUnit(Sat, Clock),
+    role(Clock, clock)),
+  rule_desc('EX 0014 01 Spoof Onboard Time', 1)).
+
+% V2-0284 EX-0014.02 https://sparta.aerospace.org/technique/EX-0014/02/
+interaction_rule(
+  (spoofedInput(Sat, bus_frame) :-
+    lateralReach(Sat, Source),
+    flow(Bus, Source, Target),
+    carries(Bus, bus_frame),
+    componentOf(Source, Sat),
+    componentOf(Target, Sat)),
+  rule_desc('EX 0014 02 Spoof Internal Bus Message', 1)).
+
+% V2-0285 EX-0014.03 https://sparta.aerospace.org/technique/EX-0014/03/
+interaction_rule(
+  (spoofedInput(Sat, sensor_data) :-
+    lateralReach(Sat, Source),
+    flow(SensorFlow, Source, Consumer),
+    carries(SensorFlow, sensor_data),
+    componentOf(Source, Sat),
+    componentOf(Consumer, Sat),
+    role(Consumer, sensor_processor)),
+  rule_desc('EX 0014 03 Spoof Sensor Measurement', 1)).
+
+% V2-0286 EX-0014.04 https://sparta.aerospace.org/technique/EX-0014/04/
+interaction_rule(
+  (spoofedInput(Sat, pnt) :-
+    attackerControls(Spoofer, pnt_spoofer),
+    flow(PntFlow, Source, Receiver),
+    flowKind(PntFlow, environment_signal),
+    carries(PntFlow, pnt),
+    componentOf(Receiver, Sat),
+    asset(Sat, satellite),
+    role(Receiver, pnt_receiver),
+    link(Spoofer, Receiver, PntFlow, rf_signal)),
+  rule_desc('EX 0014 04 Spoof PNT Signal', 1)).
+
+% V2-0287 EX-0014.05 https://sparta.aerospace.org/technique/EX-0014/05/
+interaction_rule(
+  (spoofedInput(Sat, missile_signature) :-
+    attackerControls(Decoy, decoy),
+    componentOf(Sensor, Sat),
+    role(Sensor, early_warning_sensor),
+    physicalOpportunity(Decoy, Sensor, sensor_field_of_view)),
+  rule_desc('EX 0014 05 Spoof Missile Signature', 1)).
+
+% V2-0288 EX-0014 https://sparta.aerospace.org/technique/EX-0014/
+interaction_rule(
+  (spoofedInput(Sat, trusted) :-
+    spoofedInput(Sat, time)),
+  rule_desc('EX 0014 Spoof Trusted Input', 1)).
+
+% V2-0289 EX-0014 https://sparta.aerospace.org/technique/EX-0014/
+interaction_rule(
+  (spoofedInput(Sat, trusted) :-
+    spoofedInput(Sat, bus_frame)),
+  rule_desc('EX 0014 Spoof Trusted Input', 1)).
+
+% V2-0290 EX-0014 https://sparta.aerospace.org/technique/EX-0014/
+interaction_rule(
+  (spoofedInput(Sat, trusted) :-
+    spoofedInput(Sat, sensor_data)),
+  rule_desc('EX 0014 Spoof Trusted Input', 1)).
+
+% V2-0291 EX-0014 https://sparta.aerospace.org/technique/EX-0014/
+interaction_rule(
+  (spoofedInput(Sat, trusted) :-
+    spoofedInput(Sat, pnt)),
+  rule_desc('EX 0014 Spoof Trusted Input', 1)).
+
+% V2-0292 EX-0014 https://sparta.aerospace.org/technique/EX-0014/
+interaction_rule(
+  (spoofedInput(Sat, trusted) :-
+    spoofedInput(Sat, missile_signature)),
+  rule_desc('EX 0014 Spoof Trusted Input', 1)).
+
+% V2-0293 EX-0015 https://sparta.aerospace.org/technique/EX-0015/
+interaction_rule(
+  (knowledge(Sat, side_channel_inference) :-
+    sideChannelData(Sat, power)),
+  rule_desc('EX 0015 Analyze Physical Side Channel', 1)).
+
+% V2-0294 EX-0015 https://sparta.aerospace.org/technique/EX-0015/
+interaction_rule(
+  (knowledge(Sat, side_channel_inference) :-
+    sideChannelData(Sat, em)),
+  rule_desc('EX 0015 Analyze Physical Side Channel', 1)).
+
+% V2-0295 EX-0015 https://sparta.aerospace.org/technique/EX-0015/
+interaction_rule(
+  (knowledge(Sat, side_channel_inference) :-
+    sideChannelData(Sat, thermal)),
+  rule_desc('EX 0015 Analyze Physical Side Channel', 1)).
+
+% V2-0296 EX-0015 https://sparta.aerospace.org/technique/EX-0015/
+interaction_rule(
+  (knowledge(Sat, side_channel_inference) :-
+    sideChannelData(Sat, timing)),
+  rule_desc('EX 0015 Analyze Physical Side Channel', 1)).
+
+% V2-0297 EX-0016.03 https://sparta.aerospace.org/technique/EX-0016/03/
+interaction_rule(
+  (pntJammed(Sat, PntFlow) :-
+    counterspaceCapability(Jammer, jammer),
+    flow(PntFlow, Source, Receiver),
+    flowKind(PntFlow, environment_signal),
+    carries(PntFlow, pnt),
+    componentOf(Receiver, Sat),
+    role(Receiver, pnt_receiver),
+    link(Jammer, Receiver, PntFlow, rf_signal)),
+  rule_desc('EX 0016 03 Jam PNT Reception', 1)).
+
+% V2-0298 EX-0016 https://sparta.aerospace.org/technique/EX-0016/
+interaction_rule(
+  (signalDenied(Sat) :-
+    uplinkJammed(Sat, Uplink)),
+  rule_desc('EX 0016 Deny RF Signal', 1)).
+
+% V2-0299 EX-0016 https://sparta.aerospace.org/technique/EX-0016/
+interaction_rule(
+  (signalDenied(Sat) :-
+    downlinkJammed(Sat, Downlink)),
+  rule_desc('EX 0016 Deny RF Signal', 1)).
+
+% V2-0300 EX-0016 https://sparta.aerospace.org/technique/EX-0016/
+interaction_rule(
+  (signalDenied(Sat) :-
+    pntJammed(Sat, PntFlow)),
+  rule_desc('EX 0016 Deny RF Signal', 1)).
+
+% V2-0301 EX-0017.01 https://sparta.aerospace.org/technique/EX-0017/01/
+interaction_rule(
+  (physicalDamage(Sat, Unit, kinetic) :-
+    attackerControls(Weapon, kinetic_asset),
+    toolTargetRole(Weapon, direct_ascent),
+    componentOf(Unit, Sat),
+    physicalOpportunity(Weapon, Unit, intercept)),
+  rule_desc('EX 0017 01 Strike With Direct Ascent Asset', 1)).
+
+% V2-0302 EX-0017.02 https://sparta.aerospace.org/technique/EX-0017/02/
+interaction_rule(
+  (physicalDamage(Sat, Unit, kinetic) :-
+    attackerControls(Weapon, satellite),
+    componentOf(Unit, Sat),
+    physicalOpportunity(Weapon, Unit, intercept)),
+  rule_desc('EX 0017 02 Strike With Coorbital Asset', 1)).
+
+% V2-0303 EX-0017 https://sparta.aerospace.org/technique/EX-0017/
+interaction_rule(
+  (physicalEffectOn(Sat, Unit, kinetic) :-
+    physicalDamage(Sat, Unit, kinetic)),
+  rule_desc('EX 0017 Inflict Kinetic Damage', 1)).
+
+% V2-0304 EX-0018.01 https://sparta.aerospace.org/technique/EX-0018/01/
+interaction_rule(
+  (physicalEffectOn(Sat, Unit, emp_exposure) :-
+    attackerControls(Weapon, emp_asset),
+    componentOf(Unit, Sat),
+    physicalOpportunity(Weapon, Unit, emp_exposure)),
+  rule_desc('EX 0018 01 Apply Electromagnetic Pulse', 1)).
+
+% V2-0305 EX-0018 https://sparta.aerospace.org/technique/EX-0018/
+interaction_rule(
+  (physicalEffectOn(Sat, Unit, nonkinetic) :-
+    physicalEffectOn(Sat, Unit, emp_exposure)),
+  rule_desc('EX 0018 Inflict Nonkinetic Effect', 1)).
+
+% V2-0306 EX-0018.02 https://sparta.aerospace.org/technique/EX-0018/02/
+interaction_rule(
+  (physicalEffectOn(Sat, Unit, laser_exposure) :-
+    attackerControls(Weapon, laser_hpm),
+    componentOf(Unit, Sat),
+    physicalOpportunity(Weapon, Unit, laser_exposure)),
+  rule_desc('EX 0018 02 Dazzle Or Damage With Laser', 1)).
+
+% V2-0307 EX-0018 https://sparta.aerospace.org/technique/EX-0018/
+interaction_rule(
+  (physicalEffectOn(Sat, Unit, nonkinetic) :-
+    physicalEffectOn(Sat, Unit, laser_exposure)),
+  rule_desc('EX 0018 Inflict Nonkinetic Effect', 1)).
+
+% V2-0308 EX-0018.03 https://sparta.aerospace.org/technique/EX-0018/03/
+interaction_rule(
+  (physicalEffectOn(Sat, Unit, hpm_exposure) :-
+    attackerControls(Weapon, laser_hpm),
+    componentOf(Unit, Sat),
+    physicalOpportunity(Weapon, Unit, hpm_exposure)),
+  rule_desc('EX 0018 03 Apply High Power Microwave', 1)).
+
+% V2-0309 EX-0018 https://sparta.aerospace.org/technique/EX-0018/
+interaction_rule(
+  (physicalEffectOn(Sat, Unit, nonkinetic) :-
+    physicalEffectOn(Sat, Unit, hpm_exposure)),
+  rule_desc('EX 0018 Inflict Nonkinetic Effect', 1)).
+
+% V2-0310 DE-0001 https://sparta.aerospace.org/technique/DE-0001/
+interaction_rule(
+  (evasionEffect(Sat, fault_management) :-
+    onboardValueChanged(Sat, watchdog),
+    componentOf(Fdir, Sat),
+    func(Fdir, watchdog_fdir)),
+  rule_desc('DE 0001 Disable Fault Response', 1)).
+
+% V2-0311 DE-0001 https://sparta.aerospace.org/technique/DE-0001/
+interaction_rule(
+  (evasionEffect(Sat, fault_management) :-
+    codeAltered(Sat, flight_software),
+    componentOf(Fdir, Sat),
+    func(Fdir, watchdog_fdir)),
+  rule_desc('DE 0001 Patch Fault Response Code', 1)).
+
+% V2-0312 DE-0002.01 https://sparta.aerospace.org/technique/DE-0002/01/
+interaction_rule(
+  (telemetryHidden(Sat, ground) :-
+    groundWriteAccess(Service, Sat),
+    role(Service, telemetry_processor),
+    componentOf(Service, Station),
+    groundRole(Station, Sat, Role)),
+  rule_desc('DE 0002 01 Inhibit Ground Telemetry Processing', 1)).
+
+% V2-0313 DE-0002.02 https://sparta.aerospace.org/technique/DE-0002/02/
+interaction_rule(
+  (telemetryHidden(Sat, rf_downlink) :-
+    downlinkJammed(Sat, Downlink),
+    carries(Downlink, telemetry)),
+  rule_desc('DE 0002 02 Jam Telemetry Downlink', 1)).
+
+% V2-0314 DE-0002.03 https://sparta.aerospace.org/technique/DE-0002/03/
+interaction_rule(
+  (telemetryHidden(Sat, onboard) :-
+    writableUnit(Sat, Radio),
+    role(Radio, com),
+    func(Radio, telemetry_transmit)),
+  rule_desc('DE 0002 03 Suppress Onboard Telemetry', 1)).
+
+% V2-0315 DE-0002 https://sparta.aerospace.org/technique/DE-0002/
+interaction_rule(
+  (telemetryHidden(Sat, any) :-
+    telemetryHidden(Sat, ground)),
+  rule_desc('DE 0002 Obscure Downlink Visibility', 1)).
+
+% V2-0316 DE-0002 https://sparta.aerospace.org/technique/DE-0002/
+interaction_rule(
+  (telemetryHidden(Sat, any) :-
+    telemetryHidden(Sat, rf_downlink)),
+  rule_desc('DE 0002 Obscure Downlink Visibility', 1)).
+
+% V2-0317 DE-0002 https://sparta.aerospace.org/technique/DE-0002/
+interaction_rule(
+  (telemetryHidden(Sat, any) :-
+    telemetryHidden(Sat, onboard)),
+  rule_desc('DE 0002 Obscure Downlink Visibility', 1)).
+
+% V2-0318 DE-0003.01 https://sparta.aerospace.org/technique/DE-0003/01/
+interaction_rule(
+  (evasionValueChanged(Sat, vehicle_command_counter) :-
+    writableUnit(Sat, Store),
+    stores(Store, command_counter, Sat)),
+  rule_desc('DE 0003 01 Hide Accepted Command Count', 1)).
+
+% V2-0319 DE-0003.02 https://sparta.aerospace.org/technique/DE-0003/02/
+interaction_rule(
+  (evasionValueChanged(Sat, rejected_command_counter) :-
+    writableUnit(Sat, Store),
+    stores(Store, rejected_command_counter, Sat)),
+  rule_desc('DE 0003 02 Hide Rejected Command Count', 1)).
+
+% V2-0320 DE-0003.08 https://sparta.aerospace.org/technique/DE-0003/08/
+interaction_rule(
+  (evasionValueChanged(Sat, received_commands) :-
+    writableUnit(Sat, Store),
+    stores(Store, command_history, Sat)),
+  rule_desc('DE 0003 08 Edit Received Command History', 1)).
+
+% V2-0321 DE-0003.03 https://sparta.aerospace.org/technique/DE-0003/03/
+interaction_rule(
+  (evasionValueChanged(Sat, receiver_mode) :-
+    writableUnit(Sat, Radio),
+    role(Radio, com),
+    func(Radio, receiver_mode)),
+  rule_desc('DE 0003 03 Change Receiver Enable Mode', 1)).
+
+% V2-0322 DE-0003.04 https://sparta.aerospace.org/technique/DE-0003/04/
+interaction_rule(
+  (evasionValueChanged(Sat, receiver_strength) :-
+    writableUnit(Sat, Radio),
+    role(Radio, com),
+    func(Radio, agc_config)),
+  rule_desc('DE 0003 04 Change Receiver Strength Setting', 1)).
+
+% V2-0323 DE-0003.05 https://sparta.aerospace.org/technique/DE-0003/05/
+interaction_rule(
+  (evasionValueChanged(Sat, receiver_lock) :-
+    writableUnit(Sat, Radio),
+    role(Radio, com),
+    func(Radio, lock_mode)),
+  rule_desc('DE 0003 05 Change Receiver Lock Indicator', 1)).
+
+% V2-0324 DE-0003.06 https://sparta.aerospace.org/technique/DE-0003/06/
+interaction_rule(
+  (evasionValueChanged(Sat, downlink_mode) :-
+    writableUnit(Sat, Radio),
+    role(Radio, com),
+    func(Radio, telemetry_mode)),
+  rule_desc('DE 0003 06 Change Telemetry Downlink Mode', 1)).
+
+% V2-0325 DE-0003.07 https://sparta.aerospace.org/technique/DE-0003/07/
+interaction_rule(
+  (evasionValueChanged(Sat, crypto_mode) :-
+    securityControlChanged(Sat, encryption)),
+  rule_desc('DE 0003 07 Change Cryptographic Mode', 1)).
+
+% V2-0326 DE-0003.09 https://sparta.aerospace.org/technique/DE-0003/09/
+interaction_rule(
+  (evasionValueChanged(Sat, system_clock) :-
+    onboardValueChanged(Sat, clock)),
+  rule_desc('DE 0003 09 Shift Reported System Time', 1)).
+
+% V2-0327 DE-0003.10 https://sparta.aerospace.org/technique/DE-0003/10/
+interaction_rule(
+  (evasionValueChanged(Sat, gps_ephemeris) :-
+    spoofedInput(Sat, pnt),
+    componentOf(Receiver, Sat),
+    role(Receiver, pnt_receiver)),
+  rule_desc('DE 0003 10 Corrupt GPS Ephemeris View', 1)).
+
+% V2-0328 DE-0003.11 https://sparta.aerospace.org/technique/DE-0003/11/
+interaction_rule(
+  (evasionValueChanged(Sat, watchdog) :-
+    onboardValueChanged(Sat, watchdog)),
+  rule_desc('DE 0003 11 Change Watchdog Evidence', 1)).
+
+% V2-0329 DE-0003.12 https://sparta.aerospace.org/technique/DE-0003/12/
+interaction_rule(
+  (evasionValueChanged(Sat, ai_monitor) :-
+    onboardValueChanged(Sat, ai_training),
+    componentOf(Model, Sat),
+    role(Model, ai_model)),
+  rule_desc('DE 0003 12 Poison Monitoring Model', 1)).
+
+% V2-0330 DE-0003.13 https://sparta.aerospace.org/technique/DE-0003/13/
+interaction_rule(
+  (evasionValueChanged(Sat, trusted_reporting) :-
+    maliciousCodeEffect(Sat, process_injection),
+    componentOf(Process, Sat),
+    role(Process, telemetry_handler)),
+  rule_desc('DE 0003 13 Suppress Trusted Process Reports', 1)).
+
+% V2-0331 DE-0003 https://sparta.aerospace.org/technique/DE-0003/
+interaction_rule(
+  (evasionEffect(Sat, value_obfuscation) :-
+    evasionValueChanged(Sat, vehicle_command_counter)),
+  rule_desc('DE 0003 Obscure Onboard Reporting Value', 1)).
+
+% V2-0332 DE-0003 https://sparta.aerospace.org/technique/DE-0003/
+interaction_rule(
+  (evasionEffect(Sat, value_obfuscation) :-
+    evasionValueChanged(Sat, rejected_command_counter)),
+  rule_desc('DE 0003 Obscure Onboard Reporting Value', 1)).
+
+% V2-0333 DE-0003 https://sparta.aerospace.org/technique/DE-0003/
+interaction_rule(
+  (evasionEffect(Sat, value_obfuscation) :-
+    evasionValueChanged(Sat, receiver_mode)),
+  rule_desc('DE 0003 Obscure Onboard Reporting Value', 1)).
+
+% V2-0334 DE-0003 https://sparta.aerospace.org/technique/DE-0003/
+interaction_rule(
+  (evasionEffect(Sat, value_obfuscation) :-
+    evasionValueChanged(Sat, receiver_strength)),
+  rule_desc('DE 0003 Obscure Onboard Reporting Value', 1)).
+
+% V2-0335 DE-0003 https://sparta.aerospace.org/technique/DE-0003/
+interaction_rule(
+  (evasionEffect(Sat, value_obfuscation) :-
+    evasionValueChanged(Sat, receiver_lock)),
+  rule_desc('DE 0003 Obscure Onboard Reporting Value', 1)).
+
+% V2-0336 DE-0003 https://sparta.aerospace.org/technique/DE-0003/
+interaction_rule(
+  (evasionEffect(Sat, value_obfuscation) :-
+    evasionValueChanged(Sat, downlink_mode)),
+  rule_desc('DE 0003 Obscure Onboard Reporting Value', 1)).
+
+% V2-0337 DE-0003 https://sparta.aerospace.org/technique/DE-0003/
+interaction_rule(
+  (evasionEffect(Sat, value_obfuscation) :-
+    evasionValueChanged(Sat, crypto_mode)),
+  rule_desc('DE 0003 Obscure Onboard Reporting Value', 1)).
+
+% V2-0338 DE-0003 https://sparta.aerospace.org/technique/DE-0003/
+interaction_rule(
+  (evasionEffect(Sat, value_obfuscation) :-
+    evasionValueChanged(Sat, received_commands)),
+  rule_desc('DE 0003 Obscure Onboard Reporting Value', 1)).
+
+% V2-0339 DE-0003 https://sparta.aerospace.org/technique/DE-0003/
+interaction_rule(
+  (evasionEffect(Sat, value_obfuscation) :-
+    evasionValueChanged(Sat, system_clock)),
+  rule_desc('DE 0003 Obscure Onboard Reporting Value', 1)).
+
+% V2-0340 DE-0003 https://sparta.aerospace.org/technique/DE-0003/
+interaction_rule(
+  (evasionEffect(Sat, value_obfuscation) :-
+    evasionValueChanged(Sat, gps_ephemeris)),
+  rule_desc('DE 0003 Obscure Onboard Reporting Value', 1)).
+
+% V2-0341 DE-0003 https://sparta.aerospace.org/technique/DE-0003/
+interaction_rule(
+  (evasionEffect(Sat, value_obfuscation) :-
+    evasionValueChanged(Sat, watchdog)),
+  rule_desc('DE 0003 Obscure Onboard Reporting Value', 1)).
+
+% V2-0342 DE-0003 https://sparta.aerospace.org/technique/DE-0003/
+interaction_rule(
+  (evasionEffect(Sat, value_obfuscation) :-
+    evasionValueChanged(Sat, ai_monitor)),
+  rule_desc('DE 0003 Obscure Onboard Reporting Value', 1)).
+
+% V2-0343 DE-0003 https://sparta.aerospace.org/technique/DE-0003/
+interaction_rule(
+  (evasionEffect(Sat, value_obfuscation) :-
+    evasionValueChanged(Sat, trusted_reporting)),
+  rule_desc('DE 0003 Obscure Onboard Reporting Value', 1)).
+
+% V2-0344 DE-0004 https://sparta.aerospace.org/technique/DE-0004/
+interaction_rule(
+  (evasionEffect(Sat, masquerading) :-
+    groundCommandAccess(Service, Sat),
+    persistentGroundAccess(Service, Sat)),
+  rule_desc('DE 0004 Masquerade With Mission Credential', 1)).
+
+% V2-0345 DE-0004 https://sparta.aerospace.org/technique/DE-0004/
+interaction_rule(
+  (evasionEffect(Sat, masquerading) :-
+    spoofedInput(Sat, bus_frame)),
+  rule_desc('DE 0004 Masquerade On Internal Bus', 1)).
+
+% V2-0346 DE-0004 https://sparta.aerospace.org/technique/DE-0004/
+interaction_rule(
+  (evasionEffect(Sat, masquerading) :-
+    sideChannelData(Sat, thermal),
+    capturedTraffic(Sat, Uplink, command),
+    flow(Uplink, GroundTx, Receiver),
+    componentOf(Receiver, Sat),
+    attackerControls(Tx, rf_transmitter),
+    link(Tx, Receiver, Uplink, rf_frame),
+    attackerKeyMaterial(Sat)),
+  rule_desc('DE 0004 Infer Auth Timing And Masquerade', 1)).
+
+% V2-0347 DE-0005 https://sparta.aerospace.org/technique/DE-0005/
+interaction_rule(
+  (evasionEffect(Sat, safe_mode) :-
+    safeModeAbused(Sat),
+    flow(Downlink, Radio, GroundRx),
+    componentOf(Radio, Sat),
+    flowKind(Downlink, downlink),
+    safeModeFeature(Downlink, reduced_telemetry)),
+  rule_desc('DE 0005 Conceal Activity In Safe Mode', 1)).
+
+% V2-0348 DE-0006 https://sparta.aerospace.org/technique/DE-0006/
+interaction_rule(
+  (evasionEffect(Sat, whitelist) :-
+    writableUnit(Sat, Guard),
+    role(Guard, execution_guard),
+    func(Guard, whitelist_control)),
+  rule_desc('DE 0006 Modify Execution Whitelist', 1)).
+
+% V2-0349 DE-0007 https://sparta.aerospace.org/technique/DE-0007/
+interaction_rule(
+  (evasionEffect(Sat, rootkit) :-
+    maliciousCodeEffect(Sat, rootkit)),
+  rule_desc('DE 0007 Hide Activity With Rootkit', 1)).
+
+% V2-0350 DE-0008 https://sparta.aerospace.org/technique/DE-0008/
+interaction_rule(
+  (evasionEffect(Sat, bootkit) :-
+    maliciousCodeEffect(Sat, bootkit)),
+  rule_desc('DE 0008 Hide Activity With Bootkit', 1)).
+
+% V2-0351 DE-0009.01 https://sparta.aerospace.org/technique/DE-0009/01/
+interaction_rule(
+  (physicalConcealment(Sat, debris) :-
+    attackerControls(Platform, satellite),
+    scenarioEvent(Sat, debris_field),
+    componentOf(Unit, Sat),
+    physicalOpportunity(Platform, Unit, proximity)),
+  rule_desc('DE 0009 01 Conceal Within Debris Field', 1)).
+
+% V2-0352 DE-0009.02 https://sparta.aerospace.org/technique/DE-0009/02/
+interaction_rule(
+  (physicalConcealment(Sat, space_weather) :-
+    scenarioEvent(Sat, space_weather),
+    signalDenied(Sat)),
+  rule_desc('DE 0009 02 Use Space Weather As Cover', 1)).
+
+% V2-0353 DE-0009.03 https://sparta.aerospace.org/technique/DE-0009/03/
+interaction_rule(
+  (physicalConcealment(Sat, decoy_intercept) :-
+    spoofedInput(Sat, missile_signature),
+    scenarioEvent(Sat, defensive_intercept)),
+  rule_desc('DE 0009 03 Draw Premature Intercept', 1)).
+
+% V2-0354 DE-0009.04 https://sparta.aerospace.org/technique/DE-0009/04/
+interaction_rule(
+  (physicalConcealment(Sat, onboard_sda) :-
+    spoofedInput(Sat, sensor_data),
+    componentOf(Sensor, Sat),
+    role(Sensor, space_awareness_sensor)),
+  rule_desc('DE 0009 04 Deceive Onboard Space Awareness', 1)).
+
+% V2-0355 DE-0009.05 https://sparta.aerospace.org/technique/DE-0009/05/
+interaction_rule(
+  (physicalConcealment(Sat, ground_sda) :-
+    groundWriteAccess(Service, Sat),
+    role(Service, ground_sda_processor)),
+  rule_desc('DE 0009 05 Corrupt Ground Space Awareness', 1)).
+
+% V2-0356 DE-0009 https://sparta.aerospace.org/technique/DE-0009/
+interaction_rule(
+  (evasionEffect(Sat, physical_concealment) :-
+    physicalConcealment(Sat, debris)),
+  rule_desc('DE 0009 Conceal Physical Activity', 1)).
+
+% V2-0357 DE-0009 https://sparta.aerospace.org/technique/DE-0009/
+interaction_rule(
+  (evasionEffect(Sat, physical_concealment) :-
+    physicalConcealment(Sat, space_weather)),
+  rule_desc('DE 0009 Conceal Physical Activity', 1)).
+
+% V2-0358 DE-0009 https://sparta.aerospace.org/technique/DE-0009/
+interaction_rule(
+  (evasionEffect(Sat, physical_concealment) :-
+    physicalConcealment(Sat, decoy_intercept)),
+  rule_desc('DE 0009 Conceal Physical Activity', 1)).
+
+% V2-0359 DE-0009 https://sparta.aerospace.org/technique/DE-0009/
+interaction_rule(
+  (evasionEffect(Sat, physical_concealment) :-
+    physicalConcealment(Sat, onboard_sda)),
+  rule_desc('DE 0009 Conceal Physical Activity', 1)).
+
+% V2-0360 DE-0009 https://sparta.aerospace.org/technique/DE-0009/
+interaction_rule(
+  (evasionEffect(Sat, physical_concealment) :-
+    physicalConcealment(Sat, ground_sda)),
+  rule_desc('DE 0009 Conceal Physical Activity', 1)).
+
+% V2-0361 DE-0010 https://sparta.aerospace.org/technique/DE-0010/
+interaction_rule(
+  (evasionEffect(Sat, log_overflow) :-
+    flooding(Sat, Comms),
+    asset(Sat, satellite),
+    componentOf(Store, Sat),
+    stores(Store, event_log, Sat)),
+  rule_desc('DE 0010 Overflow Event Log', 1)).
+
+% V2-0362 DE-0011 https://sparta.aerospace.org/technique/DE-0011/
+interaction_rule(
+  (evasionEffect(Sat, credentialed) :-
+    groundCommandAccess(Service, Sat),
+    attackerControls(Cred, credential),
+    credentialScope(Cred, Service, command)),
+  rule_desc('DE 0011 Evade With Valid Credential', 1)).
+
+% V2-0363 IMP-0009 https://sparta.aerospace.org/technique/IMP-0009/
+interaction_rule(
+  (impact(Sat, 'IMP-0009') :-
+    onboardValueChanged(Sat, register)),
+  rule_desc('IMP 0009 Alter Spacecraft Configuration', 1)).
+
+% V2-0364 IMP-0009 https://sparta.aerospace.org/technique/IMP-0009/
+interaction_rule(
+  (impact(Sat, 'IMP-0009') :-
+    onboardValueChanged(Sat, routing_table)),
+  rule_desc('IMP 0009 Alter Spacecraft Configuration', 1)).
+
+% V2-0365 IMP-0009 https://sparta.aerospace.org/technique/IMP-0009/
+interaction_rule(
+  (impact(Sat, 'IMP-0009') :-
+    onboardValueChanged(Sat, schedule)),
+  rule_desc('IMP 0009 Alter Spacecraft Configuration', 1)).
+
+% V2-0366 IMP-0009 https://sparta.aerospace.org/technique/IMP-0009/
+interaction_rule(
+  (impact(Sat, 'IMP-0009') :-
+    onboardValueChanged(Sat, propulsion)),
+  rule_desc('IMP 0009 Alter Spacecraft Configuration', 1)).
+
+% V2-0367 IMP-0009 https://sparta.aerospace.org/technique/IMP-0009/
+interaction_rule(
+  (impact(Sat, 'IMP-0009') :-
+    onboardValueChanged(Sat, attitude)),
+  rule_desc('IMP 0009 Alter Spacecraft Configuration', 1)).
+
+% V2-0368 IMP-0009 https://sparta.aerospace.org/technique/IMP-0009/
+interaction_rule(
+  (impact(Sat, 'IMP-0009') :-
+    onboardValueChanged(Sat, power)),
+  rule_desc('IMP 0009 Alter Spacecraft Configuration', 1)).
+
+% V2-0369 IMP-0009 https://sparta.aerospace.org/technique/IMP-0009/
+interaction_rule(
+  (impact(Sat, 'IMP-0009') :-
+    onboardValueChanged(Sat, command_handling)),
+  rule_desc('IMP 0009 Alter Spacecraft Configuration', 1)).
+
+% V2-0370 IMP-0009 https://sparta.aerospace.org/technique/IMP-0009/
+interaction_rule(
+  (impact(Sat, 'IMP-0009') :-
+    onboardValueChanged(Sat, watchdog)),
+  rule_desc('IMP 0009 Alter Spacecraft Configuration', 1)).
+
+% V2-0371 IMP-0009 https://sparta.aerospace.org/technique/IMP-0009/
+interaction_rule(
+  (impact(Sat, 'IMP-0009') :-
+    securityControlChanged(Sat, encryption)),
+  rule_desc('IMP 0009 Alter Spacecraft Configuration', 1)).
+
+% V2-0372 IMP-0009 https://sparta.aerospace.org/technique/IMP-0009/
+interaction_rule(
+  (impact(Sat, 'IMP-0009') :-
+    evasionValueChanged(Sat, receiver_mode)),
+  rule_desc('IMP 0009 Alter Spacecraft Configuration', 1)).
+
+% V2-0373 IMP-0010 https://sparta.aerospace.org/technique/IMP-0010/
+interaction_rule(
+  (impact(Sat, 'IMP-0010') :-
+    onboardValueChanged(Sat, payload_data)),
+  rule_desc('IMP 0010 Alter Spacecraft Data', 1)).
+
+% V2-0374 IMP-0010 https://sparta.aerospace.org/technique/IMP-0010/
+interaction_rule(
+  (impact(Sat, 'IMP-0010') :-
+    spoofedInput(Sat, sensor_data)),
+  rule_desc('IMP 0010 Alter Spacecraft Data', 1)).
+
+% V2-0375 IMP-0010 https://sparta.aerospace.org/technique/IMP-0010/
+interaction_rule(
+  (impact(Sat, 'IMP-0010') :-
+    spoofedInput(Sat, pnt)),
+  rule_desc('IMP 0010 Alter Spacecraft Data', 1)).
+
+% V2-0376 IMP-0010 https://sparta.aerospace.org/technique/IMP-0010/
+interaction_rule(
+  (impact(Sat, 'IMP-0010') :-
+    evasionValueChanged(Sat, received_commands)),
+  rule_desc('IMP 0010 Alter Spacecraft Data', 1)).
+
+% V2-0377 IMP-0012 https://sparta.aerospace.org/technique/IMP-0012/
+interaction_rule(
+  (impact(Sat, 'IMP-0012') :-
+    codeAltered(Sat, boot_chain)),
+  rule_desc('IMP 0012 Alter Spacecraft Implementation', 1)).
+
+% V2-0378 IMP-0012 https://sparta.aerospace.org/technique/IMP-0012/
+interaction_rule(
+  (impact(Sat, 'IMP-0012') :-
+    codeAltered(Sat, flight_software)),
+  rule_desc('IMP 0012 Alter Spacecraft Implementation', 1)).
+
+% V2-0379 IMP-0012 https://sparta.aerospace.org/technique/IMP-0012/
+interaction_rule(
+  (impact(Sat, 'IMP-0012') :-
+    malwareInstalled(Sat)),
+  rule_desc('IMP 0012 Alter Spacecraft Implementation', 1)).
+
+% V2-0380 IMP-0012 https://sparta.aerospace.org/technique/IMP-0012/
+interaction_rule(
+  (impact(Sat, 'IMP-0012') :-
+    codeAltered(Sat, programmable_logic)),
+  rule_desc('IMP 0012 Alter Spacecraft Implementation', 1)).
+
+% V2-0381 IMP-0014 https://sparta.aerospace.org/technique/IMP-0014/
+interaction_rule(
+  (impact(Sat, 'IMP-0014') :-
+    onboardValueChanged(Sat, clock)),
+  rule_desc('IMP 0014 Alter Spacecraft Timing', 1)).
+
+% V2-0382 IMP-0014 https://sparta.aerospace.org/technique/IMP-0014/
+interaction_rule(
+  (impact(Sat, 'IMP-0014') :-
+    spoofedInput(Sat, time)),
+  rule_desc('IMP 0014 Alter Spacecraft Timing', 1)).
+
+% V2-0383 IMP-0014 https://sparta.aerospace.org/technique/IMP-0014/
+interaction_rule(
+  (impact(Sat, 'IMP-0014') :-
+    spoofedInput(Sat, pnt)),
+  rule_desc('IMP 0014 Alter Spacecraft Timing', 1)).
+
+% V2-0384 IMP-0011 https://sparta.aerospace.org/technique/IMP-0011/
+interaction_rule(
+  (impact(Sat, 'IMP-0011') :-
+    replayEffect(Sat, command)),
+  rule_desc('IMP 0011 Duplicate Command Or Data Flow', 1)).
+
+% V2-0385 IMP-0011 https://sparta.aerospace.org/technique/IMP-0011/
+interaction_rule(
+  (impact(Sat, 'IMP-0011') :-
+    replayEffect(Sat, bus_frame)),
+  rule_desc('IMP 0011 Duplicate Command Or Data Flow', 1)).
+
+% V2-0386 IMP-0011 https://sparta.aerospace.org/technique/IMP-0011/
+interaction_rule(
+  (impact(Sat, 'IMP-0011') :-
+    signalDenied(Sat)),
+  rule_desc('IMP 0011 Deny RF Data Flow', 1)).
+
+% V2-0387 IMP-0011 https://sparta.aerospace.org/technique/IMP-0011/
+interaction_rule(
+  (impact(Sat, 'IMP-0011') :-
+    telemetryHidden(Sat, any)),
+  rule_desc('IMP 0011 Suppress Telemetry Flow', 1)).
+
+% V2-0388 IMP-0011 https://sparta.aerospace.org/technique/IMP-0011/
+interaction_rule(
+  (impact(Sat, 'IMP-0011') :-
+    exfilPath(Sat, modified_communications),
+    observedDownlink(Sat, Downlink),
+    carries(Downlink, payload_science)),
+  rule_desc('IMP 0011 Redirect Modified Exfil Flow', 1)).
+
+% V2-0389 IMP-0011 https://sparta.aerospace.org/technique/IMP-0011/
+interaction_rule(
+  (impact(Sat, 'IMP-0011') :-
+    exfilPath(Sat, out_of_band),
+    observedDownlink(Sat, Downlink),
+    carries(Downlink, payload_science)),
+  rule_desc('IMP 0011 Use Out Of Band Data Flow', 1)).
+
+% V2-0390 IMP-0010 https://sparta.aerospace.org/technique/IMP-0010/
+interaction_rule(
+  (impact(Sat, 'IMP-0010') :-
+    evasionEffect(Sat, value_obfuscation)),
+  rule_desc('IMP 0010 Alter Reported Data', 1)).
+
+% V2-0391 IMP-0010 https://sparta.aerospace.org/technique/IMP-0010/
+interaction_rule(
+  (impact(Sat, 'IMP-0010') :-
+    maliciousCodeEffect(Sat, ransomware)),
+  rule_desc('IMP 0010 Corrupt Stored Mission Data', 1)).
+
+% V2-0392 IMP-0010 https://sparta.aerospace.org/technique/IMP-0010/
+interaction_rule(
+  (impact(Sat, 'IMP-0010') :-
+    maliciousCodeEffect(Sat, wiper)),
+  rule_desc('IMP 0010 Corrupt Stored Mission Data', 1)).
+
+% V2-0393 IMP-0009 https://sparta.aerospace.org/technique/IMP-0009/
+interaction_rule(
+  (impact(Sat, 'IMP-0009') :-
+    evasionEffect(Sat, whitelist)),
+  rule_desc('IMP 0009 Change Execution Allowlist', 1)).
+
+% V2-0394 IMP-0009 https://sparta.aerospace.org/technique/IMP-0009/
+interaction_rule(
+  (impact(Sat, 'IMP-0009') :-
+    securityControlChanged(Sat, authentication)),
+  rule_desc('IMP 0009 Change Authentication Setting', 1)).
+
+% V2-0395 IMP-0012 https://sparta.aerospace.org/technique/IMP-0012/
+interaction_rule(
+  (impact(Sat, 'IMP-0012') :-
+    evasionEffect(Sat, rootkit)),
+  rule_desc('IMP 0012 Alter Reporting Implementation', 1)).
+
+% V2-0396 IMP-0012 https://sparta.aerospace.org/technique/IMP-0012/
+interaction_rule(
+  (impact(Sat, 'IMP-0012') :-
+    evasionEffect(Sat, bootkit)),
+  rule_desc('IMP 0012 Alter Reporting Implementation', 1)).
+
+% V2-0397 IMP-0013 https://sparta.aerospace.org/technique/IMP-0013/
+interaction_rule(
+  (impact(Sat, 'IMP-0013') :-
+    evasionEffect(Sat, log_overflow)),
+  rule_desc('IMP 0013 Exhaust Event Log Capacity', 1)).
+
+% V2-0398 IMP-0007 https://sparta.aerospace.org/technique/IMP-0007/
+interaction_rule(
+  (impact(Sat, 'IMP-0007') :-
+    replayEffect(Sat, command),
+    replayExportCaptured(Sat, Downlink)),
+  rule_desc('IMP 0007 Repeat Native Export Function', 1)).
+
+% V2-0399 EX-0010 https://sparta.aerospace.org/technique/EX-0010/
+interaction_rule(
+  (malwareInstalled(Sat) :-
+    codeExecution(Sat, onboard),
+    attackerControls(Payload, exploit_tool),
+    toolTargetRole(Payload, software_package)),
+  rule_desc('EX 0010 Install Code After Exploit', 1)).
+
+% V2-0400 EX-0010 https://sparta.aerospace.org/technique/EX-0010/
+interaction_rule(
+  (malwareInstalled(Sat) :-
+    stagedOperation(Sat),
+    softwareLoadReach(Sat, Loader),
+    attackerControls(Payload, exploit_tool),
+    toolTargetRole(Payload, software_package)),
+  rule_desc('EX 0010 Install Staged Payload', 1)).
+
+% V2-0401 EX-0012.03 https://sparta.aerospace.org/technique/EX-0012/03/
+interaction_rule(
+  (onboardValueChanged(Sat, memory) :-
+    persistentAccess(Sat, memory),
+    componentOf(Boot, Sat),
+    func(Boot, boot_image_load)),
+  rule_desc('EX 0012 03 Write Persistent Boot Memory', 1)).
+
+% V2-0402 EX-0003 https://sparta.aerospace.org/technique/EX-0003/
+interaction_rule(
+  (securityControlChanged(Sat, authentication) :-
+    persistentAccess(Sat, rekey)),
+  rule_desc('EX 0003 Alter Rekey Behavior', 1)).
+
+% V2-0403 IMP-0011 https://sparta.aerospace.org/technique/IMP-0011/
+interaction_rule(
+  (impact(Sat, 'IMP-0011') :-
+    evasionEffect(Sat, masquerading),
+    missionCommandSubmission(Sat, Uplink)),
+  rule_desc('IMP 0011 Submit Masqueraded Command', 1)).
+
+% V2-0404 IMP-0011 https://sparta.aerospace.org/technique/IMP-0011/
+interaction_rule(
+  (impact(Sat, 'IMP-0011') :-
+    evasionEffect(Sat, credentialed),
+    missionCommandSubmission(Sat, Uplink)),
+  rule_desc('IMP 0011 Submit Credentialed Command', 1)).
+
+% V2-0405 IMP-0007 https://sparta.aerospace.org/technique/IMP-0007/
+interaction_rule(
+  (impact(Sat, 'IMP-0007') :-
+    safeModeAbused(Sat),
+    missionCommandSubmission(Sat, Uplink),
+    componentOf(Unit, Sat),
+    safeCallable(Unit, safe_recovery)),
+  rule_desc('IMP 0007 Invoke Safe Recovery Function', 1)).
+
+% V2-0406 IMP-0007 https://sparta.aerospace.org/technique/IMP-0007/
+interaction_rule(
+  (impact(Sat, 'IMP-0007') :-
+    safeModeInduced(Sat),
+    componentOf(Fdir, Sat),
+    func(Fdir, watchdog_fdir)),
+  rule_desc('IMP 0007 Trigger Native Fault Response', 1)).
+
+% V2-0407 DE-0011 https://sparta.aerospace.org/technique/DE-0011/
+interaction_rule(
+  (evasionEffect(Sat, credentialed) :-
+    persistentGroundAccess(Service, Sat),
+    groundCommandAccess(Service, Sat)),
+  rule_desc('DE 0011 Keep Credentialed Ground Session', 1)).
+
+% V2-0408 EXF-0007 https://sparta.aerospace.org/technique/EXF-0007/
+interaction_rule(
+  (attackerDataCopy(Sat, Kind, Store) :-
+    compromisedInfrastructureAvailable(Station),
+    groundReadAccess(Store, Sat),
+    componentOf(Store, Station),
+    groundRole(Station, Sat, Role),
+    stores(Store, Kind, Sat)),
+  rule_desc('EXF 0007 Copy From Compromised Mission Store', 1)).
+
+% V2-0409 IMP-0012 https://sparta.aerospace.org/technique/IMP-0012/
+interaction_rule(
+  (impact(Sat, 'IMP-0012') :-
+    persistentAccess(Sat, software_backdoor)),
+  rule_desc('IMP 0012 Retain Installed Software Backdoor', 1)).
+
+% V2-0410 IMP-0012 https://sparta.aerospace.org/technique/IMP-0012/
+interaction_rule(
+  (impact(Sat, 'IMP-0012') :-
+    evasionEffect(Sat, component_collusion),
+    malwareInstalled(Sat)),
+  rule_desc('IMP 0012 Coordinate Malicious Modules', 1)).
+
+% V2-0411 IMP-0007 https://sparta.aerospace.org/technique/IMP-0007/
+interaction_rule(
+  (impact(Sat, 'IMP-0007') :-
+    timedExecution(Sat, geofence),
+    componentOf(Unit, Sat),
+    func(Unit, autonomous_sequence)),
+  rule_desc('IMP 0007 Trigger Native Sequence', 1)).
+
+% V2-0412 IMP-0007 https://sparta.aerospace.org/technique/IMP-0007/
+interaction_rule(
+  (impact(Sat, 'IMP-0007') :-
+    timedExecution(Sat, scheduled),
+    componentOf(Unit, Sat),
+    func(Unit, autonomous_sequence)),
+  rule_desc('IMP 0007 Trigger Native Sequence', 1)).
+
+% V2-0413 IMP-0007 https://sparta.aerospace.org/technique/IMP-0007/
+interaction_rule(
+  (impact(Sat, 'IMP-0007') :-
+    hardwareLayerAffected(Sat),
+    componentOf(Unit, Sat),
+    func(Unit, hardware_control)),
+  rule_desc('IMP 0007 Abuse Hardware Control Function', 1)).
+
+% V2-0414 IMP-0008 https://sparta.aerospace.org/technique/IMP-0008/
+interaction_rule(
+  (impact(Sat, 'IMP-0008') :-
+    hardwareEffect(Sat, single_event_upset),
+    initialMode(Sat, operational),
+    componentOf(Fdir, Sat),
+    func(Fdir, watchdog_fdir)),
+  rule_desc('IMP 0008 Induce Fault Response After Upset', 1)).
+
+% V2-0415 IMP-0011 https://sparta.aerospace.org/technique/IMP-0011/
+interaction_rule(
+  (impact(Sat, 'IMP-0011') :-
+    physicalEffectOn(Sat, Unit, kinetic),
+    role(Unit, com),
+    flow(Downlink, Unit, GroundRx),
+    flowKind(Downlink, downlink)),
+  rule_desc('IMP 0011 Interrupt Struck Downlink Unit', 1)).
+
+% V2-0416 IMP-0011 https://sparta.aerospace.org/technique/IMP-0011/
+interaction_rule(
+  (impact(Sat, 'IMP-0011') :-
+    physicalEffectOn(Sat, Unit, nonkinetic),
+    role(Unit, com),
+    flow(Downlink, Unit, GroundRx),
+    flowKind(Downlink, downlink)),
+  rule_desc('IMP 0011 Interrupt Exposed Downlink Unit', 1)).
+
+% V2-0417 IMP-0010 https://sparta.aerospace.org/technique/IMP-0010/
+interaction_rule(
+  (impact(Sat, 'IMP-0010') :-
+    physicalEffectOn(Sat, Sensor, nonkinetic),
+    role(Sensor, sensor),
+    flow(Data, Sensor, Consumer),
+    carries(Data, sensor_data)),
+  rule_desc('IMP 0010 Corrupt Exposed Sensor Measurement', 1)).
+
+% V2-0418 IMP-0010 https://sparta.aerospace.org/technique/IMP-0010/
+interaction_rule(
+  (impact(Sat, 'IMP-0010') :-
+    spoofedInput(Sat, missile_signature)),
+  rule_desc('IMP 0010 Inject False Missile Observation', 1)).
+
+% V2-0419 IMP-0009 https://sparta.aerospace.org/technique/IMP-0009/
+interaction_rule(
+  (impact(Sat, 'IMP-0009') :-
+    onboardValueChanged(Sat, subscriber_table)),
+  rule_desc('IMP 0009 Change Subscriber Configuration', 1)).
+
+% V2-0420 IMP-0009 https://sparta.aerospace.org/technique/IMP-0009/
+interaction_rule(
+  (impact(Sat, 'IMP-0009') :-
+    exfilPath(Sat, modified_communications)),
+  rule_desc('IMP 0009 Change Communications Configuration', 1)).
+
+% V2-0421 IMP-0009 https://sparta.aerospace.org/technique/IMP-0009/
+interaction_rule(
+  (impact(Sat, 'IMP-0009') :-
+    evasionValueChanged(Sat, crypto_mode)),
+  rule_desc('IMP 0009 Change Reported Crypto Profile', 1)).
+
+% V2-0422 IMP-0011 https://sparta.aerospace.org/technique/IMP-0011/
+interaction_rule(
+  (impact(Sat, 'IMP-0011') :-
+    flooding(Sat, Comms),
+    asset(Sat, satellite),
+    componentOf(Comms, Sat),
+    func(Comms, finite_command_queue)),
+  rule_desc('IMP 0011 Delay Commands Through Flooding', 1)).
+
+% V2-0423 IMP-0013 https://sparta.aerospace.org/technique/IMP-0013/
+interaction_rule(
+  (impact(Sat, 'IMP-0013') :-
+    onboardValueChanged(Sat, propulsion),
+    componentOf(Thruster, Sat),
+    role(Thruster, propulsion),
+    func(Thruster, repeated_trim)),
+  rule_desc('IMP 0013 Waste Propellant After Parameter Change', 1)).
+
+% V2-0424 IMP-0014 https://sparta.aerospace.org/technique/IMP-0014/
+interaction_rule(
+  (impact(Sat, 'IMP-0014') :-
+    pntJammed(Sat, PntFlow),
+    componentOf(Clock, Sat),
+    func(Clock, pnt_time_sync),
+    scenarioEvent(Sat, pnt_holdover_expired)),
+  rule_desc('IMP 0014 Lose PNT Time Synchronization', 1)).
+
+% V2-0425 EX-0012.07 https://sparta.aerospace.org/technique/EX-0012/07/
+interaction_rule(
+  (propulsionSafetyLimitChanged(Sat, Propulsion) :-
+    writableUnit(Sat, Propulsion),
+    role(Propulsion, propulsion),
+    func(Propulsion, propulsion_safety_limit)),
+  rule_desc('EX 0012 07 Change Propulsion Safety Limit', 1)).
+
+% V2-0426 HELPER https://sparta.aerospace.org/technique/EX-0012/07/
+interaction_rule(
+  (safeModeInduced(Sat) :-
+    propulsionSafetyLimitChanged(Sat, Propulsion),
+    initialMode(Sat, operational),
+    flow(StatusFlow, Propulsion, Fdir),
+    carries(StatusFlow, status_event),
+    componentOf(Fdir, Sat),
+    func(Fdir, propulsion_fault_safing)),
+  rule_desc('Propulsion Fault Changes Mode', 1)).
+
+% V2-0427 IA-0007 https://sparta.aerospace.org/technique/IA-0007/
+interaction_rule(
+  (groundFoothold(Service, Sat) :-
+    lateralReach(Sat, Service),
+    componentOf(Service, Station),
+    groundRole(Station, Sat, Role)),
+  rule_desc('IA 0007 Enter Laterally Reached Ground Service', 1)).
+
+% V2-0428 RD-0004.02 https://sparta.aerospace.org/technique/RD-0004/02/
+interaction_rule(
+  (payloadStaged(Sat, Service) :-
+    groundFoothold(Service, Sat),
+    groundWriteAccess(Service, Sat),
+    cyberCapability(Payload, exploit_tool)),
+  rule_desc('RD 0004 02 Stage Payload With Ground Foothold', 1)).
+
+% V2-0429 EXF-0003.01 https://sparta.aerospace.org/technique/EXF-0003/01/
+interaction_rule(
+  (capturedTraffic(Sat, Uplink, command) :-
+    initialAccess(Sat, rogue_ground),
+    observedUplink(Sat, Uplink),
+    flow(Uplink, GroundTx, Comms),
+    componentOf(Comms, Sat)),
+  rule_desc('EXF 0003 01 Capture Through Rogue Ground Session', 1)).
+
+% V2-0430 EX-0001.01 https://sparta.aerospace.org/technique/EX-0001/01/
+interaction_rule(
+  (replaySubmitted(Sat, Uplink) :-
+    capturedTraffic(Sat, Uplink, command),
+    attackerControls(Transmitter, rf_transmitter),
+    flow(Uplink, GroundTx, Comms),
+    componentOf(Comms, Sat),
+    link(Transmitter, Comms, Uplink, rf_frame)),
+  rule_desc('EX 0001 01 Retransmit Captured Command', 1)).
+
+% V2-0431 IMP-0008 https://sparta.aerospace.org/technique/IMP-0008/
+interaction_rule(
+  (impact(Sat, 'IMP-0008') :-
+    evasionValueChanged(Sat, receiver_mode)),
+  rule_desc('IMP 0008 Change Communications Operating Mode', 1)).
+
+% V2-0432 IMP-0008 https://sparta.aerospace.org/technique/IMP-0008/
+interaction_rule(
+  (impact(Sat, 'IMP-0008') :-
+    evasionValueChanged(Sat, downlink_mode)),
+  rule_desc('IMP 0008 Change Communications Operating Mode', 1)).
+
+% V2-0433 IMP-0009 https://sparta.aerospace.org/technique/IMP-0009/
+interaction_rule(
+  (impact(Sat, 'IMP-0009') :-
+    evasionValueChanged(Sat, receiver_strength)),
+  rule_desc('IMP 0009 Change Onboard Control Setting', 1)).
+
+% V2-0434 IMP-0009 https://sparta.aerospace.org/technique/IMP-0009/
+interaction_rule(
+  (impact(Sat, 'IMP-0009') :-
+    evasionValueChanged(Sat, receiver_lock)),
+  rule_desc('IMP 0009 Change Onboard Control Setting', 1)).
+
+% V2-0435 IMP-0009 https://sparta.aerospace.org/technique/IMP-0009/
+interaction_rule(
+  (impact(Sat, 'IMP-0009') :-
+    evasionValueChanged(Sat, downlink_mode)),
+  rule_desc('IMP 0009 Change Onboard Control Setting', 1)).
+
+% V2-0436 IMP-0009 https://sparta.aerospace.org/technique/IMP-0009/
+interaction_rule(
+  (impact(Sat, 'IMP-0009') :-
+    evasionValueChanged(Sat, watchdog)),
+  rule_desc('IMP 0009 Change Onboard Control Setting', 1)).
+
+% V2-0437 IMP-0014 https://sparta.aerospace.org/technique/IMP-0014/
+interaction_rule(
+  (impact(Sat, 'IMP-0014') :-
+    evasionValueChanged(Sat, system_clock)),
+  rule_desc('IMP 0014 Bias Onboard Clock', 1)).
+
+% V2-0438 IMP-0012 https://sparta.aerospace.org/technique/IMP-0012/
+interaction_rule(
+  (impact(Sat, 'IMP-0012') :-
+    maliciousCodeEffect(Sat, process_injection)),
+  rule_desc('IMP 0012 Inject Code In Trusted Process', 1)).
+
+% V2-0439 EX-0012.07 https://sparta.aerospace.org/technique/EX-0012/07/
+interaction_rule(
+  (spoofedInput(Sat, sensor_data) :-
+    writableUnit(Sat, Propulsion),
+    role(Propulsion, propulsion),
+    func(Propulsion, pressure_sensor_value_write)),
+  rule_desc('EX 0012 07 Alter Propulsion Sensor Reading', 1)).
+
+% V2-0440 EX-0012.09 https://sparta.aerospace.org/technique/EX-0012/09/
+interaction_rule(
+  (spoofedInput(Sat, sensor_data) :-
+    writableUnit(Sat, Power),
+    role(Power, eps),
+    func(Power, energy_state_report_write)),
+  rule_desc('EX 0012 09 Alter Reported Energy Reading', 1)).
+
+% V2-0441 EX-0014.02 https://sparta.aerospace.org/technique/EX-0014/02/
+interaction_rule(
+  (safeModeInduced(Sat) :-
+    lateralReach(Sat, Source),
+    flow(Bus, Source, Fdir),
+    carries(Bus, status_event),
+    componentOf(Source, Sat),
+    componentOf(Fdir, Sat),
+    func(Fdir, bus_fault_safing),
+    initialMode(Sat, operational)),
+  rule_desc('EX 0014 02 Forge Bus Safing Input', 1)).
+
+% V2-0442 EX-0014.03 https://sparta.aerospace.org/technique/EX-0014/03/
+interaction_rule(
+  (safeModeInduced(Sat) :-
+    lateralReach(Sat, Source),
+    flow(SensorFlow, Source, Fdir),
+    carries(SensorFlow, sensor_data),
+    componentOf(Source, Sat),
+    componentOf(Fdir, Sat),
+    func(Fdir, sensor_fault_safing),
+    initialMode(Sat, operational)),
+  rule_desc('EX 0014 03 Forge Sensor Safing Input', 1)).
+
+% V2-0443 EX-0010.02 https://sparta.aerospace.org/technique/EX-0010/02/
+interaction_rule(
+  (safeModeInduced(Sat) :-
+    maliciousCodeEffect(Sat, wiper),
+    stores(Store, health_log, Sat),
+    flow(HealthFlow, Store, Fdir),
+    carries(HealthFlow, status_event),
+    componentOf(Fdir, Sat),
+    func(Fdir, missing_health_data_safing),
+    initialMode(Sat, operational)),
+  rule_desc('EX 0010 02 Wipe Fault Data Before Safing', 1)).
+
+% V2-0444 EX-0012.09 https://sparta.aerospace.org/technique/EX-0012/09/
+interaction_rule(
+  (powerSafetyLimitChanged(Sat, Power) :-
+    writableUnit(Sat, Power),
+    role(Power, eps),
+    func(Power, power_safety_limit)),
+  rule_desc('EX 0012 09 Alter Power Safety Limit', 1)).
+
+% V2-0445 HELPER https://sparta.aerospace.org/technique/EX-0012/09/
+interaction_rule(
+  (safeModeInduced(Sat) :-
+    powerSafetyLimitChanged(Sat, Power),
+    initialMode(Sat, operational),
+    flow(StatusFlow, Power, Fdir),
+    carries(StatusFlow, status_event),
+    componentOf(Fdir, Sat),
+    func(Fdir, power_fault_safing)),
+  rule_desc('Power Fault Changes Mode', 1)).
+
+% V2-0446 REC-0007 https://sparta.aerospace.org/technique/REC-0007/
+interaction_rule(
+  (knowledge(Sat, safe_mode_indicators) :-
+    safeModeInduced(Sat),
+    observedDownlink(Sat, Downlink),
+    carries(Downlink, status_event)),
+  rule_desc('REC 0007 Observe Induced Safe Mode', 1)).
+
+% V2-0447 IA-0010 https://sparta.aerospace.org/technique/IA-0010/
+interaction_rule(
+  (initialAccess(Sat, safe_recovery) :-
+    safeModeInduced(Sat),
+    missionCommandSubmission(Sat, Uplink),
+    componentOf(Unit, Sat),
+    safeCallable(Unit, safe_recovery)),
+  rule_desc('IA 0010 Enter Induced Safe Recovery', 1)).
+
+% V2-0448 EX-0011 https://sparta.aerospace.org/technique/EX-0011/
+interaction_rule(
+  (safeModeAbused(Sat) :-
+    safeModeInduced(Sat),
+    missionCommandSubmission(Sat, Uplink),
+    componentOf(Unit, Sat),
+    safeCallable(Unit, safe_recovery)),
+  rule_desc('EX 0011 Abuse Induced Safe Recovery', 1)).
+
+% V2-0449 EX-0013.01 https://sparta.aerospace.org/technique/EX-0013/01/
+interaction_rule(
+  (flooding(Sat, Comms) :-
+    initialAccess(Sat, user_segment),
+    asset(UserAsset, user_segment),
+    componentOf(UserService, UserAsset),
+    groundPath(UserService,MissionService,Route),
+    carries(Route, user_tasking),
+    componentOf(MissionService, Station),
+    groundRole(Station, Sat, Role),
+    func(MissionService, user_task_forward),
+    flow(Uplink, MissionService, Comms),
+    flowKind(Uplink, uplink),
+    carries(Uplink, command),
+    componentOf(Comms, Sat),
+    func(Comms, command_receive),
+    link(MissionService, Comms, Uplink, rf_frame)),
+  rule_desc('EX 0013 01 Flood Forwarded User Tasks', 1)).
+
+% V2-0450 EXF-0009 https://sparta.aerospace.org/technique/EXF-0009/
+interaction_rule(
+  (attackerDataCopy(Sat, Kind, Store) :-
+    compromisedInfrastructureAvailable(Station),
+    groundRole(Station, Sat, provider),
+    componentOf(ProviderService, Station),
+    groundFoothold(ProviderService, Sat),
+    groundPath(ProviderService,Store,Route),
+    componentOf(Store, Partner),
+    asset(Partner, partner),
+    serviceReadAccess(Store, Sat),
+    stores(Store, Kind, Sat)),
+  rule_desc('EXF 0009 Copy Partner Data After Provider Access', 1)).
+
+% V2-0451 EXF-0008 https://sparta.aerospace.org/technique/EXF-0008/
+interaction_rule(
+  (attackerDataCopy(Sat, Kind, Store) :-
+    initialAccess(Sat, vendor),
+    componentOf(Store, Supplier),
+    asset(Supplier, supplier),
+    serviceReadAccess(Store, Sat),
+    stores(Store, Kind, Sat)),
+  rule_desc('EXF 0008 Copy Supplier Data After Vendor Access', 1)).
+
+% V2-0452 IA-0001.02 https://sparta.aerospace.org/technique/IA-0001/02/
+interaction_rule(
+  (supplyChainPoisoned(Sat, update_package) :-
+    initialAccess(Sat, vendor),
+    initialMode(Sat, pre_launch),
+    serviceWriteAccess(Store, Sat),
+    stores(Store, update_package, Sat)),
+  rule_desc('IA 0001 02 Poison Update Through Vendor', 1)).
+
+% V2-0453 IA-0001.01 https://sparta.aerospace.org/technique/IA-0001/01/
+interaction_rule(
+  (supplyChainPoisoned(Sat, software_dependency) :-
+    initialAccess(Sat, vendor),
+    initialMode(Sat, pre_launch),
+    serviceWriteAccess(Store, Sat),
+    stores(Store, software_dependency, Sat),
+    componentOf(Store, Supplier),
+    asset(Supplier, supplier)),
+  rule_desc('IA 0001 01 Poison Dependency Through Vendor', 1)).
+
+% V2-0454 IA-0004.01 https://sparta.aerospace.org/technique/IA-0004/01/
+interaction_rule(
+  (initialAccess(Sat, backup_ground) :-
+    compromisedInfrastructureAvailable(Station),
+    groundRole(Station, Sat, backup),
+    componentOf(Commander, Station),
+    groundCommandAccess(Commander, Sat),
+    componentOf(GroundTx, Station),
+    flow(Uplink, GroundTx, Comms),
+    flowKind(Uplink, uplink),
+    componentOf(Comms, Sat),
+    link(GroundTx, Comms, Uplink, rf_frame)),
+  rule_desc('IA 0004 01 Use Compromised Backup Station', 1)).
+
+% V2-0455 IA-0004.01 https://sparta.aerospace.org/technique/IA-0004/01/
+interaction_rule(
+  (initialAccess(Sat, backup_ground) :-
+    compromisedInfrastructureAvailable(Station),
+    groundRole(Station, Sat, provider),
+    componentOf(Commander, Station),
+    groundCommandAccess(Commander, Sat),
+    componentOf(GroundTx, Station),
+    flow(Uplink, GroundTx, Comms),
+    flowKind(Uplink, uplink),
+    componentOf(Comms, Sat),
+    link(GroundTx, Comms, Uplink, rf_frame)),
+  rule_desc('IA 0004 01 Use Compromised Provider Backup', 1)).
+
+% V2-0456 IA-0004.01 https://sparta.aerospace.org/technique/IA-0004/01/
+interaction_rule(
+  (initialAccess(Sat, backup_ground) :-
+    attackerControls(Right, service_right),
+    serviceRightScope(Right, Station, command),
+    groundRole(Station, Sat, backup),
+    componentOf(GroundTx, Station),
+    flow(Uplink, GroundTx, Comms),
+    flowKind(Uplink, uplink),
+    componentOf(Comms, Sat),
+    link(GroundTx, Comms, Uplink, rf_frame)),
+  rule_desc('IA 0004 01 Use Leased Backup Station', 1)).
+
+% V2-0457 EXF-0003.01 https://sparta.aerospace.org/technique/EXF-0003/01/
+interaction_rule(
+  (capturedTraffic(Sat, Uplink, command) :-
+    attackerControls(Right, service_right),
+    serviceRightScope(Right, Station, monitor),
+    componentOf(GroundTx, Station),
+    groundRole(Station, Sat, Role),
+    flow(Uplink, GroundTx, Comms),
+    flowKind(Uplink, uplink),
+    componentOf(Comms, Sat),
+    carries(Uplink, command)),
+  rule_desc('EXF 0003 01 Capture Through Leased Ground Service', 1)).
+
+% V2-0458 EXF-0003.02 https://sparta.aerospace.org/technique/EXF-0003/02/
+interaction_rule(
+  (capturedTraffic(Sat, Downlink, telemetry) :-
+    attackerControls(Right, service_right),
+    serviceRightScope(Right, Station, monitor),
+    componentOf(GroundRx, Station),
+    groundRole(Station, Sat, Role),
+    flow(Downlink, Comms, GroundRx),
+    flowKind(Downlink, downlink),
+    componentOf(Comms, Sat),
+    carries(Downlink, telemetry)),
+  rule_desc('EXF 0003 02 Capture Through Leased Downlink', 1)).
+
+% V2-0459 EX-0014 https://sparta.aerospace.org/technique/EX-0014/
+interaction_rule(
+  (spoofedInput(Sat, trusted) :-
+    knowledge(Sat, active_rf_response),
+    cyberCapability(Tool, exploit_tool),
+    toolTargetRole(Tool, com),
+    attackerControls(Tx, rf_transmitter),
+    flow(Uplink, GroundTx, Comms),
+    flowKind(Uplink, uplink),
+    carries(Uplink, command),
+    flowProtection(Uplink, source_auth, not_used),
+    componentOf(Comms, Sat),
+    link(Tx, Comms, Uplink, rf_frame)),
+  rule_desc('EX 0014 Forge Surveyed RF Command Input', 1)).
+
+% V2-0460 IA-0001.02 https://sparta.aerospace.org/technique/IA-0001/02/
+interaction_rule(
+  (supplyChainPoisoned(Sat, update_package) :-
+    knowledge(Sat, software_design),
+    knowledge(Sat, data_bus_design),
+    initialAccess(Sat, vendor),
+    initialMode(Sat, pre_launch),
+    serviceWriteAccess(Store, Sat),
+    stores(Store, update_package, Sat)),
+  rule_desc('IA 0001 02 Poison Targeted Update From Vendor', 1)).
+
+% V2-0461 PER-0002.01 https://sparta.aerospace.org/technique/PER-0002/01/
+interaction_rule(
+  (persistentAccess(Sat, hardware_backdoor) :-
+    supplyChainPoisoned(Sat, update_package),
+    stores(Store, update_package, Sat),
+    groundPath(Store,GroundTx,Route),
+    carries(Route, update_package),
+    componentOf(Fpga, Sat),
+    func(Fpga, programmable_logic_load),
+    func(Fpga, persistent_bitstream),
+    flow(UpdateFlow, GroundTx, Comms),
+    carries(UpdateFlow, update_package),
+    componentOf(Comms, Sat),
+    link(GroundTx, Comms, UpdateFlow, rf_frame),
+    flow(Bus, Comms, Fpga),
+    carries(Bus, update_package)),
+  rule_desc('PER 0002 01 Persist Poisoned Programmable Logic', 1)).
+
+% V2-0462 PER-0002.01 https://sparta.aerospace.org/technique/PER-0002/01/
+interaction_rule(
+  (hardwareBackdoorAt(Sat, Fpga) :-
+    supplyChainPoisoned(Sat, update_package),
+    stores(Store, update_package, Sat),
+    groundPath(Store,GroundTx,Route),
+    carries(Route, update_package),
+    componentOf(Fpga, Sat),
+    func(Fpga, programmable_logic_load),
+    func(Fpga, persistent_bitstream),
+    flow(UpdateFlow, GroundTx, Comms),
+    carries(UpdateFlow, update_package),
+    componentOf(Comms, Sat),
+    link(GroundTx, Comms, UpdateFlow, rf_frame),
+    flow(Bus, Comms, Fpga),
+    carries(Bus, update_package)),
+  rule_desc('PER 0002 01 Identify Persistent Logic Backdoor Unit', 1)).
+
+% V2-0463 EX-0010 https://sparta.aerospace.org/technique/EX-0010/
+interaction_rule(
+  (malwareInstalled(Sat) :-
+    hardwareBackdoorAt(Sat, Fpga),
+    componentOf(Loader, Sat),
+    flow(Bus, Fpga, Loader),
+    carries(Bus, software_update),
+    func(Loader, software_package_load),
+    attackerControls(Payload, exploit_tool),
+    toolTargetRole(Payload, software_package)),
+  rule_desc('EX 0010 Load Code From Hardware Backdoor', 1)).
+
+% V2-0464 EX-0009.01 https://sparta.aerospace.org/technique/EX-0009/01/
+interaction_rule(
+  (codeExecutionAt(Sat, Flight) :-
+    initialAccess(Sat, hosted_payload),
+    supplyChainPoisoned(Sat, update_package),
+    cyberCapability(Tool, exploit_tool),
+    toolTargetRole(Tool, flight_software),
+    componentOf(Payload, Sat),
+    role(Payload, payload),
+    flow(UpdateFlow, Payload, Flight),
+    carries(UpdateFlow, update_package),
+    componentOf(Flight, Sat),
+    role(Flight, flight_software),
+    func(Flight, software_package_load)),
+  rule_desc('EX 0009 01 Exploit Flight Update From Hosted Payload', 1)).
+
+% V2-0465 EX-0009.02 https://sparta.aerospace.org/technique/EX-0009/02/
+interaction_rule(
+  (codeExecution(Sat, operating_system) :-
+    codeExecution(Sat, flight_software),
+    cyberCapability(Tool, exploit_tool),
+    toolTargetRole(Tool, operating_system),
+    componentOf(Flight, Sat),
+    role(Flight, flight_software),
+    flow(Api, Flight, Os),
+    carries(Api, software_update),
+    componentOf(Os, Sat),
+    role(Os, operating_system)),
+  rule_desc('EX 0009 02 Escalate Flight Code Into Operating System', 1)).
+
+% V2-0466 LM-0002 https://sparta.aerospace.org/technique/LM-0002/
+interaction_rule(
+  (lateralReach(Sat, Target) :-
+    codeExecution(Sat, operating_system),
+    componentOf(Os, Sat),
+    role(Os, operating_system),
+    flow(Bus, Os, Target),
+    carries(Bus, bus_frame),
+    flowProtection(Bus, bus_source_auth, not_used),
+    componentOf(Target, Sat)),
+  rule_desc('LM 0002 Pivot From Compromised Operating System', 1)).
+
+% V2-0467 IMP-0010 https://sparta.aerospace.org/technique/IMP-0010/
+interaction_rule(
+  (impact(Sat, 'IMP-0010') :-
+    physicalConcealment(Sat, onboard_sda),
+    componentOf(Sensor, Sat),
+    role(Sensor, space_awareness_sensor),
+    flow(Data, Sensor, Consumer),
+    carries(Data, sensor_data)),
+  rule_desc('IMP 0010 Bias Local Awareness Sensor Data', 1)).
+
+% V2-0468 EXF-0010 https://sparta.aerospace.org/technique/EXF-0010/
+interaction_rule(
+  (exfilPath(Sat, payload_auxiliary) :-
+    initialAccess(Sat, hosted_payload),
+    componentOf(Host, Sat),
+    role(Host, cdh),
+    componentOf(Payload, Sat),
+    role(Payload, payload),
+    flow(Bus, Host, Payload),
+    carries(Bus, bus_frame),
+    func(Payload, bus_data_export),
+    flow(Downlink, Payload, GroundRx),
+    flowKind(Downlink, downlink),
+    carries(Downlink, bus_frame),
+    attackerControls(Receiver, rf_receiver),
+    link(Payload, Receiver, Downlink, rf_frame)),
+  rule_desc('EXF 0010 Route Host Bus Data Through Payload', 1)).
+
+% V2-0469 IMP-0011 https://sparta.aerospace.org/technique/IMP-0011/
+interaction_rule(
+  (impact(Sat, 'IMP-0011') :-
+    exfilPath(Sat, payload_auxiliary)),
+  rule_desc('IMP 0011 Redirect Bus Data To Auxiliary Downlink', 1)).
+
+% V2-0470 EXF-0009 https://sparta.aerospace.org/technique/EXF-0009/
+interaction_rule(
+  (attackerDataCopy(Sat, Kind, Store) :-
+    initialAccess(Sat, collaborator),
+    componentOf(PartnerService, Partner),
+    asset(Partner, partner),
+    groundPath(PartnerService,Store,Route),
+    componentOf(Store, Partner),
+    serviceReadAccess(Store, Sat),
+    stores(Store, Kind, Sat)),
+  rule_desc('EXF 0009 Copy Partner Data After Partner Entry', 1)).
+
+% V2-0471 IA-0007.02 https://sparta.aerospace.org/technique/IA-0007/02/
+interaction_rule(
+  (missionCommandSubmission(Sat, Uplink) :-
+    initialAccess(Sat, backup_ground),
+    groundCommandAccess(Commander, Sat),
+    componentOf(Commander, Station),
+    groundRole(Station, Sat, backup),
+    groundPath(Commander,GroundTx,Route),
+    carries(Route, command),
+    componentOf(GroundTx, Station),
+    flow(Uplink, GroundTx, Comms),
+    flowKind(Uplink, uplink),
+    carries(Uplink, command),
+    componentOf(Comms, Sat),
+    link(GroundTx, Comms, Uplink, rf_frame)),
+  rule_desc('IA 0007 02 Command Through Entered Backup Station', 1)).
+
+% V2-0472 IA-0004.02 https://sparta.aerospace.org/technique/IA-0004/02/
+interaction_rule(
+  (initialAccess(Sat, backup_receiver) :-
+    initialAccess(Sat, rogue_ground),
+    attackerControls(Tx, rf_transmitter),
+    flow(Uplink, GroundTx, Receiver),
+    flowKind(Uplink, uplink),
+    componentOf(Receiver, Sat),
+    func(Receiver, backup_receive),
+    link(Tx, Receiver, Uplink, rf_frame)),
+  rule_desc('IA 0004 02 Use Rogue Ground Against Backup Receiver', 1)).
+
+% V2-0473 EXF-0003.01 https://sparta.aerospace.org/technique/EXF-0003/01/
+interaction_rule(
+  (capturedTraffic(Sat, Traffic, command) :-
+    compromisedInfrastructureAvailable(Station),
+    groundRole(Station, Sat, Role),
+    componentOf(Monitor, Station),
+    groundFoothold(Monitor, Sat),
+    func(Monitor, baseband_monitor),
+    flow(Traffic, GroundTx, Comms),
+    flowKind(Traffic, uplink),
+    carries(Traffic, command),
+    componentOf(GroundTx, Station),
+    componentOf(Comms, Sat)),
+  rule_desc('EXF 0003 01 Capture Through Compromised Ground Monitor', 1)).
+
+% V2-0474 EXF-0003.01 https://sparta.aerospace.org/technique/EXF-0003/01/
+interaction_rule(
+  (capturedTraffic(Sat, Traffic, command) :-
+    compromisedInfrastructureAvailable(Station),
+    groundRole(Station, Sat, provider),
+    componentOf(Monitor, Station),
+    groundFoothold(Monitor, Sat),
+    func(Monitor, baseband_monitor),
+    flow(Traffic, GroundTx, Comms),
+    flowKind(Traffic, uplink),
+    carries(Traffic, command),
+    componentOf(GroundTx, Station),
+    componentOf(Comms, Sat)),
+  rule_desc('EXF 0003 01 Capture Through Compromised Ground Monitor', 1)).
+
+% V2-0475 EXF-0003.02 https://sparta.aerospace.org/technique/EXF-0003/02/
+interaction_rule(
+  (capturedTraffic(Sat, Traffic, telemetry) :-
+    compromisedInfrastructureAvailable(Station),
+    groundRole(Station, Sat, Role),
+    componentOf(Monitor, Station),
+    groundFoothold(Monitor, Sat),
+    func(Monitor, baseband_monitor),
+    flow(Traffic, Comms, GroundRx),
+    flowKind(Traffic, downlink),
+    carries(Traffic, telemetry),
+    componentOf(GroundRx, Station),
+    componentOf(Comms, Sat)),
+  rule_desc('EXF 0003 02 Capture Through Compromised Ground Monitor', 1)).
+
+% V2-0476 EXF-0003.02 https://sparta.aerospace.org/technique/EXF-0003/02/
+interaction_rule(
+  (capturedTraffic(Sat, Traffic, telemetry) :-
+    compromisedInfrastructureAvailable(Station),
+    groundRole(Station, Sat, provider),
+    componentOf(Monitor, Station),
+    groundFoothold(Monitor, Sat),
+    func(Monitor, baseband_monitor),
+    flow(Traffic, Comms, GroundRx),
+    flowKind(Traffic, downlink),
+    carries(Traffic, telemetry),
+    componentOf(GroundRx, Station),
+    componentOf(Comms, Sat)),
+  rule_desc('EXF 0003 02 Capture Through Compromised Ground Monitor', 1)).
+
+% V2-0477 IA-0007.01 https://sparta.aerospace.org/technique/IA-0007/01/
+interaction_rule(
+  (initialAccess(Sat, on_orbit_update) :-
+    groundFoothold(Store, Sat),
+    groundWriteAccess(Store, Sat),
+    stores(Store, update_package, Sat),
+    groundPath(Store,GroundTx,Route),
+    carries(Route, update_package),
+    flow(PackageFlow, GroundTx, Comms),
+    carries(PackageFlow, update_package),
+    componentOf(Comms, Sat),
+    link(GroundTx, Comms, PackageFlow, rf_frame),
+    componentOf(Loader, Sat),
+    func(Loader, software_update),
+    flow(Bus, Comms, Loader),
+    carries(Bus, update_package)),
+  rule_desc('IA 0007 01 Update Through Ground Foothold', 1)).
+
+% V2-0478 IA-0007.02 https://sparta.aerospace.org/technique/IA-0007/02/
+interaction_rule(
+  (missionCommandSubmission(Sat, Uplink) :-
+    groundFoothold(Commander, Sat),
+    groundCommandAccess(Commander, Sat),
+    componentOf(Commander, Station),
+    groundRole(Station, Sat, Role),
+    groundPath(Commander,GroundTx,Route),
+    carries(Route, command),
+    componentOf(GroundTx, Station),
+    flow(Uplink, GroundTx, Comms),
+    flowKind(Uplink, uplink),
+    carries(Uplink, command),
+    componentOf(Comms, Sat),
+    link(GroundTx, Comms, Uplink, rf_frame)),
+  rule_desc('IA 0007 02 Command Through Ground Foothold', 1)).
+
+% V2-0479 IA-0002 https://sparta.aerospace.org/technique/IA-0002/
+interaction_rule(
+  (initialAccess(Sat, software_defined_radio) :-
+    initialAccess(Sat, on_orbit_update),
+    componentOf(Radio, Sat),
+    role(Radio, com),
+    func(Radio, software_defined_radio),
+    func(Radio, software_update),
+    componentOf(Comms, Sat),
+    flow(Bus, Comms, Radio),
+    carries(Bus, update_package)),
+  rule_desc('IA 0002 Access SDR Through Update Route', 1)).
+
+% V2-0480 EXF-0006.01 https://sparta.aerospace.org/technique/EXF-0006/01/
+interaction_rule(
+  (exfilPath(Sat, sdr) :-
+    initialAccess(Sat, software_defined_radio),
+    missionCommandSubmission(Sat, Uplink),
+    componentOf(Radio, Sat),
+    func(Radio, software_defined_radio),
+    func(Radio, configuration_write),
+    flow(Downlink, Radio, GroundRx),
+    flowKind(Downlink, downlink),
+    observedDownlink(Sat, Downlink)),
+  rule_desc('EXF 0006 01 Retune Reached Software Defined Radio', 1)).
+
+% V2-0481 PER-0002 https://sparta.aerospace.org/technique/PER-0002/
+interaction_rule(
+  (persistentAccess(Sat, backdoor) :-
+    initialAccess(Sat, on_orbit_update),
+    componentOf(Loader, Sat),
+    func(Loader, software_package_load),
+    func(Loader, persistent_software_load),
+    softwareLoadReach(Sat, Loader),
+    attackerControls(Payload, exploit_tool),
+    toolTargetRole(Payload, software_package)),
+  rule_desc('PER 0002 Retain Backdoor Through Update', 1)).
+
+% V2-0482 EX-0003 https://sparta.aerospace.org/technique/EX-0003/
+interaction_rule(
+  (securityControlChanged(Sat, authentication) :-
+    initialAccess(Sat, on_orbit_update),
+    componentOf(Auth, Sat),
+    role(Auth, authentication),
+    func(Auth, software_update),
+    softwareLoadReach(Sat, Auth)),
+  rule_desc('EX 0003 Patch Authentication Through Update', 1)).
+
+% V2-0483 EX-0013 https://sparta.aerospace.org/technique/EX-0013/
+interaction_rule(
+  (invalidInputLoad(Sat, Comms) :-
+    initialAccess(Sat, rogue_ground),
+    attackerControls(Tx, rf_transmitter),
+    flow(Uplink, GroundTx, Comms),
+    flowKind(Uplink, uplink),
+    componentOf(Comms, Sat),
+    link(Tx, Comms, Uplink, rf_frame)),
+  rule_desc('EX 0013 Flood From Rogue Ground Station', 1)).
+
+% V2-0484 EX-0009.03 https://sparta.aerospace.org/technique/EX-0009/03/
+interaction_rule(
+  (codeExecution(Sat, cots_foss) :-
+    knowledge(Sat, known_weaknesses),
+    cyberCapability(Tool, exploit_tool),
+    toolTargetRole(Tool, cots_foss),
+    componentOf(Unit, Sat),
+    role(Unit, cots_foss),
+    flow(Input, Source, Unit),
+    carries(Input, command),
+    initialAccess(Sat, rogue_entity)),
+  rule_desc('EX 0009 03 Exploit Known Cots Weakness', 1)).
+
+% V2-0485 IA-0011 https://sparta.aerospace.org/technique/IA-0011/
+interaction_rule(
+  (initialAccess(Sat, auxiliary_device) :-
+    initialAccess(Sat, atlo),
+    componentOf(Unit, Sat),
+    hasInterface(Unit, test_debug),
+    attackerControls(Resource, maintenance_tool),
+    physicalOpportunity(Resource, Unit, test_access)),
+  rule_desc('IA 0011 Reach Auxiliary Debug From ATLO', 1)).
+
+% V2-0486 EX-0010.05 https://sparta.aerospace.org/technique/EX-0010/05/
+interaction_rule(
+  (maliciousCodeEffect(Sat, process_injection) :-
+    initialAccess(Sat, auxiliary_device),
+    componentOf(Aux, Sat),
+    hasInterface(Aux, test_debug),
+    flow(Load, Aux, Process),
+    carries(Load, software_update),
+    componentOf(Process, Sat),
+    role(Process, telemetry_handler),
+    attackerControls(Payload, exploit_tool),
+    toolTargetRole(Payload, software_package)),
+  rule_desc('EX 0010 05 Inject Process From Auxiliary Device', 1)).
+
+% V2-0487 EX-0012.06 https://sparta.aerospace.org/technique/EX-0012/06/
+interaction_rule(
+  (onboardValueChanged(Sat, payload_data) :-
+    initialAccess(Sat, auxiliary_device),
+    componentOf(Aux, Sat),
+    flow(Data, Aux, Payload),
+    carries(Data, payload_science),
+    componentOf(Payload, Sat),
+    role(Payload, payload),
+    func(Payload, configuration_write)),
+  rule_desc('EX 0012 06 Alter Payload Data From Auxiliary Device', 1)).
+
+% V2-0488 EX-0004 https://sparta.aerospace.org/technique/EX-0004/
+interaction_rule(
+  (codeAltered(Sat, boot_chain) :-
+    initialAccess(Sat, grappling),
+    componentOf(Boot, Sat),
+    hasInterface(Boot, test_debug),
+    attackerControls(Tool, maintenance_tool),
+    physicalOpportunity(Tool, Boot, test_access),
+    func(Boot, boot_image_load)),
+  rule_desc('EX 0004 Alter Boot Image Through Grapple Access', 1)).
+
+% V2-0489 EX-0012.06 https://sparta.aerospace.org/technique/EX-0012/06/
+interaction_rule(
+  (onboardValueChanged(Sat, payload_data) :-
+    initialAccess(Sat, host_spacecraft),
+    componentOf(Host, Sat),
+    role(Host, cdh),
+    flow(Bus, Host, Payload),
+    carries(Bus, payload_science),
+    componentOf(Payload, Sat),
+    role(Payload, payload),
+    func(Payload, configuration_write)),
+  rule_desc('EX 0012 06 Alter Payload Data From Host Access', 1)).
+
+% V2-0490 IA-0007 https://sparta.aerospace.org/technique/IA-0007/
+interaction_rule(
+  (groundFoothold(Service, Sat) :-
+    initialAccess(Sat, user_segment),
+    asset(UserAsset, user_segment),
+    componentOf(UserService, UserAsset),
+    entryPoint(UserService),
+    groundPath(UserService,Service,Route),
+    attackerControls(Cred, credential),
+    credentialScope(Cred, Service, login),
+    componentOf(Service, Station),
+    groundRole(Station, Sat, Role)),
+  rule_desc('IA 0007 Pivot From User Service To Mission Ground', 1)).
+
+% V2-0491 EXF-0002.01 https://sparta.aerospace.org/technique/EXF-0002/01/
+interaction_rule(
+  (sideChannelData(Sat, power) :-
+    initialAccess(Sat, hosted_payload),
+    componentOf(Payload, Sat),
+    role(Payload, payload),
+    componentOf(Power, Sat),
+    flow(Supply, Power, Payload),
+    carries(Supply, power_state),
+    func(Payload, local_power_monitor)),
+  rule_desc('EXF 0002 01 Observe Supply From Hosted Payload', 1)).
+
+% V2-0492 IA-0010 https://sparta.aerospace.org/technique/IA-0010/
+interaction_rule(
+  (initialAccess(Sat, safe_recovery) :-
+    safeModeInduced(Sat),
+    knowledge(Sat, safe_mode_indicators),
+    missionCommandSubmission(Sat, Uplink),
+    componentOf(Unit, Sat),
+    safeCallable(Unit, safe_recovery)),
+  rule_desc('IA 0010 Time Recovery Access From Indicators', 1)).
+
+% V2-0493 EX-0011 https://sparta.aerospace.org/technique/EX-0011/
+interaction_rule(
+  (safeModeAbused(Sat) :-
+    initialAccess(Sat, safe_recovery),
+    missionCommandSubmission(Sat, Uplink),
+    componentOf(Unit, Sat),
+    safeCallable(Unit, safe_recovery)),
+  rule_desc('EX 0011 Abuse Entered Safe Recovery', 1)).
+
+% V2-0494 EX-0012.07 https://sparta.aerospace.org/technique/EX-0012/07/
+interaction_rule(
+  (onboardValueChanged(Sat, propulsion) :-
+    safeModeAbused(Sat),
+    missionCommandSubmission(Sat, Uplink),
+    writableUnit(Sat, Propulsion),
+    role(Propulsion, propulsion),
+    safeCallable(Propulsion, propulsion_parameter_edit)),
+  rule_desc('EX 0012 07 Edit Propulsion In Safe Recovery', 1)).
+
+% V2-0495 EX-0010 https://sparta.aerospace.org/technique/EX-0010/
+interaction_rule(
+  (malwareInstalled(Sat) :-
+    safeModeAbused(Sat),
+    missionCommandSubmission(Sat, Uplink),
+    componentOf(Loader, Sat),
+    safeCallable(Loader, software_package_load),
+    softwareLoadReach(Sat, Loader),
+    attackerControls(Payload, exploit_tool),
+    toolTargetRole(Payload, software_package)),
+  rule_desc('EX 0010 Load Payload In Safe Recovery', 1)).
+
+% V2-0496 IA-0006 https://sparta.aerospace.org/technique/IA-0006/
+interaction_rule(
+  (initialAccess(Sat, hosted_payload) :-
+    initialAccess(Sat, collaborator),
+    groundCommandAccess(Commander, Sat),
+    groundPath(Commander,GroundTx,Route),
+    carries(Route, command),
+    componentOf(Comms, Sat),
+    componentOf(Payload, Sat),
+    role(Payload, payload),
+    flow(Uplink, GroundTx, Comms),
+    carries(Uplink, command),
+    link(GroundTx, Comms, Uplink, rf_frame),
+    flow(Bus, Comms, Payload),
+    carries(Bus, command)),
+  rule_desc('IA 0006 Command Hosted Payload Through Partner', 1)).
+
+% V2-0497 LM-0003 https://sparta.aerospace.org/technique/LM-0003/
+interaction_rule(
+  (lateralReach(TargetSat, TargetComms) :-
+    initialAccess(TargetSat, rogue_spacecraft),
+    flow(Crosslink, NeighborComms, TargetComms),
+    flowKind(Crosslink, crosslink),
+    componentOf(TargetComms, TargetSat),
+    flowProtection(Crosslink, source_auth, not_used)),
+  rule_desc('LM 0003 Pivot From Rogue Crosslink Neighbor', 1)).
+
+% V2-0498 IA-0001.03 https://sparta.aerospace.org/technique/IA-0001/03/
+interaction_rule(
+  (supplyChainPoisoned(Sat, hardware) :-
+    initialAccess(Sat, vendor),
+    initialMode(Sat, pre_launch),
+    componentOf(Unit, Sat),
+    hasInterface(Unit, test_debug),
+    attackerControls(Tool, maintenance_tool),
+    physicalOpportunity(Tool, Unit, test_access)),
+  rule_desc('IA 0001 03 Alter Hardware Through Vendor Entry', 1)).
+
+% V2-0499 DE-0001 https://sparta.aerospace.org/technique/DE-0001/
+interaction_rule(
+  (evasionEffect(Sat, fault_management) :-
+    maliciousCodeEffect(Sat, process_injection),
+    componentOf(Process, Sat),
+    role(Process, telemetry_handler),
+    flow(Status, Process, Fdir),
+    carries(Status, status_event),
+    componentOf(Fdir, Sat),
+    func(Fdir, watchdog_fdir)),
+  rule_desc('DE 0001 Suppress Fault Management From Injected Process', 1)).
+
+% V2-0500 IMP-0007 https://sparta.aerospace.org/technique/IMP-0007/
+interaction_rule(
+  (impact(Sat, 'IMP-0007') :-
+    busReplay(Sat, Target),
+    componentOf(Target, Sat),
+    func(Target, native_actuation),
+    flow(Bus, Source, Target),
+    carries(Bus, bus_frame),
+    flowProtection(Bus, bus_source_auth, not_used)),
+  rule_desc('IMP 0007 Repeat Native Bus Action', 1)).
+
+% V2-0501 EX-0001.01 https://sparta.aerospace.org/technique/EX-0001/01/
+interaction_rule(
+  (safeModeInduced(Sat) :-
+    replaySubmitted(Sat, Uplink),
+    carries(Uplink, safing_command),
+    flow(Uplink, GroundTx, Comms),
+    componentOf(Comms, Sat),
+    flow(Bus, Comms, Fdir),
+    carries(Bus, command),
+    componentOf(Fdir, Sat),
+    func(Fdir, commanded_safing),
+    initialMode(Sat, operational)),
+  rule_desc('EX 0001 01 Replay Safing Command', 1)).
+
+% V2-0502 EX-0012.03 https://sparta.aerospace.org/technique/EX-0012/03/
+interaction_rule(
+  (onboardValueChanged(Sat, configuration_record) :-
+    writableUnit(Sat, Store),
+    role(Store, file_system),
+    stores(Store, configuration_record, Sat)),
+  rule_desc('EX 0012 03 Write Onboard Configuration Record', 1)).
+
+% V2-0503 IMP-0009 https://sparta.aerospace.org/technique/IMP-0009/
+interaction_rule(
+  (impact(Sat, 'IMP-0009') :-
+    onboardValueChanged(Sat, configuration_record)),
+  rule_desc('IMP 0009 Change Memory Configuration Record', 1)).
+
+% V2-0504 EX-0012.03 https://sparta.aerospace.org/technique/EX-0012/03/
+interaction_rule(
+  (onboardValueChanged(Sat, payload_data) :-
+    writableUnit(Sat, Store),
+    role(Store, file_system),
+    stores(Store, payload_science, Sat)),
+  rule_desc('EX 0012 03 Write Onboard Mission Data', 1)).
+
+% V2-0505 EX-0012.03 https://sparta.aerospace.org/technique/EX-0012/03/
+interaction_rule(
+  (codeAltered(Sat, flight_software) :-
+    writableUnit(Sat, Store),
+    role(Store, file_system),
+    stores(Store, executable_image, Sat),
+    componentOf(Loader, Sat),
+    func(Loader, software_package_load),
+    flow(ImageFlow, Store, Loader),
+    carries(ImageFlow, executable_image)),
+  rule_desc('EX 0012 03 Overwrite Executable Image', 1)).
+
+% V2-0506 EX-0012.02 https://sparta.aerospace.org/technique/EX-0012/02/
+interaction_rule(
+  (commandFlowDisrupted(Sat) :-
+    writableUnit(Sat, Cdh),
+    role(Cdh, cdh),
+    func(Cdh, command_route_update),
+    flow(CommandFlow, Cdh, Target),
+    carries(CommandFlow, command),
+    componentOf(Target, Sat)),
+  rule_desc('EX 0012 02 Disrupt Command Route Table', 1)).
+
+% V2-0507 DE-0003.03 https://sparta.aerospace.org/technique/DE-0003/03/
+interaction_rule(
+  (commandFlowDisrupted(Sat) :-
+    writableUnit(Sat, Radio),
+    role(Radio, com),
+    func(Radio, receiver_enable_control),
+    flow(Uplink, GroundTx, Radio),
+    flowKind(Uplink, uplink),
+    carries(Uplink, command)),
+  rule_desc('DE 0003 03 Disable Command Receiver', 1)).
+
+% V2-0508 DE-0003.06 https://sparta.aerospace.org/technique/DE-0003/06/
+interaction_rule(
+  (telemetryHidden(Sat, any) :-
+    writableUnit(Sat, Radio),
+    role(Radio, com),
+    func(Radio, telemetry_mode),
+    flow(Downlink, Radio, GroundRx),
+    flowKind(Downlink, downlink),
+    carries(Downlink, telemetry)),
+  rule_desc('DE 0003 06 Suppress Downlink Mode', 1)).
+
+% V2-0509 EX-0012.10 https://sparta.aerospace.org/technique/EX-0012/10/
+interaction_rule(
+  (commandFlowDisrupted(Sat) :-
+    writableUnit(Sat, Cdh),
+    role(Cdh, cdh),
+    func(Cdh, command_dispatch_update),
+    flow(CommandFlow, Cdh, Target),
+    carries(CommandFlow, command),
+    componentOf(Target, Sat)),
+  rule_desc('EX 0012 10 Disrupt Command Dispatch', 1)).
+
+% V2-0510 IMP-0011 https://sparta.aerospace.org/technique/IMP-0011/
+interaction_rule(
+  (impact(Sat, 'IMP-0011') :-
+    commandFlowDisrupted(Sat)),
+  rule_desc('IMP 0011 Change Command Flow After Dispatch Edit', 1)).
+
+% V2-0511 EX-0003 https://sparta.aerospace.org/technique/EX-0003/
+interaction_rule(
+  (codeAltered(Sat, flight_software) :-
+    writableUnit(Sat, Auth),
+    role(Auth, authentication),
+    func(Auth, flight_binary_patch)),
+  rule_desc('EX 0003 Patch Flight Authentication Binary', 1)).
+
+% V2-0512 IA-0002 https://sparta.aerospace.org/technique/IA-0002/
+interaction_rule(
+  (codeAltered(Sat, programmable_logic) :-
+    initialAccess(Sat, software_defined_radio),
+    componentOf(Radio, Sat),
+    role(Radio, com),
+    func(Radio, programmable_logic_load)),
+  rule_desc('IA 0002 Load Reconfigured Radio Bitstream', 1)).
+
+% V2-0513 PER-0001 https://sparta.aerospace.org/technique/PER-0001/
+interaction_rule(
+  (codeAltered(Sat, boot_chain) :-
+    persistentAccess(Sat, memory),
+    componentOf(Boot, Sat),
+    func(Boot, boot_image_load),
+    componentOf(Store, Sat),
+    stores(Store, boot_image, Sat)),
+  rule_desc('PER 0001 Retain Altered Boot Implementation', 1)).
+
+% V2-0514 IMP-0012 https://sparta.aerospace.org/technique/IMP-0012/
+interaction_rule(
+  (impact(Sat, 'IMP-0012') :-
+    persistentAccess(Sat, backdoor),
+    persistentAccess(Sat, software_backdoor)),
+  rule_desc('IMP 0012 Retain Software Backdoor Implementation', 1)).
+
+% V2-0515 EXF-0006.01 https://sparta.aerospace.org/technique/EXF-0006/01/
+interaction_rule(
+  (codeAltered(Sat, programmable_logic) :-
+    initialAccess(Sat, software_defined_radio),
+    componentOf(Radio, Sat),
+    role(Radio, com),
+    func(Radio, dsp_chain_load),
+    exfilPath(Sat, sdr)),
+  rule_desc('EXF 0006 01 Replace SDR Processing Chain', 1)).
+
+% V2-0516 EX-0001.02 https://sparta.aerospace.org/technique/EX-0001/02/
+interaction_rule(
+  (busReplayBurst(Sat, Target) :-
+    busReplay(Sat, Target),
+    componentOf(Target, Sat),
+    func(Target, finite_bus_queue)),
+  rule_desc('EX 0001 02 Repeat Bus Replay At High Rate', 1)).
+
+% V2-0517 IMP-0013 https://sparta.aerospace.org/technique/IMP-0013/
+interaction_rule(
+  (impact(Sat, 'IMP-0013') :-
+    busReplayBurst(Sat, Target)),
+  rule_desc('IMP 0013 Exhaust Bus Queue Through Replay', 1)).
+
+% V2-0518 EX-0001.01 https://sparta.aerospace.org/technique/EX-0001/01/
+interaction_rule(
+  (replayCommandBurst(Sat, Uplink) :-
+    replaySubmitted(Sat, Uplink),
+    flow(Uplink, GroundTx, Comms),
+    componentOf(Comms, Sat),
+    func(Comms, finite_command_queue)),
+  rule_desc('EX 0001 01 Repeat Captured Command At High Rate', 1)).
+
+% V2-0519 IMP-0013 https://sparta.aerospace.org/technique/IMP-0013/
+interaction_rule(
+  (impact(Sat, 'IMP-0013') :-
+    replayCommandBurst(Sat, Uplink)),
+  rule_desc('IMP 0013 Congest Receiver With Replayed Commands', 1)).
+
+% V2-0520 EX-0012.04 https://sparta.aerospace.org/technique/EX-0012/04/
+interaction_rule(
+  (resourceLoad(Sat, subscriber_fanout) :-
+    writableUnit(Sat, Cdh),
+    role(Cdh, cdh),
+    func(Cdh, high_fanout_subscribers)),
+  rule_desc('EX 0012 04 Expand Subscriber Fanout', 1)).
+
+% V2-0521 EX-0012.05 https://sparta.aerospace.org/technique/EX-0012/05/
+interaction_rule(
+  (resourceLoad(Sat, schedule_recompute) :-
+    writableUnit(Sat, Cdh),
+    role(Cdh, cdh),
+    func(Cdh, rapid_schedule_recompute)),
+  rule_desc('EX 0012 05 Force Rapid Schedule Recompute', 1)).
+
+% V2-0522 IMP-0013 https://sparta.aerospace.org/technique/IMP-0013/
+interaction_rule(
+  (impact(Sat, 'IMP-0013') :-
+    resourceLoad(Sat, subscriber_fanout)),
+  rule_desc('IMP 0013 Consume Onboard Processing Capacity', 1)).
+
+% V2-0523 IMP-0013 https://sparta.aerospace.org/technique/IMP-0013/
+interaction_rule(
+  (impact(Sat, 'IMP-0013') :-
+    resourceLoad(Sat, schedule_recompute)),
+  rule_desc('IMP 0013 Consume Onboard Processing Capacity', 1)).
+
+% V2-0524 IMP-0009 https://sparta.aerospace.org/technique/IMP-0009/
+interaction_rule(
+  (impact(Sat, 'IMP-0009') :-
+    evasionEffect(Sat, fault_management),
+    onboardValueChanged(Sat, watchdog)),
+  rule_desc('IMP 0009 Change Fault Management Parameters', 1)).
+
+% V2-0525 IMP-0012 https://sparta.aerospace.org/technique/IMP-0012/
+interaction_rule(
+  (impact(Sat, 'IMP-0012') :-
+    evasionEffect(Sat, fault_management),
+    codeAltered(Sat, flight_software)),
+  rule_desc('IMP 0012 Patch Fault Management Implementation', 1)).
+
+% V2-0526 DE-0001 https://sparta.aerospace.org/technique/DE-0001/
+interaction_rule(
+  (telemetryHidden(Sat, any) :-
+    evasionEffect(Sat, fault_management),
+    componentOf(Fdir, Sat),
+    func(Fdir, fault_publisher_suppression),
+    flow(Status, Fdir, Comms),
+    carries(Status, status_event),
+    componentOf(Comms, Sat)),
+  rule_desc('DE 0001 Mute Fault Publisher', 1)).
+
+% V2-0527 DE-0003.04 https://sparta.aerospace.org/technique/DE-0003/04/
+interaction_rule(
+  (commandFlowDisrupted(Sat) :-
+    evasionValueChanged(Sat, receiver_strength),
+    componentOf(Radio, Sat),
+    role(Radio, com),
+    func(Radio, agc_receive_disable),
+    flow(Uplink, GroundTx, Radio),
+    flowKind(Uplink, uplink),
+    carries(Uplink, command)),
+  rule_desc('DE 0003 04 Desensitize Command Receiver', 1)).
+
+% V2-0528 DE-0003.13 https://sparta.aerospace.org/technique/DE-0003/13/
+interaction_rule(
+  (telemetryHidden(Sat, any) :-
+    evasionValueChanged(Sat, trusted_reporting),
+    componentOf(Process, Sat),
+    role(Process, telemetry_handler),
+    func(Process, telemetry_suppression),
+    flow(Status, Process, Comms),
+    carries(Status, status_event),
+    componentOf(Comms, Sat)),
+  rule_desc('DE 0003 13 Suppress Trusted Telemetry Handler', 1)).
+
+% V2-0529 EX-0007 https://sparta.aerospace.org/technique/EX-0007/
+interaction_rule(
+  (onboardValueChanged(Sat, register) :-
+    attackerControls(Source, emp_asset),
+    componentOf(Unit, Sat),
+    role(Unit, register_bank),
+    physicalOpportunity(Source, Unit, emp_exposure)),
+  rule_desc('EX 0007 Upset Configuration Register', 1)).
+
+% V2-0530 EX-0007 https://sparta.aerospace.org/technique/EX-0007/
+interaction_rule(
+  (onboardValueChanged(Sat, payload_data) :-
+    attackerControls(Source, emp_asset),
+    componentOf(Unit, Sat),
+    role(Unit, file_system),
+    physicalOpportunity(Source, Unit, emp_exposure),
+    stores(Unit, payload_science, Sat)),
+  rule_desc('EX 0007 Upset Stored Mission Data', 1)).
+
+% V2-0531 EX-0007 https://sparta.aerospace.org/technique/EX-0007/
+interaction_rule(
+  (codeAltered(Sat, programmable_logic) :-
+    attackerControls(Source, emp_asset),
+    componentOf(Unit, Sat),
+    role(Unit, programmable_logic),
+    physicalOpportunity(Source, Unit, emp_exposure)),
+  rule_desc('EX 0007 Upset Programmable Logic', 1)).
+
+% V2-0532 EX-0012.01 https://sparta.aerospace.org/technique/EX-0012/01/
+interaction_rule(
+  (spoofedInput(Sat, sensor_data) :-
+    writableUnit(Sat, Register),
+    role(Register, register_bank),
+    func(Register, sensor_data_register)),
+  rule_desc('EX 0012 01 Write Sensor Data Register', 1)).
+
+% V2-0533 EX-0005.02 https://sparta.aerospace.org/technique/EX-0005/02/
+interaction_rule(
+  (hardwareEffect(Sat, boot_mode) :-
+    writableUnit(Sat, Unit),
+    func(Unit, maintenance_command),
+    func(Unit, boot_mode_select)),
+  rule_desc('EX 0005 02 Select Hardware Boot Mode', 1)).
+
+% V2-0534 IMP-0008 https://sparta.aerospace.org/technique/IMP-0008/
+interaction_rule(
+  (impact(Sat, 'IMP-0008') :-
+    hardwareEffect(Sat, boot_mode)),
+  rule_desc('IMP 0008 Change Hardware Boot Mode', 1)).
+
+% V2-0535 EX-0005.02 https://sparta.aerospace.org/technique/EX-0005/02/
+interaction_rule(
+  (onboardValueChanged(Sat, calibration) :-
+    writableUnit(Sat, Unit),
+    func(Unit, maintenance_command),
+    func(Unit, persistent_calibration)),
+  rule_desc('EX 0005 02 Change Hardware Calibration', 1)).
+
+% V2-0536 IMP-0009 https://sparta.aerospace.org/technique/IMP-0009/
+interaction_rule(
+  (impact(Sat, 'IMP-0009') :-
+    onboardValueChanged(Sat, calibration)),
+  rule_desc('IMP 0009 Change Persistent Calibration', 1)).
+
+% V2-0537 EX-0005.02 https://sparta.aerospace.org/technique/EX-0005/02/
+interaction_rule(
+  (onboardValueChanged(Sat, clock) :-
+    writableUnit(Sat, Clock),
+    role(Clock, clock),
+    func(Clock, maintenance_command),
+    func(Clock, timing_source_select)),
+  rule_desc('EX 0005 02 Switch Hardware Timing Source', 1)).
+
+% V2-0538 RD-0005.04 https://sparta.aerospace.org/technique/RD-0005/04/
+interaction_rule(
+  (attackerControls(Resource, pnt_spoofer) :-
+    procurementOption(Resource, Provider, pnt_spoofer)),
+  rule_desc('RD 0005 04 Acquire Pnt Spoofing Asset', 1)).
+
+% V2-0539 RD-0005.02 https://sparta.aerospace.org/technique/RD-0005/02/
+interaction_rule(
+  (attackerControls(Resource, emp_asset) :-
+    procurementOption(Resource, Provider, emp_asset)),
+  rule_desc('RD 0005 02 Acquire Electromagnetic Pulse Asset', 1)).
+
+% V2-0540 EX-0007 https://sparta.aerospace.org/technique/EX-0007/
+interaction_rule(
+  (hardwareEffect(Sat, single_event_upset) :-
+    physicalEffectOn(Sat, Unit, emp_exposure),
+    componentOf(Unit, Sat),
+    func(Unit, seu_sensitive)),
+  rule_desc('EX 0007 Induce Upset After Emp Exposure', 1)).
+
+% V2-0541 RD-0005.03 https://sparta.aerospace.org/technique/RD-0005/03/
+interaction_rule(
+  (attackerControls(Resource, satellite) :-
+    procurementOption(Resource, Provider, coorbital_satellite)),
+  rule_desc('RD 0005 03 Acquire Coorbital Kinetic Vehicle', 1)).
+
+% V2-0542 IA-0007.02 https://sparta.aerospace.org/technique/IA-0007/02/
+interaction_rule(
+  (missionCommandSubmission(Sat, Uplink) :-
+    persistentGroundAccess(Service, Sat),
+    groundCommandAccess(Service, Sat),
+    componentOf(Service, Station),
+    groundRole(Station, Sat, Role),
+    groundPath(Service,GroundTx,Route),
+    carries(Route, command),
+    componentOf(GroundTx, Station),
+    flow(Uplink, GroundTx, Comms),
+    flowKind(Uplink, uplink),
+    carries(Uplink, command),
+    componentOf(Comms, Sat),
+    link(GroundTx, Comms, Uplink, rf_frame)),
+  rule_desc('IA 0007 02 Submit Command From Persistent Ground Session', 1)).
+
+% V2-0543 IA-0005.01 https://sparta.aerospace.org/technique/IA-0005/01/
+interaction_rule(
+  (recoveredKey(Sat, AuthFlow, emanations) :-
+    initialAccess(Sat, proximity_emanations),
+    sideChannelObservable(Observer, Processor, em),
+    componentOf(Processor, Sat),
+    authProcessorFor(Processor, AuthFlow)),
+  rule_desc('IA 0005 01 Recover Authentication Key From Emanations', 1)).
+
+% V2-0544 RD-0003.02 https://sparta.aerospace.org/technique/RD-0003/02/
+interaction_rule(
+  (attackerKeyForFlow(Sat, AuthFlow) :-
+    recoveredKey(Sat, AuthFlow, emanations)),
+  rule_desc('RD 0003 02 Acquire Key From Emanations', 1)).
+
+% V2-0545 EX-0015 https://sparta.aerospace.org/technique/EX-0015/
+interaction_rule(
+  (recoveredKey(Sat, AuthFlow, side_channel) :-
+    sideChannelData(Sat, em),
+    sideChannelObservable(Observer, Processor, em),
+    componentOf(Processor, Sat),
+    authProcessorFor(Processor, AuthFlow)),
+  rule_desc('EX 0015 Recover Authentication Key From Side Channel', 1)).
+
+% V2-0546 RD-0003.02 https://sparta.aerospace.org/technique/RD-0003/02/
+interaction_rule(
+  (attackerKeyForFlow(Sat, AuthFlow) :-
+    recoveredKey(Sat, AuthFlow, side_channel)),
+  rule_desc('RD 0003 02 Acquire Key From Side Channel', 1)).
+
+% V2-0547 EXF-0002.02 https://sparta.aerospace.org/technique/EXF-0002/02/
+interaction_rule(
+  (recoveredKey(Sat, AuthFlow, em) :-
+    sideChannelData(Sat, em),
+    sideChannelObservable(Observer, Processor, em),
+    componentOf(Processor, Sat),
+    authProcessorFor(Processor, AuthFlow)),
+  rule_desc('EXF 0002 02 Recover Authentication Key From Em', 1)).
+
+% V2-0548 RD-0003.02 https://sparta.aerospace.org/technique/RD-0003/02/
+interaction_rule(
+  (attackerKeyForFlow(Sat, AuthFlow) :-
+    recoveredKey(Sat, AuthFlow, em)),
+  rule_desc('RD 0003 02 Acquire Key From Em', 1)).
+
+% V2-0549 EXF-0005 https://sparta.aerospace.org/technique/EXF-0005/
+interaction_rule(
+  (recoveredKey(Sat, AuthFlow, proximity) :-
+    sideChannelData(Sat, proximity),
+    sideChannelObservable(Observer, Processor, em),
+    componentOf(Processor, Sat),
+    authProcessorFor(Processor, AuthFlow)),
+  rule_desc('EXF 0005 Recover Authentication Key From Proximity', 1)).
+
+% V2-0550 RD-0003.02 https://sparta.aerospace.org/technique/RD-0003/02/
+interaction_rule(
+  (attackerKeyForFlow(Sat, AuthFlow) :-
+    recoveredKey(Sat, AuthFlow, proximity)),
+  rule_desc('RD 0003 02 Acquire Key From Proximity', 1)).
+
+% V2-0551 RD-0003.02 https://sparta.aerospace.org/technique/RD-0003/02/
+interaction_rule(
+  (attackerKeyMaterial(Sat) :-
+    attackerKeyForFlow(Sat, AuthFlow)),
+  rule_desc('RD 0003 02 Classify Recovered Key Material', 1)).
+
+% V2-0552 LM-0007 https://sparta.aerospace.org/technique/LM-0007/
+interaction_rule(
+  (lateralReach(Sat, Payload) :-
+    uplinkContactWithKey(Sat, Uplink, Comms),
+    onboardCommandDelivery(Sat, Comms, Gateway),
+    role(Gateway, cdh),
+    onboardCommandDelivery(Sat, Gateway, Payload),
+    role(Payload, payload)),
+  rule_desc('LM 0007 Traverse Payload With Recovered Key', 1)).
+
+% V2-0553 PER-0005 https://sparta.aerospace.org/technique/PER-0005/
+interaction_rule(
+  (persistentAccess(Sat, credentialed_command) :-
+    uplinkContactWithKey(Sat, Uplink, Comms)),
+  rule_desc('PER 0005 Retain Recovered Command Key', 1)).
+
+% V2-0554 HELPER https://github.com/risksense/mulval/blob/master/kb/interaction_rules.P
+interaction_rule(
+  (dataPath(From, To, Kind) :-
+    flow(Flow, From, To),
+    carries(Flow, Kind)),
+  rule_desc('Carry Data Along Direct Flow', 1)).
+
+% V2-0555 HELPER https://github.com/risksense/mulval/blob/master/kb/interaction_rules.P
+interaction_rule(
+  (dataPath(From, To, Kind) :-
+    flow(Flow, From, Via),
+    carries(Flow, Kind),
+    dataPath(Via, To, Kind)),
+  rule_desc('Carry Data Along Routed Flow', 1)).
+
+% V2-0556 EXF-0003.02 https://sparta.aerospace.org/technique/EXF-0003/02/
+interaction_rule(
+  (capturedTraffic(Sat, Uplink, command) :-
+    observedDownlink(Sat, Downlink),
+    carries(Downlink, accepted_command_pdu),
+    records(Store, Uplink, accepted_command_pdu),
+    stores(Store, accepted_command_pdu, Sat),
+    componentOf(Store, Sat),
+    dataPath(Store, Comms, accepted_command_pdu),
+    flow(Downlink, Comms, GroundRx),
+    componentOf(Comms, Sat)),
+  rule_desc('EXF 0003 02 Capture Full Command Echo', 1)).
+
+% V2-0557 IA-0001.02 https://sparta.aerospace.org/technique/IA-0001/02/
+interaction_rule(
+  (poisonedPackageStore(Sat, Store) :-
+    initialMode(Sat, pre_launch),
+    serviceWriteAccess(Store, Sat),
+    stores(Store, update_package, Sat)),
+  rule_desc('IA 0001 02 Poison Package At Source Store', 1)).
+
+% V2-0558 IA-0001.02 https://sparta.aerospace.org/technique/IA-0001/02/
+interaction_rule(
+  (compromisedSoftwareModule(Sat, Module) :-
+    poisonedPackageStore(Sat, Store),
+    dataPath(Store, Module, update_package),
+    componentOf(Module, Sat),
+    role(Module, software_module),
+    func(Module, software_package_load)),
+  rule_desc('IA 0001 02 Deliver Poisoned Package To Module', 1)).
+
+% V2-0559 EX-0010 https://sparta.aerospace.org/technique/EX-0010/
+interaction_rule(
+  (malwareInstalled(Sat) :-
+    compromisedSoftwareModule(Sat, Module)),
+  rule_desc('EX 0010 Run Poisoned Software Module', 1)).
+
+% V2-0560 DE-0012 https://sparta.aerospace.org/technique/DE-0012/
+interaction_rule(
+  (evasionEffect(Sat, component_collusion) :-
+    compromisedSoftwareModule(Sat, First),
+    compromisedSoftwareModule(Sat, Second),
+    flow(Bus, First, Second),
+    carries(Bus, bus_frame),
+    distinctUnit(First, Second)),
+  rule_desc('DE 0012 Coordinate Two Poisoned Modules', 1)).
+
+% V2-0561 DE-0012 https://sparta.aerospace.org/technique/DE-0012/
+interaction_rule(
+  (evasionEffect(Sat, component_collusion) :-
+    timedExecution(Sat, geofence),
+    compromisedSoftwareModule(Sat, First),
+    compromisedSoftwareModule(Sat, Second),
+    flow(Bus, First, Second),
+    carries(Bus, bus_frame),
+    distinctUnit(First, Second)),
+  rule_desc('DE 0012 Trigger Module Collusion At Geofence', 1)).
+
+% V2-0562 EXF-0003.02 https://sparta.aerospace.org/technique/EXF-0003/02/
+interaction_rule(
+  (capturedTraffic(Sat, Downlink, payload_science) :-
+    evasionEffect(Sat, component_collusion),
+    compromisedSoftwareModule(Sat, ActionModule),
+    flow(Feed, ActionModule, Comms),
+    carries(Feed, payload_science),
+    componentOf(Comms, Sat),
+    flow(Downlink, Comms, GroundRx),
+    flowKind(Downlink, downlink),
+    carries(Downlink, payload_science),
+    observedDownlink(Sat, Downlink)),
+  rule_desc('EXF 0003 02 Capture Colluding Module Downlink', 1)).
+
+% V2-0563 EXF-0003.02 https://sparta.aerospace.org/technique/EXF-0003/02/
+interaction_rule(
+  (capturedTraffic(Sat, Downlink, telemetry) :-
+    evasionEffect(Sat, component_collusion),
+    compromisedSoftwareModule(Sat, ActionModule),
+    flow(Feed, ActionModule, Comms),
+    carries(Feed, telemetry),
+    componentOf(Comms, Sat),
+    flow(Downlink, Comms, GroundRx),
+    flowKind(Downlink, downlink),
+    carries(Downlink, telemetry),
+    observedDownlink(Sat, Downlink)),
+  rule_desc('EXF 0003 02 Capture Colluding Module Downlink', 1)).
+
+% V2-0564 EX-0005.01 https://sparta.aerospace.org/technique/EX-0005/01/
+interaction_rule(
+  (busSequenceAltered(Sat, Bus) :-
+    hardwareFlawAttempt(Sat, Controller),
+    func(Controller, bus_arbitration),
+    flow(Bus, Controller, Target),
+    flowKind(Bus, intra_segment),
+    carries(Bus, command),
+    componentOf(Target, Sat)),
+  rule_desc('EX 0005 01 Reorder Internal Bus Commands', 1)).
+
+% V2-0565 IMP-0011 https://sparta.aerospace.org/technique/IMP-0011/
+interaction_rule(
+  (impact(Sat, 'IMP-0011') :-
+    busSequenceAltered(Sat, Bus)),
+  rule_desc('IMP 0011 Reorder Internal Command Flow', 1)).
+
+% V2-0567 HELPER https://github.com/risksense/mulval/blob/master/kb/interaction_rules.P
+interaction_rule(
+  (uplinkContactWithKey(Sat, Uplink, Comms) :-
+    attackerKeyForFlow(Sat, Uplink),
+    flowKind(Uplink, uplink),
+    flowProtection(Uplink, source_auth, used),
+    flow(Uplink, GroundTx, Comms),
+    componentOf(Comms, Sat),
+    attackerControls(Tx, rf_transmitter),
+    link(Tx, Comms, Uplink, rf_frame)),
+  rule_desc('Check Uplink Contact And Key Scope', 1)).
+
+% V2-0568 HELPER https://github.com/risksense/mulval/blob/master/kb/interaction_rules.P
+interaction_rule(
+  (onboardCommandDelivery(Sat, From, To) :-
+    componentOf(From, Sat),
+    componentOf(To, Sat),
+    flow(Flow, From, To),
+    carries(Flow, command)),
+  rule_desc('Check Direct Onboard Command Flow', 1)).
+
+% V2-0569 HELPER https://github.com/risksense/mulval/blob/master/kb/interaction_rules.P
+interaction_rule(
+  (onboardCommandDelivery(Sat, From, To) :-
+    componentOf(From, Sat),
+    componentOf(To, Sat),
+    onboardCommandRoute(Sat, From, To, Route)),
+  rule_desc('Check Onboard Command Relay Route', 1)).
+
+% V2-0570 HELPER https://github.com/risksense/mulval/blob/master/kb/interaction_rules.P
+interaction_rule(
+  (authenticatedAt(Cred, Node) :-
+    entryPoint(Node),
+    attackerControls(Cred, credential),
+    credentialScope(Cred, Node, login)),
+  rule_desc('Log In At Entry', 1)).
+
+% V2-0571 HELPER https://github.com/risksense/mulval/blob/master/kb/interaction_rules.P
+interaction_rule(
+  (authenticatedAt(Cred, Node) :-
+    groundRoute(Entry, Node),
+    attackerControls(Cred, credential),
+    credentialScope(Cred, Node, login)),
+  rule_desc('Log In At Reachable Ground Service', 1)).
+
+% V2-0572 HELPER https://github.com/risksense/mulval/blob/master/kb/interaction_rules.P
+interaction_rule(
+  (authenticatedAt(Cred, Node) :-
+    groundCredentialMove(From, Node),
+    attackerControls(Cred, credential),
+    credentialScope(Cred, Node, login)),
+  rule_desc('Log In After Ground Session Move', 1)).
+
+% V2-0573 HELPER https://github.com/risksense/mulval/blob/master/kb/interaction_rules.P
+interaction_rule(
+  (groundCredentialMove(Gateway, Next) :-
+    authenticatedAt(Cred, Gateway),
+    groundSessionScope(Cred, Gateway, Next),
+    flow(Flow, Gateway, Next),
+    componentOf(Gateway, FromStation),
+    asset(FromStation, ground_station),
+    componentOf(Next, ToStation),
+    asset(ToStation, ground_station)),
+  rule_desc('Move Through Direct Ground Flow', 1)).
+
+% V2-0574 HELPER https://github.com/risksense/mulval/blob/master/kb/interaction_rules.P
+interaction_rule(
+  (groundCredentialMove(Gateway, Next) :-
+    authenticatedAt(Cred, Gateway),
+    groundSessionScope(Cred, Gateway, Next),
+    groundPath(Gateway,Next,Route),
+    componentOf(Gateway, FromStation),
+    asset(FromStation, ground_station),
+    componentOf(Next, ToStation),
+    asset(ToStation, ground_station)),
+  rule_desc('Move Through Calculated Ground Route', 1)).
+
+% V2-0575 LM-0007 https://sparta.aerospace.org/technique/LM-0007/
+interaction_rule(
+  (groundLateralReach(Gateway, Next) :-
+    groundCredentialMove(Gateway, Next)),
+  rule_desc('LM 0007 Traverse Ground Service With Scoped Session', 1)).
+
+% V2-0576 IA-0007 https://sparta.aerospace.org/technique/IA-0007/
+interaction_rule(
+  (groundFoothold(Service, Target) :-
+    groundLateralReach(Gateway, Service),
+    dataPath(Service, Target, command),
+    componentOf(Target, UserAsset),
+    asset(UserAsset, user_segment)),
+  rule_desc('IA 0007 Enter Reached Ground Service', 1)).
+
+% V2-0577 LM-0007 https://sparta.aerospace.org/technique/LM-0007/
+interaction_rule(
+  (lateralReach(Sat, Service) :-
+    authenticatedAt(Cred, Service),
+    groundRoute(Entry, Service),
+    componentOf(Service, Station),
+    groundRole(Station, Sat, Role)),
+  rule_desc('LM 0007 Enter Reachable Ground Service With Credential', 1)).
+
+% V2-0578 RD-0004.02 https://sparta.aerospace.org/technique/RD-0004/02/
+interaction_rule(
+  (payloadStaged(Target, Service, wiper) :-
+    groundFoothold(Service, Target),
+    cyberCapability(Payload, wiper)),
+  rule_desc('RD 0004 02 Stage Wiper With Ground Foothold', 1)).
+
+% V2-0579 RD-0003.01 https://sparta.aerospace.org/technique/RD-0003/01/
+interaction_rule(
+  (cyberCapability(Payload, wiper) :-
+    attackerControls(Payload, wiper)),
+  rule_desc('RD 0003 01 Obtain Wiper Payload', 1)).
+
+% V2-0580 EX-0010.02 https://sparta.aerospace.org/technique/EX-0010/02/
+interaction_rule(
+  (maliciousCodeEffect(Target, wiper) :-
+    payloadStaged(Target, _Service, wiper),
+    func(Target, management_payload_execution)),
+  rule_desc('EX 0010 02 Run Staged Wiper By Management Command', 1)).
+
+% V2-0581 IA-0009.03 https://sparta.aerospace.org/technique/IA-0009/03/
+interaction_rule(
+  (initialAccess(GroundDomain, user_segment) :-
+    entryPoint(Entry),
+    componentOf(Entry, UserSegment),
+    asset(UserSegment, user_segment),
+    groundPath(Entry, ControlService, Route),
+    carries(Route, user_request),
+    componentOf(ControlService, GroundDomain),
+    asset(GroundDomain, ground_service),
+    func(ControlService, control_plane_input)),
+  rule_desc('IA 0009 03 Enter Ground Control Service From User Segment', 1)).
+
+% V2-0582 EX-0013 https://sparta.aerospace.org/technique/EX-0013/
+interaction_rule(
+  (flooding(GroundDomain, ControlService) :-
+    initialAccess(GroundDomain, user_segment),
+    entryPoint(Entry),
+    componentOf(Entry, UserSegment),
+    asset(UserSegment, user_segment),
+    groundPath(Entry, ControlService, Route),
+    carries(Route, user_request),
+    componentOf(ControlService, GroundDomain),
+    asset(GroundDomain, ground_service),
+    func(ControlService, control_plane_input)),
+  rule_desc('EX 0013 Flood Ground Request Processing Path', 1)).
+
+% V2-0583 IMP-0011 https://sparta.aerospace.org/technique/IMP-0011/
+interaction_rule(
+  (impact(Terminal, 'IMP-0011') :-
+    flooding(GroundDomain, ControlService),
+    groundPath(ControlService, Terminal, ReplyRoute),
+    carries(ReplyRoute, network_admission),
+    componentOf(Terminal, UserSegment),
+    asset(UserSegment, user_segment),
+    flow(UserFlow, Terminal, SatComms),
+    flowKind(UserFlow, uplink),
+    carries(UserFlow, DataKind),
+    componentOf(SatComms, Sat),
+    asset(Sat, satellite)),
+  rule_desc('IMP 0011 Interrupt Subscriber Uplink Data Flow', 1)).
+
+% V2-0584 IA-0006 https://sparta.aerospace.org/technique/IA-0006/
+interaction_rule(
+  (initialAccess(Sat, hosted_payload) :-
+    entryPoint(Portal),
+    attackerControls(Cred, credential),
+    credentialScope(Cred, Portal, write),
+    flow(Upload, Portal, Hosted),
+    carries(Upload, update_package),
+    componentOf(Hosted, Sat),
+    role(Hosted, payload)),
+  rule_desc('IA 0006 Upload Software Through Hosted Payload Interface', 1)).
+
+% V2-0585 IA-0001.02 https://sparta.aerospace.org/technique/IA-0001/02/
+interaction_rule(
+  (supplyChainPoisoned(Sat, update_package) :-
+    entryPoint(Portal),
+    attackerControls(Cred, credential),
+    credentialScope(Cred, Portal, write),
+    flow(Upload, Portal, Hosted),
+    carries(Upload, update_package),
+    componentOf(Hosted, Sat),
+    role(Hosted, payload),
+    func(Hosted, software_package_load),
+    dataPath(Hosted, Flight, update_package),
+    componentOf(Flight, Sat),
+    role(Flight, flight_software),
+    cyberCapability(Tool, exploit_tool),
+    toolTargetRole(Tool, flight_software)),
+  rule_desc('IA 0001 02 Deliver Altered Hosted Payload Software', 1)).
+
+% V2-0586 EX-0009.01 https://sparta.aerospace.org/technique/EX-0009/01/
+interaction_rule(
+  (codeExecutionAt(Sat, Flight) :-
+    initialAccess(Sat, hosted_payload),
+    supplyChainPoisoned(Sat, update_package),
+    entryPoint(Portal),
+    componentOf(Hosted, Sat),
+    role(Hosted, payload),
+    dataPath(Hosted, Flight, update_package),
+    componentOf(Flight, Sat),
+    role(Flight, flight_software),
+    dataPath(Portal, Flight, user_request),
+    cyberCapability(Tool, exploit_tool),
+    toolTargetRole(Tool, flight_software)),
+  rule_desc('EX 0009 01 Exploit Uploaded Flight Application Input', 1)).
+
+% V2-0587 EX-0009.02 https://sparta.aerospace.org/technique/EX-0009/02/
+% A compromised application sends a command over an unsegregated internal flow
+% to an OS management service that can execute a received payload.
+interaction_rule(
+  (codeExecution(Sat, operating_system) :-
+    codeExecutionAt(Sat, App),
+    flow(CommandFlow, App, Service),
+    carries(CommandFlow, command),
+    flowProtection(CommandFlow, partition_isolation, not_used),
+    componentOf(Service, Sat),
+    role(Service, operating_system),
+    func(Service, management_payload_execution)),
+  rule_desc('EX 0009 02 Execute Through Reachable OS Management Service', 1)).
+
+% V2-0588 HELPER Preserve the established satellite-wide conclusion.
+interaction_rule(
+  (codeExecution(Sat, flight_software) :-
+    codeExecutionAt(Sat, _App)),
+  rule_desc('Summarize Flight Software Code Execution', 1)).
+
+% V2-0589 LM-0002 https://sparta.aerospace.org/technique/LM-0002/
+% A compromised onboard process influences a peer over an unsegregated bus.
+interaction_rule(
+  (lateralReach(Sat, Target) :-
+    codeExecutionAt(Sat, Source),
+    flow(Bus, Source, Target),
+    carries(Bus, bus_frame),
+    flowProtection(Bus, partition_isolation, not_used),
+    componentOf(Target, Sat)),
+  rule_desc('LM 0002 Traverse Unsegregated Bus From Compromised Software', 1)).
+
+% V2-0590 HELPER An OS foothold and bus reach permit a patchable processor to be written.
+interaction_rule(
+  (writableUnit(Sat, Processor) :-
+    codeExecution(Sat, operating_system),
+    lateralReach(Sat, Processor),
+    func(Processor, flight_binary_patch)),
+  rule_desc('Write Reached Patchable Onboard Processor', 1)).
+
+% V2-0591 EX-0012.06 https://sparta.aerospace.org/technique/EX-0012/06/
+% A writable processor on the payload-data path can alter that data.
+interaction_rule(
+  (onboardValueChanged(Sat, payload_data) :-
+    writableUnit(Sat, Processor),
+    role(Processor, sensor_processor),
+    dataPath(Payload, Processor, payload_science),
+    componentOf(Payload, Sat),
+    role(Payload, payload)),
+  rule_desc('EX 0012 06 Alter Payload Data At Writable Processor', 1)).
+
+% V2-0592 DE-0012 https://sparta.aerospace.org/technique/DE-0012/
+% Two compromised modules exchange a signal through a shared file.
+interaction_rule(
+  (evasionEffect(Sat, component_collusion) :-
+    compromisedSoftwareModule(Sat, First),
+    compromisedSoftwareModule(Sat, Second),
+    flow(WriteFlow, First, SharedFile),
+    carries(WriteFlow, command),
+    role(SharedFile, file_system),
+    flow(ReadFlow, SharedFile, Second),
+    carries(ReadFlow, command),
+    distinctUnit(First, Second)),
+  rule_desc('DE 0012 Coordinate Through Shared File', 1)).
+
+% V2-0593 IA-0009.02 https://sparta.aerospace.org/technique/IA-0009/02/
+% A supplier-side insider can use the vendor's trusted component-delivery role.
+interaction_rule(
+  (initialAccess(Sat, vendor) :-
+    supplierAccess(Insider, _Supplier, Module),
+    attackerControls(Insider, supplier_insider),
+    componentOf(Module, Sat)),
+  rule_desc('IA 0009 02 Enter Through Supplier Component Access', 1)).
+
+% V2-0594 IA-0001.02 https://sparta.aerospace.org/technique/IA-0001/02/
+% A software module that the supplier can alter before integration can carry malicious code.
+interaction_rule(
+  (compromisedSoftwareModule(Sat, Module) :-
+    initialAccess(Sat, vendor),
+    supplierAccess(_Insider, _Supplier, Module),
+    initialMode(Sat, pre_launch),
+    componentOf(Module, Sat)),
+  rule_desc('IA 0001 02 Alter Supplier Software Before Integration', 1)).
+
+% V2-0596 DE-0012 https://sparta.aerospace.org/technique/DE-0012/
+% The official example includes a mission-state trigger followed by signaling through a shared file.
+interaction_rule(
+  (evasionEffect(Sat, component_collusion) :-
+    timedExecution(Sat, geofence),
+    compromisedSoftwareModule(Sat, First),
+    compromisedSoftwareModule(Sat, Second),
+    flow(WriteFlow, First, SharedFile),
+    carries(WriteFlow, command),
+    role(SharedFile, file_system),
+    flow(ReadFlow, SharedFile, Second),
+    carries(ReadFlow, command),
+    distinctUnit(First, Second)),
+  rule_desc('DE 0012 Trigger Shared File Collusion', 1)).
+
+% V2-0597 IMP-0011 https://sparta.aerospace.org/technique/IMP-0011/
+% A compromised module adds telemetry to the same downlink captured by the attacker.
+% Passive downlink reception alone cannot satisfy this impact branch.
+interaction_rule(
+  (impact(Sat, 'IMP-0011') :-
+    evasionEffect(Sat, component_collusion),
+    capturedTraffic(Sat, Downlink, telemetry),
+    compromisedSoftwareModule(Sat, Agent),
+    flow(Feed, Agent, Radio),
+    carries(Feed, telemetry),
+    flow(Downlink, Radio, _GroundRx)),
+  rule_desc('IMP 0011 Inject Telemetry Into Downlink', 1)).

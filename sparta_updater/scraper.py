@@ -18,11 +18,11 @@ from .config import (
     REQUEST_DELAY_SEC,
     SPARTA_BASE,
     SPARTA_TECHNIQUE_INDEX,
-    SPARTA_TECHNIQUE_URL,
     USER_AGENT,
     VERSION_FILE,
 )
 from .models import RiskScores, SubTechnique, Tactic, Technique
+from .source_history import technique_url
 
 logger = logging.getLogger(__name__)
 
@@ -69,20 +69,21 @@ def _tactic_from_name(name: str) -> Optional[Tactic]:
 class SpartaScraper:
     """Fetch SPARTA technique, update, and scoring metadata."""
 
-    def __init__(self, cache_dir: Path = CACHE_DIR, force: bool = False):
+    def __init__(self, cache_dir: Path = CACHE_DIR, force: bool = False, version_file: Path = VERSION_FILE):
         self.session = requests.Session()
         self.session.headers["User-Agent"] = USER_AGENT
         self.cache_dir = cache_dir
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         self.force = force
+        self.cache_release: str | None = None
+        self._release_html: str | None = None
+        self.version_file = version_file
         self._last_request_time: float = 0.0
 
 
     def get_current_version(self) -> str:
         """Return the current SPARTA version string."""
-        html = self._fetch_with_cache(
-            f"{SPARTA_BASE}/resources/updates-current", "updates_current"
-        )
+        html = self._current_release_page()
         soup = BeautifulSoup(html, "lxml")
         # <h1>Update - SPARTA v3.2</h1>
         h1 = soup.find("h1")
@@ -94,14 +95,14 @@ class SpartaScraper:
 
     def get_last_processed_version(self) -> Optional[str]:
         """Read the last processed SPARTA version from disk."""
-        if VERSION_FILE.exists():
-            data = json.loads(VERSION_FILE.read_text(encoding="utf-8"))
+        if self.version_file.exists():
+            data = json.loads(self.version_file.read_text(encoding="utf-8"))
             return data.get("version")
         return None
 
     def save_version(self, version: str) -> None:
         """Persist the processed SPARTA version."""
-        VERSION_FILE.write_text(
+        self.version_file.write_text(
             json.dumps({"version": version, "updated_at": datetime.now().isoformat()}),
             encoding="utf-8",
         )
@@ -112,11 +113,9 @@ class SpartaScraper:
         if version:
             url = f"{SPARTA_BASE}/resources/updates/v{version}"
             cache_key = f"updates_v{version}"
+            html = self._fetch_with_cache(url, cache_key)
         else:
-            url = f"{SPARTA_BASE}/resources/updates-current"
-            cache_key = "updates_current"
-
-        html = self._fetch_with_cache(url, cache_key)
+            html = self._current_release_page()
         soup = BeautifulSoup(html, "lxml")
         results: list[dict] = []
         seen_ids: set[str] = set()
@@ -126,6 +125,10 @@ class SpartaScraper:
             "new sub-techniques": "new",
             "modified techniques": "modified",
             "modified sub-techniques": "modified",
+            "deprecated techniques": "retired",
+            "deprecated sub-techniques": "retired",
+            "revoked techniques": "retired",
+            "revoked sub-techniques": "retired",
         }
 
         for span in soup.find_all("span", class_="card-title"):
@@ -166,6 +169,11 @@ class SpartaScraper:
         if not results:
             logger.warning("No technique entries found on the SPARTA updates page")
         return results
+
+    def _current_release_page(self) -> str:
+        if self._release_html is None:
+            self._release_html = self._fetch_with_cache(f"{SPARTA_BASE}/resources/updates-current", "updates_current")
+        return self._release_html
 
 
     def fetch_technique_index(self) -> list[dict]:
@@ -241,7 +249,7 @@ class SpartaScraper:
 
     def fetch_technique_detail(self, technique_id: str) -> Technique:
         """Fetch and parse one SPARTA technique page."""
-        url = SPARTA_TECHNIQUE_URL.format(id=technique_id)
+        url = technique_url(technique_id)
         cache_key = f"technique_{technique_id}"
         html = self._fetch_with_cache(url, cache_key)
         return self._parse_technique_page(html, technique_id)
@@ -255,10 +263,7 @@ class SpartaScraper:
         if h1:
             name = h1.get_text(strip=True)
 
-        description = ""
-        desc_div = soup.find("div", class_="description-body")
-        if desc_div:
-            description = desc_div.get_text(strip=True)
+        description = self._description(soup)
 
         tactic = _tactic_from_id(technique_id)
         card_tactics = soup.find("div", id="card-tactics")
@@ -384,6 +389,9 @@ class SpartaScraper:
 
     def _fetch_with_cache(self, url: str, cache_key: str) -> str:
         """Fetch HTML with a simple JSON cache."""
+        if self.cache_release and cache_key.startswith(("technique_", "subtechnique_")):
+            release_key = re.sub(r"[^A-Za-z0-9.-]", "_", self.cache_release)
+            cache_key = f"{cache_key}_{release_key}"
         cache_path = self.cache_dir / f"{cache_key}.json"
 
         if not self.force and cache_path.exists():
@@ -426,11 +434,20 @@ class SpartaScraper:
                 cache_key = f"subtechnique_{sub.id.replace('.', '_')}"
                 html = self._fetch_with_cache(url, cache_key)
                 soup = BeautifulSoup(html, "lxml")
-                desc_div = soup.find("div", class_="description-body")
-                if desc_div:
-                    sub.description = desc_div.get_text(strip=True)
+                sub.description = self._description(soup)
             except (requests.RequestException, ValueError):
                 continue
+
+    @staticmethod
+    def _description(soup: BeautifulSoup) -> str:
+        block = soup.find("div", class_="description-body")
+        if block is None:
+            return ""
+        # Inline links keep their punctuation and spacing. Separate paragraphs
+        # without adding a space before punctuation inside a paragraph.
+        for tag in block.find_all(["p", "li", "br", "div"]):
+            tag.insert_after("\n")
+        return block.get_text().strip()
 
 
     def fetch_all_techniques(self, technique_ids: Optional[list[str]] = None,

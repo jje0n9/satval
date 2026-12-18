@@ -1,10 +1,7 @@
 """Post-apply synchronization for generated SatVAL rules.
 
-After the updater inserts rules into SatVAL_rules.P, two derived artifacts
-must stay in lockstep:
-
-* rule_index_SatVAL_rules.json for satval_input_generator demand slicing.
-* sparta_updater/satval_tactic_chain_map.xlsx for updater chain context.
+The selected rules file supplies its dependency index and its chain and
+description workbook.
 
 The risk-assessment CSV files need human choices, so this module reports likely
 follow-up work instead of mutating them.
@@ -17,6 +14,7 @@ import hashlib
 import json
 import re
 import shutil
+import tempfile
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
@@ -24,9 +22,11 @@ from typing import Iterable, Optional
 
 from .models import ApplyResult, ParsedRulesFile, ReviewedRule
 from .parser import RulesParser
+from .chain_map_builder import atom_signature, rule_inner, split_top_level_commas, source_rule_id
 
 
 LINK_DEMAND_PREDICATES = (
+    "link",
     "gsUplinkOverlapOpportunity",
     "linkCapable",
     "linkPrecedes",
@@ -85,7 +85,7 @@ def build_rule_index(
 
     parsed = parsed or RulesParser(rules_path).parse()
     backup = _backup_existing(output_path)
-    entries = _rule_index_entries(parsed)
+    entries = rule_index_entries(parsed)
     data = {
         "metadata": {
             "purpose": f"Complete rule dependency index for {rules_path.name}",
@@ -96,7 +96,7 @@ def build_rule_index(
             "rule_count": len(parsed.rules),
             "primitive_declaration_count": len(parsed.primitives),
             "derived_declaration_count": len(parsed.derived),
-            "link_demand_predicates": list(LINK_DEMAND_PREDICATES),
+            "link_demand_predicates": sorted(_link_predicates(parsed)),
             "notes": [
                 "Body predicates are direct dependencies only; transitive dependencies can be obtained by following matching head predicates recursively.",
                 "Duplicate body predicates inside the same rule are removed while preserving source order.",
@@ -106,10 +106,13 @@ def build_rule_index(
         "rules": entries,
     }
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(
-        json.dumps(data, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
+    with tempfile.NamedTemporaryFile(dir=output_path.parent, delete=False) as handle:
+        temporary = Path(handle.name)
+    try:
+        temporary.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        temporary.replace(output_path)
+    finally:
+        temporary.unlink(missing_ok=True)
     return backup
 
 
@@ -125,7 +128,7 @@ def build_chain_map(rules_path: Path, output_path: Path) -> Optional[Path]:
 
     backup = _backup_existing(output_path)
     rows = build_rows(rules_path)
-    write_workbook(rows, output_path)
+    write_workbook(rows, output_path, rules_path=rules_path)
     return backup
 
 
@@ -201,23 +204,32 @@ def check_conditional_data_updates(
     return warnings
 
 
-def _rule_index_entries(parsed: ParsedRulesFile) -> list[dict]:
+def _link_predicates(parsed: ParsedRulesFile) -> set[str]:
+    declared = {p.name for p in (*parsed.primitives, *parsed.derived)}
+    return declared.intersection(LINK_DEMAND_PREDICATES)
+
+
+def rule_index_entries(parsed: ParsedRulesFile) -> list[dict]:
     entries: list[dict] = []
     seen_ids: dict[str, int] = {}
+    lines = parsed.raw_text.splitlines()
+    link_names = _link_predicates(parsed)
     for idx, rule in enumerate(parsed.rules, start=1):
-        head, body = _rule_inner(rule.raw_text)
-        body_atoms = _split_top_level_commas(body) if body else []
+        head, body = rule_inner(rule.raw_text)
+        body_atoms = split_top_level_commas(body) if body else []
         body_sigs = _dedupe_preserve_order(
-            sig for sig in (_atom_signature(atom) for atom in body_atoms) if sig
+            sig for sig in (atom_signature(atom) for atom in body_atoms)
+            if re.fullmatch(r"[a-z]\w*/\d+", sig)
         )
         link_demands = sorted({
             sig.split("/", 1)[0]
             for sig in body_sigs
-            if sig.split("/", 1)[0] in LINK_DEMAND_PREDICATES
+            if sig.split("/", 1)[0] in link_names
         })
         entry = {
-            "id": _unique_rule_id(_slug(rule.rule_desc_text) or f"rule_{idx:04d}", seen_ids),
-            "head": _atom_signature(head) or f"{rule.head_predicate}/{len(rule.head_args)}",
+            "id": source_rule_id(lines, rule.line_start) or
+                  _unique_rule_id(_slug(rule.rule_desc_text) or f"rule_{idx:04d}", seen_ids),
+            "head": atom_signature(head) or f"{rule.head_predicate}/{len(rule.head_args)}",
             "body": body_sigs,
         }
         if link_demands:
@@ -238,62 +250,6 @@ def _find_risk_data_dir(rules_path: Path) -> Path:
         if (candidate / "fact_to_sparta.csv").exists():
             return candidate
     return candidates[0]
-
-
-def _rule_inner(raw: str) -> tuple[str, str]:
-    match = re.search(
-        r"interaction_rule\s*\(\s*\((.+?)\)\s*,\s*rule_desc",
-        raw,
-        re.DOTALL,
-    )
-    if not match:
-        return "", ""
-    inner = match.group(1).strip()
-    if ":-" not in inner:
-        return inner.strip(), ""
-    head, body = inner.split(":-", 1)
-    return head.strip(), body.strip().rstrip(",").strip()
-
-
-def _split_top_level_commas(text: str) -> list[str]:
-    parts: list[str] = []
-    start = 0
-    depth = 0
-    in_quote = False
-    i = 0
-    while i < len(text):
-        ch = text[i]
-        if ch == "'":
-            if in_quote and i + 1 < len(text) and text[i + 1] == "'":
-                i += 2
-                continue
-            in_quote = not in_quote
-        elif not in_quote:
-            if ch == "(":
-                depth += 1
-            elif ch == ")":
-                depth = max(0, depth - 1)
-            elif ch == "," and depth == 0:
-                part = text[start:i].strip()
-                if part:
-                    parts.append(part)
-                start = i + 1
-        i += 1
-    tail = text[start:].strip()
-    if tail:
-        parts.append(tail)
-    return parts
-
-
-def _atom_signature(atom: str) -> str:
-    atom = atom.strip()
-    if not atom:
-        return ""
-    match = re.match(r"^\s*(\w+)\s*\((.*)\)\s*$", atom, re.DOTALL)
-    if not match:
-        name = atom.split("(", 1)[0].strip()
-        return f"{name}/0" if name else ""
-    return f"{match.group(1)}/{len(_split_top_level_commas(match.group(2)))}"
 
 
 def _dedupe_preserve_order(values: Iterable[str]) -> list[str]:
@@ -347,7 +303,7 @@ def _load_csv_keys(path: Path, column: str) -> set[str]:
 def _backup_existing(path: Path) -> Optional[Path]:
     if not path.exists():
         return None
-    stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    stamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
     backup = path.with_name(f"{path.stem}_backup_{stamp}{path.suffix}")
     shutil.copy2(path, backup)
     return backup

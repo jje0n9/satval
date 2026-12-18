@@ -1,0 +1,174 @@
+{
+  "rules_sha256": "f90e2cdc12af11912f873acd2226fce99a1800fffc19a5521fc41eeaa2ad76b7",
+  "python_tests_passed": 137,
+  "frontend_tests_passed": 16,
+  "production_build_passed": true,
+  "engine_cases": [
+    {
+      "example": "e01",
+      "id": "6532ddeae80b4aa692caa362636d6979",
+      "state": "completed",
+      "goals": [
+        {
+          "id": "g1",
+          "goal": "modifyOnBoardValues(red_team, ttc_rf_frontend_module)",
+          "reachable": true,
+          "path_count": 6,
+          "enumeration": {
+            "unit": "proof_scenario",
+            "complete": true,
+            "truncated": false,
+            "prune_threshold": null,
+            "max_paths": 5000,
+            "max_depth": 1000,
+            "cycle_prevention": "visited node set per recursive proof branch",
+            "proof_representation": "OR nodes select one deriving alternative; AND children are an unordered requirement set. proof_node_ids are canonical sorted node ids and proof_edges carry the selected dependency DAG.",
+            "scenario_deduplication": "report-level key over reportable SPARTA techniques, CVSS vulnerabilities, concrete temporal links, and goal; generic derived recon facts stay as evidence, not scenario splitters",
+            "raw_path_count": 6,
+            "raw_proof_scenario_count": 6,
+            "unique_scenario_count": 6,
+            "top_n_display_only": 30
+          }
+        }
+      ],
+      "threats": 12,
+      "paths": 6,
+      "matches_cli": true
+    },
+    {
+      "example": "e02",
+      "id": "7ea14a4f3e764869b025d3a0e4473c8b",
+      "state": "completed",
+      "goals": [
+        {
+          "id": "g1",
+          "goal": "lateralMovementComp(red_team, relay_isl_router, sat_relay, target_payload_gateway, sat_target)",
+          "reachable": true,
+          "path_count": 4,
+          "enumeration": {
+            "unit": "proof_scenario",
+            "complete": true,
+            "truncated": false,
+            "prune_threshold": null,
+            "max_paths": 5000,
+            "max_depth": 1000,
+            "cycle_prevention": "visited node set per recursive proof branch",
+            "proof_representation": "OR nodes select one deriving alternative; AND children are an unordered requirement set. proof_node_ids are canonical sorted node ids and proof_edges carry the selected dependency DAG.",
+            "scenario_deduplication": "report-level key over reportable SPARTA techniques, CVSS vulnerabilities, concrete temporal links, and goal; generic derived recon facts stay as evidence, not scenario splitters",
+            "raw_path_count": 15,
+            "raw_proof_scenario_count": 15,
+            "unique_scenario_count": 4,
+            "top_n_display_only": 30
+          }
+        }
+      ],
+      "threats": 17,
+      "paths": 4,
+      "matches_cli": true
+    },
+    {
+      "example": "multiple_goals",
+      "id": "b599cf3c75364f1194e9f3805046cc2f",
+      "state": "completed",
+      "goals": [
+        {
+          "id": "g1",
+          "goal": "modifyOnBoardValues(red_team, ttc_rf_frontend_module)",
+          "reachable": true,
+          "path_count": 6,
+          "enumeration": {
+            "unit": "proof_scenario",
+            "complete": true,
+            "truncated": false,
+            "prune_threshold": null,
+            "max_paths": 5000,
+            "max_depth": 1000,
+            "cycle_prevention": "visited node set per recursive proof branch",
+            "proof_representation": "OR nodes select one deriving alternative; AND children are an unordered requirement set. proof_node_ids are canonical sorted node ids and proof_edges carry the selected dependency DAG.",
+            "scenario_deduplication": "report-level key over reportable SPARTA techniques, CVSS vulnerabilities, concrete temporal links, and goal; generic derived recon facts stay as evidence, not scenario splitters",
+            "raw_path_count": 6,
+            "raw_proof_scenario_count": 6,
+            "unique_scenario_count": 6,
+            "top_n_display_only": 30
+          }
+        },
+        {
+          "id": "g2",
+          "goal": "absoluteTimeSequenceExec(red_team,ttc_rf_frontend_module)",
+          "reachable": false,
+          "path_count": 0
+        }
+      ],
+      "threats": 12,
+      "paths": 6,
+      "matches_cli": null
+    },
+    {
+      "example": "limited_paths",
+      "id": "a23e528b8c9044f0b25a02a68b6ee3ee",
+      "state": "completed",
+      "goals": [
+        {
+          "id": "g1",
+          "goal": "lateralMovementComp(red_team, relay_isl_router, sat_relay, target_payload_gateway, sat_target)",
+          "reachable": true,
+          "path_count": 1,
+          "enumeration": {
+            "unit": "proof_scenario",
+            "complete": false,
+            "truncated": true,
+            "prune_threshold": null,
+            "max_paths": 1,
+            "max_depth": 1000,
+            "cycle_prevention": "visited node set per recursive proof branch",
+            "proof_representation": "OR nodes select one deriving alternative; AND children are an unordered requirement set. proof_node_ids are canonical sorted node ids and proof_edges carry the selected dependency DAG.",
+            "scenario_deduplication": "report-level key over reportable SPARTA techniques, CVSS vulnerabilities, concrete temporal links, and goal; generic derived recon facts stay as evidence, not scenario splitters",
+            "raw_path_count": 1,
+            "raw_proof_scenario_count": 1,
+            "unique_scenario_count": 1,
+            "top_n_display_only": 30
+          }
+        }
+      ],
+      "threats": 17,
+      "paths": 1,
+      "matches_cli": null
+    },
+    {
+      "example": "unreachable",
+      "id": "f0dc2a6e05544c83af1f272d1a8bfb19",
+      "state": "completed",
+      "goals": [
+        {
+          "id": "g1",
+          "goal": "absoluteTimeSequenceExec(red_team,ttc_rf_frontend_module)",
+          "reachable": false,
+          "path_count": 0
+        }
+      ],
+      "threats": 0,
+      "paths": 0,
+      "matches_cli": null
+    }
+  ],
+  "browser": {
+    "passed": true,
+    "firstJob": "dd390e28817449ccbcdc326e08d4b4d9",
+    "secondJob": "0d9219fbf143433b8492ae7d92ea9900",
+    "threatCounts": [
+      12,
+      17
+    ],
+    "pathCounts": [
+      6,
+      4
+    ],
+    "download": true,
+    "reload": true,
+    "cancel": true,
+    "staleInputs": true,
+    "responsive": true,
+    "errors": []
+  },
+  "scope": "Two examples compared against CLI risk and full proof nodes; multiple goals, unreachable goal, and path cap separately checked with the actual engine. UI checked execution, evidence, download, reload, cancellation, stale-input indication and viewport layout."
+}

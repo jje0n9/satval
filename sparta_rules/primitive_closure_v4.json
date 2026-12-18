@@ -1,0 +1,723 @@
+{
+  "status": "primitive/technique condition overlay; not executable MulVAL rules",
+  "source_graph": "tmp/sparta-xlsx-review-20261202/graph-static-contract-v3.json",
+  "official_snapshot": "workspace_data/sparta_audit_2026-11-05/official-index.json",
+  "s05_target_count": 34,
+  "command_branch_notation": "CMD(Action) is an audit-only OR-branch label: R04 command-submission route AND matching S02 command flow AND func(Unit,Action_by_command). It is not an accepted-command result or a MulVAL predicate.",
+  "s05_review": [
+    {
+      "id": "EX-0001.01",
+      "name": "Command Packets",
+      "url": "https://sparta.aerospace.org/technique/EX-0001/01/",
+      "source_excerpt": "previously accepted by the spacecraft",
+      "category": "previous_valid_command",
+      "old_guard": "R08(same complete command);S05(same command action);(R12 OR R11)",
+      "replacement_condition": "R08(complete prior command);(R11 OR R12);acceptance is a conditional outcome"
+    },
+    {
+      "id": "EXF-0001",
+      "name": "Replay",
+      "url": "https://sparta.aerospace.org/technique/EXF-0001/",
+      "source_excerpt": "re-sends previously valid commands or procedures",
+      "category": "previous_valid_command",
+      "old_guard": "S01;S05(data_export);R14;R09;R16(data_export)",
+      "replacement_condition": "R14(same accepted replay with data-send effect);R09(capturable downlink);R16(effect identified)"
+    },
+    {
+      "id": "IA-0007.02",
+      "name": "Malicious Commanding via Valid GS",
+      "url": "https://sparta.aerospace.org/technique/IA-0007/02/",
+      "source_excerpt": "use a compromised, mission-owned ground system to transmit",
+      "category": "direct_command",
+      "old_guard": "S05;S14;R11",
+      "replacement_condition": "R01(same mission ground command process controlled);S02(command path);S14(same mission);C01"
+    },
+    {
+      "id": "IA-0010",
+      "name": "Unauthorized Access During Safe-Mode",
+      "url": "https://sparta.aerospace.org/technique/IA-0010/",
+      "source_excerpt": "enables contingency dictionaries or maintenance procedures",
+      "category": "safe_specific",
+      "old_guard": "R30(same satellite currently safe);S05(command action allowed in safe);R04",
+      "replacement_condition": "R30(same satellite Safe);R04(same command path);S12(verified Safe difference);acceptance is a conditional outcome"
+    },
+    {
+      "id": "EX-0012.01",
+      "name": "Registers",
+      "url": "https://sparta.aerospace.org/technique/EX-0012/01/",
+      "source_excerpt": "target the internal registers",
+      "category": "alternative_methods",
+      "old_guard": "S05;R05",
+      "replacement_condition": "CMD(same register command) OR R06(same register or FSW control)"
+    },
+    {
+      "id": "EX-0012.02",
+      "name": "Internal Routing Tables",
+      "url": "https://sparta.aerospace.org/technique/EX-0012/02/",
+      "source_excerpt": "rewrite the maps that tell software where to send",
+      "category": "alternative_methods",
+      "old_guard": "S05;R05",
+      "replacement_condition": "R03(same routing table write) OR CMD(same routing command) OR R06(same routing control)"
+    },
+    {
+      "id": "EX-0012.03",
+      "name": "Memory Write/Loads",
+      "url": "https://sparta.aerospace.org/technique/EX-0012/03/",
+      "source_excerpt": "legitimate direct-memory commands or load services",
+      "category": "direct_command",
+      "old_guard": "S05;R05",
+      "replacement_condition": "CMD(same direct-memory command) OR (R03(same load-service write);S11(actual load function))"
+    },
+    {
+      "id": "EX-0012.04",
+      "name": "App/Subscriber Tables",
+      "url": "https://sparta.aerospace.org/technique/EX-0012/04/",
+      "source_excerpt": "By altering these mappings",
+      "category": "alternative_methods",
+      "old_guard": "S05;R05",
+      "replacement_condition": "R03(same subscriber table write) OR CMD(same table command) OR R06(same subscription control)"
+    },
+    {
+      "id": "EX-0012.05",
+      "name": "Scheduling Algorithm",
+      "url": "https://sparta.aerospace.org/technique/EX-0012/05/",
+      "source_excerpt": "target these parameters and associated tables",
+      "category": "alternative_methods",
+      "old_guard": "S05;R05",
+      "replacement_condition": "R03(same schedule table write) OR CMD(same scheduling command) OR R06(same scheduler control)"
+    },
+    {
+      "id": "EX-0012.06",
+      "name": "Science/Payload Data",
+      "url": "https://sparta.aerospace.org/technique/EX-0012/06/",
+      "source_excerpt": "Payload data, and the metadata that gives it meaning, can be altered in place",
+      "category": "alternative_methods",
+      "old_guard": "S05;R05",
+      "replacement_condition": "R03(same payload data write) OR R06(same onboard data control)"
+    },
+    {
+      "id": "EX-0012.07",
+      "name": "Propulsion Subsystem",
+      "url": "https://sparta.aerospace.org/technique/EX-0012/07/",
+      "source_excerpt": "False pressure or temperature readings can cause autonomous venting or lockouts",
+      "category": "alternative_methods",
+      "old_guard": "S05;R05",
+      "replacement_condition": "R03(same propulsion parameters) OR CMD(same propulsion command) OR R06(same propulsion control) OR prior false-sensor-data result"
+    },
+    {
+      "id": "EX-0012.08",
+      "name": "Attitude Determination & Control Subsystem",
+      "url": "https://sparta.aerospace.org/technique/EX-0012/08/",
+      "source_excerpt": "Editing these values skews estimation or control",
+      "category": "alternative_methods",
+      "old_guard": "S05;R05",
+      "replacement_condition": "R03(same ADCS parameters) OR CMD(same ADCS command) OR R06(same ADCS control)"
+    },
+    {
+      "id": "EX-0012.09",
+      "name": "Electrical Power Subsystem",
+      "url": "https://sparta.aerospace.org/technique/EX-0012/09/",
+      "source_excerpt": "Adversaries alter parameters and sensed values",
+      "category": "alternative_methods",
+      "old_guard": "S05;R05",
+      "replacement_condition": "R03(same power parameters) OR CMD(same power command) OR R06(same power control) OR prior false-sensor-data result"
+    },
+    {
+      "id": "EX-0012.10",
+      "name": "Command & Data Handling Subsystem",
+      "url": "https://sparta.aerospace.org/technique/EX-0012/10/",
+      "source_excerpt": "Edits to these artifacts reshape control and visibility",
+      "category": "alternative_methods",
+      "old_guard": "S05;R05",
+      "replacement_condition": "R03(same C&DH tables) OR CMD(same C&DH command) OR R06(same C&DH control)"
+    },
+    {
+      "id": "EX-0012.11",
+      "name": "Watchdog Timer (WDT)",
+      "url": "https://sparta.aerospace.org/technique/EX-0012/11/",
+      "source_excerpt": "hardware WDTs are influenced via control registers, strap pins, or supervisor commands",
+      "category": "alternative_methods",
+      "old_guard": "S05;R05",
+      "replacement_condition": "R03(same WDT settings) OR CMD(same supervisor command) OR R06(same WDT control) OR verified physical interface route"
+    },
+    {
+      "id": "EX-0012.12",
+      "name": "System Clock",
+      "url": "https://sparta.aerospace.org/technique/EX-0012/12/",
+      "source_excerpt": "writing to clock registers, altering time-distribution services",
+      "category": "alternative_methods",
+      "old_guard": "S05;R05",
+      "replacement_condition": "CMD(same time command) OR R06(same clock service control) OR prior time-source spoof result"
+    },
+    {
+      "id": "EX-0014.01",
+      "name": "Time Spoof",
+      "url": "https://sparta.aerospace.org/technique/EX-0014/01/",
+      "source_excerpt": "Spoofing vectors include manipulating the distributed time service",
+      "category": "alternative_methods",
+      "old_guard": "S05;R05",
+      "replacement_condition": "R06(same time service control) OR CMD(same time command) OR (R21;C01;S25 same PNT input)"
+    },
+    {
+      "id": "EX-0005.02",
+      "name": "Malicious Use of Hardware Commands",
+      "url": "https://sparta.aerospace.org/technique/EX-0005/02/",
+      "source_excerpt": "issue low-level device or maintenance commands",
+      "category": "direct_command",
+      "old_guard": "S05;R05",
+      "replacement_condition": "CMD(same low-level device command) OR R06(same device gateway control);func(same unit,device_command)"
+    },
+    {
+      "id": "PER-0004",
+      "name": "Replace Cryptographic Keys",
+      "url": "https://sparta.aerospace.org/technique/PER-0004/",
+      "source_excerpt": "Using authorized rekey commands or key-loading procedures",
+      "category": "direct_command",
+      "old_guard": "S05;R05",
+      "replacement_condition": "CMD(same rekey command) OR R06(same key-load procedure control);func(same unit,rekey)"
+    },
+    {
+      "id": "DE-0001",
+      "name": "Disable Fault Management",
+      "url": "https://sparta.aerospace.org/technique/DE-0001/",
+      "source_excerpt": "Techniques range from patching or bypassing checks",
+      "category": "alternative_methods",
+      "old_guard": "S05;R05",
+      "replacement_condition": "R03(same FDIR parameter table) OR CMD(same FDIR command) OR R06(same FDIR code/publisher control)"
+    },
+    {
+      "id": "DE-0002.03",
+      "name": "Inhibit Spacecraft Functionality",
+      "url": "https://sparta.aerospace.org/technique/DE-0002/03/",
+      "source_excerpt": "Methods include disabling or pausing telemetry publishers",
+      "category": "alternative_methods",
+      "old_guard": "S05;R05",
+      "replacement_condition": "R03(same telemetry configuration) OR CMD(same telemetry mode command) OR R06(same publisher/transmitter control)"
+    },
+    {
+      "id": "DE-0003.01",
+      "name": "Vehicle Command Counter (VCC)",
+      "url": "https://sparta.aerospace.org/technique/DE-0003/01/",
+      "source_excerpt": "zeroing, freezing, or selectively decrementing the VCC",
+      "category": "alternative_methods",
+      "old_guard": "S05;R05",
+      "replacement_condition": "R03(same counter record) OR CMD(same counter/maintenance command) OR R06(same counter/telemetry control)"
+    },
+    {
+      "id": "DE-0003.02",
+      "name": "Rejected Command Counter",
+      "url": "https://sparta.aerospace.org/technique/DE-0003/02/",
+      "source_excerpt": "suppresses increments, periodically clears the value",
+      "category": "alternative_methods",
+      "old_guard": "S05;R05",
+      "replacement_condition": "R03(same counter record) OR CMD(same counter command) OR R06(same counter/telemetry control)"
+    },
+    {
+      "id": "DE-0003.03",
+      "name": "Command Receiver On/Off Mode",
+      "url": "https://sparta.aerospace.org/technique/DE-0003/03/",
+      "source_excerpt": "toggling receiver enable states",
+      "category": "alternative_methods",
+      "old_guard": "S05;R05",
+      "replacement_condition": "CMD(same receiver command) OR R06(same receiver configuration control)"
+    },
+    {
+      "id": "DE-0003.04",
+      "name": "Command Receivers Received Signal Strength",
+      "url": "https://sparta.aerospace.org/technique/DE-0003/04/",
+      "source_excerpt": "Targeting values related to the antenna signaling that are modifiable",
+      "category": "alternative_methods",
+      "old_guard": "S05;R05",
+      "replacement_condition": "CMD(same receiver-setting command) OR R06(same AGC/configuration control)"
+    },
+    {
+      "id": "DE-0003.05",
+      "name": "Command Receiver Lock Modes",
+      "url": "https://sparta.aerospace.org/technique/DE-0003/05/",
+      "source_excerpt": "freezing or clearing lock flags and counters",
+      "category": "alternative_methods",
+      "old_guard": "S05;R05",
+      "replacement_condition": "R03(same lock record) OR CMD(same receiver command) OR R06(same lock/threshold control)"
+    },
+    {
+      "id": "DE-0003.06",
+      "name": "Telemetry Downlink Modes",
+      "url": "https://sparta.aerospace.org/technique/DE-0003/06/",
+      "source_excerpt": "switching modes or editing the associated parameters",
+      "category": "alternative_methods",
+      "old_guard": "S05;R05",
+      "replacement_condition": "R03(same telemetry configuration) OR CMD(same telemetry mode command) OR R06(same telemetry control)"
+    },
+    {
+      "id": "DE-0003.07",
+      "name": "Cryptographic Modes",
+      "url": "https://sparta.aerospace.org/technique/DE-0003/07/",
+      "source_excerpt": "Adversaries manipulate these mode controls and selectors",
+      "category": "alternative_methods",
+      "old_guard": "S05;R05",
+      "replacement_condition": "CMD(same crypto-mode command) OR R06(same crypto control)"
+    },
+    {
+      "id": "DE-0003.08",
+      "name": "Received Commands",
+      "url": "https://sparta.aerospace.org/technique/DE-0003/08/",
+      "source_excerpt": "editing or pruning these artifacts",
+      "category": "alternative_methods",
+      "old_guard": "S05;R05",
+      "replacement_condition": "R03(same command-history store) OR R06(same logging process control)"
+    },
+    {
+      "id": "DE-0003.09",
+      "name": "System Clock for Evasion",
+      "url": "https://sparta.aerospace.org/technique/DE-0003/09/",
+      "source_excerpt": "writing clock registers, altering disciplining sources",
+      "category": "alternative_methods",
+      "old_guard": "S05;R05",
+      "replacement_condition": "CMD(same clock command) OR R06(same clock service control) OR prior time-spoof result"
+    },
+    {
+      "id": "DE-0003.11",
+      "name": "Watchdog Timer (WDT) for Evasion",
+      "url": "https://sparta.aerospace.org/technique/DE-0003/11/",
+      "source_excerpt": "modifying watchdog parameters",
+      "category": "alternative_methods",
+      "old_guard": "S05;R05",
+      "replacement_condition": "R03(same WDT settings) OR CMD(same WDT command) OR R06(same WDT control)"
+    },
+    {
+      "id": "DE-0006",
+      "name": "Modify Whitelist",
+      "url": "https://sparta.aerospace.org/technique/DE-0006/",
+      "source_excerpt": "modify the whitelist outright",
+      "category": "alternative_methods",
+      "old_guard": "S05;R05",
+      "replacement_condition": "R03(same whitelist write) OR R06(same whitelist process control);exploit-bypass branch requires matched weakness"
+    },
+    {
+      "id": "DE-0010",
+      "name": "Overflow Audit Log",
+      "url": "https://sparta.aerospace.org/technique/DE-0010/",
+      "source_excerpt": "generating bursts of benign but high-frequency events",
+      "category": "alternative_methods",
+      "old_guard": "S05;R05",
+      "replacement_condition": "S10(actual finite log);(R04 plus event-generating command function OR R06 chatty-subsystem control);overflow is conditional outcome"
+    },
+    {
+      "id": "EX-0005.01",
+      "name": "Design Flaws",
+      "url": "https://sparta.aerospace.org/technique/EX-0005/01/",
+      "source_excerpt": "inherent properties or errata in the hardware/logic design",
+      "category": "actual_design_flaw",
+      "old_guard": "(S26(actual physical or test trigger);A01(same Entry) OR R04;S05(same command-callable trigger))",
+      "replacement_condition": "(S26;A01;S04 OR R04;func(same unit,hardware_trigger_by_command));confirmed applicable design flaw required for success"
+    }
+  ],
+  "common_condition_corrections": {
+    "R04": "Command-submission route or opportunity, not an accepted command or executed effect. R11 and R12 are alternative delivery routes.",
+    "R05": "Same-target command accepted and action executed, produced only by the successful outcome of a command TECH such as EX-0001.01, IA-0007.02, or IA-0010. R04 plus flow plus func is insufficient. Do not add S05 as a universal guard.",
+    "R11": "R01(same compromised mission-ground command process);S02(same command uplink);S14(same mission);C01(contact). Do not add S05.",
+    "R18": "Prepared or acquired exploit/payload, with type and intended target role only. This does not establish an applicable weakness or successful execution.",
+    "R19": "Knowledge of a potentially relevant issue. Exact target build and issue match, if established by a TECH result, must be tracked separately."
+  },
+  "exploit_route_policy": {
+    "tool_only": "No successful compromise outcome from initialControl(Tool,exploit_tool) or toolTargetRole alone.",
+    "known_issue_only": "REC-0008.03 issue catalog alone does not prove the target build is affected.",
+    "applicable_defect": "A separate target-matched weakness result must be supported by concrete TECH evidence. If unavailable, the success edge is uninstantiated; submission/attempt may still be shown.",
+    "authorized_artifact": "A credentialed or already-controlled update/file workflow may stage a malicious artifact without a software flaw; its later effect still needs its own result rule.",
+    "root_techniques_with_tool_alternative": [
+      "IA-0009.01",
+      "IA-0009.02",
+      "IA-0009.03",
+      "IA-0012",
+      "RD-0002.01",
+      "RD-0002.02",
+      "RD-0002.03"
+    ],
+    "known_vulnerability_target": "EX-0009.03",
+    "already_controlled_payload_targets": [
+      "DE-0007",
+      "DE-0008",
+      "EX-0003",
+      "EX-0004",
+      "EX-0010",
+      "EX-0010.01",
+      "EX-0010.02",
+      "EX-0010.03",
+      "EX-0010.04",
+      "EX-0010.05",
+      "PER-0001",
+      "PER-0002",
+      "PER-0002.01",
+      "PER-0002.02"
+    ]
+  },
+  "calculation_boundary": {
+    "C03": "Compute directed DFD ground routes in scenario preprocessing from flow/carries/forwarder function; emit groundPath(Entry,Target,RouteId) plus carries(RouteId,DataKind). No hacl predicate is imported. This denotes delivery opportunity only.",
+    "C04": "Reuse SatVAL ground contact windows and compress to link(Station,Sat,FlowId,rf_frame or rf_signal) only for the selected operating station, mission, drawn DFD flow, and verified contact. Current scenario has one ground_station and no activity schedule.",
+    "C05": "Keep physicalOpportunity/3 separate from link/4. Reuse position/range/LOS for geometry; verify resource-specific exposure or physical-access conditions from resource type/location, target interface, and scenario. Resource control is joined later in a rule, not assumed by the preprocessor.",
+    "C06": "Derive sideChannelObservable/3 only from controlled instrument, explicitly known measurement/exposure path, and C05/test access when needed. A thermal or EM line of sight alone does not prove leakage from an internal authentication processor."
+  },
+  "s05_edge_count": 36,
+  "s05_edge_review": [
+    {
+      "id": "E126",
+      "source": "PER-0005",
+      "target": "IMP-0011",
+      "old_extra_requirement": "R04;S05",
+      "decision": "removed",
+      "replacement_condition": "Already rejected: credential persistence alone does not produce IMP-0011.",
+      "source_url": "https://sparta.aerospace.org/technique/PER-0005/",
+      "target_url": "https://sparta.aerospace.org/technique/IMP-0011/"
+    },
+    {
+      "id": "E141",
+      "source": "LM-0007",
+      "target": "EX-0012.03",
+      "old_extra_requirement": "S05;R05",
+      "decision": "approved_load_or_command",
+      "replacement_condition": "R29(same credential scope);(CMD(same direct-memory command) OR (R03(same approved load-service write);S11(actual load function)))",
+      "source_url": "https://sparta.aerospace.org/technique/LM-0007/",
+      "target_url": "https://sparta.aerospace.org/technique/EX-0012/03/"
+    },
+    {
+      "id": "E186",
+      "source": "EX-0011",
+      "target": "EX-0012.07",
+      "old_extra_requirement": "S05;R05",
+      "decision": "safe_command_branch",
+      "replacement_condition": "R30(same Safe context);S12(verified Safe behavior);CMD(same propulsion parameter action)",
+      "source_url": "https://sparta.aerospace.org/technique/EX-0011/",
+      "target_url": "https://sparta.aerospace.org/technique/EX-0012/07/"
+    },
+    {
+      "id": "E203",
+      "source": "IA-0007.02",
+      "target": "DE-0003.04",
+      "old_extra_requirement": "S05;R05",
+      "decision": "command_branch_only",
+      "replacement_condition": "CMD(same target action);other target-method OR branches remain separate",
+      "source_url": "https://sparta.aerospace.org/technique/IA-0007/02/",
+      "target_url": "https://sparta.aerospace.org/technique/DE-0003/04/"
+    },
+    {
+      "id": "E204",
+      "source": "IA-0007.02",
+      "target": "DE-0003.05",
+      "old_extra_requirement": "S05;R05",
+      "decision": "command_branch_only",
+      "replacement_condition": "CMD(same target action);other target-method OR branches remain separate",
+      "source_url": "https://sparta.aerospace.org/technique/IA-0007/02/",
+      "target_url": "https://sparta.aerospace.org/technique/DE-0003/05/"
+    },
+    {
+      "id": "E208",
+      "source": "IA-0007.02",
+      "target": "EX-0012.01",
+      "old_extra_requirement": "S05;R05",
+      "decision": "command_branch_only",
+      "replacement_condition": "CMD(same target action);other target-method OR branches remain separate",
+      "source_url": "https://sparta.aerospace.org/technique/IA-0007/02/",
+      "target_url": "https://sparta.aerospace.org/technique/EX-0012/01/"
+    },
+    {
+      "id": "E235",
+      "source": "IA-0007",
+      "target": "IA-0007.02",
+      "old_extra_requirement": "S05(command transmit);R11(same ground command process)",
+      "decision": "ground_command_route",
+      "replacement_condition": "R11(same compromised mission-ground command path)",
+      "source_url": "https://sparta.aerospace.org/technique/IA-0007/",
+      "target_url": "https://sparta.aerospace.org/technique/IA-0007/02/"
+    },
+    {
+      "id": "E262",
+      "source": "IA-0007.02",
+      "target": "EX-0012.02",
+      "old_extra_requirement": "S05;R05",
+      "decision": "command_branch_only",
+      "replacement_condition": "CMD(same target action);other target-method OR branches remain separate",
+      "source_url": "https://sparta.aerospace.org/technique/IA-0007/02/",
+      "target_url": "https://sparta.aerospace.org/technique/EX-0012/02/"
+    },
+    {
+      "id": "E263",
+      "source": "IA-0007.02",
+      "target": "EX-0012.04",
+      "old_extra_requirement": "S05;R05",
+      "decision": "command_branch_only",
+      "replacement_condition": "CMD(same target action);other target-method OR branches remain separate",
+      "source_url": "https://sparta.aerospace.org/technique/IA-0007/02/",
+      "target_url": "https://sparta.aerospace.org/technique/EX-0012/04/"
+    },
+    {
+      "id": "E264",
+      "source": "IA-0007.02",
+      "target": "EX-0012.12",
+      "old_extra_requirement": "S05;R05",
+      "decision": "command_branch_only",
+      "replacement_condition": "CMD(same target action);other target-method OR branches remain separate",
+      "source_url": "https://sparta.aerospace.org/technique/IA-0007/02/",
+      "target_url": "https://sparta.aerospace.org/technique/EX-0012/12/"
+    },
+    {
+      "id": "E265",
+      "source": "IA-0007.02",
+      "target": "EX-0012.03",
+      "old_extra_requirement": "S05;R05",
+      "decision": "command_branch_only",
+      "replacement_condition": "CMD(same target action);other target-method OR branches remain separate",
+      "source_url": "https://sparta.aerospace.org/technique/IA-0007/02/",
+      "target_url": "https://sparta.aerospace.org/technique/EX-0012/03/"
+    },
+    {
+      "id": "E266",
+      "source": "IA-0007.02",
+      "target": "EX-0012.07",
+      "old_extra_requirement": "S05;R05",
+      "decision": "command_branch_only",
+      "replacement_condition": "CMD(same target action);other target-method OR branches remain separate",
+      "source_url": "https://sparta.aerospace.org/technique/IA-0007/02/",
+      "target_url": "https://sparta.aerospace.org/technique/EX-0012/07/"
+    },
+    {
+      "id": "E267",
+      "source": "IA-0007.02",
+      "target": "EX-0012.08",
+      "old_extra_requirement": "S05;R05",
+      "decision": "command_branch_only",
+      "replacement_condition": "CMD(same target action);other target-method OR branches remain separate",
+      "source_url": "https://sparta.aerospace.org/technique/IA-0007/02/",
+      "target_url": "https://sparta.aerospace.org/technique/EX-0012/08/"
+    },
+    {
+      "id": "E268",
+      "source": "IA-0007.02",
+      "target": "EX-0012.09",
+      "old_extra_requirement": "S05;R05",
+      "decision": "command_branch_only",
+      "replacement_condition": "CMD(same target action);other target-method OR branches remain separate",
+      "source_url": "https://sparta.aerospace.org/technique/IA-0007/02/",
+      "target_url": "https://sparta.aerospace.org/technique/EX-0012/09/"
+    },
+    {
+      "id": "E269",
+      "source": "IA-0007.02",
+      "target": "EX-0012.10",
+      "old_extra_requirement": "S05;R05",
+      "decision": "command_branch_only",
+      "replacement_condition": "CMD(same target action);other target-method OR branches remain separate",
+      "source_url": "https://sparta.aerospace.org/technique/IA-0007/02/",
+      "target_url": "https://sparta.aerospace.org/technique/EX-0012/10/"
+    },
+    {
+      "id": "E270",
+      "source": "IA-0007.02",
+      "target": "EX-0012.11",
+      "old_extra_requirement": "S05;R05",
+      "decision": "command_branch_only",
+      "replacement_condition": "CMD(same target action);other target-method OR branches remain separate",
+      "source_url": "https://sparta.aerospace.org/technique/IA-0007/02/",
+      "target_url": "https://sparta.aerospace.org/technique/EX-0012/11/"
+    },
+    {
+      "id": "E271",
+      "source": "IA-0007.02",
+      "target": "EX-0014.01",
+      "old_extra_requirement": "S05;R05",
+      "decision": "command_branch_only",
+      "replacement_condition": "CMD(same target action);other target-method OR branches remain separate",
+      "source_url": "https://sparta.aerospace.org/technique/IA-0007/02/",
+      "target_url": "https://sparta.aerospace.org/technique/EX-0014/01/"
+    },
+    {
+      "id": "E272",
+      "source": "IA-0007.02",
+      "target": "EX-0012.05",
+      "old_extra_requirement": "S05;R05",
+      "decision": "command_branch_only",
+      "replacement_condition": "CMD(same target action);other target-method OR branches remain separate",
+      "source_url": "https://sparta.aerospace.org/technique/IA-0007/02/",
+      "target_url": "https://sparta.aerospace.org/technique/EX-0012/05/"
+    },
+    {
+      "id": "E273",
+      "source": "IA-0007.02",
+      "target": "EX-0012.06",
+      "old_extra_requirement": "S05;R05",
+      "decision": "unproven_command_to_write",
+      "replacement_condition": "R11 provides a command route only; EX-0012.06 additionally requires a verified same-payload write function and same-target R03 write access or R06 control",
+      "source_url": "https://sparta.aerospace.org/technique/IA-0007/02/",
+      "target_url": "https://sparta.aerospace.org/technique/EX-0012/06/"
+    },
+    {
+      "id": "E274",
+      "source": "IA-0007.02",
+      "target": "EX-0005.02",
+      "old_extra_requirement": "S05;R05",
+      "decision": "command_branch_only",
+      "replacement_condition": "CMD(same target action);other target-method OR branches remain separate",
+      "source_url": "https://sparta.aerospace.org/technique/IA-0007/02/",
+      "target_url": "https://sparta.aerospace.org/technique/EX-0005/02/"
+    },
+    {
+      "id": "E275",
+      "source": "IA-0007.02",
+      "target": "PER-0004",
+      "old_extra_requirement": "S05;R05",
+      "decision": "command_branch_only",
+      "replacement_condition": "CMD(same target action);other target-method OR branches remain separate",
+      "source_url": "https://sparta.aerospace.org/technique/IA-0007/02/",
+      "target_url": "https://sparta.aerospace.org/technique/PER-0004/"
+    },
+    {
+      "id": "E276",
+      "source": "IA-0007.02",
+      "target": "DE-0010",
+      "old_extra_requirement": "S05;R05",
+      "decision": "event_command_branch",
+      "replacement_condition": "R04(same command route);func(same command consumer,event_generating_query_or_toggle);S10(actual finite log);overflow remains conditional",
+      "source_url": "https://sparta.aerospace.org/technique/IA-0007/02/",
+      "target_url": "https://sparta.aerospace.org/technique/DE-0010/"
+    },
+    {
+      "id": "E277",
+      "source": "IA-0007.02",
+      "target": "DE-0003.03",
+      "old_extra_requirement": "S05;R05",
+      "decision": "command_branch_only",
+      "replacement_condition": "CMD(same target action);other target-method OR branches remain separate",
+      "source_url": "https://sparta.aerospace.org/technique/IA-0007/02/",
+      "target_url": "https://sparta.aerospace.org/technique/DE-0003/03/"
+    },
+    {
+      "id": "E278",
+      "source": "IA-0007.02",
+      "target": "DE-0003.06",
+      "old_extra_requirement": "S05;R05",
+      "decision": "command_branch_only",
+      "replacement_condition": "CMD(same target action);other target-method OR branches remain separate",
+      "source_url": "https://sparta.aerospace.org/technique/IA-0007/02/",
+      "target_url": "https://sparta.aerospace.org/technique/DE-0003/06/"
+    },
+    {
+      "id": "E279",
+      "source": "IA-0007.02",
+      "target": "DE-0003.07",
+      "old_extra_requirement": "S05;R05",
+      "decision": "command_branch_only",
+      "replacement_condition": "CMD(same target action);other target-method OR branches remain separate",
+      "source_url": "https://sparta.aerospace.org/technique/IA-0007/02/",
+      "target_url": "https://sparta.aerospace.org/technique/DE-0003/07/"
+    },
+    {
+      "id": "E280",
+      "source": "IA-0007.02",
+      "target": "DE-0003.08",
+      "old_extra_requirement": "S05;R05",
+      "decision": "unproven_command_to_write",
+      "replacement_condition": "R11 provides a command route only; DE-0003.08 additionally requires verified command-history editing function and same-target R03 write access or R06 control",
+      "source_url": "https://sparta.aerospace.org/technique/IA-0007/02/",
+      "target_url": "https://sparta.aerospace.org/technique/DE-0003/08/"
+    },
+    {
+      "id": "E281",
+      "source": "IA-0007.02",
+      "target": "DE-0003.11",
+      "old_extra_requirement": "S05;R05",
+      "decision": "command_branch_only",
+      "replacement_condition": "CMD(same target action);other target-method OR branches remain separate",
+      "source_url": "https://sparta.aerospace.org/technique/IA-0007/02/",
+      "target_url": "https://sparta.aerospace.org/technique/DE-0003/11/"
+    },
+    {
+      "id": "E282",
+      "source": "IA-0007.02",
+      "target": "DE-0002.03",
+      "old_extra_requirement": "S05;R05",
+      "decision": "command_branch_only",
+      "replacement_condition": "CMD(same target action);other target-method OR branches remain separate",
+      "source_url": "https://sparta.aerospace.org/technique/IA-0007/02/",
+      "target_url": "https://sparta.aerospace.org/technique/DE-0002/03/"
+    },
+    {
+      "id": "E283",
+      "source": "IA-0007.02",
+      "target": "DE-0006",
+      "old_extra_requirement": "S05;R05",
+      "decision": "unproven_command_to_write",
+      "replacement_condition": "R11 provides a command route only; DE-0006 additionally requires verified whitelist editing function and same-target R03 write access or R06 control",
+      "source_url": "https://sparta.aerospace.org/technique/IA-0007/02/",
+      "target_url": "https://sparta.aerospace.org/technique/DE-0006/"
+    },
+    {
+      "id": "E284",
+      "source": "IA-0007.02",
+      "target": "DE-0003.01",
+      "old_extra_requirement": "S05;R05",
+      "decision": "command_branch_only",
+      "replacement_condition": "CMD(same target action);other target-method OR branches remain separate",
+      "source_url": "https://sparta.aerospace.org/technique/IA-0007/02/",
+      "target_url": "https://sparta.aerospace.org/technique/DE-0003/01/"
+    },
+    {
+      "id": "E285",
+      "source": "IA-0007.02",
+      "target": "DE-0003.02",
+      "old_extra_requirement": "S05;R05",
+      "decision": "command_branch_only",
+      "replacement_condition": "CMD(same target action);other target-method OR branches remain separate",
+      "source_url": "https://sparta.aerospace.org/technique/IA-0007/02/",
+      "target_url": "https://sparta.aerospace.org/technique/DE-0003/02/"
+    },
+    {
+      "id": "E286",
+      "source": "IA-0007.02",
+      "target": "EX-0006",
+      "old_extra_requirement": "S05;R05",
+      "decision": "command_branch_only",
+      "replacement_condition": "CMD(same crypto-configuration action);successful protection change remains conditional",
+      "source_url": "https://sparta.aerospace.org/technique/IA-0007/02/",
+      "target_url": "https://sparta.aerospace.org/technique/EX-0006/"
+    },
+    {
+      "id": "E287",
+      "source": "IA-0007.02",
+      "target": "EXF-0006",
+      "old_extra_requirement": "S05;R05",
+      "decision": "command_branch_only",
+      "replacement_condition": "CMD(same communications-configuration action);actual alternate transmission remains conditional",
+      "source_url": "https://sparta.aerospace.org/technique/IA-0007/02/",
+      "target_url": "https://sparta.aerospace.org/technique/EXF-0006/"
+    },
+    {
+      "id": "E288",
+      "source": "IA-0007.02",
+      "target": "DE-0003.09",
+      "old_extra_requirement": "S05;R05",
+      "decision": "command_branch_only",
+      "replacement_condition": "CMD(same target action);other target-method OR branches remain separate",
+      "source_url": "https://sparta.aerospace.org/technique/IA-0007/02/",
+      "target_url": "https://sparta.aerospace.org/technique/DE-0003/09/"
+    },
+    {
+      "id": "E289",
+      "source": "IA-0007.02",
+      "target": "EX-0013",
+      "old_extra_requirement": "S05;R04",
+      "decision": "command_flood_branch",
+      "replacement_condition": "R04(same valid ground command route);S02(same command flow);flood cadence is EX-0013 action",
+      "source_url": "https://sparta.aerospace.org/technique/IA-0007/02/",
+      "target_url": "https://sparta.aerospace.org/technique/EX-0013/"
+    },
+    {
+      "id": "E290",
+      "source": "IA-0007.02",
+      "target": "EX-0013.01",
+      "old_extra_requirement": "S05;R04",
+      "decision": "valid_command_flood_branch",
+      "replacement_condition": "R04(same valid ground command route);S02(same command flow);recognized high-rate messages are EX-0013.01 action",
+      "source_url": "https://sparta.aerospace.org/technique/IA-0007/02/",
+      "target_url": "https://sparta.aerospace.org/technique/EX-0013/01/"
+    }
+  ]
+}

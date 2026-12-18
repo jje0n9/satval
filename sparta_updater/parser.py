@@ -1,7 +1,11 @@
 "SPARTA updater helper"
 
 import re
+from bisect import bisect_left
 from pathlib import Path
+
+from satval_project.prolog import code_mask, split_args
+from .interaction import interactions
 
 from . import config as _config
 from .config import SPARTA_ID_IN_DESC_RE, normalize_sparta_id
@@ -32,26 +36,27 @@ class RulesParser:
     def parse(self) -> ParsedRulesFile:
         "SPARTA updater helper"
         self.raw_text = self.path.read_text(encoding="utf-8")
-        return self._parse_from_text(self.raw_text)
+        return self._parse_from_text(self.raw_text, self.path)
 
     def parse_file(self, path: Path) -> ParsedRulesFile:
         "SPARTA updater helper"
         text = path.read_text(encoding="utf-8")
-        return self._parse_from_text(text)
+        return self._parse_from_text(text, path)
 
     def parse_text(self, text: str) -> ParsedRulesFile:
         "SPARTA updater helper"
         return self._parse_from_text(text)
 
-    def _parse_from_text(self, text: str) -> ParsedRulesFile:
+    def _parse_from_text(self, text: str, source_path: Path | None = None) -> ParsedRulesFile:
         "SPARTA updater helper"
         lines = text.split("\n")
 
-        primitives = self._parse_primitives(text)
-        derived = self._parse_derived(text)
-        tabled = self._parse_tabled(text)
+        mask = code_mask(text)
+        primitives = self._parse_primitives(mask)
+        derived = self._parse_derived(mask)
+        tabled = self._parse_tabled(mask)
         sections = self._parse_sections(lines)
-        rules = self._parse_rules(lines)
+        rules = self._parse_rules(text)
         id_map = self._build_id_map(rules)
 
         self._fix_section_rule_lines(sections, rules)
@@ -64,6 +69,7 @@ class RulesParser:
             sections=sections,
             sparta_id_to_rules=id_map,
             raw_text=text,
+            source_path=source_path.resolve() if source_path is not None else None,
         )
 
     # ── Primitive / Derived / Tabled ──────────────────────────
@@ -74,8 +80,8 @@ class RulesParser:
         for m in _PRIMITIVE_RE.finditer(text):
             name = m.group(1)
             args = m.group(2)
-            arity = len([a.strip() for a in args.split(",") if a.strip()])
-            results.append(PredicateInfo(name=name, arity=arity, kind="primitive"))
+            arguments = tuple(a.strip() for a in args.split(",") if a.strip())
+            results.append(PredicateInfo(name, len(arguments), "primitive", arguments))
         return results
 
     def _parse_derived(self, text: str) -> list[PredicateInfo]:
@@ -84,8 +90,8 @@ class RulesParser:
         for m in _DERIVED_RE.finditer(text):
             name = m.group(1)
             args = m.group(2)
-            arity = len([a.strip() for a in args.split(",") if a.strip()])
-            results.append(PredicateInfo(name=name, arity=arity, kind="derived"))
+            arguments = tuple(a.strip() for a in args.split(",") if a.strip())
+            results.append(PredicateInfo(name, len(arguments), "derived", arguments))
         return results
 
     def _parse_tabled(self, text: str) -> list[tuple[str, int]]:
@@ -138,104 +144,28 @@ class RulesParser:
                 sec.last_rule_line = sec.header_line + 2
 
 
-    def _parse_rules(self, lines: list[str]) -> list[ExistingRule]:
-        "SPARTA updater instruction.\n"
-        rules: list[ExistingRule] = []
-        text = "\n".join(lines)
-        pattern = re.compile(r"interaction_rule\s*\(")
-        for m in pattern.finditer(text):
-            start_offset = m.start()
-            line_start = text[:start_offset].count("\n") + 1
-
-            depth = 0
-            j = m.end() - 1
-            end_offset = None
-            while j < len(text):
-                ch = text[j]
-                if ch == "'":
-                    j += 1
-                    while j < len(text):
-                        if text[j] == "'":
-                            if j + 1 < len(text) and text[j + 1] == "'":
-                                j += 2
-                            else:
-                                break
-                        j += 1
-                elif ch == "(":
-                    depth += 1
-                elif ch == ")":
-                    depth -= 1
-                    if depth == 0:
-                        end_offset = j + 1
-                        break
-                j += 1
-
-            if end_offset is None:
+    def _parse_rules(self, text: str) -> list[ExistingRule]:
+        rules = []
+        newlines = [m.start() for m in re.finditer("\n", text)]
+        for block in interactions(text):
+            desc = re.fullmatch(r"rule_desc\s*\(\s*'((?:''|\\.|[^'\\])*)'\s*,\s*([0-9.]+)\s*\)",
+                                block.descriptor, re.DOTALL)
+            head = re.fullmatch(r"(\w+)\s*\((.*)\)", block.head, re.DOTALL)
+            if not head or not desc:
                 continue
-
-            block_end = end_offset
-            if block_end < len(text) and text[block_end] == ".":
-                block_end += 1
-
-            raw_block = text[start_offset:block_end]
-            line_end = text[:block_end].count("\n") + 1
-
-            rule = self._parse_single_rule(raw_block, line_start, line_end)
-            if rule:
-                rules.append(rule)
-
+            try:
+                args = split_args(head[2])
+                confidence = float(desc[2])
+            except ValueError:
+                continue
+            description = desc[1].replace("''", "'")
+            rules.append(ExistingRule(
+                head_predicate=head[1], head_args=args, body_predicates=block.body_names,
+                rule_desc_text=description, sparta_id=normalize_sparta_id(description),
+                confidence=confidence, line_start=bisect_left(newlines, block.start) + 1,
+                line_end=bisect_left(newlines, block.end) + 1, raw_text=text[block.start:block.end],
+            ))
         return rules
-
-    def _parse_single_rule(self, raw: str, line_start: int,
-                            line_end: int) -> ExistingRule | None:
-        "SPARTA updater helper"
-        desc_match = re.search(
-            r"rule_desc\(\s*'([^']*)'\s*,\s*([0-9.]+)\s*\)", raw
-        )
-        if not desc_match:
-            return None
-        rule_desc_text = desc_match.group(1)
-        confidence = float(desc_match.group(2))
-
-        sparta_id = normalize_sparta_id(rule_desc_text)
-
-        inner_match = re.search(
-            r"interaction_rule\s*\(\s*\((.+?)\)\s*,\s*rule_desc",
-            raw, re.DOTALL
-        )
-        if not inner_match:
-            return None
-
-        inner = inner_match.group(1).strip()
-
-        if ":-" in inner:
-            head_part, body_part = inner.split(":-", 1)
-        else:
-            head_part = inner
-            body_part = ""
-
-        head_part = head_part.strip()
-        body_part = body_part.strip().rstrip(",").strip()
-
-        head_m = re.match(r"(\w+)\(([^)]*)\)", head_part)
-        if not head_m:
-            return None
-        head_predicate = head_m.group(1)
-        head_args = [a.strip() for a in head_m.group(2).split(",") if a.strip()]
-
-        body_predicates = re.findall(r"(\w+)\s*\(", body_part)
-
-        return ExistingRule(
-            head_predicate=head_predicate,
-            head_args=head_args,
-            body_predicates=body_predicates,
-            rule_desc_text=rule_desc_text,
-            sparta_id=sparta_id,
-            confidence=confidence,
-            line_start=line_start,
-            line_end=line_end,
-            raw_text=raw,
-        )
 
 
     def _build_id_map(self, rules: list[ExistingRule]) -> dict[str, list[ExistingRule]]:
@@ -267,6 +197,9 @@ class RulesParser:
                     common_start = self._find_common_section_start(lines)
                     end = common_start - 1  # 0-based
                 return "\n".join(lines[start:end])
+        if not parsed.sections:
+            return "\n\n".join(rule.raw_text for rule in parsed.rules
+                               if rule.sparta_id and rule.sparta_id.startswith(tactic.value + "-"))
         return ""
 
     def extract_rf_section_text(self, parsed: ParsedRulesFile) -> str:
@@ -285,7 +218,10 @@ class RulesParser:
         for sid, rule_list in parsed.sparta_id_to_rules.items():
             if sid == technique_id or sid.startswith(technique_id + "."):
                 for rule in rule_list:
-                    remove_ranges.append((rule.line_start, rule.line_end))
+                    start = rule.line_start
+                    if start > 1 and re.match(r"^%\s+V2-\d+\s+", lines[start - 2]):
+                        start -= 1
+                    remove_ranges.append((start, rule.line_end))
 
         if not remove_ranges:
             return parsed.raw_text

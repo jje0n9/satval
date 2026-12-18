@@ -1,0 +1,168 @@
+[
+  {
+    "id": "unreachable_scoped_credential_creates_control_path",
+    "kind": "semantic_counterexample",
+    "facts": [
+      "attacker(a)",
+      "credentialGrant(a,user_console,unreachable_login,viewer)",
+      "componentOf(user_console,sat)",
+      "componentOf(command_processor,sat)",
+      "hacl(user_console,command_processor,tcp,443)",
+      "networkServiceInfo(command_processor,command_api,tcp,443,operator)",
+      "controlPlaneService(tcp,443)"
+    ],
+    "yes": [
+      "trustedUserControlPath(a,user_console,command_processor,sat,tcp,443)",
+      "trustedPathOpportunity(a,sat,user_segment)"
+    ],
+    "no": [
+      "authenticatedAccess(a,user_console)",
+      "netAccess(user_console,tcp,443)"
+    ],
+    "rules": [
+      135,
+      136
+    ]
+  },
+  {
+    "id": "unreadable_recording_can_be_replayed_on_bus",
+    "kind": "semantic_counterexample",
+    "facts": [
+      "attacker(a)",
+      "initialExecution(a,src,user)",
+      "componentOf(src,sat)",
+      "componentOf(dst,sat)",
+      "internalBusConnection(src,dst,can)",
+      "busOriginValidationWeak(dst)",
+      "replayArtifact(src,protected_log,dst,set_value)",
+      "replayContextAllowed(dst,set_value)"
+    ],
+    "yes": [
+      "replayBus(a,src,dst)"
+    ],
+    "no": [
+      "readableArtifact(a,src,protected_log)"
+    ],
+    "rules": [
+      160
+    ]
+  },
+  {
+    "id": "staged_inactive_code_reports_triggered_execution",
+    "kind": "semantic_counterexample",
+    "facts": [
+      "attacker(a)",
+      "controlledDevice(a,usb)",
+      "auxiliaryDevice(usb,sat)",
+      "componentOf(store,sat)",
+      "internalBusConnection(usb,store,usb)",
+      "interfacePermission(usb,store,write_code)",
+      "writableCodeStore(store)",
+      "usesTimeTrigger(store)",
+      "relativeTimeReferenceEvent(store,boot_event)",
+      "triggerSatisfied(store,relative)",
+      "usesPNTExecutionTrigger(store)",
+      "triggerSatisfied(store,pnt)"
+    ],
+    "yes": [
+      "injectMaliciousCode(a,store)",
+      "relativeTimeSequenceExec(a,store)",
+      "timeSyncExec(a,store)",
+      "pntGeofence(a,store)"
+    ],
+    "no": [
+      "execCode(store,user)",
+      "execCode(store,root)"
+    ],
+    "rules": [
+      162,
+      187,
+      476
+    ]
+  },
+  {
+    "id": "wrong_exploit_and_service_create_host_opportunity",
+    "kind": "semantic_counterexample",
+    "facts": [
+      "attacker(a)",
+      "initialExecution(a,repository,user)",
+      "localFileProtection(repository,user,read,exploit_file)",
+      "exploitArtifact(repository,exploit_file,host_radio,local_bug)",
+      "vulExists(host_radio,local_bug,offline_tool,localExploit,execCode)",
+      "vulExists(host_radio,different_remote_bug,other_parser,remoteExploit,privEscalation)",
+      "componentOf(host_radio,host_sat)",
+      "networkServiceInfo(host_radio,control_api,ctrl,0,operator)",
+      "componentOf(tx,a)",
+      "hasRFTransmitter(tx)",
+      "hasRFReceiver(host_radio)",
+      "linkCapable(a,host_sat,uplink,frame)"
+    ],
+    "yes": [
+      "obtainedExploit(a,host_radio)",
+      "hostSpacecraftOpportunity(a,host_sat)"
+    ],
+    "no": [
+      "execCode(host_radio,operator)",
+      "netAccess(host_radio,ctrl,0)"
+    ],
+    "rules": [
+      78,
+      149
+    ]
+  },
+  {
+    "id": "ground_exfil_path_inherits_other_sites_data",
+    "kind": "semantic_counterexample",
+    "facts": [
+      "attacker(a)",
+      "groundStation(gs)",
+      "compLink(gs,sat)",
+      "initialExecution(a,gs,operator)",
+      "operationGrant(gs,operator,station_control)",
+      "localFileProtection(gs,operator,read,status_file)",
+      "dataArtifact(gs,status_file,sat,status_data)",
+      "initialExecution(a,archive,user)",
+      "localFileProtection(archive,user,read,science_file)",
+      "dataArtifact(archive,science_file,sat,science_data)",
+      "missionData(sat,status_data)",
+      "missionData(sat,science_data)"
+    ],
+    "yes": [
+      "compromisedGSExfil(a,sat)",
+      "obtainedMissionData(a,sat,science_data)",
+      "theft(a,sat,science_data)"
+    ],
+    "no": [
+      "readableArtifact(a,gs,science_file)"
+    ],
+    "rules": [
+      367,
+      369,
+      465
+    ]
+  },
+  {
+    "id": "rf_terminal_typo_is_accepted_as_isl",
+    "kind": "semantic_counterexample",
+    "facts": [
+      "attacker(a)",
+      "componentOf(tx,relay)",
+      "componentOf(rx,target)",
+      "hasRFTransmitter(tx)",
+      "hasRFReceiver(rx)",
+      "rfEndpoint(tx,isl)",
+      "rfEndpoint(rx,isl)",
+      "linkCapable(relay,target,isl,frame)"
+    ],
+    "yes": [
+      "compLinkCapable(tx,relay,rx,target,isl,frame)"
+    ],
+    "no": [
+      "islEndpoint(tx)",
+      "islEndpoint(rx)"
+    ],
+    "rules": [
+      392
+    ]
+  }
+]

@@ -1,0 +1,1466 @@
+{
+  "status": "v2 concrete input contract; UI implementation pending",
+  "ms_tmt_stencil_count": 35,
+  "source_code_count": 44,
+  "fields": [
+    {
+      "id": "node_identity",
+      "location": "system DFD",
+      "control": "stencil + editable instance name + parent-group picker",
+      "choices": "the 35 MS-TMT stencil types; existing satellite, ground, user or partner group",
+      "codes": [
+        "S01",
+        "S13",
+        "S14"
+      ],
+      "rule": "Name changes do not change the stencil default function."
+    },
+    {
+      "id": "flow_topology",
+      "location": "system DFD",
+      "control": "single arrow + type selector",
+      "choices": "Intra Segment Link; Crosslink Communication; Uplink or Downlink Communication; Ground to Ground Communication; User IO; Space Environment Signals; Generic Space System Data Flow",
+      "codes": [
+        "S02",
+        "S17",
+        "S19",
+        "S22",
+        "S25",
+        "S27"
+      ],
+      "rule": "Arrow endpoints and direction are selected once; any number of intermediate processes are allowed."
+    },
+    {
+      "id": "flow_content",
+      "location": "data-flow properties",
+      "control": "multi-select",
+      "choices": "command; command response; status/event telemetry; payload/science data; file/image/table; design/configuration; credential/key; log/bus frame; PNT/time; user tasking; ground schedule; unspecified",
+      "codes": [
+        "S02",
+        "S17",
+        "S22",
+        "S25",
+        "S27"
+      ],
+      "rule": "Unspecified never satisfies a content-specific rule."
+    },
+    {
+      "id": "command_auth",
+      "location": "command-flow properties",
+      "control": "single choice",
+      "choices": "used; not used; unknown",
+      "codes": [
+        "S06"
+      ],
+      "rule": "Only command-bearing flows show this field. Unknown does not imply accepted commands."
+    },
+    {
+      "id": "content_encryption",
+      "location": "data-flow properties",
+      "control": "single choice",
+      "choices": "used; not used; unknown",
+      "codes": [
+        "S30"
+      ],
+      "rule": "Content reading depends on this; complete encrypted-PDU replay does not necessarily require plaintext."
+    },
+    {
+      "id": "bus_integrity",
+      "location": "bus-flow properties",
+      "control": "single choice",
+      "choices": "source authenticated; not authenticated; unknown",
+      "codes": [
+        "S27"
+      ],
+      "rule": "No per-person bus-trust list. Receiver and message type come from the arrow and content selection."
+    },
+    {
+      "id": "rf_link_class",
+      "location": "RF/optical flow and attacker equipment",
+      "control": "single or multi choice",
+      "choices": "VHF; UHF; S; L; X; Ka; optical; unknown",
+      "codes": [
+        "S18",
+        "S17"
+      ],
+      "rule": "Band and equipment support must match for injection, spoofing and jamming; unknown cannot prove compatibility."
+    },
+    {
+      "id": "store_inventory",
+      "location": "data-store properties",
+      "control": "repeating rows chosen from finite categories",
+      "choices": "design/configuration; command/procedure history; credential/key; software image/update/table; bus frame; status/event; payload/science; AI model/training data; partner feed",
+      "codes": [
+        "S07",
+        "S16",
+        "S22"
+      ],
+      "rule": "Each row has public/restricted/unknown scope, related satellite/asset ID where known, and an optional producing flow ID for command histories or bus records. Store ownership follows its DFD group. A row ID is generated from store ID and category plus subject when needed."
+    },
+    {
+      "id": "process_action",
+      "location": "relevant process properties",
+      "control": "stencil-specific multi-select",
+      "choices": "telemetry/data export; diagnostic; mode change; configuration/table write; software/image update; command/mission tasking; bus forwarding; time setting; sensor/actuator control; safe recovery",
+      "codes": [
+        "S05",
+        "S10",
+        "S11",
+        "S12",
+        "S21"
+      ],
+      "rule": "Only actions applicable to that stencil appear. An action is available only through a drawn command/data path."
+    },
+    {
+      "id": "safe_action",
+      "location": "C&DH or command-consuming process properties",
+      "control": "subset of selected process actions",
+      "choices": "selected actions that remain callable in safe mode",
+      "codes": [
+        "S05",
+        "S12"
+      ],
+      "rule": "This is separate from the satellite start mode; no blanket per-function mode matrix."
+    },
+    {
+      "id": "monitor_log_fdir",
+      "location": "C&DH, OS, or store properties",
+      "control": "multi-select",
+      "choices": "watchdog/FDIR; status/event logging; bus logging; security monitoring",
+      "codes": [
+        "S10",
+        "S16"
+      ],
+      "rule": "A recorded event is not an attacker-held copy."
+    },
+    {
+      "id": "update_load",
+      "location": "Boot Loader, OS, C&DH, or relevant payload properties",
+      "control": "multi-select",
+      "choices": "boot image; firmware; software package; configuration table; payload file",
+      "codes": [
+        "S11"
+      ],
+      "rule": "An update function requires a drawn upload or store path."
+    },
+    {
+      "id": "payload_host_relation",
+      "location": "hosted payload and bus gateway",
+      "control": "DFD membership + actual arrows",
+      "choices": "host satellite selected; gateway/bus flows drawn",
+      "codes": [
+        "S13"
+      ],
+      "rule": "Crossing the boundary requires a TECH result; no default payload-to-host control."
+    },
+    {
+      "id": "ground_mission_role",
+      "location": "ground station properties per mission",
+      "control": "mission selector + single choice",
+      "choices": "primary; backup; provider/third party; unknown",
+      "codes": [
+        "S14"
+      ],
+      "rule": "A station may have different roles for different satellites. Backup role alone is not active use."
+    },
+    {
+      "id": "sensor_function",
+      "location": "PNT, payload, attitude, tracking, or generic sensor process",
+      "control": "stencil-specific multi-select",
+      "choices": "PNT receive; time source; optical/radar observation; relative navigation; environmental sensing; actuator input",
+      "codes": [
+        "S21",
+        "S25"
+      ],
+      "rule": "A spoofed value must flow to a process that actually consumes it."
+    },
+    {
+      "id": "ai_model_use",
+      "location": "model-consuming process",
+      "control": "checkbox + linked store/flow selector",
+      "choices": "AI/ML model used; model source selected from drawn store/flow",
+      "codes": [
+        "S15"
+      ],
+      "rule": "Data poisoning cannot affect a model that is not used."
+    },
+    {
+      "id": "physical_interface",
+      "location": "actual RPOD, test, debug, sensor or relevant process",
+      "control": "multi-select only if present",
+      "choices": "test/debug; docking/robotic; optical observation; target electronics exposure",
+      "codes": [
+        "S20",
+        "S26"
+      ],
+      "rule": "RF communication contact never substitutes for docking or physical exposure."
+    },
+    {
+      "id": "auth_processor_flow",
+      "location": "advanced side-channel branch",
+      "control": "existing process + command-flow ID selector",
+      "choices": "processor actually handling the selected command flow",
+      "codes": [
+        "S31"
+      ],
+      "rule": "Available only when that processor and an observation interface are modeled; it does not assert key leakage."
+    },
+    {
+      "id": "satellite_start_mode",
+      "location": "satellite group in scenario",
+      "control": "single choice per satellite",
+      "choices": "pre_launch; operational; safe",
+      "codes": [
+        "S04"
+      ],
+      "rule": "Not a per-process attribute. Later mode changes are TECH results."
+    },
+    {
+      "id": "public_artifact",
+      "location": "scenario public-source catalogue",
+      "control": "finite category + public availability",
+      "choices": "design/configuration material; component information; published weakness source; command/procedure documentation",
+      "codes": [
+        "S07"
+      ],
+      "rule": "Select the related satellite/asset ID where known. A public source can feed reconnaissance; private-store existence cannot."
+    },
+    {
+      "id": "attacker_equipment",
+      "location": "attacker assumptions tab",
+      "control": "multi-select with supported link class and deployment/position where needed",
+      "choices": "RF receiver; RF transmitter; jammer; PNT/control spoofer; RF/power/EM/thermal/timing instrument; laser/HPM asset; kinetic asset; controlled orbital asset; decoy",
+      "codes": [
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A07",
+        "A08",
+        "A09",
+        "S23"
+      ],
+      "rule": "Equipment subtype includes its basic transmit or sensing ability; no duplicate capability checkbox."
+    },
+    {
+      "id": "attacker_initial_tool",
+      "location": "attacker assumptions tab",
+      "control": "optional finite tool class + target class",
+      "choices": "exploit; payload; malformed-frame generator; command/PDU crafting tool",
+      "codes": [
+        "A06"
+      ],
+      "rule": "Tools acquired by an RD technique are not also initial holdings."
+    },
+    {
+      "id": "attacker_initial_credential",
+      "location": "attacker assumptions tab",
+      "control": "optional credential/key with exact service and scope selectors",
+      "choices": "service credential; command key; provider customer account",
+      "codes": [
+        "A11"
+      ],
+      "rule": "Scope a login to its named service. A ground gateway login can optionally name the management segment covered by its session."
+    },
+    {
+      "id": "attacker_procurement",
+      "location": "attacker assumptions tab",
+      "control": "multi-select opportunity, distinct from possession",
+      "choices": "RF equipment; exploit/payload; commercial ground service; launch service; jammer; spoofer; directed-energy asset; kinetic asset",
+      "codes": [
+        "A12"
+      ],
+      "rule": "This enables an acquisition RD technique; it is not the acquired asset or service use right."
+    },
+    {
+      "id": "attacker_initial_service_right",
+      "location": "attacker assumptions tab",
+      "control": "optional provider/service/scope selector",
+      "choices": "schedule; RF receive; RF transmit; data egress",
+      "codes": [
+        "A10"
+      ],
+      "rule": "If already held, skip RD-0001.02. Contracting opportunity alone does not grant use."
+    },
+    {
+      "id": "scenario_focus",
+      "location": "scenario tab",
+      "control": "select existing DFD Entry and target plus a supported proof endpoint",
+      "choices": "Entry DFD object; target DFD object; IMP-0007 through IMP-0014 or EXF-0003.02 with a downlink flow and data kind",
+      "codes": [
+        "A01"
+      ],
+      "rule": "Entry is input opportunity, not successful access."
+    },
+    {
+      "id": "scenario_window",
+      "location": "scenario tab",
+      "control": "time interval plus modeled spacecraft/ground/attacker positions",
+      "choices": "start/end time; orbit/ephemeris or ground location; selected station activity",
+      "codes": [
+        "C01",
+        "C02",
+        "C04",
+        "C05",
+        "C06"
+      ],
+      "rule": "The system and scenario are combined before final static.P generation."
+    },
+    {
+      "id": "scenario_external_event",
+      "location": "scenario tab",
+      "control": "optional finite event choice with source basis when contact calculation is OFF",
+      "choices": "space weather; pass transition; handover; geofence trigger and other catalogued events",
+      "codes": [
+        "S28"
+      ],
+      "rule": "An OFF event is an explicitly sourced case assumption, not an orbit calculation or a substitute for an attacker technique."
+    },
+    {
+      "id": "derived_ground_path",
+      "location": "computed from system DFD",
+      "control": "directed graph traversal",
+      "choices": "Entry to service through actual forwarding processes and data kinds",
+      "codes": [
+        "C03"
+      ],
+      "rule": "A path establishes reachability only, not login or control."
+    },
+    {
+      "id": "derived_rf_contact",
+      "location": "computed from DFD and scenario",
+      "control": "contact/compatibility calculation",
+      "choices": "uplink; downlink; crosslink at a specific window",
+      "codes": [
+        "C01",
+        "C02"
+      ],
+      "rule": "Design flow and same-window contact both required."
+    },
+    {
+      "id": "derived_ground_active",
+      "location": "computed from station selection and scenario",
+      "control": "role and active-window calculation",
+      "choices": "station active for this mission in this interval",
+      "codes": [
+        "C04"
+      ],
+      "rule": "Do not infer active backup from the backup label alone."
+    },
+    {
+      "id": "derived_physical_opportunity",
+      "location": "computed from attacker asset and scenario",
+      "control": "effect-specific geometry",
+      "choices": "laser/HPM line of sight and exposure; proximity/docking; kinetic intercept",
+      "codes": [
+        "C05"
+      ],
+      "rule": "These are not communication arrows; current producer is not implemented."
+    },
+    {
+      "id": "derived_side_channel",
+      "location": "advanced scenario computation",
+      "control": "same-processor measurement path and interval",
+      "choices": "ATLO bench measurement; explicitly exposed EM/power/thermal channel",
+      "codes": [
+        "C06"
+      ],
+      "rule": "No inference from orbital proximity alone; current producer is not implemented."
+    },
+    {
+      "id": "safe_flow_behavior",
+      "location": "command/downlink flow properties",
+      "control": "contextual multi-select",
+      "choices": [
+        "reduced_protection",
+        "reduced_telemetry"
+      ],
+      "rule": "Show only on a selected command or downlink flow; this is not a satellite-wide Safe switch."
+    },
+    {
+      "id": "operator_relation",
+      "location": "process properties in a third-party asset",
+      "control": "optional picker of a drawn operator asset",
+      "choices": "a drawn partner or operator group",
+      "rule": "Show when the component's operating entity differs from its containing satellite."
+    }
+  ],
+  "stencils": [
+    {
+      "stencil": "Generic Space System Process",
+      "field_groups": [
+        "node_identity",
+        "process_action",
+        "monitor_log_fdir",
+        "update_load",
+        "sensor_function",
+        "ai_model_use",
+        "physical_interface",
+        "safe_action",
+        "operator_relation"
+      ],
+      "note": "Choose a function class only for a truly generic process."
+    },
+    {
+      "stencil": "Generic Space System Data Store",
+      "field_groups": [
+        "node_identity",
+        "store_inventory"
+      ],
+      "note": "Data categories and public scope are per item row."
+    },
+    {
+      "stencil": "Generic External Entity",
+      "field_groups": [
+        "node_identity"
+      ],
+      "note": "A system peer, never the attacker."
+    },
+    {
+      "stencil": "Generic Space System Data Flow",
+      "field_groups": [
+        "flow_topology",
+        "flow_content",
+        "command_auth",
+        "content_encryption",
+        "safe_flow_behavior"
+      ],
+      "note": "Choose the nearest concrete flow type where known."
+    },
+    {
+      "stencil": "Generic Trust Line Boundary",
+      "field_groups": [
+        "node_identity"
+      ],
+      "note": "Boundary location only; it does not create an exploit or privilege."
+    },
+    {
+      "stencil": "Generic Trust Border Boundary",
+      "field_groups": [
+        "node_identity"
+      ],
+      "note": "Boundary location only; crossing needs a causal technique."
+    },
+    {
+      "stencil": "Free Text Annotation",
+      "field_groups": [],
+      "note": "No rule-bearing property."
+    },
+    {
+      "stencil": "OS Process",
+      "field_groups": [
+        "node_identity",
+        "process_action",
+        "monitor_log_fdir",
+        "update_load",
+        "physical_interface",
+        "auth_processor_flow",
+        "safe_action",
+        "operator_relation"
+      ],
+      "note": "Execution, software update and test/debug only if actually supported."
+    },
+    {
+      "stencil": "Boot Loader",
+      "field_groups": [
+        "node_identity",
+        "process_action",
+        "update_load",
+        "physical_interface",
+        "safe_action",
+        "operator_relation"
+      ],
+      "note": "Boot image and recovery load functions only if present."
+    },
+    {
+      "stencil": "Space Segment Attitude Control Module Process",
+      "field_groups": [
+        "node_identity",
+        "process_action",
+        "sensor_function",
+        "monitor_log_fdir",
+        "operator_relation"
+      ],
+      "note": "Pointing or actuator control can be selected."
+    },
+    {
+      "stencil": "Space Segment Thermal Control Module Process",
+      "field_groups": [
+        "node_identity",
+        "process_action",
+        "sensor_function",
+        "monitor_log_fdir",
+        "operator_relation"
+      ],
+      "note": "Thermal setpoint or sensing can be selected."
+    },
+    {
+      "stencil": "Space Segment Communication Module Process",
+      "field_groups": [
+        "node_identity",
+        "process_action",
+        "safe_action",
+        "monitor_log_fdir",
+        "physical_interface",
+        "operator_relation"
+      ],
+      "note": "Read-only default: command receive and state/science transmit; optional link reconfiguration."
+    },
+    {
+      "stencil": "Space Segment Propulsion Module Process",
+      "field_groups": [
+        "node_identity",
+        "process_action",
+        "sensor_function",
+        "monitor_log_fdir",
+        "safe_action",
+        "operator_relation"
+      ],
+      "note": "Thruster/trim or calibration action only if commandable."
+    },
+    {
+      "stencil": "Space Segment Electrical Power Module Process",
+      "field_groups": [
+        "node_identity",
+        "process_action",
+        "sensor_function",
+        "monitor_log_fdir",
+        "operator_relation"
+      ],
+      "note": "Power switching or load-priority action only if commandable."
+    },
+    {
+      "stencil": "Space Segment Command and Data Handling Module Process",
+      "field_groups": [
+        "node_identity",
+        "process_action",
+        "safe_action",
+        "monitor_log_fdir",
+        "update_load",
+        "auth_processor_flow",
+        "operator_relation"
+      ],
+      "note": "Mode, export, table/image, routing, diagnostics and safe recovery are selectable subsets."
+    },
+    {
+      "stencil": "Space Segment RPOD Module Process",
+      "field_groups": [
+        "node_identity",
+        "process_action",
+        "sensor_function",
+        "physical_interface",
+        "operator_relation"
+      ],
+      "note": "Relative navigation, rendezvous and docking if present."
+    },
+    {
+      "stencil": "Space Segment PNT Payload Module Process",
+      "field_groups": [
+        "node_identity",
+        "process_action",
+        "sensor_function",
+        "operator_relation"
+      ],
+      "note": "PNT receive/time source and any commandable setting."
+    },
+    {
+      "stencil": "Space Segment Scientific Payload Module Process",
+      "field_groups": [
+        "node_identity",
+        "process_action",
+        "sensor_function",
+        "ai_model_use",
+        "payload_host_relation",
+        "update_load",
+        "operator_relation"
+      ],
+      "note": "Tasking, data export, sensing, hosted gateway and model use only if present."
+    },
+    {
+      "stencil": "Ground Segment Transmission and Reception Module Process",
+      "field_groups": [
+        "node_identity",
+        "ground_mission_role",
+        "process_action",
+        "monitor_log_fdir",
+        "operator_relation"
+      ],
+      "note": "RF transmit/receive is default; mission role and service scope are separate."
+    },
+    {
+      "stencil": "Ground Segment Tracking and Ranging Module Process",
+      "field_groups": [
+        "node_identity",
+        "ground_mission_role",
+        "sensor_function",
+        "operator_relation"
+      ],
+      "note": "Tracking/ranging function is default."
+    },
+    {
+      "stencil": "Ground Segment Command Module Process",
+      "field_groups": [
+        "node_identity",
+        "process_action",
+        "ground_mission_role",
+        "monitor_log_fdir",
+        "operator_relation"
+      ],
+      "note": "Command preparation, transmission and schedule where modeled."
+    },
+    {
+      "stencil": "Ground Segment Payload Process Module Proces",
+      "field_groups": [
+        "node_identity",
+        "process_action",
+        "ai_model_use",
+        "operator_relation"
+      ],
+      "note": "Payload processing and tasking where modeled."
+    },
+    {
+      "stencil": "Ground Segment Mission Analysis Module Process",
+      "field_groups": [
+        "node_identity",
+        "process_action",
+        "ground_mission_role",
+        "operator_relation"
+      ],
+      "note": "Planning/schedule functions where modeled."
+    },
+    {
+      "stencil": "Ground Segment Access Terminal Module Process",
+      "field_groups": [
+        "node_identity",
+        "process_action",
+        "operator_relation"
+      ],
+      "note": "Public/partner/provider input portal or terminal; Entry selected in scenario."
+    },
+    {
+      "stencil": "User Segment Transmission and Reception Module Process",
+      "field_groups": [
+        "node_identity",
+        "process_action",
+        "operator_relation"
+      ],
+      "note": "User requests and returned data via drawn flows."
+    },
+    {
+      "stencil": "File System",
+      "field_groups": [
+        "node_identity",
+        "store_inventory",
+        "monitor_log_fdir"
+      ],
+      "note": "Same finite data inventory as other stores."
+    },
+    {
+      "stencil": "Database",
+      "field_groups": [
+        "node_identity",
+        "store_inventory",
+        "monitor_log_fdir"
+      ],
+      "note": "Same finite data inventory as other stores."
+    },
+    {
+      "stencil": "User",
+      "field_groups": [
+        "node_identity"
+      ],
+      "note": "Normal external user, not the modeled attacker."
+    },
+    {
+      "stencil": "Space Environment",
+      "field_groups": [
+        "node_identity"
+      ],
+      "note": "Environmental source only."
+    },
+    {
+      "stencil": "Intra Segment Link",
+      "field_groups": [
+        "flow_topology",
+        "flow_content",
+        "bus_integrity",
+        "content_encryption"
+      ],
+      "note": "Bus sender/receiver and content from arrow; no person-by-person ACL."
+    },
+    {
+      "stencil": "Crosslink Communication",
+      "field_groups": [
+        "flow_topology",
+        "flow_content",
+        "command_auth",
+        "content_encryption",
+        "rf_link_class",
+        "safe_flow_behavior"
+      ],
+      "note": "Crosslink is a data flow between modeled satellites."
+    },
+    {
+      "stencil": "Uplink or Downlink Communication",
+      "field_groups": [
+        "flow_topology",
+        "flow_content",
+        "command_auth",
+        "content_encryption",
+        "rf_link_class",
+        "safe_flow_behavior"
+      ],
+      "note": "Direction inferred from arrow endpoints and editable by user."
+    },
+    {
+      "stencil": "Ground to Ground Communication",
+      "field_groups": [
+        "flow_topology",
+        "flow_content",
+        "command_auth",
+        "content_encryption"
+      ],
+      "note": "May traverse multiple ground processes."
+    },
+    {
+      "stencil": "User IO",
+      "field_groups": [
+        "flow_topology",
+        "flow_content",
+        "command_auth",
+        "content_encryption"
+      ],
+      "note": "User input/output flow."
+    },
+    {
+      "stencil": "Space Environment Signals",
+      "field_groups": [
+        "flow_topology",
+        "flow_content",
+        "rf_link_class"
+      ],
+      "note": "PNT, environmental or sensor signal when consumed."
+    }
+  ],
+  "source_code_to_fields": {
+    "S01": [
+      "node_identity"
+    ],
+    "S02": [
+      "flow_topology",
+      "flow_content"
+    ],
+    "S04": [
+      "satellite_start_mode"
+    ],
+    "S05": [
+      "process_action",
+      "safe_action"
+    ],
+    "S06": [
+      "command_auth"
+    ],
+    "S07": [
+      "store_inventory",
+      "public_artifact"
+    ],
+    "S10": [
+      "process_action",
+      "monitor_log_fdir"
+    ],
+    "S11": [
+      "process_action",
+      "update_load"
+    ],
+    "S12": [
+      "process_action",
+      "safe_action"
+    ],
+    "S13": [
+      "node_identity",
+      "payload_host_relation"
+    ],
+    "S14": [
+      "node_identity",
+      "ground_mission_role"
+    ],
+    "S15": [
+      "ai_model_use"
+    ],
+    "S16": [
+      "store_inventory",
+      "monitor_log_fdir"
+    ],
+    "S17": [
+      "flow_topology",
+      "flow_content",
+      "rf_link_class"
+    ],
+    "S18": [
+      "rf_link_class"
+    ],
+    "S19": [
+      "flow_topology"
+    ],
+    "S20": [
+      "physical_interface"
+    ],
+    "S21": [
+      "process_action",
+      "sensor_function"
+    ],
+    "S22": [
+      "flow_topology",
+      "flow_content",
+      "store_inventory"
+    ],
+    "S23": [
+      "attacker_equipment"
+    ],
+    "S25": [
+      "flow_topology",
+      "flow_content",
+      "sensor_function"
+    ],
+    "S26": [
+      "physical_interface"
+    ],
+    "S27": [
+      "flow_topology",
+      "flow_content",
+      "bus_integrity"
+    ],
+    "S28": [
+      "scenario_external_event"
+    ],
+    "S30": [
+      "content_encryption"
+    ],
+    "S31": [
+      "auth_processor_flow"
+    ],
+    "A01": [
+      "scenario_focus"
+    ],
+    "A02": [
+      "attacker_equipment"
+    ],
+    "A03": [
+      "attacker_equipment"
+    ],
+    "A04": [
+      "attacker_equipment"
+    ],
+    "A05": [
+      "attacker_equipment"
+    ],
+    "A06": [
+      "attacker_initial_tool"
+    ],
+    "A07": [
+      "attacker_equipment"
+    ],
+    "A08": [
+      "attacker_equipment"
+    ],
+    "A09": [
+      "attacker_equipment"
+    ],
+    "A10": [
+      "attacker_initial_service_right"
+    ],
+    "A11": [
+      "attacker_initial_credential"
+    ],
+    "C01": [
+      "scenario_window",
+      "derived_rf_contact"
+    ],
+    "C02": [
+      "scenario_window",
+      "derived_rf_contact"
+    ],
+    "C03": [
+      "derived_ground_path"
+    ],
+    "C04": [
+      "scenario_window",
+      "derived_ground_active"
+    ],
+    "C05": [
+      "scenario_window",
+      "derived_physical_opportunity"
+    ],
+    "C06": [
+      "scenario_window",
+      "derived_side_channel"
+    ],
+    "A12": [
+      "attacker_procurement"
+    ]
+  },
+  "calculated_facts": {
+    "C01": {
+      "decision": "specified; existing RF contact producer only",
+      "inputs": [
+        "flow_topology",
+        "rf_link_class",
+        "attacker_equipment",
+        "scenario_window"
+      ]
+    },
+    "C02": {
+      "decision": "specified; existing ISL contact producer to be checked against DFD",
+      "inputs": [
+        "flow_topology",
+        "scenario_window"
+      ]
+    },
+    "C03": {
+      "decision": "specified; producer not implemented",
+      "inputs": [
+        "flow_topology",
+        "flow_content",
+        "scenario_focus"
+      ]
+    },
+    "C04": {
+      "decision": "specified; producer not implemented",
+      "inputs": [
+        "ground_mission_role",
+        "scenario_window"
+      ]
+    },
+    "C05": {
+      "decision": "specified; producer not implemented",
+      "inputs": [
+        "physical_interface",
+        "attacker_equipment",
+        "scenario_window"
+      ]
+    },
+    "C06": {
+      "decision": "specified; producer not implemented",
+      "inputs": [
+        "auth_processor_flow",
+        "physical_interface",
+        "attacker_equipment",
+        "scenario_window"
+      ]
+    }
+  },
+  "not_in_default_static_p": [
+    "S03 blanket network allow",
+    "S08 product/version/CVE",
+    "S09 hypothetical role ACL",
+    "S29 defender distraction success",
+    "attacker as a DFD stencil",
+    "replay-protection checkbox as a universal success guard"
+  ],
+  "version": 4,
+  "source_schema": "tmp\\sparta-xlsx-review-20261202\\static-schema-v3.json",
+  "choice_catalog": {
+    "functions_by_stencil": {
+      "Space Segment Communication Module Process": [
+        "agc_config",
+        "agc_receive_disable",
+        "backup_receive",
+        "baseband_monitor",
+        "command_receive",
+        "contingency_link",
+        "receiver_enable_control",
+        "receiver_mode",
+        "rekey",
+        "software_defined_radio",
+        "telemetry_mode",
+        "telemetry_suppression",
+        "telemetry_transmit",
+        "transponder"
+      ],
+      "Space Segment Command and Data Handling Module Process": [
+        "autonomous_sequence",
+        "bus_arbitration",
+        "bus_data_export",
+        "bus_fault_safing",
+        "command_dispatch_update",
+        "command_route_update",
+        "commanded_safing",
+        "configuration_write",
+        "data_export",
+        "encryption_control",
+        "fault_publisher_suppression",
+        "finite_bus_queue",
+        "finite_command_queue",
+        "hardware_control",
+        "high_fanout_subscribers",
+        "lock_mode",
+        "maintenance_command",
+        "missing_health_data_safing",
+        "persistent_software_load",
+        "propulsion_fault_safing",
+        "rapid_schedule_recompute",
+        "software_package_load",
+        "software_update",
+        "watchdog_fdir",
+        "whitelist_control"
+      ],
+      "OS Process": [
+        "boot_image_load",
+        "bus_arbitration",
+        "configuration_write",
+        "dsp_chain_load",
+        "flight_binary_patch",
+        "hardware_control",
+        "maintenance_command",
+        "management_payload_execution",
+        "persistent_bitstream",
+        "persistent_calibration",
+        "persistent_software_load",
+        "programmable_logic_load",
+        "seu_sensitive",
+        "software_package_load",
+        "software_update",
+        "whitelist_control"
+      ],
+      "Boot Loader": [
+        "boot_image_load",
+        "boot_mode_select",
+        "persistent_software_load",
+        "software_package_load"
+      ],
+      "Space Segment Attitude Control Module Process": [
+        "configuration_write",
+        "native_actuation",
+        "repeated_trim",
+        "sensor_data_register",
+        "sensor_fault_safing"
+      ],
+      "Space Segment Thermal Control Module Process": [
+        "configuration_write",
+        "sensor_data_register",
+        "sensor_fault_safing"
+      ],
+      "Space Segment Propulsion Module Process": [
+        "configuration_write",
+        "native_actuation",
+        "pressure_sensor_value_write",
+        "propulsion_fault_safing",
+        "propulsion_safety_limit",
+        "repeated_trim"
+      ],
+      "Space Segment Electrical Power Module Process": [
+        "configuration_write",
+        "energy_state_report_write",
+        "local_power_monitor",
+        "power_fault_safing",
+        "power_safety_limit"
+      ],
+      "Space Segment PNT Payload Module Process": [
+        "configuration_write",
+        "navigation_solution",
+        "pnt_time_sync",
+        "timekeeping",
+        "timing_source_select"
+      ],
+      "Space Segment Scientific Payload Module Process": [
+        "configuration_write",
+        "data_export",
+        "dsp_chain_load",
+        "hardware_control",
+        "persistent_calibration",
+        "sensor_data_register",
+        "software_package_load"
+      ],
+      "Space Segment RPOD Module Process": [
+        "configuration_write",
+        "native_actuation",
+        "navigation_solution",
+        "sensor_data_register"
+      ],
+      "Ground Segment Transmission and Reception Module Process": [
+        "baseband_monitor",
+        "command_receive",
+        "telemetry_transmit",
+        "transponder"
+      ],
+      "Ground Segment Tracking and Ranging Module Process": [
+        "navigation_solution",
+        "timekeeping",
+        "timing_source_select"
+      ],
+      "Ground Segment Command Module Process": [
+        "command_dispatch_update",
+        "command_route_update",
+        "configuration_write",
+        "maintenance_command",
+        "user_task_forward"
+      ],
+      "Ground Segment Payload Process Module Proces": [
+        "data_export",
+        "user_task_forward"
+      ],
+      "Ground Segment Mission Analysis Module Process": [
+        "autonomous_sequence",
+        "rapid_schedule_recompute",
+        "user_task_forward"
+      ],
+      "Ground Segment Access Terminal Module Process": [
+        "command_receive",
+        "control_plane_input",
+        "data_forward",
+        "user_task_forward"
+      ],
+      "User Segment Transmission and Reception Module Process": [
+        "data_forward",
+        "management_payload_execution",
+        "user_task_forward"
+      ],
+      "Generic Space System Process": [
+        "agc_config",
+        "agc_receive_disable",
+        "autonomous_sequence",
+        "backup_receive",
+        "baseband_monitor",
+        "boot_image_load",
+        "boot_mode_select",
+        "bus_arbitration",
+        "bus_data_export",
+        "bus_fault_safing",
+        "command_dispatch_update",
+        "command_receive",
+        "command_route_update",
+        "commanded_safing",
+        "configuration_write",
+        "contingency_link",
+        "control_plane_input",
+        "data_export",
+        "data_forward",
+        "dsp_chain_load",
+        "encryption_control",
+        "energy_state_report_write",
+        "fault_publisher_suppression",
+        "finite_bus_queue",
+        "finite_command_queue",
+        "flight_binary_patch",
+        "hardware_control",
+        "high_fanout_subscribers",
+        "local_power_monitor",
+        "lock_mode",
+        "maintenance_command",
+        "management_payload_execution",
+        "missing_health_data_safing",
+        "native_actuation",
+        "navigation_solution",
+        "persistent_bitstream",
+        "persistent_calibration",
+        "persistent_software_load",
+        "pnt_time_sync",
+        "power_fault_safing",
+        "power_safety_limit",
+        "pressure_sensor_value_write",
+        "programmable_logic_load",
+        "propulsion_fault_safing",
+        "propulsion_safety_limit",
+        "rapid_schedule_recompute",
+        "receiver_enable_control",
+        "receiver_mode",
+        "rekey",
+        "repeated_trim",
+        "sensor_data_register",
+        "sensor_fault_safing",
+        "seu_sensitive",
+        "software_defined_radio",
+        "software_package_load",
+        "software_update",
+        "telemetry_mode",
+        "telemetry_suppression",
+        "telemetry_transmit",
+        "timekeeping",
+        "timing_source_select",
+        "transponder",
+        "user_task_forward",
+        "watchdog_fdir",
+        "whitelist_control"
+      ]
+    },
+    "roles_by_stencil": {
+      "Space Segment Attitude Control Module Process": [
+        "adcs",
+        "sensor",
+        "sensor_processor"
+      ],
+      "OS Process": [
+        "authentication",
+        "cots_foss",
+        "cryptography",
+        "execution_guard",
+        "flight_software",
+        "operating_system",
+        "programmable_logic",
+        "software_module",
+        "virtual_partition",
+        "watchdog"
+      ],
+      "Space Segment Command and Data Handling Module Process": [
+        "authentication",
+        "cdh",
+        "clock",
+        "cryptography",
+        "execution_guard",
+        "flight_software",
+        "register_bank",
+        "software_module",
+        "telemetry_handler",
+        "telemetry_processor",
+        "watchdog"
+      ],
+      "Space Segment Scientific Payload Module Process": [
+        "ai_model",
+        "early_warning_sensor",
+        "payload",
+        "rideshare_payload",
+        "sensor",
+        "sensor_processor",
+        "space_awareness_sensor"
+      ],
+      "Ground Segment Payload Process Module Proces": [
+        "ai_model"
+      ],
+      "Space Segment PNT Payload Module Process": [
+        "clock",
+        "pnt_receiver"
+      ],
+      "Space Segment Communication Module Process": [
+        "com",
+        "telemetry_handler",
+        "telemetry_processor"
+      ],
+      "Generic Space System Process": [
+        "adcs",
+        "ai_model",
+        "authentication",
+        "cdh",
+        "clock",
+        "com",
+        "cots_foss",
+        "cryptography",
+        "early_warning_sensor",
+        "eps",
+        "execution_guard",
+        "file_system",
+        "flight_software",
+        "ground_sda_processor",
+        "operating_system",
+        "payload",
+        "pnt_receiver",
+        "programmable_logic",
+        "propulsion",
+        "register_bank",
+        "rideshare_payload",
+        "sensor",
+        "sensor_processor",
+        "software_module",
+        "space_awareness_sensor",
+        "telemetry_handler",
+        "telemetry_processor",
+        "virtual_partition",
+        "watchdog"
+      ],
+      "Space Segment Electrical Power Module Process": [
+        "eps"
+      ],
+      "File System": [
+        "file_system"
+      ],
+      "Ground Segment Mission Analysis Module Process": [
+        "ground_sda_processor"
+      ],
+      "Space Segment Propulsion Module Process": [
+        "propulsion"
+      ]
+    },
+    "flow_kinds": [
+      "crosslink",
+      "downlink",
+      "environment_signal",
+      "generic",
+      "ground_to_ground",
+      "intra_segment",
+      "uplink",
+      "user_io"
+    ],
+    "data_kinds": [
+      "accepted_command_pdu",
+      "accepted_data_export_command",
+      "boot_image",
+      "bus_frame",
+      "business_relationships",
+      "command",
+      "command_counter",
+      "command_history",
+      "communications_design",
+      "configuration_record",
+      "data_bus_design",
+      "design_config",
+      "event_log",
+      "executable_image",
+      "firmware_design",
+      "fsw_development",
+      "health_log",
+      "known_weaknesses",
+      "launch_information",
+      "mission_channels",
+      "mission_overview",
+      "network_admission",
+      "payload_science",
+      "pnt",
+      "power_state",
+      "rejected_command_counter",
+      "safing_command",
+      "sensor_data",
+      "software_dependency",
+      "software_design",
+      "software_update",
+      "spacecraft_descriptors",
+      "spacecraft_identifiers",
+      "status_event",
+      "supply_chain",
+      "telemetry",
+      "update_package",
+      "user_request",
+      "user_tasking"
+    ],
+    "attacker_resource_types": [
+      "coorbital_satellite",
+      "credential",
+      "decoy",
+      "em_receiver",
+      "emp_asset",
+      "exploit_tool",
+      "jammer",
+      "kinetic_asset",
+      "laser_hpm",
+      "maintenance_tool",
+      "pnt_spoofer",
+      "power_probe",
+      "rf_receiver",
+      "rf_transmitter",
+      "satellite",
+      "service_right",
+      "supplier_insider",
+      "thermal_sensor",
+      "wiper"
+    ],
+    "safe_callable": [
+      "propulsion_parameter_edit",
+      "safe_recovery",
+      "software_package_load"
+    ],
+    "safe_flow_behavior": [
+      "reduced_protection",
+      "reduced_telemetry"
+    ],
+    "interfaces": [
+      "docking_robotic",
+      "em_exposure",
+      "power_exposure",
+      "test_debug",
+      "thermal_exposure"
+    ],
+    "scenario_events": [
+      "absolute_time_trigger",
+      "debris_field",
+      "defensive_intercept",
+      "docking_approach",
+      "geofence_trigger",
+      "pnt_holdover_expired",
+      "reference_event",
+      "space_weather",
+      "test_access"
+    ],
+    "physical_requests": [
+      "docking",
+      "em_observation",
+      "emp_exposure",
+      "hpm_exposure",
+      "intercept",
+      "laser_exposure",
+      "power_observation",
+      "proximity",
+      "sensor_field_of_view",
+      "test_access",
+      "thermal_observation"
+    ],
+    "flow_protection_features": [
+      "source_auth",
+      "bus_source_auth",
+      "partition_isolation",
+      "content_encryption"
+    ],
+    "initial_modes": [
+      "pre_launch",
+      "operational",
+      "safe"
+    ],
+    "ground_roles": [
+      "primary",
+      "backup",
+      "provider"
+    ]
+  },
+  "calculation_inputs": {
+    "rf_contact": [
+      "orbit_scenario.time",
+      "orbit_scenario.satellites",
+      "orbit_scenario.ground_stations",
+      "orbit_scenario.attacker",
+      "settings.station_operations",
+      "settings.attacker_rf_targets"
+    ],
+    "physical_opportunity": [
+      "settings.physical_requests.resource",
+      "settings.physical_requests.target",
+      "settings.physical_requests.kind",
+      "settings.physical_requests.location",
+      "settings.physical_requests.max_range_km",
+      "settings.physical_requests.required_interface",
+      "settings.physical_requests.pointing_target",
+      "settings.physical_requests.max_relative_speed_km_s",
+      "settings.attacker.mounted_equipment",
+      "settings.events"
+    ],
+    "directed_ground_route": [
+      "system.flows",
+      "system.units.functions.data_forward"
+    ],
+    "onboard_command_route": [
+      "system.flows[*].command_routes",
+      "system.flows[*].carries",
+      "system.units[*].asset",
+      "system.units[*].functions.data_forward"
+    ],
+    "note": "These are inputs to derived facts, not extra MulVAL primitives or per-window graph nodes."
+  },
+  "unavailable_models": {
+    "environment_signal_pnt_contact": {
+      "rule_ids": [
+        "V2-0286",
+        "V2-0297"
+      ],
+      "reason": "TT&C uplink RF profile cannot verify PNT receiver signal compatibility",
+      "ui_behavior": "show the PNT flow, but do not emit attacker link/4 until a dedicated PNT profile is calculated"
+    },
+    "sensor_field_of_view": {
+      "rule_ids": [
+        "V2-0287"
+      ],
+      "reason": "range and line of sight do not establish sensor boresight and angular field of view",
+      "ui_behavior": "show sensor and decoy assumptions, but do not emit physicalOpportunity/3 until pointing is calculated"
+    },
+    "optical_contact": {
+      "rule_ids": [],
+      "reason": "optical pointing calculation is not implemented",
+      "ui_behavior": "preserve drawn optical flows; do not emit link/4"
+    }
+  }
+}

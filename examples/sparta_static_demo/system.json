@@ -1,0 +1,27 @@
+{
+  "assets": [
+    {"id": "user_segment", "kind": "ground_service"},
+    {"id": "mission_gs", "kind": "ground_station"},
+    {"id": "sat_main", "kind": "satellite"}
+  ],
+  "units": [
+    {"id": "user_terminal", "asset": "user_segment", "roles": ["user_terminal"]},
+    {"id": "gateway", "asset": "user_segment", "roles": ["gateway"], "functions": ["data_forward"]},
+    {"id": "gs_comms", "asset": "mission_gs", "roles": ["com"]},
+    {"id": "sat_comms", "asset": "sat_main", "roles": ["com"], "functions": ["command_receive", "telemetry_send"]},
+    {"id": "cdh", "asset": "sat_main", "roles": ["cdh"], "functions": ["command_process"]},
+    {"id": "history_store", "asset": "mission_gs", "roles": ["store"],
+      "stores": [{"kind": "command_history", "subject": "sat_main"}],
+      "records": [{"flow": "uplink_main", "kind": "command_history"}]}
+  ],
+  "flows": [
+    {"id": "user_request", "from": "user_terminal", "to": "gateway", "kind": "user_io", "carries": ["command"]},
+    {"id": "gateway_command", "from": "gateway", "to": "gs_comms", "kind": "ground_to_ground", "carries": ["command"]},
+    {"id": "uplink_main", "from": "gs_comms", "to": "sat_comms", "kind": "uplink", "medium": "rf", "carries": ["command"],
+      "protection": {"command_auth": "used", "content_encryption": "unknown"}},
+    {"id": "downlink_main", "from": "sat_comms", "to": "gs_comms", "kind": "downlink", "medium": "rf", "carries": ["telemetry"]},
+    {"id": "command_bus", "from": "sat_comms", "to": "cdh", "kind": "intra_segment", "carries": ["command"]}
+  ],
+  "ground_roles": [{"station": "mission_gs", "satellite": "sat_main", "role": "primary"}],
+  "public_material": [{"subject": "sat_main", "kind": "mission_overview"}]
+}

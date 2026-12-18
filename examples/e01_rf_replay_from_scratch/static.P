@@ -35,3 +35,11 @@ protocolConfService(ttc_rf_frontend_module, uplink, ccsds_tc, disabled).
 protocolConfService(ttc_rf_frontend_module, downlink, ccsds_tm, disabled).
 
 modifiableOnBoardValues(ttc_rf_frontend_module).
+
+% Reviewed example assumptions: the observed telemetry exposes a complete reusable
+% command packet, not merely a beacon or ordinary encrypted mission data. The
+% recorded calibration command is still accepted in the modeled replay context.
+% The RF reception-before-injection windows remain calculated from scenario.yaml.
+commandEchoOnDownlink(ttc_rf_frontend_module, set_calibration).
+commandDefinition(ttc_rf_frontend_module, set_calibration, modify_values).
+replayContextAllowed(ttc_rf_frontend_module, set_calibration).

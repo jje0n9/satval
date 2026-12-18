@@ -1,0 +1,313 @@
+{
+  "rules_sha256": "61227a1fd8c3b0ea5e8caca47ebd1c7c42e3f4eaad9543f8198d9e7003a2a2cd",
+  "provenance": "공개 v3.1 원문과 선택된 규칙의 위치를 대조해 작성한 검토 예시. 모델 출력이나 RQ3 채점 정답으로 사용하지 않는다.",
+  "techniques": {
+    "IA-0013": {
+      "snapshot": "1a28037f833a1bfcadc69f0e443351116893fbfcf6e903643c2596ed96ebc3e0",
+      "cards": [
+        {
+          "slot": "V2-0163.H",
+          "role": "conclusion",
+          "claim": "호스트 우주선은 탑재체를 대상으로 하는 초기 접근의 매개가 될 수 있다.",
+          "basis": "interpretation",
+          "modality": "possible",
+          "grade": "M",
+          "case": "description",
+          "scope": "원문의 대상은 탑재체이고 호스트는 매개다. 규칙 결론은 이 두 역할을 별도 인자로 보존하지 않는다.",
+          "reason": "가능성을 나타낸 원문과 기존 결론의 적용 범위가 일부 겹친다.",
+          "evidence": [
+            {
+              "from": "current",
+              "id": "S1",
+              "quote": "can serve as an initial access vector"
+            }
+          ]
+        },
+        {
+          "slot": "V2-0163.P1",
+          "role": "premise",
+          "claim": "임무 명령 제출이 성립한다.",
+          "basis": "unresolved",
+          "grade": null,
+          "reason": "명령 제출 여부를 기법의 공통 선행 사실로 지정한 구절은 확인되지 않는다.",
+          "evidence": []
+        },
+        {
+          "slot": "V2-0163.P2",
+          "role": "premise",
+          "claim": "탑재체가 해당 호스트에 탑재되어 있다.",
+          "basis": "interpretation",
+          "modality": "stated",
+          "grade": "M",
+          "case": "description",
+          "scope": "호스팅 관계는 직접 언급된다. componentOf가 이 관계를 표현한다는 것은 모델 대응이다.",
+          "reason": "탑재체와 호스트의 관계를 모델의 소속 관계로 읽었다.",
+          "evidence": [
+            {
+              "from": "current",
+              "id": "S1",
+              "quote": "a hosted payload"
+            }
+          ]
+        },
+        {
+          "slot": "V2-0163.P3",
+          "role": "premise",
+          "claim": "대상은 탑재체다.",
+          "basis": "source",
+          "modality": "stated",
+          "grade": "H",
+          "case": "description",
+          "scope": "대상 종류에 대한 직접 근거다.",
+          "reason": "원문이 대상을 탑재체로 명시한다.",
+          "evidence": [
+            {
+              "from": "current",
+              "id": "S1",
+              "quote": "targeting a hosted payload"
+            }
+          ]
+        },
+        {
+          "slot": "V2-0163.P4",
+          "role": "premise",
+          "claim": "별개의 통신 모듈이 같은 호스트에 소속된다.",
+          "basis": "unresolved",
+          "grade": null,
+          "reason": "통신 인터페이스에 대한 언급만으로 독립 모듈의 존재와 소속을 확정할 수 없다.",
+          "evidence": []
+        },
+        {
+          "slot": "V2-0163.P5",
+          "role": "premise",
+          "claim": "통신 모듈에서 탑재체로 향하는 특정 흐름이 있다.",
+          "basis": "unresolved",
+          "grade": null,
+          "reason": "공유 버스·통신 링크는 사례로 나오지만 이 송신 주체와 방향은 특정하지 않는다.",
+          "evidence": []
+        },
+        {
+          "slot": "V2-0163.P6",
+          "role": "premise",
+          "claim": "해당 버스에 명령 데이터가 흐른다.",
+          "basis": "unresolved",
+          "grade": null,
+          "reason": "특정 버스에서 운반하는 데이터의 종류까지 원문이 지정하지 않는다.",
+          "evidence": []
+        }
+      ]
+    },
+    "DE-0012": {
+      "snapshot": "5d98916524043366b9ced25c6ec0903db298e4d4ad1f139d3e3396c30b869365",
+      "cards": [
+        {
+          "slot": "V2-0560.H",
+          "role": "conclusion",
+          "claim": "협력 동작의 목적은 악의적 활동을 숨기는 것이다.",
+          "basis": "interpretation",
+          "modality": "stated",
+          "grade": "M",
+          "case": "description",
+          "scope": "목적은 명시되지만 실제 은폐 성공을 보장하지 않는다.",
+          "reason": "효과를 나타내는 모델 결론이 목적 서술보다 강할 수 있다.",
+          "evidence": [
+            {
+              "from": "current",
+              "id": "S1",
+              "quote": "to conceal malicious activity"
+            }
+          ]
+        },
+        {
+          "slot": "V2-0560.P1",
+          "role": "premise",
+          "claim": "기존 규칙이 구분한 첫 번째 소프트웨어 모듈은 손상된 상태다.",
+          "basis": "interpretation",
+          "modality": "example",
+          "grade": "M",
+          "case": "description",
+          "scope": "소프트웨어 모듈은 원문에 등장하는 구현 사례다. 해당 모듈의 실제 ID나 위성 소속은 원문으로 확정할 수 없다.",
+          "reason": "여러 모듈에 대한 서술을 기존 모델의 개별 인자 위치에 대응했다.",
+          "evidence": [
+            {
+              "from": "current",
+              "id": "S2",
+              "quote": "compromise multiple software modules"
+            }
+          ]
+        },
+        {
+          "slot": "V2-0560.P2",
+          "role": "premise",
+          "claim": "기존 규칙이 구분한 두 번째 소프트웨어 모듈은 손상된 상태다.",
+          "basis": "interpretation",
+          "modality": "example",
+          "grade": "M",
+          "case": "description",
+          "scope": "소프트웨어 모듈은 원문에 등장하는 구현 사례다. 해당 모듈의 실제 ID나 위성 소속은 원문으로 확정할 수 없다.",
+          "reason": "여러 모듈에 대한 서술을 기존 모델의 개별 인자 위치에 대응했다.",
+          "evidence": [
+            {
+              "from": "current",
+              "id": "S2",
+              "quote": "compromise multiple software modules"
+            }
+          ]
+        },
+        {
+          "slot": "V2-0560.P3",
+          "role": "premise",
+          "claim": "두 모듈 사이에 모델에 명시된 방향의 흐름이 있다.",
+          "basis": "unresolved",
+          "grade": null,
+          "reason": "공유 자원을 사용하는 사례가 모듈 간 직접 데이터 흐름의 존재를 보장하지 않는다.",
+          "evidence": []
+        },
+        {
+          "slot": "V2-0560.P4",
+          "role": "premise",
+          "claim": "공유 자원이 버스 프레임을 운반한다.",
+          "basis": "unresolved",
+          "grade": null,
+          "reason": "버스는 예시이며 프레임 종류는 본문에서 지정하지 않는다.",
+          "evidence": []
+        },
+        {
+          "slot": "V2-0560.P5",
+          "role": "premise",
+          "claim": "서로 다른 구성요소가 적어도 두 개다.",
+          "basis": "source",
+          "modality": "required",
+          "grade": "H",
+          "case": "description",
+          "scope": "서로 다른 요소라는 수량 조건에 한정한다.",
+          "reason": "동일 요소 하나는 원문이 명시한 최소 수량을 만족하지 않는다.",
+          "evidence": [
+            {
+              "from": "current",
+              "id": "S1",
+              "quote": "two or more compromised components"
+            }
+          ]
+        },
+        {
+          "slot": "V2-0561.H",
+          "role": "conclusion",
+          "claim": "협력 동작의 목적은 악의적 활동을 숨기는 것이다.",
+          "basis": "interpretation",
+          "modality": "stated",
+          "grade": "M",
+          "case": "description",
+          "scope": "목적은 명시되지만 실제 은폐 성공을 보장하지 않는다.",
+          "reason": "효과를 나타내는 모델 결론이 목적 서술보다 강할 수 있다.",
+          "evidence": [
+            {
+              "from": "current",
+              "id": "S1",
+              "quote": "to conceal malicious activity"
+            }
+          ]
+        },
+        {
+          "slot": "V2-0561.P1",
+          "role": "premise",
+          "claim": "지오펜스가 실행 조건이다.",
+          "basis": "unresolved",
+          "grade": null,
+          "reason": "GPS fix는 예시로 언급되지만 지오펜스 기반 실행과 같다는 근거는 없다.",
+          "evidence": []
+        },
+        {
+          "slot": "V2-0561.P2",
+          "role": "premise",
+          "claim": "기존 규칙이 구분한 첫 번째 소프트웨어 모듈은 손상된 상태다.",
+          "basis": "interpretation",
+          "modality": "example",
+          "grade": "M",
+          "case": "description",
+          "scope": "소프트웨어 모듈은 원문에 등장하는 구현 사례다. 해당 모듈의 실제 ID나 위성 소속은 원문으로 확정할 수 없다.",
+          "reason": "여러 모듈에 대한 서술을 기존 모델의 개별 인자 위치에 대응했다.",
+          "evidence": [
+            {
+              "from": "current",
+              "id": "S2",
+              "quote": "compromise multiple software modules"
+            }
+          ]
+        },
+        {
+          "slot": "V2-0561.P3",
+          "role": "premise",
+          "claim": "기존 규칙이 구분한 두 번째 소프트웨어 모듈은 손상된 상태다.",
+          "basis": "interpretation",
+          "modality": "example",
+          "grade": "M",
+          "case": "description",
+          "scope": "소프트웨어 모듈은 원문에 등장하는 구현 사례다. 해당 모듈의 실제 ID나 위성 소속은 원문으로 확정할 수 없다.",
+          "reason": "여러 모듈에 대한 서술을 기존 모델의 개별 인자 위치에 대응했다.",
+          "evidence": [
+            {
+              "from": "current",
+              "id": "S2",
+              "quote": "compromise multiple software modules"
+            }
+          ]
+        },
+        {
+          "slot": "V2-0561.P4",
+          "role": "premise",
+          "claim": "두 모듈 사이에 모델에 명시된 방향의 흐름이 있다.",
+          "basis": "unresolved",
+          "grade": null,
+          "reason": "공유 자원을 사용하는 사례가 모듈 간 직접 데이터 흐름의 존재를 보장하지 않는다.",
+          "evidence": []
+        },
+        {
+          "slot": "V2-0561.P5",
+          "role": "premise",
+          "claim": "공유 자원이 버스 프레임을 운반한다.",
+          "basis": "unresolved",
+          "grade": null,
+          "reason": "버스는 예시이며 프레임 종류는 본문에서 지정하지 않는다.",
+          "evidence": []
+        },
+        {
+          "slot": "V2-0561.P6",
+          "role": "premise",
+          "claim": "서로 다른 구성요소가 적어도 두 개다.",
+          "basis": "source",
+          "modality": "required",
+          "grade": "H",
+          "case": "description",
+          "scope": "서로 다른 요소라는 수량 조건에 한정한다.",
+          "reason": "동일 요소 하나는 원문이 명시한 최소 수량을 만족하지 않는다.",
+          "evidence": [
+            {
+              "from": "current",
+              "id": "S1",
+              "quote": "two or more compromised components"
+            }
+          ]
+        },
+        {
+          "slot": "source.1",
+          "role": "premise",
+          "claim": "해당 구성요소들이 서로 협력하여 동작한다.",
+          "basis": "source",
+          "modality": "required",
+          "grade": "H",
+          "case": "description",
+          "scope": "서로 다른 구성요소 두 개가 존재한다는 사실과 협력 동작은 별개다.",
+          "reason": "원문 정의가 동작 관계를 별도로 명시한다.",
+          "evidence": [
+            {
+              "from": "current",
+              "id": "S1",
+              "quote": "operating in coordination"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

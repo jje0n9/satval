@@ -1,0 +1,29 @@
+{
+  "rules_sha256": "f9b988660e61b8955c39e616b6963eb09b632816377293ffe86ead4c5511977b",
+  "source_hashes": {
+    "satval_rules\\audit_followups.py": "5cbc5ea1504162ec364e2d8b9f6d0fabf9200257306db3eecb73916782ec7c82",
+    "satval_rules\\audit_probes.py": "2e6f45ad2c7219c291e31f2fd2c310022ce16f7f468a38f4b4217acf57a26f90",
+    "satval_rules\\audit_report.py": "70dfdb172ca6a3545114fc1ca6bcfce59ed21e8d1915a86029ff1795ab0289dd",
+    "satval_rules\\direct_audit.py": "5356b413c584a1d7c3e7212922552a8ef19af5cd66a7a63dbb173ec0b91cab96",
+    "satval_rules\\example_checks.py": "334e894579c2987ec2f4fb6616cedfad6eb3c24ae4e9080d756a0dbbfba78084",
+    "satval_rules\\exhaustive.py": "989aa005808d347faf660a119d0daf73cc11da9c57299b9614f7d57f9caa90c4",
+    "satval_rules\\inspect.py": "1a8eb71cc2c00af10ebc764c354a48e1f002ff258537bde348942aa3cc8b02e8",
+    "satval_rules\\regressions.py": "50bc21eed2cf958e688ec7495ac939dd6c5144b2eecb1085ca063d8c29710687",
+    "satval_rules\\verify.py": "da412354a9b888c8e7e8db55213c6c16adcd9660697a2502a96a653e2ef62873",
+    "satval_rules\\witness.py": "2b6d9b6e5e511fe0a9bdb353a31cfd4bccd2b353fc220b33c916a63af8ee1517",
+    "satval_rules\\__init__.py": "cc14c66aaa704d0b0f50ee9d5651721d74f0f3e335635a8418130fba590a46bc",
+    "tests\\test_exhaustive_audit.py": "81d9fc9bedb707b24c02000223224fe975ac59faad79a6359b8550ef291ddbf9"
+  },
+  "evidence_sha256": "df007855acdacd70fa985faa433d76c4762f5b98131a70d2d03f4d6ecf95e08d",
+  "commands": [
+    "python -m satval_rules.exhaustive --xsb",
+    "python -m satval_rules.direct_audit",
+    "python -m satval_rules.audit_followups",
+    "python -m satval_rules.audit_report"
+  ],
+  "raw_output_directories": [
+    "examples/output/rule_exhaustive",
+    "examples/output/rule_exhaustive_direct",
+    "examples/output/rule_exhaustive_followups"
+  ]
+}

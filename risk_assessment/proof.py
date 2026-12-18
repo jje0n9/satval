@@ -20,6 +20,8 @@ def enumerate_proof_scenarios(
     a linear attack sequence.
     """
     limit = max_paths if max_paths is not None and max_paths > 0 else 10**12
+    alternatives = {nid: set(children.get(nid, [])) for nid, node in nodes.items()
+                    if node.ntype == 'OR'}
 
     """
     OR  → branch (alternatives)
@@ -31,6 +33,11 @@ def enumerate_proof_scenarios(
                      item: Set[int]) -> bool:
         if len(out) >= limit:
             return True
+        # Shared prerequisites must use the same OR choice across all AND
+        # branches. A plain set union otherwise invents a composite proof with
+        # both alternatives, changing both scenario counts and risk scores.
+        if any(len(alternatives[nid] & item) > 1 for nid in item if nid in alternatives):
+            return False
         key = _proof_scenario_key(item)
         if key not in seen:
             seen.add(key)

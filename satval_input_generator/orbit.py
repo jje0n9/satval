@@ -5,7 +5,7 @@ import math
 from datetime import datetime, timedelta
 from typing import Any, Optional, List, Dict, Tuple
 
-from skyfield.api import EarthSatellite
+from .orbit_engine import SatelliteOrbit
 
 from .constants import *
 from .models import *
@@ -54,26 +54,27 @@ def band_overlap(c1: Optional[float], bw1: Optional[float],
         return False
     return (c1 - bw1/2 <= c2 + bw2/2) and (c2 - bw2/2 <= c1 + bw1/2)
 
-def sat_ecef(sky: EarthSatellite, t) -> Tuple[float, float, float]:
-    xyz = sky.at(t).position.km
+def sat_inertial_km(sky: SatelliteOrbit, t) -> Tuple[float, float, float]:
+    """GCRF coordinates, not ECEF. Distances remain in kilometers."""
+    xyz = sky.position_km(t)
     return float(xyz[0]), float(xyz[1]), float(xyz[2])
 
-def sat_pos_vec_km(sky: EarthSatellite, t):
+def sat_pos_vec_km(sky: SatelliteOrbit, t):
     import numpy as np
-    xyz = sky.at(t).position.km
+    xyz = sky.position_km(t)
     return np.array([float(xyz[0]), float(xyz[1]), float(xyz[2])])
 
-def sat_sat_dist_km(a: EarthSatellite, b: EarthSatellite, t) -> float:
+def sat_sat_dist_km(a: SatelliteOrbit, b: SatelliteOrbit, t) -> float:
     import numpy as np
     return float(np.linalg.norm(
-        np.array(sat_ecef(a, t)) - np.array(sat_ecef(b, t))
+        np.array(sat_inertial_km(a, t)) - np.array(sat_inertial_km(b, t))
     ))
 
-def sat_sat_los_clear(a: EarthSatellite, b: EarthSatellite, t,
+def sat_sat_los_clear(a: SatelliteOrbit, b: SatelliteOrbit, t,
                       R: float = 6371.0) -> bool:
     import numpy as np
-    pa = np.array(sat_ecef(a, t))
-    v  = np.array(sat_ecef(b, t)) - pa
+    pa = np.array(sat_inertial_km(a, t))
+    v  = np.array(sat_inertial_km(b, t)) - pa
     vsq = float(np.dot(v, v))
     if vsq == 0:
         return True
@@ -102,9 +103,9 @@ def _intervals_from_mask(times: List[datetime],
         step_s,
     )
 
-def _sat_positions_array_km(sky: EarthSatellite, t_sf):
+def _sat_positions_array_km(sky: SatelliteOrbit, t_sf):
     import numpy as np
-    return np.asarray(sky.at(t_sf).position.km, dtype=float)
+    return sky.positions_km(t_sf)
 
 def _sat_sat_physical_intervals_from_arrays(
     sc: "Scenario",
@@ -128,7 +129,7 @@ def _sat_sat_physical_intervals_from_arrays(
     return _intervals_from_mask(times, ok, sc.time.step_s)
 
 def _build_sat_position_cache(
-    sky_sats: Dict[str, EarthSatellite],
+    sky_sats: Dict[str, SatelliteOrbit],
     sat_ids: List[str],
     t_sf,
 ) -> Dict[str, Any]:
@@ -212,8 +213,8 @@ def _temporal_prune_orbital_edges(
 
     return kept
 
-def sat_gs_dist_km(sky: EarthSatellite, gs_tp, t) -> float:
-    return float((sky - gs_tp).at(t).distance().km)
+def sat_gs_dist_km(sky: SatelliteOrbit, gs_tp, t) -> float:
+    return sky.look_angles(gs_tp, t).range_km
 
 def eval_isl_link(sa: SatCfg, sb: SatCfg, dist_km: float) -> Tuple[bool, bool]:
     """Evaluate ISL physical contact and optional detailed-frame compatibility.

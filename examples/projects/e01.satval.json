@@ -1,0 +1,585 @@
+{
+  "schema_version": 1,
+  "name": "e01_rf_replay_from_scratch",
+  "statements": [
+    {
+      "id": "s000001",
+      "source": "% c10: replay attack from RF observation and injection, without pre-assumed authentication.\n\nattackGoal(modifyOnBoardValues(red_team, ttc_rf_frontend_module)).",
+      "fact": {
+        "predicate": "attackGoal",
+        "arguments": [
+          "modifyOnBoardValues(red_team, ttc_rf_frontend_module)"
+        ]
+      }
+    },
+    {
+      "id": "s000002",
+      "source": "\n\nattacker(red_team).",
+      "fact": {
+        "predicate": "attacker",
+        "arguments": [
+          "red_team"
+        ]
+      }
+    },
+    {
+      "id": "s000003",
+      "source": "\nattackerLocated(red_team).",
+      "fact": {
+        "predicate": "attackerLocated",
+        "arguments": [
+          "red_team"
+        ]
+      }
+    },
+    {
+      "id": "s000004",
+      "source": "\nsatellite(sat_main).",
+      "fact": {
+        "predicate": "satellite",
+        "arguments": [
+          "sat_main"
+        ]
+      }
+    },
+    {
+      "id": "s000005",
+      "source": "\ngroundStation(mission_gs).",
+      "fact": {
+        "predicate": "groundStation",
+        "arguments": [
+          "mission_gs"
+        ]
+      }
+    },
+    {
+      "id": "s000006",
+      "source": "\nosintAvailable(sat_main).",
+      "fact": {
+        "predicate": "osintAvailable",
+        "arguments": [
+          "sat_main"
+        ]
+      }
+    },
+    {
+      "id": "s000007",
+      "source": "\n\nreconSourceAvailable(sat_main, open_source, rf_link).",
+      "fact": {
+        "predicate": "reconSourceAvailable",
+        "arguments": [
+          "sat_main",
+          "open_source",
+          "rf_link"
+        ]
+      }
+    },
+    {
+      "id": "s000008",
+      "source": "\nreconSourceAvailable(sat_main, open_source, command).",
+      "fact": {
+        "predicate": "reconSourceAvailable",
+        "arguments": [
+          "sat_main",
+          "open_source",
+          "command"
+        ]
+      }
+    },
+    {
+      "id": "s000009",
+      "source": "\n\ncomponentOf(red_team_sdr_tx, red_team).",
+      "fact": {
+        "predicate": "componentOf",
+        "arguments": [
+          "red_team_sdr_tx",
+          "red_team"
+        ]
+      }
+    },
+    {
+      "id": "s000010",
+      "source": "\ncomponentOf(red_team_sdr_rx, red_team).",
+      "fact": {
+        "predicate": "componentOf",
+        "arguments": [
+          "red_team_sdr_rx",
+          "red_team"
+        ]
+      }
+    },
+    {
+      "id": "s000011",
+      "source": "\nhasRFTransmitter(red_team_sdr_tx).",
+      "fact": {
+        "predicate": "hasRFTransmitter",
+        "arguments": [
+          "red_team_sdr_tx"
+        ]
+      }
+    },
+    {
+      "id": "s000012",
+      "source": "\nhasRFReceiver(red_team_sdr_rx).",
+      "fact": {
+        "predicate": "hasRFReceiver",
+        "arguments": [
+          "red_team_sdr_rx"
+        ]
+      }
+    },
+    {
+      "id": "s000013",
+      "source": "\nrfEndpoint(red_team_sdr_tx, uplink).",
+      "fact": {
+        "predicate": "rfEndpoint",
+        "arguments": [
+          "red_team_sdr_tx",
+          "uplink"
+        ]
+      }
+    },
+    {
+      "id": "s000014",
+      "source": "\nrfEndpoint(red_team_sdr_rx, downlink).",
+      "fact": {
+        "predicate": "rfEndpoint",
+        "arguments": [
+          "red_team_sdr_rx",
+          "downlink"
+        ]
+      }
+    },
+    {
+      "id": "s000015",
+      "source": "\n\ncomponentOf(ttc_rf_frontend_module, sat_main).",
+      "fact": {
+        "predicate": "componentOf",
+        "arguments": [
+          "ttc_rf_frontend_module",
+          "sat_main"
+        ]
+      }
+    },
+    {
+      "id": "s000016",
+      "source": "\nhasRFReceiver(ttc_rf_frontend_module).",
+      "fact": {
+        "predicate": "hasRFReceiver",
+        "arguments": [
+          "ttc_rf_frontend_module"
+        ]
+      }
+    },
+    {
+      "id": "s000017",
+      "source": "\nhasRFTransmitter(ttc_rf_frontend_module).",
+      "fact": {
+        "predicate": "hasRFTransmitter",
+        "arguments": [
+          "ttc_rf_frontend_module"
+        ]
+      }
+    },
+    {
+      "id": "s000018",
+      "source": "\nrfEndpoint(ttc_rf_frontend_module, uplink).",
+      "fact": {
+        "predicate": "rfEndpoint",
+        "arguments": [
+          "ttc_rf_frontend_module",
+          "uplink"
+        ]
+      }
+    },
+    {
+      "id": "s000019",
+      "source": "\nrfEndpoint(ttc_rf_frontend_module, downlink).",
+      "fact": {
+        "predicate": "rfEndpoint",
+        "arguments": [
+          "ttc_rf_frontend_module",
+          "downlink"
+        ]
+      }
+    },
+    {
+      "id": "s000020",
+      "source": "\nprovidesTelemetry(ttc_rf_frontend_module).",
+      "fact": {
+        "predicate": "providesTelemetry",
+        "arguments": [
+          "ttc_rf_frontend_module"
+        ]
+      }
+    },
+    {
+      "id": "s000021",
+      "source": "\n\nspaceProtocolInfo(ttc_rf_frontend_module, uplink, ttc_tc_main, ccsds_tc, plain).",
+      "fact": {
+        "predicate": "spaceProtocolInfo",
+        "arguments": [
+          "ttc_rf_frontend_module",
+          "uplink",
+          "ttc_tc_main",
+          "ccsds_tc",
+          "plain"
+        ]
+      }
+    },
+    {
+      "id": "s000022",
+      "source": "\nspaceProtocolInfo(ttc_rf_frontend_module, downlink, ttc_tm_main, ccsds_tm, plain).",
+      "fact": {
+        "predicate": "spaceProtocolInfo",
+        "arguments": [
+          "ttc_rf_frontend_module",
+          "downlink",
+          "ttc_tm_main",
+          "ccsds_tm",
+          "plain"
+        ]
+      }
+    },
+    {
+      "id": "s000023",
+      "source": "\nnetworkServiceInfo(ttc_rf_frontend_module, ttc_tc_main, rf, 0, radio_fw).",
+      "fact": {
+        "predicate": "networkServiceInfo",
+        "arguments": [
+          "ttc_rf_frontend_module",
+          "ttc_tc_main",
+          "rf",
+          "0",
+          "radio_fw"
+        ]
+      }
+    },
+    {
+      "id": "s000024",
+      "source": "\n\nprotocolAuthService(ttc_rf_frontend_module, uplink, ccsds_tc, disabled).",
+      "fact": {
+        "predicate": "protocolAuthService",
+        "arguments": [
+          "ttc_rf_frontend_module",
+          "uplink",
+          "ccsds_tc",
+          "disabled"
+        ]
+      }
+    },
+    {
+      "id": "s000025",
+      "source": "\nprotocolAntiReplay(ttc_rf_frontend_module, uplink, ccsds_tc, weak).",
+      "fact": {
+        "predicate": "protocolAntiReplay",
+        "arguments": [
+          "ttc_rf_frontend_module",
+          "uplink",
+          "ccsds_tc",
+          "weak"
+        ]
+      }
+    },
+    {
+      "id": "s000026",
+      "source": "\nprotocolConfService(ttc_rf_frontend_module, uplink, ccsds_tc, disabled).",
+      "fact": {
+        "predicate": "protocolConfService",
+        "arguments": [
+          "ttc_rf_frontend_module",
+          "uplink",
+          "ccsds_tc",
+          "disabled"
+        ]
+      }
+    },
+    {
+      "id": "s000027",
+      "source": "\nprotocolConfService(ttc_rf_frontend_module, downlink, ccsds_tm, disabled).",
+      "fact": {
+        "predicate": "protocolConfService",
+        "arguments": [
+          "ttc_rf_frontend_module",
+          "downlink",
+          "ccsds_tm",
+          "disabled"
+        ]
+      }
+    },
+    {
+      "id": "s000028",
+      "source": "\n\nmodifiableOnBoardValues(ttc_rf_frontend_module).",
+      "fact": {
+        "predicate": "modifiableOnBoardValues",
+        "arguments": [
+          "ttc_rf_frontend_module"
+        ]
+      }
+    },
+    {
+      "id": "s000029",
+      "source": "\n\n% Reviewed example assumptions: the observed telemetry exposes a complete reusable\n% command packet, not merely a beacon or ordinary encrypted mission data. The\n% recorded calibration command is still accepted in the modeled replay context.\n% The RF reception-before-injection windows remain calculated from scenario.yaml.\ncommandEchoOnDownlink(ttc_rf_frontend_module, set_calibration).",
+      "fact": {
+        "predicate": "commandEchoOnDownlink",
+        "arguments": [
+          "ttc_rf_frontend_module",
+          "set_calibration"
+        ]
+      }
+    },
+    {
+      "id": "s000030",
+      "source": "\ncommandDefinition(ttc_rf_frontend_module, set_calibration, modify_values).",
+      "fact": {
+        "predicate": "commandDefinition",
+        "arguments": [
+          "ttc_rf_frontend_module",
+          "set_calibration",
+          "modify_values"
+        ]
+      }
+    },
+    {
+      "id": "s000031",
+      "source": "\nreplayContextAllowed(ttc_rf_frontend_module, set_calibration).",
+      "fact": {
+        "predicate": "replayContextAllowed",
+        "arguments": [
+          "ttc_rf_frontend_module",
+          "set_calibration"
+        ]
+      }
+    },
+    {
+      "id": "s000032",
+      "source": "\n",
+      "fact": null
+    }
+  ],
+  "scenario": {
+    "time": {
+      "start_utc": "2026-05-14T00:00:00Z",
+      "end_utc": "2026-05-14T12:00:00Z",
+      "step_seconds": 300
+    },
+    "frequency_map": {
+      "KU_up": "14.25e9",
+      "KU_dn": "11.70e9"
+    },
+    "rf_constraints": {
+      "gs_sidelobe_loss_db": 25.0,
+      "require_both_los_for_gs_att_links": false
+    },
+    "isl_constraints": {
+      "max_isl_range_km": 2500.0,
+      "check_earth_los": true
+    },
+    "entities": {
+      "attacker": {
+        "id": "red_team",
+        "location": {
+          "lat_deg": 37.5665,
+          "lon_deg": 126.978,
+          "alt_m": 50.0
+        },
+        "constraints": {
+          "min_elev_att_to_sat_deg": 10.0,
+          "min_elev_gs_to_sat_deg": 10.0
+        },
+        "rf": {
+          "uplink_tx": {
+            "freq": "KU_up",
+            "power_w": 100.0,
+            "antenna_gain_dbi": 35.0,
+            "bandwidth_hz": "1.0e6",
+            "modulation": "BPSK",
+            "waveform": "satval_cmd_uplink"
+          },
+          "downlink_rx": {
+            "freq": "KU_dn",
+            "antenna_gain_dbi": 35.0,
+            "bandwidth_hz": "1.0e6",
+            "noise_figure_db": 4.0,
+            "required_snr_db": 3.0,
+            "required_cn0_dbhz": null,
+            "modulation": "BPSK",
+            "waveform": "satval_downlink"
+          },
+          "uplink_rx": {
+            "freq": "KU_up",
+            "antenna_gain_dbi": 35.0,
+            "bandwidth_hz": "1.0e6",
+            "noise_figure_db": 4.0,
+            "required_snr_db": 3.0,
+            "required_cn0_dbhz": null,
+            "modulation": "BPSK",
+            "waveform": "satval_cmd_uplink"
+          },
+          "downlink_tx": {
+            "freq": "KU_dn",
+            "power_w": 100.0,
+            "antenna_gain_dbi": 35.0,
+            "bandwidth_hz": "1.0e6",
+            "modulation": "BPSK",
+            "waveform": "satval_downlink"
+          }
+        }
+      },
+      "ground_station": {
+        "id": "mission_gs",
+        "location": {
+          "lat_deg": 47.674,
+          "lon_deg": -122.1215,
+          "alt_m": 50.0
+        },
+        "rf": {
+          "uplink_tx": {
+            "freq": "KU_up",
+            "power_w": 200.0,
+            "antenna_gain_dbi": 45.0,
+            "bandwidth_hz": "1.0e6",
+            "modulations": [
+              "BPSK"
+            ],
+            "waveforms": [
+              "satval_cmd_uplink"
+            ]
+          },
+          "downlink_rx": {
+            "freq": "KU_dn",
+            "antenna_gain_dbi": 45.0,
+            "bandwidth_hz": "1.0e6",
+            "noise_figure_db": 3.0,
+            "required_snr_db": 3.0,
+            "required_cn0_dbhz": null,
+            "modulations": [
+              "BPSK"
+            ],
+            "waveforms": [
+              "satval_downlink"
+            ]
+          }
+        }
+      },
+      "satellite": [
+        {
+          "id": "sat_main",
+          "trust_domain": "smoke_ops",
+          "rf_component": "ttc_rf_frontend_module",
+          "isl": {
+            "frame_class": "smoke_laser_isl_v1",
+            "protocol": "smoke_mesh_isl_v1",
+            "auth_domain": "smoke_crosslink_keys",
+            "role": "relay"
+          },
+          "rf": {
+            "uplink_freq": "KU_up",
+            "downlink_freq": "KU_dn",
+            "uplink_rx": {
+              "antenna_gain_dbi": 25.0,
+              "bandwidth_hz": "1.0e6",
+              "noise_figure_db": 5.0,
+              "required_snr_db": 3.0,
+              "required_cn0_dbhz": null,
+              "modulations": [
+                "BPSK"
+              ],
+              "waveforms": [
+                "satval_cmd_uplink"
+              ]
+            },
+            "downlink_tx": {
+              "power_w": 10.0,
+              "antenna_gain_dbi": 25.0,
+              "bandwidth_hz": "1.0e6",
+              "modulations": [
+                "BPSK"
+              ],
+              "waveforms": [
+                "satval_downlink"
+              ]
+            },
+            "uplink_tx": {
+              "freq": "KU_up",
+              "power_w": 10.0,
+              "antenna_gain_dbi": 25.0,
+              "bandwidth_hz": "1.0e6",
+              "modulation": "BPSK",
+              "waveform": "satval_cmd_uplink"
+            }
+          },
+          "orbit": {
+            "tle": {
+              "name": "STARLINK-5154",
+              "line1": "1 54176U 22141V   26134.09499874 -.00000077  00000-0  13242-4 0  9990",
+              "line2": "2 54176  53.2183  70.3577 0001342  65.6522 294.4610 15.08840405195738"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "diagram": {
+    "nodes": {
+      "red_team": {
+        "label": "red_team",
+        "dfd_type": "external_entity",
+        "x": 0,
+        "y": 0
+      },
+      "mission_gs": {
+        "label": "mission_gs",
+        "dfd_type": "external_entity",
+        "x": 260,
+        "y": 0
+      },
+      "sat_main": {
+        "label": "sat_main",
+        "dfd_type": "external_entity",
+        "x": 520,
+        "y": 0
+      },
+      "red_team_sdr_tx": {
+        "label": "red_team_sdr_tx",
+        "dfd_type": "process",
+        "x": 780,
+        "y": 0
+      },
+      "red_team_sdr_rx": {
+        "label": "red_team_sdr_rx",
+        "dfd_type": "process",
+        "x": 0,
+        "y": 180
+      },
+      "ttc_rf_frontend_module": {
+        "label": "ttc_rf_frontend_module",
+        "dfd_type": "process",
+        "x": 260,
+        "y": 180
+      }
+    },
+    "boundaries": [],
+    "viewport": {
+      "x": 0,
+      "y": 0,
+      "zoom": 1
+    }
+  },
+  "analysis": {
+    "target_ids": [
+      "ttc_rf_frontend_module"
+    ]
+  },
+  "provenance": {
+    "static_name": "static.P",
+    "static_sha256": "1521dd254de0c6bf41844da2cb3af67f19cc81cb344a10a2286b33ec34099ec9",
+    "scenario_sources": {
+      "scenario.yaml": "time:\n  start_utc: \"2026-05-14T00:00:00Z\"\n  end_utc: \"2026-05-14T12:00:00Z\"\n  step_seconds: 300\n\nfrequency_map:\n  KU_up: 14.25e9\n  KU_dn: 11.70e9\n\nrf_constraints:\n  gs_sidelobe_loss_db: 25.0\n  require_both_los_for_gs_att_links: false\n\nisl_constraints:\n  max_isl_range_km: 2500.0\n  check_earth_los: true\n\ninclude:\n  attacker: \"../common/attacker_red_team.yaml\"\n  ground_station: \"../common/ground_station_mission_gs.yaml\"\n  satellites:\n    - \"../common/sat_main.yaml\"\n",
+      "../common/attacker_red_team.yaml": "id: \"red_team\"\n\nlocation:\n  lat_deg: 37.5665\n  lon_deg: 126.9780\n  alt_m: 50.0\n\nconstraints:\n  min_elev_att_to_sat_deg: 10.0\n  min_elev_gs_to_sat_deg: 10.0\n\nrf:\n  uplink_tx:\n    freq: \"KU_up\"\n    power_w: 100.0\n    antenna_gain_dbi: 35.0\n    bandwidth_hz: 1.0e6\n    modulation: \"BPSK\"\n    waveform: \"satval_cmd_uplink\"\n\n  downlink_rx:\n    freq: \"KU_dn\"\n    antenna_gain_dbi: 35.0\n    bandwidth_hz: 1.0e6\n    noise_figure_db: 4.0\n    required_snr_db: 3.0\n    required_cn0_dbhz: null\n    modulation: \"BPSK\"\n    waveform: \"satval_downlink\"\n\n  uplink_rx:\n    freq: \"KU_up\"\n    antenna_gain_dbi: 35.0\n    bandwidth_hz: 1.0e6\n    noise_figure_db: 4.0\n    required_snr_db: 3.0\n    required_cn0_dbhz: null\n    modulation: \"BPSK\"\n    waveform: \"satval_cmd_uplink\"\n\n  downlink_tx:\n    freq: \"KU_dn\"\n    power_w: 100.0\n    antenna_gain_dbi: 35.0\n    bandwidth_hz: 1.0e6\n    modulation: \"BPSK\"\n    waveform: \"satval_downlink\"\n",
+      "../common/ground_station_mission_gs.yaml": "id: \"mission_gs\"\n\nlocation:\n  lat_deg: 47.6740\n  lon_deg: -122.1215\n  alt_m: 50.0\n\nrf:\n  uplink_tx:\n    freq: \"KU_up\"\n    power_w: 200.0\n    antenna_gain_dbi: 45.0\n    bandwidth_hz: 1.0e6\n    modulations: [\"BPSK\"]\n    waveforms: [\"satval_cmd_uplink\"]\n\n  downlink_rx:\n    freq: \"KU_dn\"\n    antenna_gain_dbi: 45.0\n    bandwidth_hz: 1.0e6\n    noise_figure_db: 3.0\n    required_snr_db: 3.0\n    required_cn0_dbhz: null\n    modulations: [\"BPSK\"]\n    waveforms: [\"satval_downlink\"]\n",
+      "../common/sat_main.yaml": "id: \"sat_main\"\ntrust_domain: \"smoke_ops\"\nrf_component: \"ttc_rf_frontend_module\"\n\nisl:\n  frame_class: \"smoke_laser_isl_v1\"\n  protocol: \"smoke_mesh_isl_v1\"\n  auth_domain: \"smoke_crosslink_keys\"\n  role: \"relay\"\n\nrf:\n  uplink_freq: \"KU_up\"\n  downlink_freq: \"KU_dn\"\n  uplink_rx:\n    antenna_gain_dbi: 25.0\n    bandwidth_hz: 1.0e6\n    noise_figure_db: 5.0\n    required_snr_db: 3.0\n    required_cn0_dbhz: null\n    modulations: [\"BPSK\"]\n    waveforms: [\"satval_cmd_uplink\"]\n  downlink_tx:\n    power_w: 10.0\n    antenna_gain_dbi: 25.0\n    bandwidth_hz: 1.0e6\n    modulations: [\"BPSK\"]\n    waveforms: [\"satval_downlink\"]\n  uplink_tx:\n    freq: \"KU_up\"\n    power_w: 10.0\n    antenna_gain_dbi: 25.0\n    bandwidth_hz: 1.0e6\n    modulation: \"BPSK\"\n    waveform: \"satval_cmd_uplink\"\n\norbit:\n  tle:\n    name: \"STARLINK-5154\"\n    line1: \"1 54176U 22141V   26134.09499874 -.00000077  00000-0  13242-4 0  9990\"\n    line2: \"2 54176  53.2183  70.3577 0001342  65.6522 294.4610 15.08840405195738\"\n"
+    }
+  },
+  "extensions": {}
+}

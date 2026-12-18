@@ -1,0 +1,1456 @@
+﻿id,name,status,priority,rule_count,lines,findings,source,preconditions,postconditions,observation,proposed_contract,regression_test
+DE-0001,Disable Fault Management,수정 필요,P1,3,2849; 2859; 2866,F12,https://sparta.aerospace.org/technique/DE-0001/,"L2849: attacker(Att),
+      execCode(AttComp, _),
+      componentOf(AttComp, Sat),
+      componentOf(Comp, Sat),
+      providesFaultManagement(Comp)
+
+L2859: modifyOnBoardValues(Att, Comp),
+      providesFaultManagement(Comp)
+
+L2866: disableFaultMgmt(Att, Comp),
+      componentOf(Comp, Sat)","L2849: disableFaultMgmt(Att, Comp)
+L2859: disableFaultMgmt(Att, Comp)
+L2866: defenseEvasion(Att, Sat)",어떤 위성 구성요소의 execCode든 같은 위성의 fault management disable로 확대되는 분기가 있다.,FDIR 설정을 제어하는 실제 경로·권한·inhibit 인터페이스를 연결한다.,격리 payload foothold만으로 별도 FDIR 장치 disable 불가.
+DE-0002.01,Inhibit Ground System Functionality,부분 구현,P1,2,2874; 2881,F05; F12,https://sparta.aerospace.org/technique/DE-0002/01/,"L2874: compromiseGS(Att, GS),
+      providesTelemetry(GS)
+
+L2881: inhibitGS(Att, GS),
+      compLink(GS, Sat)","L2874: inhibitGS(Att, GS)
+L2881: defenseEvasion(Att, Sat)",GS 침해+providesTelemetry(GS) 중심이다. 최신 설명의 onboard 메시지/식별자 악용으로 ground 처리 저해하는 경로를 충분히 표현하지 않는다.,지상 처리/모니터링 경로와 onboard에서 ground를 속이거나 정지시키는 메시지 경로를 구분한다.,GS 직접 침해가 없는 악성 downlink 처리 사례와 정상 패킷 사례 비교.
+DE-0002.02,Jam Link Signal,수정 필요,P0,1,2889,F10,https://sparta.aerospace.org/technique/DE-0002/02/,"L2889: jamDownlink(Att, Comp),
+      componentOf(Comp, Sat)","L2889: defenseEvasion(Att, Sat)",jam link 결과를 모니터링 회피로 사용하며 downlink jamming의 잘못된 victim/direction을 상속한다.,실제 모니터링 수신 경로를 차단했는지와 대체 경로 존재 여부를 조건으로 둔다.,공격자 자신의 수신만 방해하거나 대체 telemetry가 살아 있으면 전체 탐지 회피 불가.
+DE-0002.03,Inhibit Spacecraft Functionality,수정 필요,P1,5,2897; 2905; 2912; 2919; 2926,F12,https://sparta.aerospace.org/technique/DE-0002/03/,"L2897: attacker(Att),
+      execCode(Comp, _),
+      providesTelemetry(Comp)
+
+L2905: modifyOnBoardValues(Att, Comp),
+      providesTelemetry(Comp)
+
+L2912: modifyCommsConfig(Att, Comp),
+      providesTelemetry(Comp)
+
+L2919: inhibitSC(Att, Comp),
+      componentOf(Comp, Sat)
+
+L2926: inhibitSC(_, Comp)","L2897: inhibitSC(Att, Comp)
+L2905: inhibitSC(Att, Comp)
+L2912: inhibitSC(Att, Comp)
+L2919: defenseEvasion(Att, Sat)
+L2926: disruption(Comp)",telemetry 기능과 일반 실행/설정 변경에서 spacecraft reporting inhibit를 도출한다. reporting 제어 범위/권한이 빠져 있다.,어떤 telemetry producer·route·reporting flag를 제어하는지 명시한다.,다른 subsystem 코드 실행만으로 모든 reporting을 중지하지 못함.
+DE-0003,On-Board Values Obfuscation,수정 필요,P1,4,2933; 2940; 2946; 2953,F12; F16,https://sparta.aerospace.org/technique/DE-0003/,"L2933: modifyOnBoardValues(Att, Comp),
+      providesTelemetry(Comp)
+
+L2940: obfuscateValues(_, Comp)
+
+L2946: obfuscateValues(Att, Comp),
+      componentOf(Comp, Sat)
+
+L2953: obfuscateValues(_, Comp)","L2933: obfuscateValues(Att, Comp)
+L2940: deception(Comp, telemetry_state)
+L2946: defenseEvasion(Att, Sat)
+L2953: deception(Comp, pnt)",값 변조를 모두 obfuscation으로 보고 obfuscated values에서 PNT deception도 도출한다. 비PNT 값과 특정 은닉 동작을 구분하지 않는다.,변조 데이터 유형·관측 경로·은닉 대상과 현재 하위 기법을 연결한다.,온도값 변경으로 PNT deception을 도출하지 않음; 새 DE-0003.13 경로는 별도 검토.
+DE-0004,Masquerading,수정 필요,P1,6,2960; 2966; 2973; 2980; 2987; 2994,F01; F04,https://sparta.aerospace.org/technique/DE-0004/,"L2960: spoofRF(Att, Comp)
+
+L2966: credentialExposure(Att, Comp),
+      authenticatedAccess(Att, Comp)
+
+L2973: masquerade(Att, Comp),
+      modifiableOnBoardValues(Comp)
+
+L2980: masquerade(Att, Comp),
+      writableCodeStore(Comp)
+
+L2987: masquerade(Att, Comp),
+      modifiableCommsConfig(Comp)
+
+L2994: masquerade(Att, Comp),
+      componentOf(Comp, Sat)","L2960: masquerade(Att, Comp)
+L2966: masquerade(Att, Comp)
+L2973: modifyOnBoardValues(Att, Comp)
+L2980: injectMaliciousCode(Att, Comp)
+L2987: modifyCommsConfig(Att, Comp)
+L2994: defenseEvasion(Att, Sat)",spoof/credential에서 masquerade 가능성을 표현하는 것은 타당하다. masquerade가 곧 코드 주입/모든 설정 변경 권한으로 확대되는 것이 문제다.,도용 identity의 서비스/role 허용 범위와 실제 명령 성공을 유지한다.,읽기 전용 identity로 masquerade해도 code upload는 불가.
+DE-0005,Subvert Protections via Safe-Mode,수정 필요,P0,5,3002; 3008; 3015; 3022; 3029,F09,https://sparta.aerospace.org/technique/DE-0005/,"L3002: safeModeAbuse(Att, Comp)
+
+L3008: subvertSafeMode(Att, Comp),
+      modifiableOnBoardValues(Comp)
+
+L3015: subvertSafeMode(Att, Comp),
+      writableCodeStore(Comp)
+
+L3022: subvertSafeMode(Att, Comp),
+      modifiableCommsConfig(Comp)
+
+L3029: subvertSafeMode(Att, Comp),
+      componentOf(Comp, Sat)","L3002: subvertSafeMode(Att, Comp)
+L3008: modifyOnBoardValues(Att, Comp)
+L3015: injectMaliciousCode(Att, Comp)
+L3022: modifyCommsConfig(Att, Comp)
+L3029: defenseEvasion(Att, Sat)",safeModeAbuse를 보호 우회·값 변경으로 이어 준다. upstream에서 실제 모드/보호 약화 검사가 누락되어 정상 모드에서도 전파된다.,실제 약화된 보호 종류와 조작 가능한 기능을 지정한다.,safe-mode가 아니거나 보호가 유지되면 DE 경로 불가.
+DE-0006,Modify Whitelist,수정 필요,P1,2,3037; 3045,F12,https://sparta.aerospace.org/technique/DE-0006/,"L3037: attacker(Att),
+      execCode(Comp, _),
+      hasProcessWhitelist(Comp)
+
+L3045: modifyWhitelist(Att, Comp),
+      componentOf(Comp, Sat)","L3037: modifyWhitelist(Att, Comp)
+L3045: defenseEvasion(Att, Sat)",일반 execCode와 whitelist 기능만으로 whitelist를 변경한다. 정책 파일/관리 인터페이스 write 권한이 없다.,특정 whitelist store와 관리자/write 권한을 요구한다.,user-mode 실행으로 보호된 allowlist 변경 불가.
+DE-0007,Evasion via Rootkit,수정 필요,P1,4,3053; 3061; 3068; 3075,F12; F13,https://sparta.aerospace.org/technique/DE-0007/,"L3053: attacker(Att),
+      execCode(Comp, _),
+      hasOperatingSystem(Comp)
+
+L3061: rootkitEvasion(Att, Comp),
+      providesTelemetry(Comp)
+
+L3068: rootkitEvasion(Att, Comp),
+      componentOf(Comp, Sat)
+
+L3075: modifyWhitelist(Att, Comp),
+      hasOperatingSystem(Comp),
+      backdoor(Att, Comp)","L3053: rootkitEvasion(Att, Comp)
+L3061: obfuscateValues(Att, Comp)
+L3068: defenseEvasion(Att, Sat)
+L3075: rootkitEvasion(Att, Comp)",OS 존재+일반 코드 실행이 rootkit evasion으로 승격된다. privileged hook 설치·모니터링 은닉 동작이 없다.,rootkit 설치 능력·대상 hook·은닉된 관측 경로를 요구한다.,일반 application 실행만으로 kernel rootkit 회피 불가.
+DE-0008,Evasion via Bootkit,수정 필요,P1,2,3084; 3091,F12; F13,https://sparta.aerospace.org/technique/DE-0008/,"L3084: bootkitEvasion(Att, Comp),
+      providesTelemetry(Comp)
+
+L3091: compromiseBootMem(Att, Comp),
+      hasBootMemory(Comp)","L3084: obfuscateValues(Att, Comp)
+L3091: bootkitEvasion(Att, Comp)",boot compromise 자체를 bootkit evasion으로 취급한다. boot 손상과 실행 전 은닉 체계는 다르다.,부트 단계 악성 코드 실행과 모니터링 우회 기능을 구분한다.,부트 불능만 유발하는 변조는 bootkit evasion으로 분류하지 않음.
+DE-0009,"Camouflage, Concealment, and Decoys (CCD)",부분 구현,P2,2,3099; 3107,F16,https://sparta.aerospace.org/technique/DE-0009/,"L3099: compromiseGS(Att, GS),
+      compLink(GS, Sat),
+      reconMissionInfo(Att, Sat)
+
+L3107: manipulateSDAData(Att, Sat)","L3099: manipulateSDAData(Att, Sat)
+L3107: defenseEvasion(Att, Sat)",CCD 중 ground SDA 데이터 변경에 치우쳐 있다. SDA 처리 역할과 경로가 약하며 parent tag가 광범위한 물리 CCD까지 대표한다.,실제 구현 범위를 SDA 데이터/처리 계열로 제한해 표기하고 관련 하위 기법으로 매핑한다.,일반 GS 데이터 변조를 SDA CCD로 보지 않음; 미지원 물리 CCD는 미지원으로 표시.
+DE-0010,Overflow Audit Log,수정 필요,P1,2,3114; 3122,F12; F17,https://sparta.aerospace.org/technique/DE-0010/,"L3114: attacker(Att),
+      execCode(Comp, _),
+      hasAuditLog(Comp)
+
+L3122: overflowAuditLog(Att, Comp),
+      componentOf(Comp, Sat)","L3114: overflowAuditLog(Att, Comp)
+L3122: defenseEvasion(Att, Sat)",execCode+audit log 존재만으로 log overflow를 도출한다. event 생성 능력·속도·용량·보존 정책이 없다.,"로그 생성 경로, 처리/저장 한계와 overwrite/retention 정책을 결합한다.",정상 이벤트율 또는 충분한 원격 로그 보관에서는 은닉 성공 불가.
+DE-0011,Credentialed Evasion,보완 필요,P1,3,3130; 3136; 3143,F04; F13,https://sparta.aerospace.org/technique/DE-0011/,"L3130: authenticatedAccess(Att, Node)
+
+L3136: credentialEvasion(Att, Comp),
+      componentOf(Comp, Sat)
+
+L3143: credentialEvasion(Att, GS),
+      groundStation(GS),
+      compLink(GS, Sat)","L3130: credentialEvasion(Att, Node)
+L3136: defenseEvasion(Att, Sat)
+L3143: defenseEvasion(Att, Sat)",정상 credential로 인증했다고 탐지를 피했다고 확정한다. 자격증명 사용 행위도 이상 탐지될 수 있다.,인증 우회 없이 허용 identity를 사용하는 경로와 실제 detector visibility 결과를 구분한다.,유효 credential이 있어도 행동 탐지/감사 정책이 작동하는 사례를 표현.
+DE-0012,Component Collusion,수정 필요,P1,3,3152; 3169; 3178,F11; F14; F15,https://sparta.aerospace.org/technique/DE-0012/,"L3152: attacker(Att),
+      execCode(Comp1, _),
+      execCode(Comp2, _),
+      internalBusConnection(Comp1, Comp2, _Proto)
+
+L3169: pntGeofence(Att, TriggerComp),
+      componentCollusion(Att, TriggerComp, ActionComp),
+      componentOf(TriggerComp, Sat),
+      componentOf(ActionComp, Sat)
+
+L3178: componentCollusion(Att, Sat)","L3152: componentCollusion(Att, Comp1, Comp2)
+L3169: componentCollusion(Att, Sat)
+L3178: defenseEvasion(Att, Sat)",두 execCode와 버스 연결로 collusion을 도출한다. 별개 구성요소·동일 공격자·협력 기능·trigger 동작을 명시하지 않는다.,"공동 제어 주체, distinct endpoints, 협력 메시지/행위와 activation 조건을 바인딩한다.",서로 다른 공격자 foothold나 한 구성요소 self-link로 collusion을 만들지 않음.
+EX-0001,Replay,수정 필요,P0,1,1936,F07,https://sparta.aerospace.org/technique/EX-0001/,"L1936: replayCmd(Att, Comp)",L1936: disruption(Comp),replayCmd에서 opcode와 무관한 값 변경·영향으로 넘어간다. 재전송은 성공해도 idempotent/no-op 명령일 수 있다.,기록 프레임·명령 의미·대상·수용 조건·실제 효과를 분리한다.,상태 조회/no-op 재전송만으로 값 변경·disruption 불가.
+EX-0001.01,Command Packets,수정 필요,P0,4,1848; 1855; 1918; 1927,F07,https://sparta.aerospace.org/technique/EX-0001/01/,"L1848: replayCmd(Att, Comp),
+      modifiableOnBoardValues(Comp)
+
+L1855: safeModeOpportunity(Att, Comp),
+      replayCmd(Att, Comp)
+
+L1918: replayInjectionPath(Att, Comp),
+      capturedReplayMaterial(Att, Comp),
+      componentOf(Comp, Sat),
+      replayAcceptanceContext(Att, Sat)
+
+L1927: replayInjectionPath(Att, Comp),
+      reconstructedReplayMaterial(Att, Comp),
+      componentOf(Comp, Sat),
+      replayAcceptanceContext(Att, Sat)","L1848: modifyOnBoardValues(Att, Comp)
+L1855: safeModeAbuse(Att, Comp)
+L1918: replayCmd(Att, Comp)
+L1927: replayCmd(Att, Comp)",material/path/acceptance 분해는 적절하다. 그러나 origin weakness를 강제하고 recon timing이 counter/time-tag 수용을 대신하는 분기가 있다.,기록된 인증 프레임의 재사용 가능성과 anti-replay window/counter/mode를 검사한다. RF 위조와 replay의 인증 조건을 분리한다.,"MAC 유효·anti-replay 취약이면 replay 가능, MAC 유효·anti-replay 정상/만료이면 불가."
+EX-0001.02,Bus Traffic Replay,수정 필요,P0,2,1943; 1953,F07; F01,https://sparta.aerospace.org/technique/EX-0001/02/,"L1943: attacker(Att),
+      execCode(SrcComp, _),
+      internalBusConnection(SrcComp, DstComp, _Proto),
+      componentOf(SrcComp, Sat),
+      componentOf(DstComp, Sat)
+
+L1953: replayBus(_, _SrcComp, DstComp)","L1943: replayBus(Att, SrcComp, DstComp)
+L1953: disruption(DstComp)",침해된 노드와 버스 연결만으로 replayBus 및 disruption을 도출한다. 기록 프레임 확보·송신 역할·freshness 검사가 없다.,버스 캡처 자료·injection 역할·수신 acceptance·명령 효과를 별도 조건으로 둔다.,단순 bus access 또는 replay 방지 정상 상태에서 replay 성공/영향을 도출하지 않음.
+EX-0002,"Position, Navigation, and Timing (PNT) Geofencing",수정 필요,P1,3,1960; 1967; 1974,F11,https://sparta.aerospace.org/technique/EX-0002/,"L1960: injectMaliciousCode(Att, Comp),
+      usesPNTExecutionTrigger(Comp)
+
+L1967: backdoor(Att, Comp),
+      usesPNTExecutionTrigger(Comp)
+
+L1974: pntGeofence(Att, Comp),
+      componentOf(Comp, Sat)","L1960: pntGeofence(Att, Comp)
+L1967: pntGeofence(Att, Comp)
+L1974: defenseEvasion(Att, Sat)",implant/backdoor와 usesPNTExecutionTrigger로 PNT-triggered 동작을 확정한다. 실제 위치·시간 trigger가 충족되지 않아도 성립한다.,trigger 설치 가능 상태와 scenario 시점/위치에서 활성화된 상태를 분리한다.,geofence 밖과 안에서 실행 결과가 달라져야 함.
+EX-0003,Modify Authentication Process,수정 필요,P1,2,1982; 1990,F12,https://sparta.aerospace.org/technique/EX-0003/,"L1982: attacker(Att),
+      execCode(Comp, _),
+      hasAuthFunction(Comp)
+
+L1990: modifyAuth(Att, Comp)","L1982: modifyAuth(Att, Comp)
+L1990: masquerade(Att, Comp)",any execCode와 auth 기능 존재가 인증 프로세스 변경 권한으로 처리된다.,인증 설정/코드에 대한 write 또는 관리자 권한·경계 우회를 요구한다.,비권한 application 실행만으로 시스템 인증 정책 변경 불가.
+EX-0004,Compromise Boot Memory,수정 필요,P1,2,1997; 2005,F12,https://sparta.aerospace.org/technique/EX-0004/,"L1997: attacker(Att),
+      execCode(Comp, _),
+      hasBootMemory(Comp)
+
+L2005: compromiseBootMem(_, Comp)","L1997: compromiseBootMem(Att, Comp)
+L2005: disruption(Comp)",execCode+hasBootMemory만으로 부트 메모리 침해가 된다. ROM·write-protect·secure boot 조건이 없다.,쓰기가 가능한 부트 영역·쓰기 권한·검증 우회·변경 artifact를 요구한다.,read-only ROM과 정상 secure boot 체계에 대한 단순 user foothold는 부트 침해 불가.
+EX-0005,Exploit Hardware/Firmware Corruption,수정 필요,P1,2,2012; 2018,F12; F08,https://sparta.aerospace.org/technique/EX-0005/,"L2012: exploitHWFWDesign(Att, Comp)
+
+L2018: abuseHWCommand(Att, Comp)","L2012: exploitHWFW(Att, Comp)
+L2018: exploitHWFW(Att, Comp)",hardware/firmware exploit에서 일반적인 root 실행·후속 효과로 확대된다. 하드웨어 기능 악용이 항상 OS root 실행을 의미하지 않는다.,취약점 또는 명령의 효과 유형과 획득 권한/대상을 명시한다.,전력 제어 명령 악용만으로 CPU root 코드 실행을 생성하지 않음.
+EX-0005.01,Design Flaws,부분 구현,P1,3,2025; 2035; 2045,F12,https://sparta.aerospace.org/technique/EX-0005/01/,"L2025: attacker(Att),
+      componentOf(Comp, Sat),
+      execCode(Comp, _),
+      hwLogicFlaw(Comp),
+      reconDesignFacet(Att, Sat, firmware)
+
+L2035: attacker(Att),
+      componentOf(Comp, Sat),
+      execCode(Comp, _),
+      hwLogicFlaw(Comp),
+      reconDesignFacet(Att, Sat, data_bus)
+
+L2045: exploitHWFWDesign(Att, Comp)","L2025: exploitHWFWDesign(Att, Comp)
+L2035: exploitHWFWDesign(Att, Comp)
+L2045: exploitHWFW(Att, Comp)",hwLogicFlaw 조건은 의미가 있지만 같은 구성요소 execCode를 요구하여 실행 전 물리/하드웨어 악용 경로를 놓친다. trigger 접근·결함 유형도 생략한다.,결함별 trigger 경로와 실제 획득 기능을 모델링한다. 이미 실행 권한을 요구하는 경로와 초기 획득 경로를 구분한다.,코드 실행 없이 접근 가능한 hardware flaw와 접근 불가능한 flaw를 각각 시험.
+EX-0005.02,Malicious Use of Hardware Commands,수정 필요,P1,2,2052; 2061,F07; F12,https://sparta.aerospace.org/technique/EX-0005/02/,"L2052: replayCmd(Att, Comp),
+      componentOf(Comp, Sat),
+      reconCommandingInfo(Att, Sat),
+      hwCommandPath(Comp)
+
+L2061: hijackUplink(Att, Comp),
+      componentOf(Comp, Sat),
+      reconCommandingInfo(Att, Sat),
+      hwCommandPath(Comp)","L2052: abuseHWCommand(Att, Comp)
+L2061: abuseHWCommand(Att, Comp)",replay/hijack과 hwCommandPath만으로 hardware exploit이 된다. 실제 opcode·모드·interlock가 결합되지 않는다.,"명령 종류와 해당 하드웨어 기능, 허용 모드 및 보호 우회 조건을 연결한다.",무해한 replay 명령으로 hardware corruption/root 실행 불가.
+EX-0006,Disable/Bypass Encryption,수정 필요,P0,6,2071; 2078; 2085; 2092; 2099; 2109,F03; F12,https://sparta.aerospace.org/technique/EX-0006/,"L2071: modifyCommsConfig(Att, Comp),
+      hasCryptoFunction(Comp)
+
+L2078: modifyOnBoardValues(Att, Comp),
+      hasCryptoFunction(Comp)
+
+L2085: compromiseBootMem(Att, Comp),
+      hasCryptoFunction(Comp)
+
+L2092: hasValidCredential(Att, Comp),
+      hasCryptoFunction(Comp)
+
+L2099: disableEncryption(Att, Comp),
+      canUseRFReceiver(Att, RFNode),
+      compLinkCapable(RFNode, _RFHost, Comp, _Sat, uplink, frame),
+      spaceProtocolInfo(Comp, uplink, _Prog, Proto, _Mode),
+      rfLinkProto(Proto)
+
+L2109: disableEncryption(Att, Comp),
+      canUseRFReceiver(Att, RFNode),
+      compLinkCapable(Comp, _Sat, RFNode, _RFHost, downlink, frame),
+      spaceProtocolInfo(Comp, downlink, _Prog, Proto, _Mode),
+      rfLinkProto(Proto)","L2071: disableEncryption(Att, Comp)
+L2078: disableEncryption(Att, Comp)
+L2085: disableEncryption(Att, Comp)
+L2092: disableEncryption(Att, Comp)
+L2099: eavesdropUplink(Att, Comp)
+L2109: eavesdropDownlink(Att, Comp)",credential 또는 일반 실행 권한과 crypto 기능 존재만으로 암호화를 끈다. 복호화 능력·키 변경·암호 설정 관리자 권한을 구분하지 않는다.,암호 정책 변경 인터페이스의 접근/권한 또는 exploit을 요구하고 효과 방향·채널을 제한한다.,credential_is_crypto_admin 차단; 읽기 계정과 암호 정책 관리자 계정 구분.
+EX-0008,Time Synchronized Execution,수정 필요,P1,4,2120; 2127; 2134; 2141,F11,https://sparta.aerospace.org/technique/EX-0008/,"L2120: backdoor(Att, Comp),
+      usesTimeTrigger(Comp)
+
+L2127: timeSyncExec(Att, Comp),
+      modifiableOnBoardValues(Comp)
+
+L2134: timeSyncExec(Att, Comp),
+      safeModeCommandPath(Comp)
+
+L2141: timeSyncExec(Att, Comp),
+      hasCryptoFunction(Comp)","L2120: timeSyncExec(Att, Comp)
+L2127: modifyOnBoardValues(Att, Comp)
+L2134: safeModeAbuse(Att, Comp)
+L2141: disableEncryption(Att, Comp)",backdoor와 time trigger 기능에서 timeSyncExec를 바로 도출하여 시간 도달 전에도 영향이 나타난다.,prepared trigger와 fired trigger를 분리하고 시나리오 시간과 비교한다.,"트리거 전에는 준비만, 트리거 시각 이후에만 해당 행위 실행."
+EX-0008.01,Absolute Time Sequences,수정 필요,P1,1,2148,F11,https://sparta.aerospace.org/technique/EX-0008/01/,"L2148: backdoor(Att, Comp),
+      usesTimeTrigger(Comp),
+      absoluteTimeTrigger(Comp, _TimeRef)","L2148: absoluteTimeSequenceExec(Att, Comp)",absoluteTimeReference 존재로 absoluteTimeSequenceExec를 도출한다. 실제 기준 시각 도달 검사가 없고 이 head는 후속 공통 실행 경로와 연결되어 있지 않다.,기준 시각·오프셋·현재시간 비교와 해당 command sequence 실행 효과를 연결한다.,기준 시간 이전/동일/이후 테스트와 후속 effect 도달 여부 검증.
+EX-0008.02,Relative Time Sequences,수정 필요,P1,2,2156; 2164,F11,https://sparta.aerospace.org/technique/EX-0008/02/,"L2156: injectMaliciousCode(Att, Comp),
+      usesTimeTrigger(Comp),
+      relativeTimeReferenceEvent(Comp, _Event)
+
+L2164: backdoor(Att, Comp),
+      usesTimeTrigger(Comp),
+      relativeTimeReferenceEvent(Comp, _Event)","L2156: relativeTimeSequenceExec(Att, Comp)
+L2164: relativeTimeSequenceExec(Att, Comp)",relative time/event 정의만으로 실행을 판정한다. 이벤트 발생·경과시간이 실제 발생했는지 검사하지 않는다.,event occurrence와 delay 조건을 검사하고 sequence effect로 연결한다.,"이벤트 미발생, 발생했지만 delay 미경과, 경과 완료의 세 경우 구분."
+EX-0009,Exploit Code Flaws,수정 필요,P0,1,2173,F06,https://sparta.aerospace.org/technique/EX-0009/,"L2173: attacker(Att),
+      vulExists(Comp, _, _, _, _)","L2173: exploitCodeFlaws(Att, Comp)",attacker와 vulExists만으로 exploitCodeFlaws를 도출한다. 취약점의 exploit 가능 조건과 공격자 도달·능력이 빠져 있다.,취약점 유형에 따른 local/remote access·버전·primitive·exploit 필요 조건을 요구한다.,접근 불가능한 취약 구성요소에 대한 exploit 성공 불가.
+EX-0009.01,Flight Software,수정 필요,P1,2,2181; 2192,F06,https://sparta.aerospace.org/technique/EX-0009/01/,"L2181: payloadAccessOpportunity(Att, Payload),
+      injectMaliciousCode(Att, Comp),
+      runsOn(Comp, OS),
+      runsOn(Payload, OS),
+      componentRole(Comp, payload),
+      vulExists(Comp, _, _, remoteExploit, execCode)
+
+L2192: attacker(Att),
+      vulExists(Comp, _, _, remoteExploit, execCode),
+      componentRole(Comp, payload),
+      networkServiceInfo(Comp, _, Protocol, Port, _Perm),
+      netAccess(Comp, Protocol, Port)","L2181: execCode(Comp, user)
+L2192: execCode(Comp, user)",Flight Software를 payload 역할로 제한하여 C&DH/버스 FSW를 누락할 수 있다. 취약 Prog와 접근 가능한 network service가 같은지 결합도 약하다.,FSW/OS 역할을 분리하고 vuln의 프로그램·버전과 reachable service를 직접 join한다.,서로 다른 두 서비스 중 무관한 서비스만 reachable이면 취약 서비스 실행 불가; OBC FSW 포함.
+EX-0009.02,Operating System,수정 필요,P1,2,2211; 2221,F06,https://sparta.aerospace.org/technique/EX-0009/02/,"L2211: attacker(Att),
+      vulExists(OS, _, _, remoteExploit, execCode),
+      runsOn(_Comp, OS),
+      networkServiceInfo(OS, _, Protocol, Port, _Perm),
+      netAccess(OS, Protocol, Port)
+
+L2221: execCode(OS, _Perm),
+      vulExists(OS, _, _, localExploit, privEscalation),
+      runsOn(_Comp, OS)","L2211: execCode(OS, user)
+L2221: execCode(OS, root)",OS remote/local 경로를 구분한 점은 좋지만 원격 취약 프로그램과 reachable service 결합이 빠진다. runsOn 전파의 권한 범위도 명세가 필요하다.,같은 서비스·계정·프로세스 권한을 유지하고 local escalation은 해당 사전 권한/취약점과 결합한다.,OS user 프로세스 실행을 다른 앱 관리자 권한으로 확대하지 않음.
+EX-0009.03,Known Vulnerability (COTS/FOSS),수정 필요,P0,1,2238,F06,https://sparta.aerospace.org/technique/EX-0009/03/,"L2238: attacker(Att),
+      vulExists(Comp, _, _, remoteExploit, execCode),
+      componentRole(Comp, cots_foss)","L2238: execCode(Comp, user)",COTS/FOSS role과 remote exec 취약점만으로 execCode가 성립한다. network access 조건이 없다.,실제 취약 서비스까지의 도달성 및 적용 가능한 exploit 전제를 추가한다.,cots_unreachable 차단; 적절한 서비스 접근을 추가했을 때만 성공.
+EX-0010,Malicious Code,수정 필요,P1,1,2253,F12; F16,https://sparta.aerospace.org/technique/EX-0010/,"L2253: injectMaliciousCode(_Att, Comp),
+      runsOn(Comp, _OS)","L2253: execCode(Comp, user)",injectMaliciousCode와 runsOn이 실행을 곧바로 의미한다. 저장/전달/활성화가 구분되지 않으며 최신 하위 기법 구분도 부족하다.,artifact write→load/install→activation→실행 권한을 구분한다. process injection 등은 별도 경로로 검토한다.,실행되지 않는 업로드 파일만으로 코드 실행/지속성 불가.
+EX-0011,Exploit Reduced Protections During Safe-Mode,수정 필요,P0,4,2261; 2272; 2278; 2285,F09,https://sparta.aerospace.org/technique/EX-0011/,"L2261: reconSafeModeInfo(Att, Sat),
+      reconCommandingInfo(Att, Sat),
+      componentOf(Comp, Sat),
+      safeModeCommandPath(Comp),
+      canUseRFTransmitter(Att, RFNode),
+      compLinkCapable(RFNode, _RFHost, Comp, Sat, uplink, frame)
+
+L2272: safeModeOpportunity(Att, Comp)
+
+L2278: safeModeAbuse(Att, Comp),
+      writableCodeStore(Comp)
+
+L2285: safeModeAbuse(Att, Comp),
+      hasBootMemory(Comp)","L2261: safeModeOpportunity(Att, Comp)
+L2272: safeModeAbuse(Att, Comp)
+L2278: injectMaliciousCode(Att, Comp)
+L2285: compromiseBootMem(Att, Comp)",safe-mode 관련 지식·command path·RF 연결만 있고 실제 safeMode 조건이 없는 opportunity 분기가 있다.,현재 safe-mode 및 보호 약화 조건을 모든 경로에 적용한다.,safe_mode_absent 차단; safe-mode라도 인증 보호가 유지되면 unauthorized action 불가.
+EX-0012,Modify On-Board Values,보완 필요,P1,2,2293; 2301,F12,https://sparta.aerospace.org/technique/EX-0012/,"L2293: attacker(Att),
+      execCode(Comp, _),
+      modifiableOnBoardValues(Comp)
+
+L2301: safeModeAbuse(Att, Comp),
+      modifiableOnBoardValues(Comp)","L2293: modifyOnBoardValues(Att, Comp)
+L2301: modifyOnBoardValues(Att, Comp)",modifiableOnBoardValues와 실행/주입/백도어 등으로 값 변경을 도출한다. 변경 가능한 기능과 현재 공격자 write 권한의 차이가 없다.,값 종류·write 인터페이스·권한·허용 범위를 연결한다.,읽기/일반 실행 foothold로 보호된 flight configuration을 변경하지 못함.
+EX-0012.06,Science/Payload Data,수정 필요,P1,2,2309; 2316,F12; F17,https://sparta.aerospace.org/technique/EX-0012/06/,"L2309: modifyOnBoardValues(_, Comp),
+      componentRole(Comp, payload)
+
+L2316: modifyOnBoardValues(_, Comp),
+      componentRole(Comp, science_payload_data)","L2309: deception(Comp, science_payload_data)
+L2316: deception(Comp, science_payload_data)",과학/탑재체 데이터 변경에서 deception을 곧바로 판정한다. 변조 데이터가 실제로 소비되는지·표적 데이터인지 구분이 부족하다.,대상 데이터 객체와 변조·배포/소비·사용자 영향 단계를 구분한다.,사용되지 않는 임시 파일 변경만으로 mission deception을 도출하지 않음.
+EX-0012.07,Propulsion Subsystem,수정 필요,P1,1,2324,F12; F17,https://sparta.aerospace.org/technique/EX-0012/07/,"L2324: modifyOnBoardValues(_, Comp),
+      componentRole(Comp, propulsion)",L2324: degradation(Comp),추진 관련 값 변경이 영구 degradation으로 확대된다. 변경 크기·지속 시간·물리 한계·보호 동작이 없다.,변경 성공과 운용 영향·영구 손상을 구분하고 임무별 threshold/보호/복구 가정을 명시한다.,정상 범위의 가역적 설정 변경으로 영구 손상이 발생하지 않음; 위험 임계 조건에서 별도 영향 판정.
+EX-0012.08,Attitude Determination & Control Subsystem,수정 필요,P1,1,2332,F12; F17,https://sparta.aerospace.org/technique/EX-0012/08/,"L2332: modifyOnBoardValues(_, Comp),
+      componentRole(Comp, adcs)",L2332: degradation(Comp),자세 제어 관련 값 변경이 영구 degradation으로 확대된다. 변경 크기·지속 시간·물리 한계·보호 동작이 없다.,변경 성공과 운용 영향·영구 손상을 구분하고 임무별 threshold/보호/복구 가정을 명시한다.,정상 범위의 가역적 설정 변경으로 영구 손상이 발생하지 않음; 위험 임계 조건에서 별도 영향 판정.
+EX-0012.09,Electrical Power Subsystem,수정 필요,P1,1,2340,F12; F17,https://sparta.aerospace.org/technique/EX-0012/09/,"L2340: modifyOnBoardValues(_, Comp),
+      componentRole(Comp, power)",L2340: degradation(Comp),전력 관련 값 변경이 영구 degradation으로 확대된다. 변경 크기·지속 시간·물리 한계·보호 동작이 없다.,변경 성공과 운용 영향·영구 손상을 구분하고 임무별 threshold/보호/복구 가정을 명시한다.,정상 범위의 가역적 설정 변경으로 영구 손상이 발생하지 않음; 위험 임계 조건에서 별도 영향 판정.
+EX-0013.01,Valid Commands,수정 필요,P0,4,2367; 2375; 2381; 2387,F17,https://sparta.aerospace.org/technique/EX-0013/01/,"L2367: replayCmd(Att, Comp),
+      componentOf(Comp, Sat),
+      reconTimingWindow(Att, Sat)
+
+L2375: spoofRF(Att, Comp)
+
+L2381: replayBus(Att, _SrcComp, DstComp)
+
+L2387: trustedPathOpportunity(Att, Sat, user_segment),
+      trustedUserControlPath(Att, _UserNode, Comp, Sat, Proto, Port),
+      componentOf(Comp, Sat),
+      networkServiceInfo(Comp, _Prog, Proto, Port, _Perm),
+      protocolControlPlaneExposed(Comp, _Dir, Proto)","L2367: floodCommands(Att, Comp)
+L2375: floodCommands(Att, Comp)
+L2381: floodCommands(Att, DstComp)
+L2387: floodCommands(Att, Comp)",한 번의 replay/spoof가 flood가 되고 같은 flood에서 disruption·denial·permanent degradation이 모두 도출된다.,송신 지속성·입력률·큐/CPU/전력 용량을 검사하고 실제 영향 범위를 분리한다.,단발 정상 명령은 flood 불가; rate limit 유무와 부하 임계값 전후 비교.
+EX-0013.02,Erroneous Input,수정 필요,P1,5,2398; 2404; 2418; 2424; 2430,F03; F17,https://sparta.aerospace.org/technique/EX-0013/02/,"L2398: injectErroneousTraffic(Att, Comp)
+
+L2404: trustedPathOpportunity(Att, Sat, user_segment),
+      authenticatedAccess(Att, UserNode),
+      componentOf(UserNode, Sat),
+      componentOf(Comp, Sat),
+      hacl(UserNode, Comp, Proto, Port),
+      networkServiceInfo(Comp, _Prog, Proto, Port, _Perm),
+      controlPlaneService(Proto, Port),
+      spaceProtocolInfo(Comp, Dir, _Prog2, Proto, _Mode),
+      protocolControlPlaneExposed(Comp, Dir, Proto)
+
+L2418: floodErroneousInput(_, Comp)
+
+L2424: floodErroneousInput(_, Comp)
+
+L2430: floodErroneousInput(_, Comp)","L2398: floodErroneousInput(Att, Comp)
+L2404: injectErroneousTraffic(Att, Comp)
+L2418: disruption(Comp)
+L2424: denial(Comp)
+L2430: degradation(Comp)",erroneous input의 user/control 경로 위주 구현이며 입력률/유효성/자원 부족 조건이 없다. 모든 flood 영향이 동일하게 도출된다.,malformed/noise/유효하지 않은 frame 경로를 명시하고 처리 비용·rate limit·지속시간을 검사한다.,버려지는 저율 오류 입력은 denial/영구 손상 불가; 경로별 overload 조건 검증.
+EX-0014,Spoofing,수정 필요,P0,11,2437; 2450; 2463; 2470; 2509; 2520; 2533; 2540; 2546; 2552; 2560,F03; F10,https://sparta.aerospace.org/technique/EX-0014/,"L2437: canUseRFTransmitter(Att, RFNode),
+      componentOf(Comp, Sat),
+      reconRFLinkInfo(Att, Sat),
+      reconCommandingInfo(Att, Sat),
+      compLinkCapable(RFNode, _RFHost, Comp, Sat, uplink, frame),
+      spaceProtocolInfo(Comp, uplink, _Prog, Proto, _Mode),
+      rfUplinkCmdProto(Proto),
+      protocolOriginWeak(Comp, uplink, Proto)
+
+L2450: canUseRFTransmitter(Att, RFNode),
+      componentOf(Comp, Sat),
+      reconRFLinkInfo(Att, Sat),
+      reconCommandingInfo(Att, Sat),
+      compLinkCapable(RFNode, _RFHost, Comp, Sat, uplink, frame),
+      spaceProtocolInfo(Comp, uplink, _Prog, Proto, _Mode),
+      rfUplinkCmdProto(Proto),
+      protocolControlPlaneExposed(Comp, uplink, Proto)
+
+L2463: spoofRF(Att, Comp),
+      modifiableOnBoardValues(Comp)
+
+L2470: spoofRF(_, Comp),
+      providesTelemetry(Comp)
+
+L2509: canUseRFTransmitter(Att, RFNode),
+      componentOf(RFNode, RFHost),
+      compLinkCapable(RFNode, RFHost, Comp, _TargetHost, uplink, phys),
+      hasPNTReceiver(Comp),
+      reconRFLinkInfo(Att, RFHost),
+      capabilityOpportunity(Att, RFHost)
+
+L2520: canUseRFTransmitter(Att, RFNode),
+      componentOf(RFNode, RFHost),
+      compLink(RFHost, Sat),
+      backupChannelOpportunity(Att, Sat, _Chan),
+      compLinkCapable(RFNode, RFHost, Comp, _TargetHost, uplink, phys),
+      hasPNTReceiver(Comp),
+      reconRFLinkInfo(Att, RFHost),
+      capabilityOpportunity(Att, RFHost)
+
+L2533: spoofPNT(Att, Comp),
+      modifiableOnBoardValues(Comp)
+
+L2540: spoofPNT(_, Comp)
+
+L2546: spoofPNT(_, Comp)
+
+L2552: deception(SrcComp, pnt),
+      internalBusConnection(SrcComp, DstComp, _Proto),
+      usesPNTState(DstComp)
+
+L2560: deception(SrcComp, pnt),
+      internalBusConnection(SrcComp, DstComp, _Proto),
+      usesPNTState(DstComp)","L2437: spoofRF(Att, Comp)
+L2450: spoofRF(Att, Comp)
+L2463: modifyOnBoardValues(Att, Comp)
+L2470: deception(Comp, telemetry_state)
+L2509: spoofPNT(Att, Comp)
+L2520: spoofPNT(Att, Comp)
+L2533: modifyOnBoardValues(Att, Comp)
+L2540: deception(Comp, pnt)
+L2546: disruption(Comp)
+L2552: deception(DstComp, pnt)
+L2560: disruption(DstComp)",인증 활성+기밀성 비활성인 링크를 control-plane exposed로 처리하여 키 없이 spoofRF가 가능하다. PNT spoof도 parent tag에 섞인다.,메시지 위조는 인증 우회 또는 적절한 키/카운터가 필요하다. 평문 관측과 위조를 분리하고 하위 기법 매핑을 정리한다.,authenticated_cleartext_spoof 차단; 정상 MAC 검증 시 평문이어도 새 명령 위조 불가.
+EX-0014.02,Bus Traffic Spoofing,수정 필요,P1,4,2478; 2488; 2495; 2502,F01; F12,https://sparta.aerospace.org/technique/EX-0014/02/,"L2478: attacker(Att),
+      execCode(SrcComp, _),
+      componentOf(SrcComp, Sat),
+      componentOf(DstComp, Sat),
+      internalBusConnection(SrcComp, DstComp, _Proto)
+
+L2488: spoofInternal(Att, _SrcComp, DstComp),
+      modifiableOnBoardValues(DstComp)
+
+L2495: spoofInternal(_, _, DstComp),
+      providesTelemetry(DstComp)
+
+L2502: spoofInternal(_, _, DstComp)","L2478: spoofInternal(Att, SrcComp, DstComp)
+L2488: modifyOnBoardValues(Att, DstComp)
+L2495: deception(DstComp, telemetry_state)
+L2502: disruption(DstComp)",버스 침해/연결에서 spoofInternal로 이동하면서 전송 역할·주소/메시지 검증·권한이 부족하다.,공격자가 송신 가능한 버스 채널과 수신단 origin/role validation 약점을 결합한다.,버스 monitor-only 노드 또는 정상 source 검증 수신단에서 spoof 불가.
+EX-0015,Side-Channel Attack,부분 구현,P1,4,2569; 2577; 2583; 2590,F15; F18,https://sparta.aerospace.org/technique/EX-0015/,"L2569: attacker(Att),
+      observesSideChannel(Att, Comp),
+      sideChannelByproduct(Comp, Kind)
+
+L2577: sideChannelObservation(Att, Comp, _Kind)
+
+L2583: attacker(Att),
+      inducesSideChannelFault(Att, Comp)
+
+L2590: inducesSideChannelFault(_, Comp)","L2569: sideChannelObservation(Att, Comp, Kind)
+L2577: sideChannelAttack(Att, Comp)
+L2583: sideChannelAttack(Att, Comp)
+L2590: disruption(Comp)",sideChannelObservation 중심 추상화는 가능하나 관측 가능 신호와 복구 가능한 비밀/효과의 조건을 분리하지 않는다. updater 제외 목록과 실제 구현도 불일치한다.,측정 경로·누출 모델·샘플/복구 가능성 및 지원 side-channel 범위를 명시한다.,관측만 가능하고 비밀 복구가 불가능한 경우 키/권한 획득으로 승격하지 않음.
+EX-0016.01,Uplink Jamming,보완 필요,P1,3,2597; 2605; 2611,F10,https://sparta.aerospace.org/technique/EX-0016/01/,"L2597: hasJammer(Att),
+      canUseRFTransmitter(Att, RFNode),
+      compLinkCapable(RFNode, _RFHost, Comp, _Sat, uplink, phys)
+
+L2605: jamUplink(_, Comp)
+
+L2611: jamUplink(_, Comp)","L2597: jamUplink(Att, Comp)
+L2605: denial(Comp)
+L2611: disruption(Comp)",jammer+uplink phys 경로는 후보 경로다. 실제 피해 수신단에서 간섭이 신호/방어를 압도하는지 검사하지 않는다.,"피해 Rx 주파수·대역·J/S 또는 명시적 effectiveJamming 가정, 지속 시간을 결합한다.",동일 가시성이지만 충분한 간섭전력이 없는 경우 성공 불가.
+EX-0016.02,Downlink Jamming,수정 필요,P0,3,2618; 2626; 2632,F10,https://sparta.aerospace.org/technique/EX-0016/02/,"L2618: hasJammer(Att),
+      canUseRFTransmitter(Att, RFNode),
+      compLinkCapable(Comp, _Sat, RFNode, _RFHost, downlink, phys)
+
+L2626: jamDownlink(_, Comp)
+
+L2632: jamDownlink(_, Comp)","L2618: jamDownlink(Att, Comp)
+L2626: denial(Comp)
+L2632: disruption(Comp)",위성→공격자 downlink 경로를 jammer 경로로 사용하고 위성 구성요소를 피해자로 삼는다. jammer→지상 수신단 간섭과 다르다.,원 송신단·피해 지상 수신단·jammer를 분리하고 jammer→피해 Rx 경로 및 수신 간섭 조건을 사용한다.,downlink_wrong_victim 차단; 지상 수신단에만 간섭 가능한 경우 그 수신단/링크 영향으로 표시.
+EX-0016.03,"Position, Navigation, and Timing (PNT) Jamming",수정 필요,P1,2,2639; 2648,F10,https://sparta.aerospace.org/technique/EX-0016/03/,"L2639: hasJammer(Att),
+      canUseRFTransmitter(Att, RFNode),
+      compLinkCapable(RFNode, _RFHost, Comp, _Sat, uplink, phys),
+      hasPNTReceiver(Comp)
+
+L2648: jamPNT(_, Comp)","L2639: jamPNT(Att, Comp)
+L2648: degradation(Comp)",PNT receiver 역할은 있으나 TT&C uplink phys 경로와 jammer 보유로 성공을 판정한다. GNSS/PNT 대역·안테나·수신기 보호가 생략된다.,PNT 신호와 해당 수신단에 대한 별도 RF 간섭 조건을 모델링한다.,TT&C 대역 송신기만 보유한 공격자가 자동으로 GNSS jamming을 수행하지 못함.
+EXF-0001,Replay,수정 필요,P1,3,3438; 3448; 3456,F07; F15,https://sparta.aerospace.org/technique/EXF-0001/,"L3438: replayCmd(Att, UComp),
+      eavesdropDownlink(Att, DComp),
+      componentOf(UComp, Sat),
+      componentOf(DComp, Sat),
+      replayReturnTimingFeasible(Att, Sat)
+
+L3448: replayExfilPath(Att, UComp, DComp),
+      componentOf(UComp, Sat),
+      componentOf(DComp, Sat)
+
+L3456: replayExfil(Att, Sat),
+      missionData(Sat, DataType)","L3438: replayExfilPath(Att, UComp, DComp)
+L3448: replayExfil(Att, Sat)
+L3456: theft(Att, Sat, DataType)","replay와 downlink/return time은 좋은 연결이다. replay 명령이 데이터를 반환하는지, 어떤 데이터인지 결합되지 않는다.",명령→응답 데이터→가용 반환 채널·복호화→공격자 획득을 연결한다.,no-op replay 또는 housekeeping 요청으로 모든 science archive를 탈취하지 못함.
+EXF-0002,Side-Channel Exfiltration,부분 구현,P1,5,3464; 3471; 3478; 3485; 3492,F15,https://sparta.aerospace.org/technique/EXF-0002/,"L3464: eavesdropDownlink(Att, Comp),
+      sideChannelByproduct(Comp, timing)
+
+L3471: eavesdropDownlink(Att, Comp),
+      sideChannelByproduct(Comp, traffic_pattern)
+
+L3478: eavesdropUplink(Att, Comp),
+      sideChannelByproduct(Comp, timing)
+
+L3485: eavesdropUplink(Att, Comp),
+      sideChannelByproduct(Comp, traffic_pattern)
+
+L3492: sideChannelObservation(Att, Comp, _Kind)","L3464: sideChannelObservation(Att, Comp, timing)
+L3471: sideChannelObservation(Att, Comp, traffic_pattern)
+L3478: sideChannelObservation(Att, Comp, timing)
+L3485: sideChannelObservation(Att, Comp, traffic_pattern)
+L3492: sideChannelExfil(Att, Comp)",side-channel 관측을 유출 성공으로 승격하고 일부 경로는 plaintext 도청을 요구한다. timing/traffic 분석은 암호문에서도 가능할 수 있다.,channel별 관측과 비밀 복구 가능성·샘플 조건을 정의한다.,암호문 timing leak은 허용하되 무관한 관측만으로 임무 데이터 전체 획득 불가.
+EXF-0003.01,Uplink Exfiltration,수정 필요,P0,4,3499; 3505; 3512; 3519,F10; F15,https://sparta.aerospace.org/technique/EXF-0003/01/,"L3499: reconUplinkSession(Att, _Sat, Comp)
+
+L3505: rogueGroundAccess(Att, Comp),
+      eavesdropUplink(Att, Comp)
+
+L3512: canCaptureUplinkFrames(Att, Comp),
+      componentOf(Comp, _Sat)
+
+L3519: uplinkExfil(Att, Comp),
+      componentOf(Comp, Sat),
+      missionData(Sat, DataType)","L3499: uplinkExfil(Att, Comp)
+L3505: uplinkExfil(Att, Comp)
+L3512: uplinkExfil(Att, Comp)
+L3519: theft(Att, Sat, DataType)","canCaptureUplinkFrames에서 uplinkExfil, 이어 위성의 모든 missionData theft를 도출한다. 암호문과 평문, 명령/과학 데이터가 혼합된다.",capture/metadata/plaintext와 artifact별 실제 데이터 내용을 분리한다.,ciphertext_all_data 차단; 캡처한 명령 패킷에 없는 science archive는 탈취 불가.
+EXF-0003.02,Downlink Exfiltration,수정 필요,P0,3,3528; 3534; 3546,F10; F15,https://sparta.aerospace.org/technique/EXF-0003/02/,"L3528: eavesdropDownlink(Att, Comp)
+
+L3534: componentCollusion(Att, Sat),
+      canUseRFReceiver(Att, RFNode),
+      componentOf(Comp, Sat),
+      componentRole(Comp, comms),
+      compLinkCapable(Comp, Sat, RFNode, _RFHost, downlink, frame),
+      spaceProtocolInfo(Comp, downlink, _Prog, Proto, _Mode),
+      rfLinkProto(Proto)
+
+L3546: downlinkExfil(Att, Comp),
+      componentOf(Comp, Sat),
+      missionData(Sat, DataType)","L3528: downlinkExfil(Att, Comp)
+L3534: eavesdropDownlink(Att, Comp)
+L3546: theft(Att, Sat, DataType)",일반 componentCollusion만으로 downlink 평문 도청 경로가 열리고 임무 데이터 전체 theft로 확장된다.,침해된 radio/encoder 또는 키 접근·복호화 능력과 실제 downlink payload를 연결한다.,무관한 두 구성요소 collusion은 암호화된 downlink 복호화 권한을 주지 않음.
+EXF-0004,Out-of-Band Communications Link,수정 필요,P1,2,3555; 3564,F15,https://sparta.aerospace.org/technique/EXF-0004/,"L3555: backupChannelOpportunity(Att, Sat, Chan),
+      backupGroundPath(Chan),
+      componentOf(Comp, Sat),
+      modifyCommsConfig(Att, Comp)
+
+L3564: oobCommsExfil(Att, Sat),
+      missionData(Sat, DataType)","L3555: oobCommsExfil(Att, Sat)
+L3564: theft(Att, Sat, DataType)",backupGroundPath와 modifyCommsConfig를 OOB exfil로 취급한다. 선언된 hasOOBLink/controlsOOBLink가 이 경로의 전제가 아니며 실제 수신 경로가 없다.,"정상 채널과 다른 egress, 공격자 제어 receiver, 데이터 접근·전달을 명시한다.",백업 정상 운용 링크만 있다고 OOB exfil이 되지 않음.
+EXF-0006,Modify Communications Configuration,보완 필요,P1,3,3583; 3602; 3608,F12; F15,https://sparta.aerospace.org/technique/EXF-0006/,"L3583: sdrCommsExfil(Att, SDR)
+
+L3602: transponderCommsExfil(Att, Comp)
+
+L3608: commsExfil(Att, Comp),
+      componentOf(Comp, Sat),
+      missionData(Sat, DataType)","L3583: commsExfil(Att, SDR)
+L3602: commsExfil(Att, Comp)
+L3608: theft(Att, Sat, DataType)",config 변경에서 데이터 유출로 넘어가며 새 모드의 물리/프레임 호환성과 데이터 접근 범위가 불명확하다.,"변경 설정에 따른 재계산 링크, 수신·복호화 능력과 전달 데이터 객체를 요구한다.",설정 변경 후 공격자 수신기와 방식이 불일치하면 exfil 불가.
+EXF-0006.01,Software Defined Radio,보완 필요,P1,1,3572,F08; F15,https://sparta.aerospace.org/technique/EXF-0006/01/,"L3572: compromiseSDR(Att, SDR),
+      componentRole(SDR, sdr),
+      canUseRFReceiver(Att, RFComp),
+      componentOf(SDR, Sat),
+      componentOf(RFComp, RFHost),
+      compLinkCapable(SDR, Sat, RFComp, RFHost, downlink, frame)","L3572: sdrCommsExfil(Att, SDR)",SDR 역할과 configuration path는 의미가 있다. 그러나 변경된 파형/주파수의 실제 링크와 데이터 접근 조건을 이전 링크 결과와 혼용할 수 있다.,SDR 제어 권한과 변경 후 profile→contact 재계산→실제 data egress를 연결한다.,변경 전에는 가능한 링크라도 변경 후 대역/부호화 불일치면 수신 불가.
+EXF-0006.02,Transponder,보완 필요,P1,1,3590,F15,https://sparta.aerospace.org/technique/EXF-0006/02/,"L3590: modifyCommsConfig(Att, Comp),
+      componentRole(Comp, transponder),
+      transponderForwardPath(Comp),
+      canUseRFReceiver(Att, RFComp),
+      componentOf(Comp, Sat),
+      componentOf(RFComp, RFHost),
+      compLinkCapable(Comp, Sat, RFComp, RFHost, downlink, frame)","L3590: transponderCommsExfil(Att, Comp)",명시적 transponderForwardPath와 receive frame 조건은 좋은 출발점이다. forwarding 설정 권한·입력 데이터 내용·암호화 제약을 추가해야 한다.,transponder ingress→egress 데이터 경로 및 설정 권한·수신 가능성을 끝까지 유지한다.,무관한 transponder 채널 또는 암호화된 payload에서 모든 missionData 탈취 불가.
+EXF-0007,Compromised Ground System,수정 필요,P0,3,3617; 3625; 3634,F04; F05; F15,https://sparta.aerospace.org/technique/EXF-0007/,"L3617: compromiseGS(Att, GS),
+      compLink(GS, Sat),
+      accessFile(GS, read, _Path)
+
+L3625: compromiseGS(Att, GS),
+      compLink(GS, Sat),
+      componentOf(DataComp, GS),
+      serviceFileAccess(Att, DataComp, read, _Path)
+
+L3634: compromisedGSExfil(Att, Sat),
+      missionData(Sat, DataType)","L3617: compromisedGSExfil(Att, Sat)
+L3625: compromisedGSExfil(Att, Sat)
+L3634: theft(Att, Sat, DataType)",지상국 파일 읽기를 위성 missionData 전체 탈취로 확대한다. 실제 파일의 데이터 종류가 연결되지 않는다.,읽은 artifact의 mission/dataset 내용과 권한을 유지한다.,공개 readme 읽기와 특정 telemetry 파일 읽기를 구별; 후자는 해당 데이터만 획득.
+EXF-0008,Compromised Developer Site,수정 필요,P1,2,3642; 3650,F15,https://sparta.aerospace.org/technique/EXF-0008/,"L3642: reconFSWDevInfo(Att, Sat),
+      injectMaliciousCode(Att, Comp),
+      componentOf(Comp, Sat)
+
+L3650: devSiteExfil(Att, Comp),
+      componentOf(Comp, Sat),
+      missionData(Sat, DataType)","L3642: devSiteExfil(Att, Comp)
+L3650: theft(Att, Sat, DataType)",FSW 개발 지식+온보드 코드 주입으로 developer site exfil을 판정한다. 개발 사이트 노드·침해·파일 접근·송출이 없다.,developer site라는 별도 대상의 foothold/파일 접근/egress를 모델링하거나 현재 경로의 기법 매핑을 변경한다.,개발 지식만 있거나 온보드만 침해한 상태에서 개발 사이트 데이터 유출 불가.
+EXF-0009,Compromised Partner Site,수정 필요,P1,3,3659; 3669; 3676,F04; F05; F15,https://sparta.aerospace.org/technique/EXF-0009/,"L3659: partnerSiteFoothold(Att, Partner, Sat),
+      groundStation(GS),
+      compLink(GS, Sat),
+      hacl(Partner, GS, _, _),
+      accessFile(Partner, read, _Path)
+
+L3669: partnerSiteExfil(Att, Sat),
+      missionData(Sat, DataType)
+
+L3676: partnerSiteFoothold(Att, Partner, Sat),
+      groundStation(GS),
+      compLink(GS, Sat),
+      hacl(Partner, GS, _, _)","L3659: partnerSiteExfil(Att, Sat)
+L3669: theft(Att, Sat, DataType)
+L3676: partnerSiteExfil(Att, Sat)",파일 읽기 경로 외에 foothold+hacl만으로 partner exfil을 허용하는 분기가 있다. 데이터 read·outbound transfer가 빠진다.,partner의 실제 데이터 객체 접근과 공격자 수신 경로를 모든 분기에 요구한다.,partner 세션만 있고 파일 권한이 없으면 exfil 불가.
+EXF-0010,Payload Communication Channel,수정 필요,P1,2,3686; 3694,F08; F15,https://sparta.aerospace.org/technique/EXF-0010/,"L3686: payloadAccessOpportunity(Att, Payload),
+      execCode(Payload, _),
+      payloadCommChannel(Payload)
+
+L3694: payloadCommsExfil(Att, Payload),
+      componentOf(Payload, Sat),
+      missionData(Sat, DataType)","L3686: payloadCommsExfil(Att, Payload)
+L3694: theft(Att, Sat, DataType)",payload opportunity·execCode·payloadCommChannel에서 유출을 도출한다. 실제 공격자 수신·데이터 접근이 없고 모든 Sat missionData로 확장된다.,payload가 접근 가능한 데이터와 해당 payload egress의 수신·복호화 조건을 연결한다.,격리 payload가 접근하지 못하는 OBC 저장 데이터는 탈취 불가.
+IA-0001,Compromise Supply Chain,수정 필요,P0,7,1307; 1315; 1323; 1331; 1337; 1346; 1355,F08,https://sparta.aerospace.org/technique/IA-0001/,"L1307: supplyChainOpportunity(Att, Sat, firmware),
+      componentOf(Comp, Sat),
+      hasHWFWAttackSurface(Comp)
+
+L1315: supplyChainOpportunity(Att, Sat, data_bus),
+      componentOf(Comp, Sat),
+      hasHWFWAttackSurface(Comp)
+
+L1323: supplyChainOpportunity(Att, Sat, firmware),
+      componentOf(Comp, Sat),
+      hasBootMemory(Comp)
+
+L1331: exploitHWFW(_Att, Comp)
+
+L1337: supplyChainOpportunity(Att, Sat, software_design),
+      injectMaliciousCode(Att, Comp),
+      componentOf(Comp, Sat),
+      execCode(Comp, _)
+
+L1346: supplyChainOpportunity(Att, Sat, firmware),
+      compromiseBootMem(Att, Comp),
+      componentOf(Comp, Sat),
+      execCode(Comp, _)
+
+L1355: exploitHWFW(Att, Comp),
+      componentOf(Comp, Sat),
+      execCode(Comp, _)","L1307: exploitHWFW(Att, Comp)
+L1315: exploitHWFW(Att, Comp)
+L1323: compromiseBootMem(Att, Comp)
+L1331: execCode(Comp, root)
+L1337: initialAccess(Att, Sat)
+L1346: initialAccess(Att, Sat)
+L1355: initialAccess(Att, Sat)",공급망 기회가 구성요소 코드 주입·부트/하드웨어 침해로 직결된다. 실제 제작/배포 산출물 변경 권한과 대상 수용이 생략된다.,공급망 경로→특정 artifact 변경→배포→서명/검증 통과→실행을 분리한다.,공급망 조직을 알고 있다는 사실만으로 온보드 코드 주입 불가.
+IA-0001.02,Software Supply Chain,수정 필요,P0,1,1299,F08,https://sparta.aerospace.org/technique/IA-0001/02/,"L1299: supplyChainOpportunity(Att, Sat, software_design),
+      componentOf(Comp, Sat),
+      writableCodeStore(Comp)","L1299: injectMaliciousCode(Att, Comp)",software supply chain 조건은 있으나 특정 저장소/빌드/업데이트 artifact와 대상의 결합이 약하다. 주입이 root 실행으로 과도하게 확대되는 경로도 있다.,배포 단위·서명 권한/취약점·영향 버전·설치 및 실행 권한을 모델링한다.,무관한 vendor 파일 변경으로 모든 writableCodeStore를 감염시키지 않음.
+IA-0002,Compromise Software Defined Radio,수정 필요,P0,4,1364; 1378; 1384; 1391,F08,https://sparta.aerospace.org/technique/IA-0002/,"L1364: attacker(Att),
+      componentOf(SDR, Sat),
+      componentRole(SDR, sdr),
+      sdrUpdatePath(SDR),
+      reconCommsInfo(Att, Sat),
+      reconCommandingInfo(Att, Sat),
+      canUseRFTransmitter(Att, RFComp),
+      componentOf(RFComp, RFHost),
+      compLinkCapable(RFComp, RFHost, SDR, Sat, uplink, frame)
+
+L1378: compromiseSDR(Att, SDR)
+
+L1384: injectMaliciousCode(_Att, SDR),
+      componentRole(SDR, sdr)
+
+L1391: injectMaliciousCode(Att, SDR),
+      componentOf(SDR, Sat),
+      componentRole(SDR, sdr),
+      execCode(SDR, _)","L1364: compromiseSDR(Att, SDR)
+L1378: injectMaliciousCode(Att, SDR)
+L1384: execCode(SDR, root)
+L1391: initialAccess(Att, Sat)",SDR 역할·update path·RF 연결·지식으로 compromiseSDR을 도출한다. 안전하게 서명된 업데이트도 침해되는 경로다.,"업데이트 제어/서명 우회 또는 해당 updater 취약점, 실제 쓰기·활성화, 실행 권한을 요구한다.",서명 검증이 유효한 SDR은 RF frame 연결만으로 침해되지 않음.
+IA-0003,Crosslink via Compromised Neighbor,보완 필요,P1,5,1401; 1413; 1425; 1431; 1438,F01; F10,https://sparta.aerospace.org/technique/IA-0003/,"L1401: attacker(Att),
+      temporalCrosslinkStep(Att, RelaySat, TargetSat),
+      componentOf(RelayComp, RelaySat),
+      execCode(RelayComp, _),
+      componentOf(TargetComp, TargetSat),
+      compLinkCapable(RelayComp, RelaySat, TargetComp, TargetSat, isl, frame),
+      networkServiceInfo(TargetComp, _, isl, 0, _)
+
+L1413: compromiseGS(Att, GS),
+      temporalCrosslinkStep(GS, RelaySat, TargetSat),
+      componentOf(RelayComp, RelaySat),
+      execCode(RelayComp, _),
+      componentOf(TargetComp, TargetSat),
+      compLinkCapable(RelayComp, RelaySat, TargetComp, TargetSat, isl, frame),
+      networkServiceInfo(TargetComp, _, isl, 0, _)
+
+L1425: crosslinkHopComp(_, _RelayComp, RelaySat, _TargetComp, TargetSat)
+
+L1431: crosslinkHopComp(_, _RelayComp, _RelaySat, TargetComp, _TargetSat),
+      networkServiceInfo(TargetComp, _, isl, 0, _)
+
+L1438: crosslinkHopComp(Att, _RelayComp, _RelaySat, TargetComp, TargetSat),
+      netAccess(TargetComp, isl, 0),
+      execCode(TargetComp, _)","L1401: crosslinkHopComp(Att, RelayComp, RelaySat, TargetComp, TargetSat)
+L1413: crosslinkHopComp(Att, RelayComp, RelaySat, TargetComp, TargetSat)
+L1425: crosslinkHop(RelaySat, TargetSat)
+L1431: netAccess(TargetComp, isl, 0)
+L1438: initialAccess(Att, TargetSat)",구성요소 수준 ISL·시간 순서·target service·최종 execCode를 구분한 구조는 적절하다. 도달 가능성과 명령 수용/실행의 경계 및 공유 helper를 재검증해야 한다.,"ISL source 제어, actual window 순서, gateway 정책, 대상 서비스 접근과 exploit/auth를 모두 유지한다.",ISL 접촉은 있지만 target exploit/credential이 없으면 대상 foothold 불가; 접촉 순서가 뒤집히면 전파 불가.
+IA-0004.01,Ground Station,수정 필요,P1,5,1447; 1458; 1466; 1476; 1485,F08,https://sparta.aerospace.org/technique/IA-0004/01/,"L1447: backupChannel(Sat, Chan, active),
+      backupGroundPath(Chan),
+      attacker(Att),
+      groundStation(GS),
+      execCode(GS, _),
+      compLink(GS, Sat)
+
+L1458: backupChannel(Sat, Chan, active),
+      backupGroundPath(Chan),
+      partnerSiteFoothold(Att, _Provider, Sat)
+
+L1466: backupChannelOpportunity(Att, Sat, Chan),
+      backupGroundPath(Chan),
+      componentOf(Comp, Sat),
+      spaceProtocolInfo(Comp, uplink, _Prog, Proto, _Mode),
+      rfUplinkCmdProto(Proto)
+
+L1476: backupChannelOpportunity(Att, Sat, Chan),
+      backupGroundPath(Chan),
+      componentOf(Comp, Sat),
+      modifiableCommsConfig(Comp)
+
+L1485: backupChannelOpportunity(Att, Sat, Chan),
+      backupGroundPath(Chan),
+      componentOf(Comp, Sat),
+      canUseRFReceiver(Att, RFComp),
+      componentOf(RFComp, RFHost),
+      compLinkCapable(Comp, Sat, RFComp, RFHost, downlink, frame),
+      spaceProtocolInfo(Comp, downlink, _Prog, Proto, _Mode),
+      rfLinkProto(Proto),
+      protocolPayloadLeak(Comp, downlink, Proto)","L1447: backupChannelOpportunity(Att, Sat, Chan)
+L1458: backupChannelOpportunity(Att, Sat, Chan)
+L1466: hijackUplink(Att, Comp)
+L1476: modifyCommsConfig(Att, Comp)
+L1485: eavesdropDownlink(Att, Comp)",backup GS 기회에서 대상 command path hijack으로 넘어갈 때 실제 송신·키·현재 활성 경로와의 결합이 빠진다.,사용 가능한 backup station/channel과 대상 수신단·모드·명령 권한을 연결한다.,백업 지상국 제원만 알아도 command hijack이 되지 않음.
+IA-0004.02,Receiver,수정 필요,P0,2,1500; 1511,F08; F10,https://sparta.aerospace.org/technique/IA-0004/02/,"L1500: backupChannel(Sat, Chan, active),
+      backupReceiverPath(Chan),
+      reconCommsInfo(Att, Sat),
+      reconCommandingInfo(Att, Sat),
+      canUseRFTransmitter(Att, RFComp),
+      componentOf(RFComp, _RFHost)
+
+L1511: backupChannelOpportunity(Att, Sat, Chan),
+      backupReceiverPath(Chan),
+      componentOf(Comp, Sat),
+      canUseRFTransmitter(Att, RFComp),
+      componentOf(RFComp, RFHost),
+      compLinkCapable(RFComp, RFHost, Comp, Sat, uplink, phys),
+      rfEndpoint(Comp, uplink),
+      spaceProtocolInfo(Comp, uplink, _Prog, Proto, _Mode),
+      rfUplinkCmdProto(Proto)","L1500: backupChannelOpportunity(Att, Sat, Chan)
+L1511: hijackUplink(Att, Comp)",active backup path와 phys 접촉만으로 receiver command hijack을 도출한다. 프레임/인증 수용 조건이 없다.,백업 수신단의 실제 활성화·frame 호환·인증/anti-replay 상태를 검사한다.,phys만 가능하거나 정상 인증 보호가 있는 백업 수신단에 대한 hijack 불가.
+IA-0006,Compromise Hosted Payload,수정 필요,P0,6,1526; 1537; 1547; 1554; 1562; 1569,F01; F08,https://sparta.aerospace.org/technique/IA-0006/,"L1526: attacker(Att),
+      hasValidCredential(Att, Iface),
+      payloadAccessFromInterface(Iface, Payload),
+      componentOf(Payload, Sat),
+      isPayload(Payload, Sat),
+      payloadCommandPath(Payload)
+
+L1537: payloadAccessOpportunity(Att, Payload),
+      componentOf(Payload, Sat),
+      componentOf(Store, Sat),
+      isPayload(Payload, Sat),
+      writableCodeStore(Store)
+
+L1547: payloadAccessOpportunity(Att, Payload),
+      modifiableOnBoardValues(Payload)
+
+L1554: payloadAccessOpportunity(Att, Payload),
+      componentOf(Payload, Sat),
+      isPayload(Payload, Sat)
+
+L1562: injectMaliciousCode(Att, Store),
+      componentOf(Store, Sat)
+
+L1569: modifyOnBoardValues(Att, Payload),
+      componentOf(Payload, Sat),
+      isPayload(Payload, Sat)","L1526: payloadAccessOpportunity(Att, Payload)
+L1537: injectMaliciousCode(Att, Store)
+L1547: modifyOnBoardValues(Att, Payload)
+L1554: initialAccess(Att, Sat)
+L1562: initialAccess(Att, Sat)
+L1569: initialAccess(Att, Sat)",payloadAccessFromInterface는 좋은 경계 표현이다. 그러나 payload 기회가 같은 위성의 모든 writable store 주입으로 확장되는 분기가 있다.,침해된 payload/interface에 도달하는 범위로 한정하고 host로 이동할 때 별도 gateway/권한을 검사한다.,payload A 인증만으로 무관한 host boot store에 주입 불가.
+IA-0007.01,Compromise On-Orbit Update,수정 필요,P0,1,1578,F08; F05,https://sparta.aerospace.org/technique/IA-0007/01/,"L1578: compromiseGS(Att, GS),
+      compLink(GS, Sat),
+      componentOf(Comp, Sat),
+      writableCodeStore(Comp)","L1578: injectMaliciousCode(Att, Comp)",compromiseGS와 compLink만으로 임의 위성 코드 저장소를 업데이트할 수 있다. 운영 관계는 실제 업데이트 전달/수용 증거가 아니다.,"업데이트 artifact, authorized path, frame 연결, 업데이트 정책/서명 검증과 쓰기 범위를 결합한다.",담당 위성 관계만 있고 RF window나 update 권한이 없으면 on-orbit 주입 불가.
+IA-0007.02,Malicious Commanding via Valid GS,수정 필요,P0,4,1588; 1602; 1608; 1614,F01; F05,https://sparta.aerospace.org/technique/IA-0007/02/,"L1588: compromiseGS(Att, GS),
+      canUseRFTransmitter(Att, GSRFComp),
+      componentOf(GSRFComp, GS),
+      compLink(GS, Sat),
+      componentOf(Comp, Sat),
+      compLinkCapable(GSRFComp, GS, Comp, Sat, uplink, frame),
+      networkServiceInfo(Comp, _, ctrl, 0, _),
+      reconMissionInfo(Att, Sat),
+      reconCommandingInfo(Att, Sat)
+
+L1602: validGSCommandPath(Att, _GS, _Comp, Sat)
+
+L1608: validGSCommandPath(_, _GS, Comp, _Sat)
+
+L1614: netAccess(Comp, ctrl, 0),
+      attacker(Att)","L1588: validGSCommandPath(Att, GS, Comp, Sat)
+L1602: validGSCommandOpportunity(Att, Sat)
+L1608: netAccess(Comp, ctrl, 0)
+L1614: executeCommand(Att, Comp)","netAccess(Comp,ctrl,0)만으로 executeCommand를 도출한다. 도달 가능성과 명령 권한을 동일하게 처리한다.","유효 명령 credential 또는 origin/auth 검증 우회, opcode/role 허용 및 대상 command handler를 결합한다.",network_is_command 차단; 정상 인증된 허용 명령에서만 executeCommand 성공.
+IA-0008,Rogue External Entity,부분 구현,P1,2,1625; 1632,F07; F10,https://sparta.aerospace.org/technique/IA-0008/,"L1625: hijackUplink(Att, Comp),
+      networkServiceInfo(Comp, _, rf, 0, _)
+
+L1632: spoofRF(Att, Comp),
+      networkServiceInfo(Comp, _, rf, 0, _)","L1625: netAccess(Comp, rf, 0)
+L1632: netAccess(Comp, rf, 0)",rogue external entity의 지상 RF 경로를 구현하며 일반화를 충분히 구분하지 않는다. 재전송 경로에도 동일 origin weakness를 강제한다.,rogue transmitter 후보와 위조/재전송 별 수용 조건을 분리한다. rogue spacecraft·launch 관련 범위는 별도 명시한다.,정상 MAC을 가진 기록 프레임의 replay를 인증 활성만으로 배제하지 않음.
+IA-0008.01,Rogue Ground Station,수정 필요,P1,2,1639; 1656,F07; F10,https://sparta.aerospace.org/technique/IA-0008/01/,"L1639: componentOf(Comp, Sat),
+      componentOf(TlmComp, Sat),
+      canUseRFTransmitter(Att, RFNodeTx),
+      canUseRFReceiver(Att, RFNodeRx),
+      reconCommsInfo(Att, Sat),
+      reconCommandingInfo(Att, Sat),
+      compLinkCapable(RFNodeTx, _RFHostTx, Comp, Sat, uplink, frame),
+      compLinkCapable(TlmComp, Sat, RFNodeRx, _RFHostRx, downlink, frame),
+      spaceProtocolInfo(Comp, uplink, _Prog, Proto, _Mode),
+      rfUplinkCmdProto(Proto),
+      protocolOriginWeak(Comp, uplink, Proto),
+      providesTelemetry(TlmComp)
+
+L1656: rogueGroundAccess(Att, Comp),
+      networkServiceInfo(Comp, _, rf, 0, _)","L1639: rogueGroundAccess(Att, Comp)
+L1656: netAccess(Comp, rf, 0)",Tx/Rx·uplink/downlink·command 지식과 origin weakness를 요구한다. 정찰·spoofing 후보에는 의미가 있으나 모든 rogue GS 동작에 downlink와 origin weakness가 필수인 것은 아니다.,도청/새 명령 위조/기록 프레임 재전송의 경로와 필수 능력을 별도로 정의한다.,단방향 replay 가능한 구성과 인증된 프레임을 이용하는 replay를 각각 시험.
+IA-0009.01,"Mission Collaborator (academia, international, etc.)",보완 필요,P1,1,1665,F05; F08,https://sparta.aerospace.org/technique/IA-0009/01/,"L1665: partnerSiteFoothold(Att, Partner, Sat),
+      partnerRole(Partner, mission_collaborator),
+      trustedRelationship(Partner, Sat)","L1665: trustedPathOpportunity(Att, Sat, mission_collaborator)",협력자 역할·trusted relationship을 기회로 표현하는 방향은 맞다. 신뢰 자체가 모든 운영 권한으로 확대되지 않도록 해야 한다.,침해된 협력자 서비스와 실제 위임 인터페이스/권한을 바인딩한다.,읽기 전용 협력자 계정은 명령·업데이트 권한을 얻지 않음.
+IA-0009.02,Vendor,수정 필요,P1,1,1674,F03; F08,https://sparta.aerospace.org/technique/IA-0009/02/,"L1674: partnerSiteFoothold(Att, Partner, Sat),
+      partnerRole(Partner, vendor),
+      trustedRelationship(Partner, Sat)","L1674: trustedPathOpportunity(Att, Sat, vendor)",vendor 기회에서 issueCommand로 넘어가는 경로에 실제 전달/인증 권한이 부족하다. protocolControlPlaneExposed의 인증/기밀성 혼동도 상속한다.,특정 vendor 서비스→명령 경로→인증/authorization 조건을 연결한다.,인증된 평문 명령 링크와 vendor 관계만으로 issueCommand 불가.
+IA-0009.03,User Segment,수정 필요,P1,2,1703; 1709,F08,https://sparta.aerospace.org/technique/IA-0009/03/,"L1703: trustedUserControlPath(Att, _UserNode, _Comp, Sat, _Proto, _Port)
+
+L1709: trustedPathOpportunity(Att, Sat, user_segment),
+      componentOf(Comp, Sat),
+      spaceProtocolInfo(Comp, uplink, _, _, _)","L1703: trustedPathOpportunity(Att, Sat, user_segment)
+L1709: injectTaskingRequest(Att, Comp)",hacl+control service를 확인하는 trustedUserControlPath는 유용하다. 이후 tasking 주입이 같은 위성의 모든 uplink 구성요소로 퍼진다.,사용자 tasking interface와 수용 가능한 명령·대상 구성요소를 끝까지 유지한다.,user tasking 채널 접근으로 별도 TT&C 관리자 명령을 주입하지 못함.
+IA-0010,Unauthorized Access During Safe-Mode,수정 필요,P0,1,1718,F09,https://sparta.aerospace.org/technique/IA-0010/,"L1718: componentOf(Comp, Sat),
+      safeMode(Sat),
+      safeModeCommandPath(Comp),
+      reconSafeModeInfo(Att, Sat),
+      reconCommandingInfo(Att, Sat),
+      canUseRFTransmitter(Att, RFComp),
+      componentOf(RFComp, RFHost),
+      compLinkCapable(RFComp, RFHost, Comp, Sat, uplink, frame)","L1718: safeModeOpportunity(Att, Comp)",이 규칙은 safeMode(Sat)를 검사하지만 동일 opportunity를 EX-0011의 더 약한 규칙도 생성한다. 결과적으로 우회 경로가 남는다.,모든 safe-mode opportunity 생산자에서 실제 모드와 약화된 보호 조건을 일관되게 요구한다.,safe-mode 미진입/보호 유지 상태에서 모든 관련 IA/EX/DE 도출 차단.
+IA-0011,Auxiliary Device Compromise,수정 필요,P0,4,1732; 1741; 1750; 1760,F02,https://sparta.aerospace.org/technique/IA-0011/,"L1732: attacker(Att),
+      auxiliaryDevice(_Dev, Sat),
+      componentOf(Comp, Sat),
+      writableCodeStore(Comp)
+
+L1741: attacker(Att),
+      auxiliaryDevice(_Dev, Sat),
+      componentOf(Comp, Sat),
+      modifiableOnBoardValues(Comp)
+
+L1750: attacker(Att),
+      auxiliaryDevice(_Dev, Sat),
+      injectMaliciousCode(Att, Comp),
+      componentOf(Comp, Sat),
+      execCode(Comp, _)
+
+L1760: attacker(Att),
+      auxiliaryDevice(_Dev, Sat),
+      modifyOnBoardValues(Att, Comp),
+      componentOf(Comp, Sat)","L1732: injectMaliciousCode(Att, Comp)
+L1741: modifyOnBoardValues(Att, Comp)
+L1750: initialAccess(Att, Sat)
+L1760: initialAccess(Att, Sat)",보조장치가 위성에 연결되어 있다는 사실만으로 코드 주입/설정 변경이 된다. 장치 침해·공격자 접근·명령/파일 전달 경로가 없다.,장치 foothold 또는 변조 artifact와 실제 인터페이스·수용 권한을 요구한다.,auxiliary_uncontrolled 차단; 공격자가 제어하는 장치와 허용 write 경로가 있을 때만 성공.
+IA-0012,"Assembly, Test, and Launch Operation Compromise",수정 필요,P1,6,1770; 1778; 1786; 1794; 1803; 1812,F02,https://sparta.aerospace.org/technique/IA-0012/,"L1770: atloAccess(Att, Sat),
+      componentOf(Comp, Sat),
+      writableCodeStore(Comp)
+
+L1778: atloAccess(Att, Sat),
+      componentOf(Comp, Sat),
+      hasBootMemory(Comp)
+
+L1786: atloAccess(Att, Sat),
+      componentOf(Comp, Sat),
+      modifiableOnBoardValues(Comp)
+
+L1794: atloAccess(Att, Sat),
+      injectMaliciousCode(Att, Comp),
+      componentOf(Comp, Sat),
+      execCode(Comp, _)
+
+L1803: atloAccess(Att, Sat),
+      compromiseBootMem(Att, Comp),
+      componentOf(Comp, Sat),
+      execCode(Comp, _)
+
+L1812: atloAccess(Att, Sat),
+      modifyOnBoardValues(Att, Comp),
+      componentOf(Comp, Sat)","L1770: injectMaliciousCode(Att, Comp)
+L1778: compromiseBootMem(Att, Comp)
+L1786: modifyOnBoardValues(Att, Comp)
+L1794: initialAccess(Att, Sat)
+L1803: initialAccess(Att, Sat)
+L1812: initialAccess(Att, Sat)",atloAccess를 위성 전체 쓰기/부트 침해 권한으로 취급한다. 시험 장비의 접근 범위·임무 단계·배포 수용이 빠져 있다.,ATLO 접근의 장비/포트/기간·행위 권한과 대상 artifact/메모리 범위를 제한한다.,시험장 방문 또는 read-only EGSE 접근만으로 전체 위성 부트 침해 불가.
+IA-0013,Compromise Host Spacecraft,보완 필요,P1,2,1821; 1833,F06; F08,https://sparta.aerospace.org/technique/IA-0013/,"L1821: obtainedExploit(Att, Comp),
+      componentOf(Comp, HostSat),
+      networkServiceInfo(Comp, _, ctrl, 0, _),
+      vulExists(Comp, _VulID, _Prog, remoteExploit, privEscalation),
+      canUseRFTransmitter(Att, RFComp),
+      componentOf(RFComp, RFHost),
+      compLinkCapable(RFComp, RFHost, Comp, HostSat, uplink, frame)
+
+L1833: hostSpacecraftOpportunity(Att, HostSat),
+      componentOf(Payload, HostSat),
+      isPayload(Payload, HostSat),
+      payloadCommandPath(Payload)","L1821: hostSpacecraftOpportunity(Att, HostSat)
+L1833: payloadAccessOpportunity(Att, Payload)",host 취약점·exploit·frame 조건이 있지만 같은 서비스/버전인지 결합이 약하고 hosted payload로의 후속 전파가 넓다.,host 대상 취약 서비스와 payload gateway/권한을 구체적으로 연결한다.,host foothold만으로 격리된 모든 payload 접근을 허용하지 않음.
+IMP-0001,[DEPRECATED] Deception (or Misdirection),버전 매핑 갱신,P1,1,3706,F16; F17,https://sparta.aerospace.org/technique/IMP-0001/,"L3706: deception(Target, _DataType)","L3706: impact(Target, deception)","deception를 impact로 집계하는 wrapper 자체는 구버전 분류로 이해할 수 있다. 공식 v4.0에서 해당 technique ID가 deprecated되었고, 현재 원인-행위 중심 Impact 분류와 다르다.",기존 결과 predicate는 내부 effect로 보존할 수 있다. 각 원인 행위를 IMP-0007~IMP-0014 중 해당 설명에 맞게 재매핑하고 effect/기법/심각도를 분리한다. ID만 일괄 치환하지 않는다.,기존 결과의 의미는 보존하면서 최신 technique ID와 version을 별도 검증; 근거 없는 영향은 upstream 수정으로 제거.
+IMP-0002,[DEPRECATED] Disruption,버전 매핑 갱신,P1,1,3713,F16; F17,https://sparta.aerospace.org/technique/IMP-0002/,L3713: disruption(Target),"L3713: impact(Target, disruption)","disruption를 impact로 집계하는 wrapper 자체는 구버전 분류로 이해할 수 있다. 공식 v4.0에서 해당 technique ID가 deprecated되었고, 현재 원인-행위 중심 Impact 분류와 다르다.",기존 결과 predicate는 내부 effect로 보존할 수 있다. 각 원인 행위를 IMP-0007~IMP-0014 중 해당 설명에 맞게 재매핑하고 effect/기법/심각도를 분리한다. ID만 일괄 치환하지 않는다.,기존 결과의 의미는 보존하면서 최신 technique ID와 version을 별도 검증; 근거 없는 영향은 upstream 수정으로 제거.
+IMP-0003,[DEPRECATED] Denial,버전 매핑 갱신,P1,1,3720,F16; F17,https://sparta.aerospace.org/technique/IMP-0003/,L3720: denial(Target),"L3720: impact(Target, denial_impact)","denial를 impact로 집계하는 wrapper 자체는 구버전 분류로 이해할 수 있다. 공식 v4.0에서 해당 technique ID가 deprecated되었고, 현재 원인-행위 중심 Impact 분류와 다르다.",기존 결과 predicate는 내부 effect로 보존할 수 있다. 각 원인 행위를 IMP-0007~IMP-0014 중 해당 설명에 맞게 재매핑하고 effect/기법/심각도를 분리한다. ID만 일괄 치환하지 않는다.,기존 결과의 의미는 보존하면서 최신 technique ID와 version을 별도 검증; 근거 없는 영향은 upstream 수정으로 제거.
+IMP-0004,[DEPRECATED] Degradation,버전 매핑 갱신,P1,1,3727,F16; F17,https://sparta.aerospace.org/technique/IMP-0004/,L3727: degradation(Target),"L3727: impact(Target, degradation)","degradation를 impact로 집계하는 wrapper 자체는 구버전 분류로 이해할 수 있다. 공식 v4.0에서 해당 technique ID가 deprecated되었고, 현재 원인-행위 중심 Impact 분류와 다르다.",기존 결과 predicate는 내부 effect로 보존할 수 있다. 각 원인 행위를 IMP-0007~IMP-0014 중 해당 설명에 맞게 재매핑하고 effect/기법/심각도를 분리한다. ID만 일괄 치환하지 않는다.,기존 결과의 의미는 보존하면서 최신 technique ID와 version을 별도 검증; 근거 없는 영향은 upstream 수정으로 제거.
+IMP-0005,[DEPRECATED] Destruction,버전 매핑 갱신,P1,1,3734,F16; F17,https://sparta.aerospace.org/technique/IMP-0005/,L3734: destruction(Target),"L3734: impact(Target, destruction)","destruction를 impact로 집계하는 wrapper 자체는 구버전 분류로 이해할 수 있다. 공식 v4.0에서 해당 technique ID가 deprecated되었고, 현재 원인-행위 중심 Impact 분류와 다르다.",기존 결과 predicate는 내부 effect로 보존할 수 있다. 각 원인 행위를 IMP-0007~IMP-0014 중 해당 설명에 맞게 재매핑하고 effect/기법/심각도를 분리한다. ID만 일괄 치환하지 않는다.,기존 결과의 의미는 보존하면서 최신 technique ID와 version을 별도 검증; 근거 없는 영향은 upstream 수정으로 제거.
+IMP-0006,[DEPRECATED] Theft,버전 매핑 갱신,P1,1,3741,F16; F17,https://sparta.aerospace.org/technique/IMP-0006/,"L3741: theft(_, Sat, _)","L3741: impact(Sat, theft)","theft를 impact로 집계하는 wrapper 자체는 구버전 분류로 이해할 수 있다. 공식 v4.0에서 해당 technique ID가 deprecated되었고, 현재 원인-행위 중심 Impact 분류와 다르다.",기존 결과 predicate는 내부 effect로 보존할 수 있다. 각 원인 행위를 IMP-0007~IMP-0014 중 해당 설명에 맞게 재매핑하고 effect/기법/심각도를 분리한다. ID만 일괄 치환하지 않는다.,기존 결과의 의미는 보존하면서 최신 technique ID와 version을 별도 검증; 근거 없는 영향은 upstream 수정으로 제거.
+LM-0001,Hosted Payload,수정 필요,P0,6,3188; 3196; 3202; 3209; 3216; 3272,F01,https://sparta.aerospace.org/technique/LM-0001/,"L3188: attacker(Att),
+      execCode(Payload, _),
+      payloadHostInterface(Payload, Target)
+
+L3196: hostedPayloadLM(_, _Payload, Target)
+
+L3202: hostedPayloadLM(Att, _Payload, Target),
+      modifiableOnBoardValues(Target)
+
+L3209: hostedPayloadLM(Att, _Payload, Target),
+      writableCodeStore(Target)
+
+L3216: hostedPayloadLM(Att, Payload, Target),
+      componentOf(Payload, Sat),
+      componentOf(Target, Sat)
+
+L3272: hostedPayloadLM(Att, Payload, Target),
+      componentOf(Payload, Sat),
+      componentOf(Target, Sat)","L3188: hostedPayloadLM(Att, Payload, Target)
+L3196: netAccess(Target, bus, 0)
+L3202: modifyOnBoardValues(Att, Target)
+L3209: injectMaliciousCode(Att, Target)
+L3216: lateralMovement(Att, Sat, Sat)
+L3272: lateralMovementComp(Att, Payload, Sat, Target, Sat)",payloadHostInterface로 reachability를 얻는 것은 적절하다. 그러나 즉시 target 값 변경/코드 주입으로 승격한다.,gateway에서 허용되는 bus 접근과 실제 write/execute 권한·취약점을 분리한다.,격리 gateway의 read-only housekeeping 경로로 host code store write 불가.
+LM-0002,Exploit Lack of Bus Segregation,수정 필요,P0,7,3225; 3236; 3244; 3251; 3257; 3265; 3280,F01,https://sparta.aerospace.org/technique/LM-0002/,"L3225: attacker(Att),
+      execCode(SrcComp, _),
+      componentOf(SrcComp, Sat),
+      componentOf(DstComp, Sat),
+      internalBusConnection(SrcComp, DstComp, _Proto),
+      flatBusArchitecture(Sat)
+
+L3236: busSegregationExploit(Att, SrcComp, DstComp),
+      componentOf(SrcComp, Sat),
+      componentOf(DstComp, Sat)
+
+L3244: busSegregationExploit(Att, _SrcComp, DstComp),
+      modifiableOnBoardValues(DstComp)
+
+L3251: busSegregationExploit(Att, SrcComp, DstComp)
+
+L3257: busSegregationExploit(Att, SrcComp, DstComp),
+      componentOf(SrcComp, Sat),
+      componentOf(DstComp, Sat)
+
+L3265: busSegregationExploit(_, Comp1, Comp2),
+      execCode(Comp1, _)
+
+L3280: busSegregationExploit(Att, SrcComp, DstComp),
+      componentOf(SrcComp, Sat),
+      componentOf(DstComp, Sat)","L3225: busSegregationExploit(Att, SrcComp, DstComp)
+L3236: execCode(DstComp, user)
+L3244: modifyOnBoardValues(Att, DstComp)
+L3251: spoofInternal(Att, SrcComp, DstComp)
+L3257: lateralMovement(Att, Sat, Sat)
+L3265: netAccess(Comp2, bus, 0)
+L3280: lateralMovementComp(Att, SrcComp, Sat, DstComp, Sat)",flat bus와 source execCode만으로 destination execCode를 도출한다. 버스 영향 가능성과 임의 코드 실행이 동일시된다.,source 송신 역할·destination parser/command 권한 또는 exploit을 요구한다. 단순 연결은 netAccess까지만 전달한다.,flat_bus_exec 차단; 대상 code execution 취약점/loader 권한을 추가한 경우만 성공.
+LM-0003,Constellation Hopping via Crosslink,보완 필요,P1,2,3289; 3297,F01; F10,https://sparta.aerospace.org/technique/LM-0003/,"L3289: componentFoothold(Att, RelayComp, RelaySat),
+      crosslinkHopComp(Att, RelayComp, RelaySat, TargetComp, TargetSat),
+      netAccess(TargetComp, isl, 0)
+
+L3297: lateralMovementComp(Att, _RelayComp, RelaySat, _TargetComp, TargetSat)","L3289: lateralMovementComp(Att, RelayComp, RelaySat, TargetComp, TargetSat)
+L3297: lateralMovement(Att, RelaySat, TargetSat)",componentFoothold·crosslinkHopComp·netAccess를 사용하여 ISL endpoint를 유지한다. netAccess만으로 movement 완료라 부르면 의미가 강해진다.,reached endpoint와 authenticated/compromised endpoint를 별도 단계로 표현한다.,다음 위성에 ISL 도달은 가능해도 실제 target foothold 없이 compromise 전파 불가.
+LM-0005,Virtualization Escape,수정 필요,P0,5,3304; 3311; 3318; 3329; 3337,F01,https://sparta.aerospace.org/technique/LM-0005/,"L3304: virtEscape(Att, _SrcComp, DstComp),
+      modifiableOnBoardValues(DstComp)
+
+L3311: virtEscape(Att, _SrcComp, DstComp),
+      writableCodeStore(DstComp)
+
+L3318: attacker(Att),
+      execCode(SrcComp, _),
+      componentOf(SrcComp, Sat),
+      componentOf(DstComp, Sat),
+      hasVirtualizationBoundary(SrcComp),
+      internalBusConnection(SrcComp, DstComp, _Proto)
+
+L3329: virtEscape(Att, SrcComp, DstComp),
+      componentOf(SrcComp, Sat),
+      componentOf(DstComp, Sat)
+
+L3337: virtEscape(Att, SrcComp, DstComp),
+      componentOf(SrcComp, Sat),
+      componentOf(DstComp, Sat)","L3304: modifyOnBoardValues(Att, DstComp)
+L3311: injectMaliciousCode(Att, DstComp)
+L3318: virtEscape(Att, SrcComp, DstComp)
+L3329: lateralMovement(Att, Sat, Sat)
+L3337: lateralMovementComp(Att, SrcComp, Sat, DstComp, Sat)",가상화 경계와 internalBusConnection 존재만으로 virtEscape를 도출한다. 경계 취약점이나 misconfiguration이 없다.,partition/hypervisor/backend의 escape primitive·취약점·접근 가능 인터페이스를 요구한다.,virtualization_escape 차단; 정상 isolation에서는 IPC가 허용되어도 escape 불가.
+LM-0006,Launch Vehicle Interface,수정 필요,P1,4,3346; 3354; 3363; 3371,F02; F11,https://sparta.aerospace.org/technique/LM-0006/,"L3346: reconLaunchInfo(Att, Sat),
+      launchVehicleInterface(LV, Sat),
+      execCode(LV, _)
+
+L3354: reconLaunchInfo(Att, Sat),
+      launchVehicleInterface(LV, Sat),
+      componentOf(Comp, Sat),
+      execCode(Comp, _)
+
+L3363: launchVehicleOpportunity(Att, Sat),
+      componentOf(Comp, Sat),
+      writableCodeStore(Comp)
+
+L3371: launchVehicleOpportunity(Att, Sat),
+      componentOf(Comp, Sat),
+      modifiableOnBoardValues(Comp)","L3346: launchVehicleOpportunity(Att, Sat)
+L3354: launchVehicleOpportunity(Att, Sat)
+L3363: injectMaliciousCode(Att, Comp)
+L3371: modifyOnBoardValues(Att, Comp)",발사체/위성 중 한 곳의 실행 권한과 interface로 모든 위성 write 기능에 접근한다. 단계·연결 상태·대상 reachability가 빠져 있다.,"실제 결합 기간, EGSE/umbilical 경로, 방향과 대상 권한을 유지한다.",분리 후 interface 비활성 또는 격리된 위성 장치에는 쓰기 불가.
+LM-0007,Credentialed Traversal,수정 필요,P0,3,3402; 3410; 3416,F01; F04,https://sparta.aerospace.org/technique/LM-0007/,"L3402: authenticatedAccess(Att, Src),
+      networkServiceInfo(Dst, _Service, Proto, Port, _Perm),
+      hacl(Src, Dst, Proto, Port)
+
+L3410: lateralMovement(Att, Src, Dst)
+
+L3416: authenticatedAccess(Att, Src),
+      internalBusConnection(Src, Dst, _Proto)","L3402: lateralMovement(Att, Src, Dst)
+L3410: authenticatedAccess(Att, Dst)
+L3416: lateralMovement(Att, Src, Dst)",source 인증+network/bus 연결로 destination 인증을 자동 부여한다. 대상에서 유효한 credential이나 위임 범위가 없다.,동일 credential의 destination scope/role 또는 명시적 delegation과 destination auth 검증을 요구한다.,destination_auth_missing 차단; scope가 대상에 맞을 때만 인증 성공.
+PER-0001,Memory Compromise,수정 필요,P1,4,2660; 2666; 2673; 2679,F12; F13,https://sparta.aerospace.org/technique/PER-0001/,"L2660: compromiseBootMem(Att, Comp)
+
+L2666: injectMaliciousCode(Att, Comp),
+      hasBootChain(Comp)
+
+L2673: memoryCrpt(_, Comp)
+
+L2679: memoryCrpt(Att, Comp),
+      componentOf(Comp, Sat)","L2660: memoryCrpt(Att, Comp)
+L2666: memoryCrpt(Att, Comp)
+L2673: execCode(Comp, root)
+L2679: persistence(Att, Sat)",코드 주입+boot chain에서 메모리 손상/지속성·root 실행으로 확대된다. 실제 지속 저장·boot 수용·자동 실행 조건이 없다.,"변경 위치의 persistence lifecycle, 검증 우회 및 재부팅 후 실행 조건을 명시한다.",휘발 메모리의 일시적 코드 주입은 reboot 후 persistence 불가.
+PER-0002,Backdoor,수정 필요,P1,4,2687; 2721; 2728; 2735,F13,https://sparta.aerospace.org/technique/PER-0002/,"L2687: modifyAuth(Att, Comp)
+
+L2721: backdoor(Att, Comp),
+      modifiableOnBoardValues(Comp)
+
+L2728: backdoor(Att, Comp),
+      modifiableCommsConfig(Comp)
+
+L2735: backdoor(Att, Comp),
+      componentOf(Comp, Sat)","L2687: backdoor(Att, Comp)
+L2721: modifyOnBoardValues(Att, Comp)
+L2728: modifyCommsConfig(Att, Comp)
+L2735: persistence(Att, Sat)",인증 변경 또는 일시적 실행을 backdoor로 취급하는 경로가 있다. 지속되는 재진입 경로와 은닉/접근 수단이 명시되지 않는다.,backdoor artifact/trigger/재접근 인터페이스와 lifecycle를 정의한다.,일회성 auth 설정 변경과 실제 지속 백도어 설치를 구분.
+PER-0002.01,Hardware Backdoor,수정 필요,P1,2,2694; 2700,F12; F13,https://sparta.aerospace.org/technique/PER-0002/01/,"L2694: exploitHWFW(Att, Comp)
+
+L2700: compromiseBootMem(Att, Comp)","L2694: backdoor(Att, Comp)
+L2700: backdoor(Att, Comp)",hardware/firmware exploit 또는 boot compromise를 hardware backdoor로 승격한다. 단순 손상·소프트웨어 boot 변조와 하드웨어 재진입 장치가 섞인다.,hardware/firmware 변조 위치 및 숨은 재접근 기능·지속 조건을 명시한다.,일시적 hardware command abuse나 OS boot file 변경을 hardware Trojan으로 자동 분류하지 않음.
+PER-0002.02,Software Backdoor,수정 필요,P0,2,2707; 2715,F13; F14,https://sparta.aerospace.org/technique/PER-0002/02/,"L2707: execCode(OS, root),
+      runsOn(Comp, OS),
+      writableCodeStore(Comp)
+
+L2715: modifyAuth(Att, Comp)","L2707: backdoor(Att, Comp)
+L2715: backdoor(Att, Comp)","L2707 backdoor(Att,Comp)의 Att가 본문에 없다. 어떤 공격자 값으로 질의해도 백도어를 귀속시킬 수 있다. 또한 write 가능성과 실제 설치가 구분되지 않는다.",attacker-scoped foothold와 실제 artifact 설치/활성화를 결합하고 head 변수의 범위를 검사한다.,unbound_attacker 차단; 선언되지 않은 공격자나 다른 공격자에게 backdoor를 부여하지 않음.
+PER-0003,Ground System Presence,수정 필요,P1,5,2743; 2750; 2757; 2764; 2773,F05; F13,https://sparta.aerospace.org/technique/PER-0003/,"L2743: compromiseGS(Att, GS),
+      compLink(GS, Sat)
+
+L2750: groundPresence(Att, GS),
+      compLink(GS, Sat)
+
+L2757: groundPresence(Att, GS),
+      compLink(GS, Sat)
+
+L2764: groundPresence(Att, GS),
+      accessFile(GS, read, Path),
+      uplinkFrameArtifact(GS, Path, _Sat, Comp, Proto),
+      rfUplinkCmdProto(Proto)
+
+L2773: groundPresence(Att, GS),
+      compLink(GS, Sat)","L2743: groundPresence(Att, GS)
+L2750: reconMissionInfo(Att, Sat)
+L2757: reconCommandingInfo(Att, Sat)
+L2764: canCaptureUplinkFrames(Att, Comp)
+L2773: persistence(Att, Sat)",GS 침해와 compLink가 durable ground presence로 이어진다. 일시적 세션과 지속 implant/account가 구분되지 않는다.,지속 계정/서비스/스케줄 task/implant와 재진입 가능 기간을 모델링한다.,일회성 토큰 만료 후에도 GS persistence가 무조건 유지되지 않음.
+PER-0004,Replace Cryptographic Keys,수정 필요,P1,4,2781; 2789; 2796; 2802,F03; F13,https://sparta.aerospace.org/technique/PER-0004/,"L2781: attacker(Att),
+      execCode(Comp, _),
+      hasCryptoFunction(Comp)
+
+L2789: authenticatedAccess(Att, Comp),
+      hasCryptoFunction(Comp)
+
+L2796: replaceCryptoKeys(Att, Comp)
+
+L2802: replaceCryptoKeys(Att, Comp),
+      componentOf(Comp, Sat)","L2781: replaceCryptoKeys(Att, Comp)
+L2789: replaceCryptoKeys(Att, Comp)
+L2796: credentialPersist(Att, Comp)
+L2802: persistence(Att, Sat)",일반 인증/실행과 crypto 기능에서 키 교체가 가능하다. rekey 관리자 권한·대상 key store·새 키 보유/활성화가 없다.,"키 관리 인터페이스 권한, 대상 키와 활성화/배포 정책을 결합한다.",일반 telemetry 조회 계정으로 TT&C 인증키 교체 불가.
+PER-0005,Credentialed Persistence,수정 필요,P1,5,2810; 2817; 2824; 2830; 2837,F04; F13,https://sparta.aerospace.org/technique/PER-0005/,"L2810: authenticatedAccess(Att, Comp),
+      componentOf(Comp, _Sat)
+
+L2817: authenticatedAccess(Att, GS),
+      groundStation(GS)
+
+L2824: credentialPersist(Att, Node)
+
+L2830: credentialPersist(Att, Comp),
+      componentOf(Comp, Sat)
+
+L2837: credentialPersist(Att, GS),
+      groundStation(GS),
+      compLink(GS, Sat)","L2810: credentialPersist(Att, Comp)
+L2817: credentialPersist(Att, GS)
+L2824: credentialEvasion(Att, Node)
+L2830: persistence(Att, Sat)
+L2837: persistence(Att, Sat)",인증 성공만으로 지속성과 회피를 판정한다. credential 만료·회수·세션 종료를 표현하지 않는다.,지속 재인증 가능한 credential과 lifecycle/범위를 명시하고 persistence와 evasion을 분리한다.,단기 세션은 expiry 이후 persistent access가 아님; 탐지 정책이 있으면 evasion을 확정하지 않음.
+RD-0001.01,Ground Station Equipment,조건부 적합,P2,2,886; 894,F10; F18,https://sparta.aerospace.org/technique/RD-0001/01/,"L886: attacker(Att),
+      componentOf(RFComp, Att),
+      hasRFTransmitter(RFComp)
+
+L894: attacker(Att),
+      componentOf(RFComp, Att),
+      hasRFReceiver(RFComp)","L886: canUseRFTransmitter(Att, RFComp)
+L894: canUseRFReceiver(Att, RFComp)",공격자 소속 RF 장치의 Tx/Rx 능력을 canUseRF*로 옮긴다. 소유 장비가 사용 가능하다는 전제에서는 기법과 일치한다.,소속이 곧 제어 가능하다는 입력 계약을 명시하거나 availability/control 조건을 추가한다. RF 도달·방식 호환은 다음 단계에서 별도 검사한다.,"Tx-only 장치는 송신만, Rx-only 장치는 수신만 가능; 고장/비활성 상태를 지원한다면 사용 불가."
+RD-0001.02,Commercial Ground Station Services,수정 필요,P1,1,903,F05,https://sparta.aerospace.org/technique/RD-0001/02/,"L903: attacker(Att),
+      attackerLocated(Zone),
+      hacl(Zone, Dst, Proto, Port),
+      networkServiceInfo(Dst, _Prog, Proto, Port, _Perm)",L903: resourceReady(Att),임의 네트워크 서비스에 접근할 수 있으면 commercial GS resourceReady를 도출한다. 서비스가 지상국 제공 서비스인지 계정·임대 권한이 있는지 빠져 있다.,"provider 역할, 서비스 계정 또는 예약 권한, 허용된 RF 자원의 범위를 결합한다.",일반 웹 서버에 접근 가능한 공격자가 상용 지상국을 확보했다고 판정하지 않음.
+RD-0002.01,Mission-Operated Ground System,수정 필요,P0,7,913; 921; 930; 939; 947; 955; 968,F05; F04,https://sparta.aerospace.org/technique/RD-0002/01/,"L913: attacker(Att),
+      groundStation(GS),
+      execCode(GS, _)
+
+L921: attacker(Att),
+      groundStation(GS),
+      componentOf(Comp, GS),
+      execCode(Comp, _)
+
+L930: attacker(Att),
+      groundStation(GS),
+      componentOf(Comp, GS),
+      authenticatedAccess(Att, Comp)
+
+L939: compromiseGS(Att, GS),
+      componentOf(RFComp, GS),
+      hasRFTransmitter(RFComp)
+
+L947: compromiseGS(Att, GS),
+      componentOf(RFComp, GS),
+      hasRFReceiver(RFComp)
+
+L955: compromiseGS(Att, GS),
+      canUseRFTransmitter(Att, GSRFComp),
+      componentOf(GSRFComp, GS),
+      compLink(GS, Sat),
+      componentOf(Comp, Sat),
+      compLinkCapable(GSRFComp, GS, Comp, Sat, uplink, frame),
+      networkServiceInfo(Comp, _, Protocol, Port, _),
+      controlPlaneService(Protocol, Port)
+
+L968: compromiseGS(Att, GS),
+      accessFile(GS, read, Path),
+      uplinkFrameArtifact(GS, Path, _Sat, Comp, Proto),
+      rfUplinkCmdProto(Proto)","L913: compromiseGS(Att, GS)
+L921: compromiseGS(Att, GS)
+L930: compromiseGS(Att, GS)
+L939: canUseRFTransmitter(Att, RFComp)
+L947: canUseRFReceiver(Att, RFComp)
+L955: netAccess(Comp, Protocol, Port)
+L968: canCaptureUplinkFrames(Att, Comp)",한 구성요소 인증/실행이 GS 전체 침해와 모든 RF 장치 제어로 확대된다. 파일 접근도 GS 수준으로 평탄화된다.,구성요소 foothold를 유지하고 RF 운용·스케줄·키·파일 권한은 실제 제어 경로와 권한으로 확장한다.,일반 데이터 조회 계정 하나로 안테나·송신기·모든 파일 제어 불가.
+RD-0002.02,3rd Party Ground System,수정 필요,P1,6,978; 986; 994; 1002; 1010; 1017,F05,https://sparta.aerospace.org/technique/RD-0002/02/,"L978: attacker(Att),
+      trustedRelationship(Provider, Sat),
+      authenticatedAccess(Att, Provider)
+
+L986: attacker(Att),
+      trustedRelationship(Provider, Sat),
+      execCode(Provider, _)
+
+L994: partnerSiteFoothold(Att, Provider, _Sat),
+      componentOf(RFComp, Provider),
+      hasRFTransmitter(RFComp)
+
+L1002: partnerSiteFoothold(Att, Provider, _Sat),
+      componentOf(RFComp, Provider),
+      hasRFReceiver(RFComp)
+
+L1010: partnerSiteFoothold(Att, Provider, Sat),
+      modifiableCommsConfig(Provider)
+
+L1017: partnerSiteFoothold(Att, Provider, Sat),
+      groundStation(GS),
+      compLink(GS, Sat),
+      hacl(Provider, GS, Protocol, Port)","L978: partnerSiteFoothold(Att, Provider, Sat)
+L986: partnerSiteFoothold(Att, Provider, Sat)
+L994: canUseRFTransmitter(Att, RFComp)
+L1002: canUseRFReceiver(Att, RFComp)
+L1010: modifyCommsConfig(Att, Provider)
+L1017: netAccess(GS, Protocol, Port)",임의 trustedRelationship 노드를 provider로 간주하고 모든 RF 장치 제어·통신 설정 변경으로 확장한다.,제3자 GS 역할·tenant·계정 범위와 자원별 위임을 명시한다.,학술 협력자 읽기 계정과 지상국 운용 계정을 구분; tenant 간 제어 권한 누출 금지.
+RD-0003,Obtain Cyber Capabilities,조건부 적합,P1,6,1027; 1033; 1039; 1045; 1052; 1061,F04,https://sparta.aerospace.org/technique/RD-0003/,"L1027: reconDesignFacet(Att, Sat, software_design)
+
+L1033: reconCommsInfo(Att, Sat)
+
+L1039: reconFSWDevInfo(Att, Sat)
+
+L1045: compromiseGS(Att, GS),
+      compLink(GS, Sat)
+
+L1052: compromiseGS(Att, GS),
+      componentOf(DataComp, GS),
+      serviceFileAccess(Att, DataComp, read, _Path),
+      trustedRelationship(DataComp, TargetEnv)
+
+L1061: partnerSiteFoothold(Att, Partner, Sat)","L1027: capabilityOpportunity(Att, Sat)
+L1033: capabilityOpportunity(Att, Sat)
+L1039: capabilityOpportunity(Att, Sat)
+L1045: capabilityOpportunity(Att, Sat)
+L1052: capabilityOpportunity(Att, TargetEnv)
+L1061: capabilityOpportunity(Att, Sat)",recon 또는 foothold에서 capabilityOpportunity를 도출하는 것은 준비 가능성 수준으로 해석하면 타당하다. 후속 규칙이 이를 모든 대상용 exploit/payload 확보로 바꾸는 점이 문제다.,기회는 기회로 유지하고 실제 획득·호환성·검증된 도구 보유를 후속 조건으로 요구한다.,설계 문서만 확보한 상태는 capabilityOpportunity까지만 도출.
+RD-0003.01,Exploit/Payload,수정 필요,P0,9,1068; 1075; 1084; 1094; 1102; 1109; 1117; 1126; 1136,F04,https://sparta.aerospace.org/technique/RD-0003/01/,"L1068: capabilityOpportunity(Att, Sat),
+      componentOf(Comp, Sat)
+
+L1075: componentOf(Comp, Sat),
+      compromiseGS(Att, GS),
+      accessFile(GS, read, _Path),
+      compLink(GS, Sat)
+
+L1084: componentOf(Comp, Sat),
+      compromiseGS(Att, GS),
+      componentOf(DataComp, GS),
+      serviceFileAccess(Att, DataComp, read, _Path),
+      compLink(GS, Sat)
+
+L1094: componentOf(Comp, Sat),
+      partnerSiteFoothold(Att, Partner, Sat),
+      accessFile(Partner, read, _Path)
+
+L1102: capabilityOpportunity(Att, Sat),
+      componentOf(Comp, Sat)
+
+L1109: capabilityOpportunity(Att, TargetEnv),
+      componentOf(Comp, TargetEnv),
+      writableCodeStore(Comp)
+
+L1117: componentOf(Comp, Sat),
+      compromiseGS(Att, GS),
+      accessFile(GS, read, _Path),
+      compLink(GS, Sat)
+
+L1126: componentOf(Comp, Sat),
+      compromiseGS(Att, GS),
+      componentOf(DataComp, GS),
+      serviceFileAccess(Att, DataComp, read, _Path),
+      compLink(GS, Sat)
+
+L1136: componentOf(Comp, Sat),
+      partnerSiteFoothold(Att, Partner, Sat),
+      accessFile(Partner, read, _Path)","L1068: obtainedExploit(Att, Comp)
+L1075: obtainedExploit(Att, Comp)
+L1084: obtainedExploit(Att, Comp)
+L1094: obtainedExploit(Att, Comp)
+L1102: obtainedPayload(Att, Comp)
+L1109: obtainedPayload(Att, Comp)
+L1117: obtainedPayload(Att, Comp)
+L1126: obtainedPayload(Att, Comp)
+L1136: obtainedPayload(Att, Comp)",기회 또는 임의 파일 읽기가 모든 위성 구성요소에 대한 exploit/payload 보유로 승격된다. 취약점·버전·아키텍처·파일 내용과 결합하지 않는다.,"artifact 내용, 대상 플랫폼/버전/CVE, payload 종류·전달 방식의 호환성을 결합한다.",readme만 읽거나 다른 CPU용 exploit만 보유하면 대상 exploit/payload를 획득하지 않음.
+RD-0003.02,Cryptographic Keys,수정 필요,P0,3,1146; 1153; 1160,F04,https://sparta.aerospace.org/technique/RD-0003/02/,"L1146: compromiseGS(Att, GS),
+      accessFile(GS, read, _Path)
+
+L1153: partnerSiteFoothold(Att, Provider, _Sat),
+      accessFile(Provider, read, _Path)
+
+L1160: obtainedCryptoMaterial(Att, Node)","L1146: obtainedCryptoMaterial(Att, GS)
+L1153: obtainedCryptoMaterial(Att, Provider)
+L1160: hasValidCredential(Att, Node)",어떤 파일을 읽어도 암호 자료 확보로 처리하고 이를 일반 유효 자격증명으로 변환한다.,"keyArtifact(Path, Key)와 키 용도·범위·유효 상태를 명시한다. 암호키와 사용자 로그인 계정을 구분한다.",readme_yields_keys 차단; 읽을 수 있는 실제 키 파일과 해당 대상에 한해서 성공.
+RD-0004.01,Identify/Select Delivery Mechanism,조건부 적합,P2,2,1167; 1179,F10; F18,https://sparta.aerospace.org/technique/RD-0004/01/,"L1167: attacker(Att),
+      canUseRFTransmitter(Att, RFNode),
+      reconCommsInfo(Att, Sat),
+      reconCommandingInfo(Att, Sat),
+      reconMissionInfo(Att, Sat),
+      componentOf(Comp, Sat),
+      compLinkCapable(RFNode, _RFHost, Comp, Sat, uplink, frame)
+
+L1179: attacker(Att),
+      compromiseGS(Att, GS),
+      reconMissionInfo(Att, Sat),
+      compLink(GS, Sat)","L1167: stagedDelivery(Att, Comp)
+L1179: stagedDelivery(Att, GS)",RF frame 경로와 관련 지식을 준비된 delivery 경로로 표현한다. end-to-end 인증/크기/일정까지 검증했다는 의미로 쓰면 과도하다.,stagedDelivery는 후보 전달 경로임을 명세하고 실제 전송·수용 시 별도 조건을 검사한다.,전달 후보가 있어도 서명 검증 실패나 패스 시간 외에는 성공으로 승격하지 않음.
+RD-0004.02,Upload Exploit/Payload,수정 필요,P1,4,1189; 1200; 1212; 1226,F04; F05,https://sparta.aerospace.org/technique/RD-0004/02/,"L1189: obtainedPayload(Att, Comp),
+      componentOf(Comp, Sat),
+      compromiseGS(Att, GS),
+      accessFile(GS, write, _Path),
+      stagedDelivery(Att, GS),
+      compLink(GS, Sat)
+
+L1200: obtainedPayload(Att, Comp),
+      componentOf(Comp, Sat),
+      compromiseGS(Att, GS),
+      componentOf(StageComp, GS),
+      serviceFileAccess(Att, StageComp, write, _Path),
+      stagedDelivery(Att, GS),
+      compLink(GS, Sat)
+
+L1212: obtainedPayload(Att, Comp),
+      componentOf(Comp, TargetEnv),
+      writableCodeStore(Comp),
+      compromiseGS(Att, GS),
+      componentOf(StageComp, GS),
+      serviceFileAccess(Att, StageComp, write, _Path),
+      trustedRelationship(StageComp, TargetEnv),
+      hacl(StageComp, Comp, Proto, Port),
+      networkServiceInfo(Comp, _Service, Proto, Port, _Perm)
+
+L1226: capabilityOpportunity(Att, TargetEnv),
+      componentOf(Comp, TargetEnv),
+      writableCodeStore(Comp),
+      compromiseGS(Att, GS),
+      componentOf(StageComp, GS),
+      serviceFileAccess(Att, StageComp, write, _Path),
+      trustedRelationship(StageComp, TargetEnv),
+      hacl(StageComp, Comp, Proto, Port),
+      networkServiceInfo(Comp, _Service, Proto, Port, _Perm)","L1189: stagedPayload(Att, Comp)
+L1200: stagedPayload(Att, Comp)
+L1212: stagedPayload(Att, Comp)
+L1226: stagedPayload(Att, Comp)",스테이징 파일 경로가 payload artifact와 연결되지 않는다. L1226은 obtainedPayload 없이 capabilityOpportunity만으로 스테이징 완료를 도출한다.,정확한 artifact 확보+스테이징 위치 write 권한+저장/큐 등록 성공을 묶는다.,임의 폴더 쓰기 권한과 공격 기회만으로 payload 업로드 완료 불가.
+REC-0001.01,Software Design,조건부 적합,P2,1,590,F18,https://sparta.aerospace.org/technique/REC-0001/01/,"L590: attacker(Att),
+      reconSourceAvailable(Sat, _SourceClass, software_design)","L590: reconDesignFacet(Att, Sat, software_design)",software_design 출처가 있으면 해당 설계 정보를 아는 것으로 추상화한다. 공식 설명의 FSW/RTOS 버전·업데이트 경로 수집과 방향은 맞지만 출처의 존재와 공격자의 실제 접근을 구분하지 않는다.,"reconSourceAvailable을 공격자가 접근하여 유효한 정보를 얻을 수 있는 출처로 명세하거나, 출처 접근·내용 범위를 별도 조건으로 둔다. 지식 획득만 도출하고 공격 성공으로 승격하지 않는다.",해당 facet 출처가 있을 때만 그 facet을 도출; 비공개·접근 불가 출처와 다른 facet은 도출하지 않는 시험.
+REC-0001.02,Firmware,조건부 적합,P2,1,597,F18,https://sparta.aerospace.org/technique/REC-0001/02/,"L597: attacker(Att),
+      reconSourceAvailable(Sat, _SourceClass, firmware)","L597: reconDesignFacet(Att, Sat, firmware)",firmware 출처가 있으면 해당 설계 정보를 아는 것으로 추상화한다. 공식 설명의 장치별 이미지·부트·검증 설정 수집과 방향은 맞지만 출처의 존재와 공격자의 실제 접근을 구분하지 않는다.,"reconSourceAvailable을 공격자가 접근하여 유효한 정보를 얻을 수 있는 출처로 명세하거나, 출처 접근·내용 범위를 별도 조건으로 둔다. 지식 획득만 도출하고 공격 성공으로 승격하지 않는다.",해당 facet 출처가 있을 때만 그 facet을 도출; 비공개·접근 불가 출처와 다른 facet은 도출하지 않는 시험.
+REC-0001.03,Cryptographic Algorithms,조건부 적합,P2,1,604,F18,https://sparta.aerospace.org/technique/REC-0001/03/,"L604: attacker(Att),
+      reconSourceAvailable(Sat, _SourceClass, crypto)","L604: reconDesignFacet(Att, Sat, crypto)",crypto 출처가 있으면 해당 설계 정보를 아는 것으로 추상화한다. 공식 설명의 알고리즘·키 수명·인증·재전송 방지 정책 수집과 방향은 맞지만 출처의 존재와 공격자의 실제 접근을 구분하지 않는다.,"reconSourceAvailable을 공격자가 접근하여 유효한 정보를 얻을 수 있는 출처로 명세하거나, 출처 접근·내용 범위를 별도 조건으로 둔다. 지식 획득만 도출하고 공격 성공으로 승격하지 않는다.",해당 facet 출처가 있을 때만 그 facet을 도출; 비공개·접근 불가 출처와 다른 facet은 도출하지 않는 시험.
+REC-0001.04,Data Bus,조건부 적합,P2,1,611,F18,https://sparta.aerospace.org/technique/REC-0001/04/,"L611: attacker(Att),
+      reconSourceAvailable(Sat, _SourceClass, data_bus)","L611: reconDesignFacet(Att, Sat, data_bus)",data_bus 출처가 있으면 해당 설계 정보를 아는 것으로 추상화한다. 공식 설명의 버스 프로토콜·역할·주소·분리 구조 수집과 방향은 맞지만 출처의 존재와 공격자의 실제 접근을 구분하지 않는다.,"reconSourceAvailable을 공격자가 접근하여 유효한 정보를 얻을 수 있는 출처로 명세하거나, 출처 접근·내용 범위를 별도 조건으로 둔다. 지식 획득만 도출하고 공격 성공으로 승격하지 않는다.",해당 facet 출처가 있을 때만 그 facet을 도출; 비공개·접근 불가 출처와 다른 facet은 도출하지 않는 시험.
+REC-0001.05,Thermal Control System,조건부 적합,P2,1,618,F18,https://sparta.aerospace.org/technique/REC-0001/05/,"L618: attacker(Att),
+      reconSourceAvailable(Sat, _SourceClass, thermal)","L618: reconDesignFacet(Att, Sat, thermal)",thermal 출처가 있으면 해당 설계 정보를 아는 것으로 추상화한다. 공식 설명의 열 센서·히터·운용 한계 수집과 방향은 맞지만 출처의 존재와 공격자의 실제 접근을 구분하지 않는다.,"reconSourceAvailable을 공격자가 접근하여 유효한 정보를 얻을 수 있는 출처로 명세하거나, 출처 접근·내용 범위를 별도 조건으로 둔다. 지식 획득만 도출하고 공격 성공으로 승격하지 않는다.",해당 facet 출처가 있을 때만 그 facet을 도출; 비공개·접근 불가 출처와 다른 facet은 도출하지 않는 시험.
+REC-0001.06,Maneuver & Control,조건부 적합,P2,1,625,F18,https://sparta.aerospace.org/technique/REC-0001/06/,"L625: attacker(Att),
+      reconSourceAvailable(Sat, _SourceClass, maneuver_control)","L625: reconDesignFacet(Att, Sat, maneuver_control)",maneuver_control 출처가 있으면 해당 설계 정보를 아는 것으로 추상화한다. 공식 설명의 추진·자세 제어·센서·스케줄 수집과 방향은 맞지만 출처의 존재와 공격자의 실제 접근을 구분하지 않는다.,"reconSourceAvailable을 공격자가 접근하여 유효한 정보를 얻을 수 있는 출처로 명세하거나, 출처 접근·내용 범위를 별도 조건으로 둔다. 지식 획득만 도출하고 공격 성공으로 승격하지 않는다.",해당 facet 출처가 있을 때만 그 facet을 도출; 비공개·접근 불가 출처와 다른 facet은 도출하지 않는 시험.
+REC-0001.07,Payload,조건부 적합,P2,1,632,F18,https://sparta.aerospace.org/technique/REC-0001/07/,"L632: attacker(Att),
+      reconSourceAvailable(Sat, _SourceClass, payload)","L632: reconDesignFacet(Att, Sat, payload)",payload 출처가 있으면 해당 설계 정보를 아는 것으로 추상화한다. 공식 설명의 탑재체 모드·명령·호스트 인터페이스 수집과 방향은 맞지만 출처의 존재와 공격자의 실제 접근을 구분하지 않는다.,"reconSourceAvailable을 공격자가 접근하여 유효한 정보를 얻을 수 있는 출처로 명세하거나, 출처 접근·내용 범위를 별도 조건으로 둔다. 지식 획득만 도출하고 공격 성공으로 승격하지 않는다.",해당 facet 출처가 있을 때만 그 facet을 도출; 비공개·접근 불가 출처와 다른 facet은 도출하지 않는 시험.
+REC-0001.08,Power,조건부 적합,P2,1,639,F18,https://sparta.aerospace.org/technique/REC-0001/08/,"L639: attacker(Att),
+      reconSourceAvailable(Sat, _SourceClass, power)","L639: reconDesignFacet(Att, Sat, power)",power 출처가 있으면 해당 설계 정보를 아는 것으로 추상화한다. 공식 설명의 EPS 구성·전력 분배·보호 조건 수집과 방향은 맞지만 출처의 존재와 공격자의 실제 접근을 구분하지 않는다.,"reconSourceAvailable을 공격자가 접근하여 유효한 정보를 얻을 수 있는 출처로 명세하거나, 출처 접근·내용 범위를 별도 조건으로 둔다. 지식 획득만 도출하고 공격 성공으로 승격하지 않는다.",해당 facet 출처가 있을 때만 그 facet을 도출; 비공개·접근 불가 출처와 다른 facet은 도출하지 않는 시험.
+REC-0001.09,Fault Management,조건부 적합,P2,1,646,F18,https://sparta.aerospace.org/technique/REC-0001/09/,"L646: attacker(Att),
+      reconSourceAvailable(Sat, _SourceClass, fault_management)","L646: reconDesignFacet(Att, Sat, fault_management)",fault_management 출처가 있으면 해당 설계 정보를 아는 것으로 추상화한다. 공식 설명의 FDIR·safe-mode 전환·복구 규칙 수집과 방향은 맞지만 출처의 존재와 공격자의 실제 접근을 구분하지 않는다.,"reconSourceAvailable을 공격자가 접근하여 유효한 정보를 얻을 수 있는 출처로 명세하거나, 출처 접근·내용 범위를 별도 조건으로 둔다. 지식 획득만 도출하고 공격 성공으로 승격하지 않는다.",해당 facet 출처가 있을 때만 그 facet을 도출; 비공개·접근 불가 출처와 다른 facet은 도출하지 않는 시험.
+REC-0002,Gather Spacecraft Descriptors,보완 필요,P2,1,658,F18,https://sparta.aerospace.org/technique/REC-0002/,"L658: attacker(Att),
+      osintAvailable(Sat)","L658: reconDescriptorInfo(Att, Sat)",osintAvailable 하나로 spacecraft descriptor 정보 전체를 얻는다. 식별자·궤도·운용 정보 중 무엇을 얻었는지 구별하지 않는다.,공개 자료의 descriptor 필드와 공격자가 확보한 범위를 기록한다.,발사 일정만 있는 공개 자료에서 궤도·통신 정보를 자동 도출하지 않음.
+REC-0003,Gather Spacecraft Communications Information,수정 필요,P1,5,689; 695; 702; 708; 714,F04; F15; F18,https://sparta.aerospace.org/technique/REC-0003/,"L689: reconCommsFacet(Att, Sat, rf_equipment)
+
+L695: reconCommsFacet(Att, Sat, rf_link)
+
+L702: reconCommsFacet(Att, Sat, command)
+
+L708: compromisedGSExfil(Att, Sat)
+
+L714: uplinkExfil(Att, Comp),
+      componentOf(Comp, Sat)","L689: reconRFLinkInfo(Att, Sat)
+L695: reconRFLinkInfo(Att, Sat)
+L702: reconCommandingInfo(Att, Sat)
+L708: reconCommandingInfo(Att, Sat)
+L714: reconCommandingInfo(Att, Sat)","RF 정보와 commanding 정보를 분리한 점은 적절하다. 그러나 임의 GS 유출 또는 uplinkExfil을 명령 지식으로 승격하며, 후자는 암호문 수집으로도 성립한다.",수집물의 내용·복호화 가능성·명령 사전/프레임 형식을 연결하고 지식 범위를 유지한다.,암호문 캡처 또는 무관한 지상국 파일만으로 명령 의미를 안다고 판정하지 않음.
+REC-0003.03,Mission-Specific Channel Scanning,보완 필요,P2,3,722; 728; 735,F05; F18,https://sparta.aerospace.org/technique/REC-0003/03/,"L722: reconCommsFacet(Att, Sat, mission)
+
+L728: eavesdropDownlink(Att, Comp),
+      componentOf(Comp, Sat)
+
+L735: compromiseGS(Att, GS),
+      compLink(GS, Sat)","L722: reconMissionChannelInfo(Att, Sat)
+L728: reconMissionChannelInfo(Att, Sat)
+L735: reconMissionChannelInfo(Att, Sat)",mission facet 외에도 임의 downlink 도청·GS 침해가 모든 mission channel 지식으로 이어진다.,관측한 채널 ID·파형·게이트웨이 정보를 명시하고 각 경로의 지식 범위를 제한한다.,TT&C 관측만으로 별도 payload/ISL 채널을 모두 파악하지 않음.
+REC-0003.04,Valid Credentials,수정 필요,P0,4,743; 750; 757; 764,F04,https://sparta.aerospace.org/technique/REC-0003/04/,"L743: reconCommsFacet(Att, Sat, credentials),
+      componentOf(Node, Sat)
+
+L750: compromiseGS(Att, GS),
+      accessFile(GS, read, _Path)
+
+L757: partnerSiteFoothold(Att, Partner, _Sat),
+      accessFile(Partner, read, _Path)
+
+L764: credentialExposure(Att, Node)","L743: credentialExposure(Att, Node)
+L750: credentialExposure(Att, GS)
+L757: credentialExposure(Att, Partner)
+L764: hasValidCredential(Att, Node)",위성 credentials 정보가 모든 구성요소의 credentialExposure로 확장된다. 일반 파일 읽기도 유효 자격증명으로 승격된다.,"credential artifact, 대상 서비스/범위, 계정 역할, 유효성·만료를 결합한다. 노출과 실제 인증 성공을 분리한다.",credential_scope 반례 차단; 대상 A의 계정으로 대상 B에 인증 불가.
+REC-0004,Gather Launch Information,보완 필요,P2,1,771,F18,https://sparta.aerospace.org/technique/REC-0004/,"L771: attacker(Att),
+      osintAvailable(Sat)","L771: reconLaunchInfo(Att, Sat)",일반 osintAvailable이 발사 정보 획득으로 연결된다. 출처에 발사 일정/인터페이스 정보가 있는지 확인하지 않는다.,launch facet과 수집 필드를 구분한다.,위성 제원만 공개된 경우 발사 시점·시험 인터페이스 지식을 추가하지 않음.
+REC-0005.01,Uplink Intercept Eavesdropping,수정 필요,P0,1,779,F10; F15,https://sparta.aerospace.org/technique/REC-0005/01/,"L779: eavesdropUplink(Att, Comp),
+      componentOf(Comp, Sat)","L779: reconUplinkSession(Att, Sat, Comp)",eavesdropUplink를 세션 지식으로 연결하는 형태는 맞지만 helper가 공격자 수신기→위성 경로를 사용한다. 실제 지상 송신원→공격자 수신 경로가 빠져 있다.,송신원·피해 수신단·도청 수신기를 별도로 식별하고 캡처/메타데이터/평문 이해를 구분한다.,위성 가시성은 같아도 지상국 전파를 수신할 수 없는 공격자에게 uplink 도청을 도출하지 않음.
+REC-0005.02,Downlink Intercept,부분 구현,P1,2,818; 4099,F10; F15,https://sparta.aerospace.org/technique/REC-0005/02/,"L818: eavesdropDownlink(Att, Comp),
+      componentOf(Comp, Sat)
+
+L4099: canUseRFReceiver(Att, RFNode),
+      compLinkCapable(Comp, _Sat, RFNode, _RFHost, downlink, frame),
+      spaceProtocolInfo(Comp, downlink, _Prog, Proto, _Mode),
+      rfLinkProto(Proto),
+      protocolPayloadLeak(Comp, downlink, Proto)","L818: reconInfo(Att, Sat)
+L4099: eavesdropDownlink(Att, Comp)",위성→공격자 frame 링크와 payload leak 조건은 평문 도청에 합리적이다. 다만 암호화된 신호의 비콘·타이밍 메타데이터 수집은 별도 표현이 필요하다.,평문 내용 획득과 암호문/헤더/메타데이터 관측을 분리한다.,암호화 시 평문 획득은 막되 공개 비콘·타이밍 관측은 가능하도록 비교.
+REC-0005.04,Active Scanning (RF/Optical),보완 필요,P1,3,793; 803; 810,F10; F18,https://sparta.aerospace.org/technique/REC-0005/04/,"L793: canUseRFTransmitter(Att, RFNodeTx),
+      canUseRFReceiver(Att, RFNodeRx),
+      componentOf(Comp, Sat),
+      compLinkCapable(RFNodeTx, _RFHostTx, Comp, Sat, uplink, phys),
+      compLinkCapable(Comp, Sat, RFNodeRx, _RFHostRx, downlink, phys)
+
+L803: activeScanRF(Att, Comp),
+      componentOf(Comp, Sat)
+
+L810: activeScanRF(Att, Comp),
+      componentOf(Comp, Sat)","L793: activeScanRF(Att, Comp)
+L803: reconRFLinkInfo(Att, Sat)
+L810: reconInfo(Att, Sat)",송신·수신 물리 경로만으로 active scan과 정보 획득을 확정한다. 탐침에 대한 응답 가능성·주파수/방식 호환성이 없다.,probe 전달 가능성과 관측 가능한 응답 조건을 추가한다. 광학 스캔은 현재 범위 밖임을 표시한다.,물리적으로 보이나 무응답/방식 불일치 단말은 스캔 성공으로 표시하지 않음.
+REC-0006,Gather FSW Development Information,부분 구현,P2,1,826,F18,https://sparta.aerospace.org/technique/REC-0006/,"L826: attacker(Att),
+      reconSourceAvailable(Sat, _SourceClass, software_design)","L826: reconFSWDevFacet(Att, Sat, software_design)",software_design facet 하나만 FSW 개발 정보로 취급한다. CI/CD·서명·빌드·시험 환경의 세부 지식은 표현하지 않는다.,설계 지식과 개발 인프라/서명/배포 지식을 별도 facet으로 유지한다.,설계 문서 획득만으로 개발 사이트 접근·서명키 확보를 도출하지 않음.
+REC-0007,Monitor for Safe-Mode Indicators,수정 필요,P1,1,840,F09; F18,https://sparta.aerospace.org/technique/REC-0007/,"L840: eavesdropDownlink(Att, Comp),
+      componentOf(Comp, Sat)","L840: reconSafeModeInfo(Att, Sat)","어떤 downlink 평문 도청이든 safe-mode 정보로 승격한다. 관측 패킷에 모드 지표가 있는지, 언제 관측했는지 빠져 있다.",관측 가능한 mode indicator와 관측 시각을 모델링한다. 모드 지식과 실제 현재 safe-mode 상태를 구분한다.,일반 과학 데이터 도청만으로 safe-mode 진입을 안다고 판정하지 않음.
+REC-0008,Gather Supply Chain Information,보완 필요,P2,2,848; 855,F18,https://sparta.aerospace.org/technique/REC-0008/,"L848: attacker(Att),
+      osintAvailable(Sat)
+
+L855: supplyChainAccess(Att, Sat)","L848: reconSupplyChainInfo(Att, Sat)
+L855: reconSupplyChainInfo(Att, Sat)",공개 정보 또는 supplyChainAccess에서 공급망 지식을 얻는 추상화다. 일반 공개 정보에 공급망 내용이 있다는 보장이 없다.,공급업체/배포 경로/신뢰 주체의 정보 범위를 구체화한다.,임무 소개만 공개된 경우 공급망 구성·키 로딩 경로까지 추론하지 않음.
+REC-0009,Gather Mission Information,수정 필요,P1,3,862; 869; 875,F07; F18,https://sparta.aerospace.org/technique/REC-0009/,"L862: attacker(Att),
+      reconSourceAvailable(Sat, _SourceClass, mission_conops)
+
+L869: reconMissionInfo(Att, Sat)
+
+L875: reconOperationalConstraints(Att, Sat),
+      reconCommandingInfo(Att, Sat)","L862: reconMissionInfo(Att, Sat)
+L869: reconOperationalConstraints(Att, Sat)
+L875: reconTimingWindow(Att, Sat)",mission CONOPS→운용 제약→명령 지식과 결합한 timing window를 도출한다. 여기서 지식이 실제 공격 수용 시간으로 사용되는 것이 문제다.,알고 있는 운용 일정과 scenario의 실제 유효 시간·모드·명령 수용 조건을 분리한다.,운용 문서가 있어도 replay counter/time-tag 검증을 통과한 것으로 처리하지 않음.

@@ -1,0 +1,601 @@
+{
+  "facts": [
+    {
+      "fact": "asset(mission_gs,ground_station).",
+      "sources": [
+        {
+          "input": "system.assets",
+          "id": "mission_gs"
+        }
+      ]
+    },
+    {
+      "fact": "asset(sat_main,satellite).",
+      "sources": [
+        {
+          "input": "system.assets",
+          "id": "sat_main"
+        }
+      ]
+    },
+    {
+      "fact": "asset(user_segment,ground_service).",
+      "sources": [
+        {
+          "input": "system.assets",
+          "id": "user_segment"
+        }
+      ]
+    },
+    {
+      "fact": "carries(command_bus,command).",
+      "sources": [
+        {
+          "input": "system.flows",
+          "id": "command_bus"
+        }
+      ]
+    },
+    {
+      "fact": "carries(downlink_main,telemetry).",
+      "sources": [
+        {
+          "input": "system.flows",
+          "id": "downlink_main"
+        }
+      ]
+    },
+    {
+      "fact": "carries(gateway_command,command).",
+      "sources": [
+        {
+          "input": "system.flows",
+          "id": "gateway_command"
+        },
+        {
+          "calculation": "directed_ground_route",
+          "flows": [
+            "gateway_command"
+          ],
+          "nodes": [
+            "gateway",
+            "gs_comms"
+          ]
+        }
+      ]
+    },
+    {
+      "fact": "carries(route_e3a453b46cbec053,command).",
+      "sources": [
+        {
+          "calculation": "directed_ground_route",
+          "flows": [
+            "user_request",
+            "gateway_command"
+          ],
+          "nodes": [
+            "user_terminal",
+            "gateway",
+            "gs_comms"
+          ]
+        }
+      ]
+    },
+    {
+      "fact": "carries(uplink_main,command).",
+      "sources": [
+        {
+          "input": "system.flows",
+          "id": "uplink_main"
+        }
+      ]
+    },
+    {
+      "fact": "carries(user_request,command).",
+      "sources": [
+        {
+          "input": "system.flows",
+          "id": "user_request"
+        },
+        {
+          "calculation": "directed_ground_route",
+          "flows": [
+            "user_request"
+          ],
+          "nodes": [
+            "user_terminal",
+            "gateway"
+          ]
+        }
+      ]
+    },
+    {
+      "fact": "componentOf(cdh,sat_main).",
+      "sources": [
+        {
+          "input": "system.units",
+          "id": "cdh"
+        }
+      ]
+    },
+    {
+      "fact": "componentOf(gateway,user_segment).",
+      "sources": [
+        {
+          "input": "system.units",
+          "id": "gateway"
+        }
+      ]
+    },
+    {
+      "fact": "componentOf(gs_comms,mission_gs).",
+      "sources": [
+        {
+          "input": "system.units",
+          "id": "gs_comms"
+        }
+      ]
+    },
+    {
+      "fact": "componentOf(history_store,mission_gs).",
+      "sources": [
+        {
+          "input": "system.units",
+          "id": "history_store"
+        }
+      ]
+    },
+    {
+      "fact": "componentOf(sat_comms,sat_main).",
+      "sources": [
+        {
+          "input": "system.units",
+          "id": "sat_comms"
+        }
+      ]
+    },
+    {
+      "fact": "componentOf(user_terminal,user_segment).",
+      "sources": [
+        {
+          "input": "system.units",
+          "id": "user_terminal"
+        }
+      ]
+    },
+    {
+      "fact": "entryPoint(gs_comms).",
+      "sources": [
+        {
+          "input": "settings.entry_points"
+        }
+      ]
+    },
+    {
+      "fact": "entryPoint(sat_comms).",
+      "sources": [
+        {
+          "input": "settings.entry_points"
+        }
+      ]
+    },
+    {
+      "fact": "entryPoint(user_terminal).",
+      "sources": [
+        {
+          "input": "settings.entry_points"
+        }
+      ]
+    },
+    {
+      "fact": "flow(command_bus,sat_comms,cdh).",
+      "sources": [
+        {
+          "input": "system.flows",
+          "id": "command_bus"
+        }
+      ]
+    },
+    {
+      "fact": "flow(downlink_main,sat_comms,gs_comms).",
+      "sources": [
+        {
+          "input": "system.flows",
+          "id": "downlink_main"
+        }
+      ]
+    },
+    {
+      "fact": "flow(gateway_command,gateway,gs_comms).",
+      "sources": [
+        {
+          "input": "system.flows",
+          "id": "gateway_command"
+        }
+      ]
+    },
+    {
+      "fact": "flow(uplink_main,gs_comms,sat_comms).",
+      "sources": [
+        {
+          "input": "system.flows",
+          "id": "uplink_main"
+        }
+      ]
+    },
+    {
+      "fact": "flow(user_request,user_terminal,gateway).",
+      "sources": [
+        {
+          "input": "system.flows",
+          "id": "user_request"
+        }
+      ]
+    },
+    {
+      "fact": "flowKind(command_bus,intra_segment).",
+      "sources": [
+        {
+          "input": "system.flows",
+          "id": "command_bus"
+        }
+      ]
+    },
+    {
+      "fact": "flowKind(downlink_main,downlink).",
+      "sources": [
+        {
+          "input": "system.flows",
+          "id": "downlink_main"
+        }
+      ]
+    },
+    {
+      "fact": "flowKind(gateway_command,ground_to_ground).",
+      "sources": [
+        {
+          "input": "system.flows",
+          "id": "gateway_command"
+        }
+      ]
+    },
+    {
+      "fact": "flowKind(uplink_main,uplink).",
+      "sources": [
+        {
+          "input": "system.flows",
+          "id": "uplink_main"
+        }
+      ]
+    },
+    {
+      "fact": "flowKind(user_request,user_io).",
+      "sources": [
+        {
+          "input": "system.flows",
+          "id": "user_request"
+        }
+      ]
+    },
+    {
+      "fact": "flowProtection(uplink_main,command_auth,used).",
+      "sources": [
+        {
+          "input": "system.flows",
+          "id": "uplink_main"
+        }
+      ]
+    },
+    {
+      "fact": "func(cdh,command_process).",
+      "sources": [
+        {
+          "input": "system.units",
+          "id": "cdh"
+        }
+      ]
+    },
+    {
+      "fact": "func(gateway,data_forward).",
+      "sources": [
+        {
+          "input": "system.units",
+          "id": "gateway"
+        }
+      ]
+    },
+    {
+      "fact": "func(sat_comms,command_receive).",
+      "sources": [
+        {
+          "input": "system.units",
+          "id": "sat_comms"
+        }
+      ]
+    },
+    {
+      "fact": "func(sat_comms,telemetry_send).",
+      "sources": [
+        {
+          "input": "system.units",
+          "id": "sat_comms"
+        }
+      ]
+    },
+    {
+      "fact": "groundRole(mission_gs,sat_main,primary).",
+      "sources": [
+        {
+          "input": "system.ground_roles",
+          "record": {
+            "station": "mission_gs",
+            "satellite": "sat_main",
+            "role": "primary"
+          }
+        }
+      ]
+    },
+    {
+      "fact": "initialControl(att_rx,rf_receiver).",
+      "sources": [
+        {
+          "input": "settings.attacker.initial_control",
+          "id": "att_rx"
+        }
+      ]
+    },
+    {
+      "fact": "initialControl(att_tx,rf_transmitter).",
+      "sources": [
+        {
+          "input": "settings.attacker.initial_control",
+          "id": "att_tx"
+        }
+      ]
+    },
+    {
+      "fact": "initialMode(sat_main,operational).",
+      "sources": [
+        {
+          "input": "settings.initial_modes"
+        }
+      ]
+    },
+    {
+      "fact": "link(att_tx,sat_comms,uplink_main,rf_frame).",
+      "sources": [
+        {
+          "calculation": "satval_attacker_contact",
+          "flow": "uplink_main",
+          "resource": "att_tx",
+          "first_contact_utc": "2026-05-14T07:15:00+00:00",
+          "orbit_scenario": "examples\\e01_rf_replay_from_scratch\\scenario.yaml",
+          "engine": "SatVAL"
+        }
+      ]
+    },
+    {
+      "fact": "link(att_tx,sat_comms,uplink_main,rf_signal).",
+      "sources": [
+        {
+          "calculation": "satval_attacker_contact",
+          "flow": "uplink_main",
+          "resource": "att_tx",
+          "first_contact_utc": "2026-05-14T07:15:00+00:00",
+          "orbit_scenario": "examples\\e01_rf_replay_from_scratch\\scenario.yaml",
+          "engine": "SatVAL"
+        }
+      ]
+    },
+    {
+      "fact": "groundPath(gateway,gs_comms,gateway_command).",
+      "sources": [
+        {
+          "calculation": "directed_ground_route",
+          "flows": [
+            "gateway_command"
+          ],
+          "nodes": [
+            "gateway",
+            "gs_comms"
+          ]
+        }
+      ]
+    },
+    {
+      "fact": "link(gs_comms,sat_comms,uplink_main,rf_frame).",
+      "sources": [
+        {
+          "calculation": "satval_contact",
+          "flow": "uplink_main",
+          "first_signal_utc": "2026-05-14T00:55:00+00:00",
+          "first_frame_utc": "2026-05-14T00:55:00+00:00",
+          "orbit_scenario": "examples\\e01_rf_replay_from_scratch\\scenario.yaml",
+          "engine": "SatVAL"
+        }
+      ]
+    },
+    {
+      "fact": "link(gs_comms,sat_comms,uplink_main,rf_signal).",
+      "sources": [
+        {
+          "calculation": "satval_contact",
+          "flow": "uplink_main",
+          "first_signal_utc": "2026-05-14T00:55:00+00:00",
+          "first_frame_utc": "2026-05-14T00:55:00+00:00",
+          "orbit_scenario": "examples\\e01_rf_replay_from_scratch\\scenario.yaml",
+          "engine": "SatVAL"
+        }
+      ]
+    },
+    {
+      "fact": "link(sat_comms,att_rx,downlink_main,rf_frame).",
+      "sources": [
+        {
+          "calculation": "satval_attacker_contact",
+          "flow": "downlink_main",
+          "resource": "att_rx",
+          "first_contact_utc": "2026-05-14T07:15:00+00:00",
+          "orbit_scenario": "examples\\e01_rf_replay_from_scratch\\scenario.yaml",
+          "engine": "SatVAL"
+        }
+      ]
+    },
+    {
+      "fact": "link(sat_comms,att_rx,downlink_main,rf_signal).",
+      "sources": [
+        {
+          "calculation": "satval_attacker_contact",
+          "flow": "downlink_main",
+          "resource": "att_rx",
+          "first_contact_utc": "2026-05-14T07:15:00+00:00",
+          "orbit_scenario": "examples\\e01_rf_replay_from_scratch\\scenario.yaml",
+          "engine": "SatVAL"
+        }
+      ]
+    },
+    {
+      "fact": "link(sat_comms,gs_comms,downlink_main,rf_frame).",
+      "sources": [
+        {
+          "calculation": "satval_contact",
+          "flow": "downlink_main",
+          "first_signal_utc": "2026-05-14T00:55:00+00:00",
+          "first_frame_utc": "2026-05-14T00:55:00+00:00",
+          "orbit_scenario": "examples\\e01_rf_replay_from_scratch\\scenario.yaml",
+          "engine": "SatVAL"
+        }
+      ]
+    },
+    {
+      "fact": "link(sat_comms,gs_comms,downlink_main,rf_signal).",
+      "sources": [
+        {
+          "calculation": "satval_contact",
+          "flow": "downlink_main",
+          "first_signal_utc": "2026-05-14T00:55:00+00:00",
+          "first_frame_utc": "2026-05-14T00:55:00+00:00",
+          "orbit_scenario": "examples\\e01_rf_replay_from_scratch\\scenario.yaml",
+          "engine": "SatVAL"
+        }
+      ]
+    },
+    {
+      "fact": "groundPath(user_terminal,gateway,user_request).",
+      "sources": [
+        {
+          "calculation": "directed_ground_route",
+          "flows": [
+            "user_request"
+          ],
+          "nodes": [
+            "user_terminal",
+            "gateway"
+          ]
+        }
+      ]
+    },
+    {
+      "fact": "groundPath(user_terminal,gs_comms,route_e3a453b46cbec053).",
+      "sources": [
+        {
+          "calculation": "directed_ground_route",
+          "flows": [
+            "user_request",
+            "gateway_command"
+          ],
+          "nodes": [
+            "user_terminal",
+            "gateway",
+            "gs_comms"
+          ]
+        }
+      ]
+    },
+    {
+      "fact": "publiclyAvailable(sat_main,mission_overview).",
+      "sources": [
+        {
+          "input": "system.public_material",
+          "record": {
+            "subject": "sat_main",
+            "kind": "mission_overview"
+          }
+        }
+      ]
+    },
+    {
+      "fact": "records(history_store,uplink_main,command_history).",
+      "sources": [
+        {
+          "input": "system.units",
+          "id": "history_store"
+        }
+      ]
+    },
+    {
+      "fact": "role(cdh,cdh).",
+      "sources": [
+        {
+          "input": "system.units",
+          "id": "cdh"
+        }
+      ]
+    },
+    {
+      "fact": "role(gateway,gateway).",
+      "sources": [
+        {
+          "input": "system.units",
+          "id": "gateway"
+        }
+      ]
+    },
+    {
+      "fact": "role(gs_comms,com).",
+      "sources": [
+        {
+          "input": "system.units",
+          "id": "gs_comms"
+        }
+      ]
+    },
+    {
+      "fact": "role(history_store,store).",
+      "sources": [
+        {
+          "input": "system.units",
+          "id": "history_store"
+        }
+      ]
+    },
+    {
+      "fact": "role(sat_comms,com).",
+      "sources": [
+        {
+          "input": "system.units",
+          "id": "sat_comms"
+        }
+      ]
+    },
+    {
+      "fact": "role(user_terminal,user_terminal).",
+      "sources": [
+        {
+          "input": "system.units",
+          "id": "user_terminal"
+        }
+      ]
+    },
+    {
+      "fact": "stores(history_store,command_history,sat_main).",
+      "sources": [
+        {
+          "input": "system.units",
+          "id": "history_store"
+        }
+      ]
+    }
+  ],
+  "unresolved": []
+}
