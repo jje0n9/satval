@@ -4,7 +4,7 @@
 
 SatVAL은 위성·지상 시스템의 **데이터 흐름도(DFD)**, 운용 시나리오, 공격자 초기 자원을 입력해 공격 경로를 살펴보는 로컬 웹 도구입니다. 입력으로 `static.P`를 만들고 SPARTA 기반 MulVAL 규칙으로 선택한 목표까지의 공격 그래프를 계산합니다. 여러 위성과 지상국을 한 프로젝트에 배치할 수 있습니다.
 
-**사용 순서:** System DFD에서 시스템과 목표 지정 → Scenario에서 링크 판정 방식 선택·입력 → Attacker assumptions에서 초기 자원 지정 → Attack graph에서 계산·확인
+**사용 순서:** System DFD에서 시스템·목표와 Contact calculation ON/OFF 지정 → Scenario에서 ON일 때 시간·궤도·RF 조건 입력 → Attacker assumptions에서 초기 자원 지정 → Attack graph에서 계산·확인
 
 아래는 도구에서 계산한 OPS-SAT 예시의 결과 화면입니다. 그래프의 결론은 **입력한 모델과 가정에서 도출된 경로**를 뜻합니다.
 
@@ -43,13 +43,13 @@ cd ..
 ### 3.2. System DFD 그리기
 
 1. 화면 위쪽 **+ Satellite**, **+ Ground station**으로 영역을 추가합니다. 영역 이름을 자신의 시스템에 맞게 바꿉니다.
-2. 오른쪽 **Stencils**에서 구성요소를 끌어 영역 안에 놓거나 더블 클릭해 배치합니다. 처음 연습할 때는 지상국의 **Ground Segment Transmission and Reception Module Process**, 위성의 **Satellite communications module**과 **Command and Data Handling** 요소로 시작할 수 있습니다.
-3. 요소의 연결점에서 다른 요소로 화살표를 그립니다. 화살표를 클릭해 오른쪽 **Properties**에서 **Flow type**과 **Carried data**를 고릅니다. 예를 들어 지상 송수신기 → 위성 통신 모듈은 *Uplink / command*, 위성 통신 모듈 → 지상 송수신기는 *Downlink / telemetry*입니다. 위성 내부 명령 전달도 별도 데이터 흐름으로 그립니다.
+2. 오른쪽 **Stencils**에서 구성요소를 끌어 영역 안에 놓거나 더블 클릭해 배치합니다. 처음 연습할 때는 지상국의 **Ground Segment Transmission and Reception Module Process**, 위성의 **Satellite communications module**과 **Command and Data Handling** 요소로 시작할 수 있습니다. 아래 연습 화면에서는 표시 이름을 각각 **Ground radio**, **SATCOM**, **C&DH**로 바꿨습니다.
+3. 요소의 연결점에서 다른 요소로 화살표를 그립니다. 화살표를 클릭해 오른쪽 **Properties**에서 **Flow type**과 **Carried data**를 고릅니다. 연습 화면처럼 Ground radio → SATCOM은 *Uplink / command*, SATCOM → Ground radio는 *Downlink / telemetry*, SATCOM → C&DH는 위성 내부 *command* 흐름으로 둡니다.
 4. 지상 송수신기 요소의 **[위성 이름] Mission role**에서 해당 위성과의 임무 관계를 선택합니다. ON에서 지상국·위성 링크를 판정할 때 필요한 설정입니다.
 5. 위성 영역의 시작 모드를 확인합니다. 새 위성은 **Operational**로 시작하며, 모델에 맞으면 **Pre-launch** 또는 **Safe**로 바꿉니다.
 6. 아래 **Confirm DFD and select scope**에서 **Attack entry element**(공격자가 처음 접근하려는 요소), **Target element**(영향을 확인할 요소), **Final goal**(IMP 기법명)을 선택합니다. Entry 선택만으로 접근 권한이 생기지는 않습니다.
 
-![요소·데이터 흐름과 오른쪽 속성 패널](assets/screenshots/02-system-dfd.png)
+![연습용 위성·지상국 DFD와 요소 속성 패널](assets/screenshots/02-system-dfd.png)
 
 **Contact calculation** 스위치는 DFD 화면 위쪽에 있습니다. **ON**은 시간·궤도·위치·RF 조건으로 위성 링크를 계산합니다. **OFF**는 그린 링크를 시나리오 가정으로 사용하며 실제 접촉을 검증하지 않습니다. 궤도나 RF 자료가 없으면 OFF로 논리적 공격 경로부터 살펴볼 수 있습니다. 근거 없는 궤도·RF 값을 임의로 채워 물리 검증 결과처럼 해석하지 마세요.
 
@@ -74,7 +74,7 @@ cd ..
 | Orbit sample interval (seconds) | 궤도·접촉을 몇 초 간격으로 확인할지 정합니다. | 새 프로젝트 기본값은 **60초**입니다. 먼저 그대로 사용하세요. 짧은 접촉을 더 자세히 보려면 줄일 수 있으나 계산량이 늘어납니다. |
 | Satellite initial mode | 분석 시작 시 위성의 Pre-launch / Operational / Safe 상태입니다. | 위성별로 선택합니다. 새 위성은 Operational이 기본값입니다. |
 | TLE Line 1 / Line 2 | 해당 위성의 궤도 정보를 담은 두 줄입니다. | ON에서 그 위성의 링크를 계산하려면 **두 줄 모두** 필요합니다. 도구가 TLE를 생성하지는 않습니다. |
-| Latitude / Longitude (°) | 지상국 위치의 위도·경도입니다. 위도는 −90~90°, 경도는 −180~180°입니다. | ON에서 해당 지상국 링크를 계산할 때 두 값이 필요합니다. |
+| Latitude / Longitude (°) | 지상국 위치의 위도·경도입니다. 위도는 −90°부터 90°까지, 경도는 −180°부터 180°까지입니다. | ON에서 해당 지상국 링크를 계산할 때 두 값이 필요합니다. |
 | Altitude (m) | 지상국의 해발고도입니다. | 선택 항목이며 빈칸은 **0 m**로 처리합니다. |
 | Served satellite / Operation start·end | 지상국이 특정 위성을 운용하는 별도 시간 구간입니다. | 별도 구간이 있을 때만 고릅니다. 비워 두면 DFD의 Mission role과 전체 분석 기간을 사용합니다. 별도 구간을 입력한다면 대상 위성과 시작·종료를 함께 지정합니다. |
 
